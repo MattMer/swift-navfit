@@ -480,7 +480,7 @@ Begin Form
                     TabIndex =7
                     ForeColor =8746084
                     Name ="cmdApply"
-                    Caption ="Create previewed drafts"
+                    Caption ="Create new reports"
                     OnClick ="=UXDirectoryBatchApply()"
                     FontName ="Segoe UI"
 

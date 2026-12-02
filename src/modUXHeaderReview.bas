@@ -100,9 +100,7 @@ Public Function UXHeaderReviewState() As Boolean
         primary = "uxReviewSetup": nextAction = "Waiting for the final reviewer to record local approval."
     Else
         'Review routes are optional: a report with no route points at signing instead.
-        If UXHasControl(f, "uxMarkSigned") Then
-            If f!uxMarkSigned.Enabled Then primary = "uxMarkSigned"
-        End If
+        'Mark signed stays a normal button: Save draft is the editor's one main action.
         nextAction = "Next: Mark signed once the report is signed. A review route is optional (Review steps)."
     End If
     f!uxLocked.Caption = nextAction: f!uxLocked.ControlTipText = reason
@@ -120,6 +118,9 @@ Public Function UXHeaderReviewState() As Boolean
         f!uxReviewAccept.ControlTipText = Left$("Unavailable: only the contributor holding the report can forward it or send it back. " & reason, 255)
         f!uxReviewReturn.ControlTipText = f!uxReviewAccept.ControlTipText
     End If
+    'Forward, Send back and local approval show only while they can be used, so a
+    'report without a route shows Review steps alone.
+    Call UXHeaderDecisionsShown(f)
     UXApplyVisual f
     UXHeaderReviewState = True: Exit Function
 Failed:
@@ -131,3 +132,12 @@ Failed:
     f!uxError.Caption = Left$("Review actions unavailable: " & SwiftRedact(CStr(failure("Description"))), 255)
     f!uxError.ControlTipText = Left$(SwiftFailureText(failure), 255)
 End Function
+Public Sub UXHeaderDecisionsShown(ByVal f As Access.Form)
+    Dim name As Variant, active As String
+    On Error Resume Next
+    active = Screen.ActiveControl.Name
+    For Each name In Array("uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
+        If Not f.Controls(name).Enabled And active = name Then f!cmdClose.SetFocus
+        f.Controls(name).Visible = f.Controls(name).Enabled
+    Next
+End Sub

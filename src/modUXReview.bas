@@ -94,7 +94,7 @@ Public Function UXReviewStatus() As Boolean
     ElseIf f!cmdStart.Enabled Then
         primary = "cmdStart": nextAction = "Choose a route template, then Start review."
     Else
-        nextAction = "Recover the archived report/group or reopen local approval before continuing."
+        nextAction = "Unarchive the report or group, or reopen local approval, before continuing."
     End If
     message = "Next: " & nextAction & vbCrLf & message
     For Each action In Array("cmdStart", "cmdAccept", "cmdReturn", "cmdPullBack", "cmdRestart", "cmdApprove", "cmdCancel", "cmdReopen")
@@ -120,6 +120,7 @@ Public Function UXReviewStatus() As Boolean
     f!cboTemplate.Requery
     f!lblStatus.Caption = message
     f!lblUnavailable.Caption = "Local approval is not an official signature. Greyed-out actions belong to the current reviewer or requester."
+    UXReviewOccasionalActions f
     UXApplyVisual f
     UXReviewStatus = True
 End Function
@@ -232,3 +233,13 @@ Public Function RouteFlags(ByVal runID As Long) As String
     Loop
     r.Close
 End Function
+' Restart and Reopen apply only now and then, so they show only while they can be used.
+Public Sub UXReviewOccasionalActions(ByVal f As Access.Form)
+    Dim name As Variant, assigned As Boolean
+    On Error Resume Next
+    assigned = (Nz(f!cboReviewMode, "Route steps") = "Assigned reviews")
+    For Each name In Array("cmdRestart", "cmdReopen")
+        If f.ActiveControl.Name = name And Not f.Controls(name).Enabled Then f!cboReviewMode.SetFocus
+        f.Controls(name).Visible = f.Controls(name).Enabled And Not assigned
+    Next
+End Sub

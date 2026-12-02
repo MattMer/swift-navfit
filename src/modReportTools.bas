@@ -245,6 +245,7 @@ Public Function UXReportReviewMode() As Boolean
   If c.Tag = "ROUTE" Then c.Visible = Not assigned
   If c.Tag = "ASSIGNMENT" Then c.Visible = assigned
  Next
+ UXReviewOccasionalActions f
  f!lstAssignments.RowSource = "SELECT t.TaskID,p.DisplayName AS Reviewer,t.TaskState AS Status,t.DueDate AS Due FROM ReviewTask AS t INNER JOIN UserProfile AS p ON t.AssignedTo=p.UserProfileID WHERE t.ReportID=" & Nz(Forms!frmEditor!txtReportID, 0) & " ORDER BY t.TaskID DESC"
  f!lstAssignments.Requery
  If IsNull(f!lstAssignments) And f!lstAssignments.ListCount > 1 Then f!lstAssignments = f!lstAssignments.ItemData(1)

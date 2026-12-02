@@ -1094,7 +1094,7 @@ Begin Form
                     TabIndex =22
                     ForeColor =8746084
                     Name ="cmdExportGroup"
-                    Caption ="Export summary group to NAVFIT98A"
+                    Caption ="Export to NAVFIT98A"
                     OnClick ="=UXExportNAVFITGroup()"
                     FontName ="Segoe UI"
 

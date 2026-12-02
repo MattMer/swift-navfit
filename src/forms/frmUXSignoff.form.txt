@@ -221,9 +221,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
+                    Left =5900
                     Top =3975
-                    Width =6000
+                    Width =3800
                     Height =550
                     FontSize =10
                     TabIndex =2
@@ -233,9 +233,9 @@ Begin Form
                     OnClick ="=UXSignoffSave()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
+                    LayoutCachedLeft =5900
                     LayoutCachedTop =3975
-                    LayoutCachedWidth =6400
+                    LayoutCachedWidth =9700
                     LayoutCachedHeight =4525
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -260,9 +260,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6700
+                    Left =9900
                     Top =3975
-                    Width =6300
+                    Width =3500
                     Height =550
                     FontSize =10
                     TabIndex =3
@@ -272,9 +272,9 @@ Begin Form
                     OnClick ="=UXDirectoryClose(\"frmUXSignoff\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6700
+                    LayoutCachedLeft =9900
                     LayoutCachedTop =3975
-                    LayoutCachedWidth =13000
+                    LayoutCachedWidth =13400
                     LayoutCachedHeight =4525
                     ForeThemeColorIndex =-1
                     Gradient =0

@@ -642,7 +642,7 @@ Begin Form
                     TabIndex =9
                     ForeColor =4205854
                     Name ="cmdPreview"
-                    Caption ="Preview selected changes"
+                    Caption ="Preview roster changes"
                     OnClick ="=UXRUADImportPreview()"
                     FontName ="Segoe UI"
 
@@ -682,7 +682,7 @@ Begin Form
                     TabIndex =10
                     ForeColor =8746084
                     Name ="cmdApply"
-                    Caption ="Apply reviewed changes"
+                    Caption ="Apply roster changes"
                     OnClick ="=UXRUADImportApply()"
                     FontName ="Segoe UI"
 

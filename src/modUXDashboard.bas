@@ -252,6 +252,13 @@ Public Function UXDashboardRefresh() As Boolean
     End If
     f!uxRecoveryStatus.Caption = IIf(recoveryCount > 0, recoveryCount & IIf(recoveryCount = 1, " recovery checkpoint available.", " recovery checkpoints available."), "No recovery checkpoints.")
     UXEnable f!cmdRecovery, (recoveryCount > 0)
+    'With nothing to recover the two recovery buttons stay out of the way.
+    On Error Resume Next
+    If Not f!cmdRecovery.Enabled And Screen.ActiveControl.Name = "cmdRecovery" Then f!uxContributor.SetFocus
+    If Not f!uxNoteRecovery.Enabled And Screen.ActiveControl.Name = "uxNoteRecovery" Then f!uxContributor.SetFocus
+    On Error GoTo 0
+    f!cmdRecovery.Visible = f!cmdRecovery.Enabled
+    If UXHasControl(f, "uxNoteRecovery") Then f!uxNoteRecovery.Visible = f!uxNoteRecovery.Enabled
     f!uxRecentReports.RowSource = "SELECT TOP 5 ReportID,UXIdentity(OfficialName,MemberName) AS Member,FormKind AS [Report type],Format(PeriodStart,'yyyy-mm-dd') AS [Period from],Format(PeriodEnd,'yyyy-mm-dd') AS [Period to],UXReportState(ReportID) AS [Local status] FROM Report WHERE IsArchived=False ORDER BY ModifiedAt DESC,ReportID DESC"
     f!uxContext.Caption = CommandHeading() & " | Contributor: " & Nz(DLookup("DisplayName", "UserProfile", "UserProfileID=" & pid), "")
     If UXHasControl(f, "uxReportsDue") Then UXDueRefresh

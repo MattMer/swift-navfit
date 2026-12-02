@@ -408,7 +408,7 @@ Begin Form
                     TabIndex =5
                     ForeColor =4205854
                     Name ="cmdPreview"
-                    Caption ="Preview mapping and merge"
+                    Caption ="Preview import"
                     OnClick ="=UXPreviewPDFImport()"
                     FontName ="Segoe UI"
 
@@ -549,7 +549,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =8746084
                     Name ="cmdImport"
-                    Caption ="Apply reviewed import"
+                    Caption ="Apply import"
                     OnClick ="=ImportPDFUI()"
                     FontName ="Segoe UI"
 

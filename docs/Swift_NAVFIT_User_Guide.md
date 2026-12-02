@@ -228,7 +228,7 @@ If you move the application and data file together into another folder, the appl
 The first-run setup screen has two more buttons, for an application that has no workspace yet:
 
 - **Open an existing data file** links the application to a data file you pick.
-- **Restore a backup or import from a previous version** makes a new data file and imports a backup or an earlier workspace into it (17.2, 17.3).
+- **Restore a backup or import...** makes a new data file and imports a backup or an earlier workspace into it (17.2, 17.3).
 
 An application that already has a workspace is never relinked by these buttons, so no saved data is lost.
 
@@ -426,7 +426,7 @@ Saving a changed profile updates the name, rank/rate, SSN, UIC, designator and d
 
 Swift NAVFIT reads two roster formats: an NRRM RUAD export (CSV) and an MNA roster workbook (.xlsx).
 
-1. Choose **Resources > Command member directory > Import / refresh roster**.
+1. Choose **Resources > Command member directory > Import / refresh roster...**.
 2. Choose the file. For an MNA workbook, check the date, UIC and point of contact shown.
 3. Tick **This is the complete roster for its UICs** only if the file is the full roster (see below).
 4. Choose **Match roster rows to members**.
@@ -459,7 +459,7 @@ A member who appears again on a later complete roster is marked returned. Flagge
 
 The same Sailor can end up with two profiles, for example when a roster spells a name differently.
 
-1. Choose **Resources > Command member directory > Review possible duplicate Sailors**.
+1. Choose **Resources > Command member directory > Possible duplicate Sailors...**.
 2. Select a pair. The list is strongest match first:
 
 | Match | Why |
@@ -471,7 +471,7 @@ The same Sailor can end up with two profiles, for example when a roster spells a
 3. Check the two members. The suggested survivor is on the right.
 4. Choose **Preview identities and all affected links** and check them.
 5. Type a reason. Do not include SSNs or DoD IDs.
-6. Choose **Apply reviewed merge**, or **Not the same Sailor** if they are different people.
+6. Choose **Apply merge**, or **Not the same Sailor** if they are different people.
 
 **Result:** the original's reports, prior evaluations, counseling and roster history move to the survivor, and the original is archived.
 
@@ -549,7 +549,7 @@ A route template is an ordered list of reviewers, such as division officer, depa
 2. Choose **Add reviewer** for each reviewer, in order.
 3. Choose **Create route template**.
 
-**Delete selected template** removes it from future use. Reports already under review keep their reviewers.
+**Delete template...** removes it from future use. Reports already under review keep their reviewers.
 
 ---
 
@@ -578,8 +578,8 @@ Swift NAVFIT reads the May 2025 fillable NAVPERS EVAL, CHIEFEVAL and FITREP form
 2. Choose **Reports > Import reports... > Choose structured PDF - supported field mappings**.
 3. Choose **Choose PDF** and pick the file.
 4. To make a new draft, leave the target blank. To fill an existing draft, pick it, then choose **Fill empty fields** or **Replace mapped values**.
-5. Choose **Preview mapping and merge** and check every before-and-after value.
-6. Choose **Apply reviewed import**.
+5. Choose **Preview import** and check every before-and-after value.
+6. Choose **Apply import**.
 7. Choose **Open imported report** and check it, especially SSNs and leading zeros.
 
 **Result:** the report shows the PDF's values, and its History has a **Before PDF import** checkpoint.
@@ -630,8 +630,8 @@ To act on rows:
 
 1. In the group, choose **Choose members**.
 2. Tick the reports. Each shows its report number, period, status and current groups.
-3. Choose **Preview membership consequences** and read it.
-4. Choose **Apply previewed membership**.
+3. Choose **Preview membership changes** and read it.
+4. Choose **Apply membership changes**.
 
 **A new report for one member:**
 
@@ -642,11 +642,11 @@ To act on rows:
 
 **New reports for many members:**
 
-1. Choose **Resources > Command member directory > Create group reports from directory members**.
+1. Choose **Resources > Command member directory > Create reports for members...**.
 2. Choose the summary group and the report dates.
 3. Filter by rank/rate (for example, E6 or YN1) and tick the members.
 4. Choose **Preview new reports** and check names, forms, dates and group.
-5. Choose **Create previewed drafts**.
+5. Choose **Create new reports**.
 
 If you change the filter or selection, preview again. Creating reports in bulk does not check that each member is due a report.
 
@@ -841,7 +841,7 @@ Each finding quotes the words it matched. Swift NAVFIT matches words, not meanin
 - **Dismiss for this report** hides it on this report. If the words change, it comes back.
 - **Allow this phrase** stops that check flagging those words on every report.
 
-**Content checks...** has two pages:
+**Content checks...** (in the Validation issues window, or **Resources > Content checks...**) has two pages:
 
 - **Allowed and dismissed** lists every allowed phrase and dismissed finding, with who added it, when and why. Select one and choose **Remove or restore selected** to bring its findings back.
 - **Checks** lists the 23 checks, each with its pattern and why it exists. Select one and choose **Turn on/off**, or use **Turn all off** and **Turn all on**. A check that is off finds nothing in any report, and **Validation issues** says how many are off.
@@ -911,7 +911,7 @@ If the PSG RSCA is unavailable, check the senior, the paygrade's history, the qu
 1. In the group, select a member and change their **Proposed marks**.
 2. Choose **Stage selected member changes**. Repeat for other members.
 3. Choose **Preview staged changes** and check the before-and-after values.
-4. Choose **Apply reviewed selected proposals**.
+4. Choose **Apply selected changes**.
 
 If membership or a report changes in between, preview again.
 
@@ -1007,7 +1007,7 @@ If a summary group's membership changes, its route needs a restart: the requeste
 
 1. Choose **My Work** and check the active contributor.
 2. Select a row and read its member, period, status and next action.
-3. Choose **Open selected work** to go to that report's review, or **Open selected report** to edit it.
+3. Choose **Open review step** to go to that report's review, or **Open report** to edit it.
 
 **My review work** lists reports you hold: single reviews assigned to you, your current route steps, reports sent back to you, local approvals waiting, and routes to restart. Future route steps are not listed until they are yours. Tick **Show all contributors and completed history** to see older work.
 
@@ -1061,7 +1061,7 @@ Choose **Preview** at the top of a report. It shows the printed pages, unsaved c
 2. Choose **Export to NAVFIT98A...** (on the summary group list or inside the group).
 3. Check the group shown and choose a folder.
 4. Optionally choose an **ISIC**. NAVFIT98A then has a summary letter profile with its address and the senior's e-mail and phone.
-5. Choose **Export summary group to NAVFIT98A**.
+5. Choose **Export to NAVFIT98A**.
 6. Open the file in NAVFIT98A, validate it and print from there. In NAVFIT98A, pick the profile under **Select Profile** and answer **Submitted on time?**.
 
 **Result:** a NAVFIT98A database with every saved report in the group.
@@ -1236,7 +1236,7 @@ Use this for a single-file workspace from release 0.49.0 to 0.55.0 (or follow 2.
 
 1. Close the old workspace and keep a backup of it.
 2. Open a new, unused copy of the application. Not the Demo, and not a workspace with data.
-3. Choose **Settings & Help > Import data from a previous Swift NAVFIT version** (or the setup button).
+3. Choose **Settings & Help > Restore a backup or import from an earlier version** (or the setup button).
 4. Pick the old `.accdb` and check the version and record counts.
 5. Choose **Import all workspace data**.
 6. Wait for the success message. A large workspace takes time; do not start a second import.

@@ -64,6 +64,8 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  Place f, "uxGroup", 9200, 1620, 2850, 350
  names = Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
  For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, 2350, 2850, 400: Next
+ 'Placing shows a control; the review decisions show only while they can be used.
+ UXHeaderDecisionsShown f
  names = Array("uxFrontPage", "uxBackPage", "uxPageReview", "uxPageHistory")
  For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, 2850, 2850, 400: Next
  'The Front Page heading shares its row with the reporting senior picker, so the
@@ -98,7 +100,7 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  Place f, "uxDirty", 6000, footer, 6000, 300
  'Discard sits alone at the far left, away from Back and Save; Save draft ends the row.
  Place f, "uxUndoPending", 250, footer + 370, 3300, 450
- Place f, "uxPageValidation", 5400, footer + 370, 2500, 450
+ Place f, "uxPageValidation", 5200, footer + 370, 2700, 450
  Place f, "cmdClose", 8000, footer + 370, 1950, 450
  Place f, "cmdSave", 10050, footer + 370, 2000, 450
  Place f, "lblRecovery", 250, footer + 860, 11750, 300
@@ -167,7 +169,6 @@ Public Function UXFixedSelect(ByVal section As Long) As Boolean
  End If
  stage = "Show page controls"
  For Each c In f.Controls
-  If c.Name Like "uxSection#" Then c.Visible = False
   If Left$(c.Tag, 6) = "LOCAL:" Then c.Visible = (CLng(Mid$(c.Tag, 7)) = sheet)
  Next
  UXEnable f!cmdSave, Not locked And Not signed: f!cboKind.Locked = locked Or signed

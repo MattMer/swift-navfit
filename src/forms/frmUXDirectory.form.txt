@@ -350,6 +350,45 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
+                    Left =400
+                    Top =6625
+                    Width =4000
+                    Height =500
+                    FontSize =10
+                    TabIndex =10
+                    ForeColor =4205854
+                    Name ="cmdClose"
+                    Caption ="Back to Resources"
+                    OnClick ="=UXCloseResource(\"frmUXDirectory\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =6625
+                    LayoutCachedWidth =4400
+                    LayoutCachedHeight =7125
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
                     Left =9000
                     Top =5075
                     Width =4000
@@ -357,9 +396,9 @@ Begin Form
                     FontSize =10
                     TabIndex =5
                     ForeColor =4205854
-                    Name ="cmdClose"
-                    Caption ="Back to Resources"
-                    OnClick ="=UXCloseResource(\"frmUXDirectory\")"
+                    Name ="cmdHistory"
+                    Caption ="Member history"
+                    OnClick ="=UXDirectoryHistory()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =9000
@@ -387,21 +426,22 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Create group reports from directory members."
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
+                    Left =9000
                     Top =5775
-                    Width =12600
+                    Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =6
+                    TabIndex =8
                     ForeColor =4205854
-                    Name ="cmdHistory"
-                    Caption ="Member history"
-                    OnClick ="=UXDirectoryHistory()"
+                    Name ="cmdCreateReports"
+                    Caption ="Create reports for members..."
+                    OnClick ="=UXDirectoryBatchOpen()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
+                    LayoutCachedLeft =9000
                     LayoutCachedTop =5775
                     LayoutCachedWidth =13000
                     LayoutCachedHeight =6325
@@ -429,60 +469,21 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =6475
-                    Width =12600
+                    Top =5775
+                    Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =7
-                    ForeColor =4205854
-                    Name ="cmdCreateReports"
-                    Caption ="Create group reports from directory members"
-                    OnClick ="=UXDirectoryBatchOpen()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =6475
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =7025
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =400
-                    Top =7175
-                    Width =12600
-                    Height =550
-                    FontSize =10
-                    TabIndex =8
+                    TabIndex =6
                     ForeColor =4205854
                     Name ="cmdRUADImport"
-                    Caption ="Import / refresh roster"
+                    Caption ="Import / refresh roster..."
                     OnClick ="=UXRUADImportOpen()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =7175
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =7725
+                    LayoutCachedTop =5775
+                    LayoutCachedWidth =4400
+                    LayoutCachedHeight =6325
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -544,23 +545,24 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
+                    FontSize =10
                     OverlapFlags =85
-                    Left =400
-                    Top =7875
-                    Width =12600
+                    Left =4650
+                    Top =5775
+                    Width =4100
                     Height =550
-                    TabIndex =10
+                    TabIndex =7
                     ForeColor =16777215
                     Name ="cmdMerge"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
-                    Caption ="Review possible duplicate Sailors"
+                    Caption ="Possible duplicate Sailors..."
                     OnClick ="=UXDirectoryMergeOpen()"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =7875
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =8425
+                    LayoutCachedLeft =4650
+                    LayoutCachedTop =5775
+                    LayoutCachedWidth =8750
+                    LayoutCachedHeight =6325
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =5948108

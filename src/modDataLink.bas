@@ -173,7 +173,7 @@ Public Function CreateDataFile(ByVal destination As String) As Boolean
         prefix = BLANK_PREFIX
         If BlankTableCount() <> names.Count Then Err.Raise vbObjectError + 9801, "modDataLink.CreateDataFile", "This copy of Swift NAVFIT cannot make a new data file. Use a newly downloaded copy."
     ElseIf Not LocalWorkspaceBlank() Then
-        Err.Raise vbObjectError + 9803, "modDataLink.CreateDataFile", "This file already holds a workspace. Move it with Settings & Help > Import data from a previous Swift NAVFIT version."
+        Err.Raise vbObjectError + 9803, "modDataLink.CreateDataFile", "This file already holds a workspace. Move it with Settings & Help > Restore a backup or import from an earlier version."
     End If
     stage = "Create file"
     Set target = DBEngine.CreateDatabase(destination, dbLangGeneral, dbVersion120): created = True
@@ -231,7 +231,7 @@ Public Function LinkDataFile(ByVal filePath As String) As Boolean
     SwiftRowLockHold filePath
     Set db = CurrentDb: Set names = DataTableNames(db)
     If Len(db.TableDefs("Workspace").Connect) = 0 Then
-        If Not LocalWorkspaceBlank() Then Err.Raise vbObjectError + 9803, "modDataLink.LinkDataFile", "This file already holds a workspace. Move it with Settings & Help > Import data from a previous Swift NAVFIT version."
+        If Not LocalWorkspaceBlank() Then Err.Raise vbObjectError + 9803, "modDataLink.LinkDataFile", "This file already holds a workspace. Move it with Settings & Help > Restore a backup or import from an earlier version."
         'The first time, the blank tables are kept, hidden and renamed with their
         'relationships, so this copy can later make a new data file from scratch.
         stage = "Keep the blank tables"
@@ -469,7 +469,7 @@ ImportFailed:
     On Error Resume Next
     Call SwiftAppStartup
     On Error GoTo 0
-    Err.Raise vbObjectError + 9807, "modDataLink.UXBringInWorkspace", "The workspace could not be brought in: " & message & " The earlier file was not changed. This copy now uses a new, empty data file (" & target & "); set it up, or try Settings & Help > Import data from a previous Swift NAVFIT version again."
+    Err.Raise vbObjectError + 9807, "modDataLink.UXBringInWorkspace", "The workspace could not be brought in: " & message & " The earlier file was not changed. This copy now uses a new, empty data file (" & target & "); set it up, or try Settings & Help > Restore a backup or import from an earlier version again."
 End Function
 
 ' The next free data file name in a folder: "Swift NAVFIT data.accdb", then numbered.

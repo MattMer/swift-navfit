@@ -40,7 +40,9 @@ Public Function TestUXHeaderReview() As String
     Check UXResizeEditor(9000, 7000), "Compact layout failed"
     For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
         Set c = Forms!frmEditor.Controls(name)
-        Check c.Visible And c.Left + c.Width < IIf(UXFixedEnabled(), Forms!frmEditor.Width, 9000), "Header clipped: " & c.Name
+        'Decisions show only while they can be used; Review steps always shows.
+        Check c.Visible = (c.Enabled Or name = "uxReviewSetup"), "Header visibility does not follow availability: " & c.Name
+        If c.Visible Then Check c.Left + c.Width < IIf(UXFixedEnabled(), Forms!frmEditor.Width, 9000), "Header clipped: " & c.Name
     Next
     TestUXHeaderReview = "PASS: " & n & " header review assertions": Exit Function
 Failed:

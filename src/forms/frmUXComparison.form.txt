@@ -188,7 +188,7 @@ Begin Form
                     FontSize =22
                     ForeColor =4205854
                     Name ="lblHeading"
-                    Caption ="Group members & comparison"
+                    Caption ="Group members && comparison"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
                     LayoutCachedTop =800

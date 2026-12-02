@@ -456,11 +456,11 @@ Begin Form
                     Width =3500
                     Height =550
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =5
                     ForeColor =8746084
                     Name ="cmdImport"
                     ControlTipText ="Each imported report becomes a new draft."
-                    Caption ="Apply reviewed import"
+                    Caption ="Apply import"
                     OnClick ="=UXApplyFullNAVFIT()"
                     FontName ="Segoe UI"
 
@@ -605,7 +605,7 @@ Begin Form
                     TabIndex =2
                     ForeColor =4205854
                     Name ="cmdPreview"
-                    Caption ="Preview full report mapping"
+                    Caption ="Preview import"
                     OnClick ="=UXPreviewFullNAVFIT()"
                     FontName ="Segoe UI"
 
@@ -642,7 +642,7 @@ Begin Form
                     Width =4700
                     Height =450
                     FontSize =10
-                    TabIndex =6
+                    TabIndex =4
                     ForeColor =4205854
                     Name ="cmdInspect"
                     Caption ="Inspect source fields"
@@ -745,7 +745,7 @@ Begin Form
                     Width =3600
                     Height =550
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =6
                     ForeColor =8746084
                     Name ="cmdOpenResult"
                     Caption ="Open imported report"

@@ -598,7 +598,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =4205854
                     Name ="cmdDelete"
-                    Caption ="Delete selected template"
+                    Caption ="Delete template..."
                     OnClick ="=UXDeleteTemplate()"
                     FontName ="Segoe UI"
 

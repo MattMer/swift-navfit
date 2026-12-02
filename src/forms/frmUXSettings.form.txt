@@ -823,7 +823,7 @@ Begin Form
                     TabIndex =12
                     ForeColor =4205854
                     Name ="cmdImportSwift"
-                    Caption ="Import data from a previous Swift NAVFIT version"
+                    Caption ="Restore a backup or import from an earlier version"
                     OnClick ="=UXChooseSwiftWorkspace()"
                     FontName ="Segoe UI"
 

@@ -277,7 +277,7 @@ Begin Form
                     TabIndex =3
                     ForeColor =16777215
                     Name ="cmdApply"
-                    Caption ="Apply previewed move"
+                    Caption ="Apply move"
                     OnClick ="=UXApplyMoveGroup()"
                     FontName ="Segoe UI"
 

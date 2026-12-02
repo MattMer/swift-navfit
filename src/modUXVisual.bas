@@ -12,7 +12,7 @@ End Type
 Private contrastKnown As Boolean, contrastOn As Boolean, contrastTest As Variant
 ' The main action of each window, by control name. Mark signed is the last step,
 ' not the main one, so it is not here.
-Private Const UX_MAIN_BUTTONS As String = "|cmdsave|cmdapply|cmdcreate|cmdimport|cmdexport|cmdopen|cmdsetup|cmdcontinue|cmdgenerate|cmdexportgroup|cmdbackup|cmdswitch|"
+Private Const UX_MAIN_BUTTONS As String = "|cmdsave|cmdapply|cmdcreate|cmdimport|cmdexport|cmdopen|cmdsetup|cmdcontinue|cmdgenerate|cmdexportgroup|cmdbackup|cmdswitch|cmdinsert|"
 Public Function UXHighContrast() As Boolean
  Dim info As HighContrastInfo
  If Not IsEmpty(contrastTest) Then UXHighContrast = contrastTest: Exit Function
@@ -159,7 +159,7 @@ Private Sub UXButtonRole(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
  ElseIf UXDangerButton(f, key) And c.Caption <> "Unarchive" Then
   'Red marks loss or a large effect, named explicitly, never by a word in the name.
   role = "Error": tone = "ErrorInk"
- ElseIf c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0 Then
+ ElseIf (c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0) And Not (f.Name = "frmSnippets" And key = "cmdsave") Then
   role = "Primary": tone = "White"
  ElseIf key = "cmdnew" Then
   'One main action per screen: New leads only where there is no available Open, or no Save.

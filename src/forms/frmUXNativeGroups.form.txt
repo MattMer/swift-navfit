@@ -256,10 +256,10 @@ Begin Form
                     Width =6100
                     Height =450
                     FontSize =10
-                    TabIndex =2
+                    TabIndex =7
                     ForeColor =4205854
                     Name ="cmdPreview"
-                    Caption ="Preview selected groups and reports"
+                    Caption ="Preview group import"
                     OnClick ="=UXPreviewNativeGroups()"
                     FontName ="Segoe UI"
 
@@ -296,10 +296,10 @@ Begin Form
                     Width =6200
                     Height =450
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =8
                     ForeColor =8746084
                     Name ="cmdApply"
-                    Caption ="Apply selected groups"
+                    Caption ="Apply group import"
                     OnClick ="=UXApplyNativeGroups()"
                     FontName ="Segoe UI"
 
@@ -398,7 +398,7 @@ Begin Form
                     Width =12600
                     Height =550
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =9
                     ForeColor =4205854
                     Name ="cmdBack"
                     Caption ="Back to import choices"
@@ -486,7 +486,7 @@ Begin Form
                     Width =5500
                     Height =450
                     FontSize =10
-                    TabIndex =7
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdAssignImportGrade"
                     Caption ="Assign paygrade to selected groups"
@@ -524,7 +524,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =8
+                    TabIndex =10
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -565,7 +565,7 @@ Begin Form
                     Width =4000
                     Height =450
                     FontSize =10
-                    TabIndex =9
+                    TabIndex =2
                     ForeColor =4205854
                     Name ="cmdSelectAll"
                     Caption ="Select all for import"
@@ -594,7 +594,7 @@ Begin Form
                     Width =4000
                     Height =450
                     FontSize =10
-                    TabIndex =10
+                    TabIndex =3
                     ForeColor =4205854
                     Name ="cmdClearSelection"
                     Caption ="Clear selection"

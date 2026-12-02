@@ -804,7 +804,7 @@ Begin Form
                     TabIndex =9
                     ForeColor =4205854
                     Name ="cmdDraft"
-                    Caption ="Open selected report"
+                    Caption ="Open report"
                     OnClick ="=UXWorkOpen(True)"
                     FontName ="Segoe UI"
                     Tag ="MWX:body"
@@ -1441,7 +1441,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =4205854
                     Name ="cmdOpenWork"
-                    Caption ="Open selected work"
+                    Caption ="Open review step"
                     OnClick ="=UXWorkOpen()"
                     FontName ="Segoe UI"
                     Tag ="MWX:body"
@@ -1680,7 +1680,7 @@ Begin Form
                     TabIndex =32
                     ForeColor =4205854
                     Name ="cmdRefreshReportNotes"
-                    Caption ="Refresh report notes"
+                    Caption ="Refresh"
                     OnClick ="=UXMyWorkNotes()"
                     FontName ="Segoe UI"
                     Tag ="MWX:body"

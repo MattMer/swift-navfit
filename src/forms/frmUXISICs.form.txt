@@ -140,7 +140,7 @@ Begin Form
             GridlineShade =65.0
         End
         Begin Section
-            Height =7760
+            Height =8350
             BackColor =16513012
             Name ="Detail"
             Begin
@@ -530,7 +530,7 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6600
+                    Left =9850
                     Top =6985
                     Width =2950
                     Height =550
@@ -538,13 +538,13 @@ Begin Form
                     TabIndex =6
                     ForeColor =4205854
                     Name ="cmdISICDelete"
-                    Caption ="Delete ISIC"
+                    Caption ="Delete ISIC..."
                     OnClick ="=UXISICDelete()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6600
+                    LayoutCachedLeft =9850
                     LayoutCachedTop =6985
-                    LayoutCachedWidth =9550
+                    LayoutCachedWidth =12800
                     LayoutCachedHeight =7535
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -569,10 +569,10 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =9700
-                    Top =6985
-                    Width =3100
-                    Height =550
+                    Left =9850
+                    Top =7650
+                    Width =2950
+                    Height =500
                     FontSize =10
                     TabIndex =7
                     ForeColor =4205854
@@ -581,10 +581,10 @@ Begin Form
                     OnClick ="=UXDirectoryClose(\"frmUXISICs\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9700
-                    LayoutCachedTop =6985
+                    LayoutCachedLeft =9850
+                    LayoutCachedTop =7650
                     LayoutCachedWidth =12800
-                    LayoutCachedHeight =7535
+                    LayoutCachedHeight =8150
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893

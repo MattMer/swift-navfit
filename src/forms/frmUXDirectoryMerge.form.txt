@@ -518,7 +518,7 @@ Begin Form
                     TabIndex =10
                     ForeColor =16777215
                     Name ="cmdApply"
-                    Caption ="Apply reviewed merge"
+                    Caption ="Apply merge"
                     OnClick ="=UXDirectoryMergeApply()"
                     FontName ="Segoe UI"
 

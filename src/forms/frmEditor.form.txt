@@ -4265,7 +4265,7 @@ Begin Form
                     FontSize =16
                     ForeColor =4205854
                     Name ="uxSection"
-                    Caption ="Member & report details"
+                    Caption ="Member && report details"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =5250
                     LayoutCachedTop =2450

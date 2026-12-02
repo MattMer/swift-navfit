@@ -1553,7 +1553,7 @@ Begin Form
                     TabIndex =21
                     ForeColor =4205854
                     Name ="cmdShowBatch"
-                    Caption ="Show batch values"
+                    Caption ="Show changes"
                     OnClick ="=MajorAction(\"ShowBatch\")"
                     FontName ="Segoe UI"
                     Tag ="WBX:History"
@@ -1595,7 +1595,7 @@ Begin Form
                     TabIndex =30
                     ForeColor =4205854
                     Name ="cmdApplyBatch"
-                    Caption ="Apply reviewed batch"
+                    Caption ="Apply undo"
                     OnClick ="=MajorAction(\"ApplyBatch\")"
                     FontName ="Segoe UI"
                     Tag ="WBX:History"
@@ -1637,7 +1637,7 @@ Begin Form
                     TabIndex =25
                     ForeColor =4205854
                     Name ="cmdPreviewUndo"
-                    Caption ="Preview batch undo"
+                    Caption ="Preview undo"
                     OnClick ="=MajorAction(\"PreviewUndo\")"
                     FontName ="Segoe UI"
                     Tag ="WBX:History"
