@@ -212,7 +212,7 @@ Begin Form
                     Width =10450
                     Height =2900
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =9
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstReports"
@@ -259,7 +259,7 @@ Begin Form
                     Width =4898
                     Height =450
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =10
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTitle"
@@ -309,7 +309,7 @@ Begin Form
                     Width =1501
                     Height =450
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =11
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboKind"
@@ -356,7 +356,7 @@ Begin Form
                     Width =1817
                     Height =450
                     FontSize =10
-                    TabIndex =17
+                    TabIndex =12
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboPaygrade"
@@ -403,7 +403,7 @@ Begin Form
                     Width =8374
                     Height =450
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =13
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboGroup"
@@ -456,7 +456,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =45
+                    TabIndex =26
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboSnapshot"
@@ -509,7 +509,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =41
+                    TabIndex =22
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboBatch"
@@ -562,7 +562,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =43
+                    TabIndex =24
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTemplate"
@@ -615,7 +615,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =44
+                    TabIndex =25
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboRun"
@@ -668,7 +668,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =47
+                    TabIndex =28
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboMeeting"
@@ -721,7 +721,7 @@ Begin Form
                     Width =8374
                     Height =450
                     FontSize =10
-                    TabIndex =57
+                    TabIndex =36
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboProposal"
@@ -774,7 +774,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =53
+                    TabIndex =34
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboFolder"
@@ -828,7 +828,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =42
+                    TabIndex =23
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboField"
@@ -881,7 +881,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =51
+                    TabIndex =32
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboScope"
@@ -930,7 +930,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =46
+                    TabIndex =27
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtValue"
@@ -976,7 +976,7 @@ Begin Form
                     Top =19280
                     Width =3160
                     Height =350
-                    TabIndex =48
+                    TabIndex =29
                     Name ="chkNull"
                     DefaultValue ="False"
                     Tag ="WBX:Defaults"
@@ -1019,7 +1019,7 @@ Begin Form
                     Width =8374
                     Height =550
                     FontSize =10
-                    TabIndex =19
+                    TabIndex =14
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtNote"
@@ -1091,7 +1091,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =49
+                    TabIndex =30
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboReviewer"
@@ -1127,90 +1127,6 @@ Begin Form
                             LayoutCachedHeight =18335
                         End
                     End
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =6330
-                    Top =12920
-                    Width =3160
-                    Height =350
-                    FontSize =10
-                    TabIndex =54
-                    ForeColor =4205854
-                    Name ="cmdAddReviewer"
-                    Caption ="Add reviewer step"
-                    OnClick ="=MajorAction(\"AddReviewer\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =6330
-                    LayoutCachedTop =12920
-                    LayoutCachedWidth =9490
-                    LayoutCachedHeight =13270
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =9645
-                    Top =12920
-                    Width =3160
-                    Height =350
-                    FontSize =10
-                    TabIndex =55
-                    ForeColor =4205854
-                    Name ="cmdClearReviewers"
-                    Caption ="Clear reviewer steps"
-                    OnClick ="=MajorAction(\"ClearReviewers\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =9645
-                    LayoutCachedTop =12920
-                    LayoutCachedWidth =12805
-                    LayoutCachedHeight =13270
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1249,7 +1165,7 @@ Begin Form
                     Width =3160
                     Height =350
                     FontSize =10
-                    TabIndex =52
+                    TabIndex =33
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReviewerNames"
@@ -1294,7 +1210,7 @@ Begin Form
                     Width =2212
                     Height =450
                     FontSize =10
-                    TabIndex =59
+                    TabIndex =38
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtMeetingOrder"
@@ -1338,219 +1254,11 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2880
-                    Top =9440
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =22
-                    ForeColor =4205854
-                    Name ="cmdCreateGroup"
-                    Caption ="Create group"
-                    OnClick ="=MajorAction(\"CreateGroup\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Members"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =9440
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =9890
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =7920
                     Top =10520
                     Width =2370
                     Height =450
                     FontSize =10
-                    TabIndex =27
-                    ForeColor =4205854
-                    Name ="cmdAddMembers"
-                    Caption ="Add selected reports"
-                    OnClick ="=MajorAction(\"AddMembers\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Members"
-
-                    LayoutCachedLeft =7920
-                    LayoutCachedTop =10520
-                    LayoutCachedWidth =10290
-                    LayoutCachedHeight =10970
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =8064
-                    Top =11120
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =29
-                    ForeColor =4205854
-                    Name ="cmdRemoveMember"
-                    Caption ="Remove selected report"
-                    OnClick ="=MajorAction(\"RemoveMember\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Members"
-
-                    LayoutCachedLeft =8064
-                    LayoutCachedTop =11120
-                    LayoutCachedWidth =10434
-                    LayoutCachedHeight =11570
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10515
-                    Top =20000
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =60
-                    ForeColor =4205854
-                    Name ="cmdFreezeGroup"
-                    Caption ="Attest and freeze roster"
-                    OnClick ="=MajorAction(\"FreezeGroup\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =10515
-                    LayoutCachedTop =20000
-                    LayoutCachedWidth =12885
-                    LayoutCachedHeight =20450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =20000
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =61
-                    ForeColor =4205854
-                    Name ="cmdPreviewBatch"
-                    Caption ="Preview field change"
-                    OnClick ="=MajorAction(\"PreviewBatch\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =20000
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =20450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =10520
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =21
+                    TabIndex =15
                     ForeColor =4205854
                     Name ="cmdShowBatch"
                     Caption ="Show changes"
@@ -1592,7 +1300,7 @@ Begin Form
                     Width =2370
                     Height =450
                     FontSize =10
-                    TabIndex =30
+                    TabIndex =17
                     ForeColor =4205854
                     Name ="cmdApplyBatch"
                     Caption ="Apply undo"
@@ -1634,7 +1342,7 @@ Begin Form
                     Width =2370
                     Height =450
                     FontSize =10
-                    TabIndex =25
+                    TabIndex =16
                     ForeColor =4205854
                     Name ="cmdPreviewUndo"
                     Caption ="Preview undo"
@@ -1667,755 +1375,6 @@ Begin Form
                     WebImagePaddingBottom =1
                     Overlaps =1
                 End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =11000
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =20
-                    ForeColor =4205854
-                    Name ="cmdSaveDefault"
-                    Caption ="Save scoped default"
-                    OnClick ="=MajorAction(\"SaveDefault\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Defaults"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =11000
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =11450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5475
-                    Top =11000
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =26
-                    ForeColor =4205854
-                    Name ="cmdSuggestDefault"
-                    Caption ="Suggest inherited default"
-                    OnClick ="=MajorAction(\"SuggestDefault\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Defaults"
-
-                    LayoutCachedLeft =5475
-                    LayoutCachedTop =11000
-                    LayoutCachedWidth =7845
-                    LayoutCachedHeight =11450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =11480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =23
-                    ForeColor =4205854
-                    Name ="cmdCreateRoute"
-                    Caption ="Create route template"
-                    OnClick ="=MajorAction(\"CreateRoute\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =11480
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =11930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5475
-                    Top =11480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =24
-                    ForeColor =4205854
-                    Name ="cmdStartRoute"
-                    Caption ="Start selected route"
-                    OnClick ="=MajorAction(\"StartRoute\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =5475
-                    LayoutCachedTop =11480
-                    LayoutCachedWidth =7845
-                    LayoutCachedHeight =11930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10512
-                    Top =11600
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =28
-                    ForeColor =4205854
-                    Name ="cmdShowRoute"
-                    Caption ="Show route steps"
-                    OnClick ="=MajorAction(\"ShowRoute\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =10512
-                    LayoutCachedTop =11600
-                    LayoutCachedWidth =12882
-                    LayoutCachedHeight =12050
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10512
-                    Top =11000
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =32
-                    ForeColor =4205854
-                    Name ="cmdAcceptStep"
-                    Caption ="Accept current step"
-                    OnClick ="=MajorAction(\"AcceptStep\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =10512
-                    LayoutCachedTop =11000
-                    LayoutCachedWidth =12882
-                    LayoutCachedHeight =11450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5328
-                    Top =9440
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =33
-                    ForeColor =2500257
-                    Name ="cmdReturnStep"
-                    Caption ="Return current step"
-                    OnClick ="=MajorAction(\"ReturnStep\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =5328
-                    LayoutCachedTop =9440
-                    LayoutCachedWidth =7698
-                    LayoutCachedHeight =9890
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15263996
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15263996
-                    HoverThemeColorIndex =-1
-                    PressedColor =15263996
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =2500257
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =2500257
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5475
-                    Top =12080
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =34
-                    ForeColor =4205854
-                    Name ="cmdCancelRoute"
-                    Caption ="Cancel route"
-                    OnClick ="=MajorAction(\"CancelRoute\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =5475
-                    LayoutCachedTop =12080
-                    LayoutCachedWidth =7845
-                    LayoutCachedHeight =12530
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =20480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =62
-                    ForeColor =4205854
-                    Name ="cmdCreateMeeting"
-                    Caption ="Create frozen meeting"
-                    OnClick ="=MajorAction(\"CreateMeeting\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =20480
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =20930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5475
-                    Top =20480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =63
-                    ForeColor =4205854
-                    Name ="cmdShowMeeting"
-                    Caption ="Show frozen meeting"
-                    OnClick ="=MajorAction(\"ShowMeeting\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =5475
-                    LayoutCachedTop =20480
-                    LayoutCachedWidth =7845
-                    LayoutCachedHeight =20930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =7920
-                    Top =20480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =64
-                    ForeColor =4205854
-                    Name ="cmdProposeField"
-                    Caption ="Propose field change"
-                    OnClick ="=MajorAction(\"ProposeField\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =7920
-                    LayoutCachedTop =20480
-                    LayoutCachedWidth =10290
-                    LayoutCachedHeight =20930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10515
-                    Top =20480
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =65
-                    ForeColor =4205854
-                    Name ="cmdApplyProposal"
-                    Caption ="Apply selected proposal"
-                    OnClick ="=MajorAction(\"ApplyProposal\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =10515
-                    LayoutCachedTop =20480
-                    LayoutCachedWidth =12885
-                    LayoutCachedHeight =20930
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =7920
-                    Top =20960
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =35
-                    ForeColor =4205854
-                    Name ="cmdRunChecks"
-                    Caption ="Run limited Navy draft checks"
-                    OnClick ="=MajorAction(\"RunChecks\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =7920
-                    LayoutCachedTop =20960
-                    LayoutCachedWidth =10290
-                    LayoutCachedHeight =21410
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10515
-                    Top =12440
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =37
-                    ForeColor =4205854
-                    Name ="cmdApproveRoute"
-                    Caption ="Approve saved revision locally"
-                    OnClick ="=MajorAction(\"ApproveRoute\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =10515
-                    LayoutCachedTop =12440
-                    LayoutCachedWidth =12885
-                    LayoutCachedHeight =12890
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =4320
-                    Top =18200
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =40
-                    ForeColor =4205854
-                    Name ="cmdReopenApproval"
-                    Caption ="Reopen local approval"
-                    OnClick ="=MajorAction(\"ReopenApproval\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Review"
-
-                    LayoutCachedLeft =4320
-                    LayoutCachedTop =18200
-                    LayoutCachedWidth =6690
-                    LayoutCachedHeight =18650
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =10515
-                    Top =20960
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =66
-                    ForeColor =4205854
-                    Name ="cmdOrderMeeting"
-                    Caption ="Set meeting display order"
-                    OnClick ="=MajorAction(\"OrderMeeting\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =10515
-                    LayoutCachedTop =20960
-                    LayoutCachedWidth =12885
-                    LayoutCachedHeight =21410
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2880
-                    Top =20960
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =67
-                    ForeColor =4205854
-                    Name ="cmdShowProposals"
-                    Caption ="Show meeting proposals"
-                    OnClick ="=MajorAction(\"ShowProposals\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =20960
-                    LayoutCachedWidth =5250
-                    LayoutCachedHeight =21410
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =5475
-                    Top =20960
-                    Width =2370
-                    Height =450
-                    FontSize =10
-                    TabIndex =68
-                    ForeColor =4205854
-                    Name ="cmdApplySelectedProposals"
-                    Caption ="Apply selected proposals"
-                    OnClick ="=MajorAction(\"ApplySelectedProposals\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =5475
-                    LayoutCachedTop =20960
-                    LayoutCachedWidth =7845
-                    LayoutCachedHeight =21410
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
                 Begin ListBox
                     OverlapFlags =215
                     TextFontFamily =34
@@ -2427,7 +1386,7 @@ Begin Form
                     Width =9954
                     Height =750
                     FontSize =10
-                    TabIndex =56
+                    TabIndex =35
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstDetails"
@@ -2475,7 +1434,7 @@ Begin Form
                     Width =9954
                     Height =1600
                     FontSize =10
-                    TabIndex =58
+                    TabIndex =37
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtDetail"
@@ -2528,47 +1487,6 @@ Begin Form
                     LayoutCachedHeight =8540
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2866
-                    Top =21660
-                    Width =9954
-                    Height =450
-                    FontSize =10
-                    TabIndex =69
-                    ForeColor =4205854
-                    Name ="cmdHome"
-                    Caption ="Return home"
-                    OnClick ="=OpenScreen(\"frmHome\")"
-                    FontName ="Segoe UI"
-                    Tag ="WBX:Hidden"
-
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =21660
-                    LayoutCachedWidth =12820
-                    LayoutCachedHeight =22110
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
                 End
                 Begin CommandButton
                     OverlapFlags =215
@@ -2862,211 +1780,6 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2850
-                    Top =2035
-                    Width =1900
-                    Height =550
-                    FontSize =10
-                    TabIndex =9
-                    ForeColor =4205854
-                    Name ="uxMode0"
-                    Caption ="Members"
-                    OnClick ="=UXWorkbenchMode(\"Members\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =2035
-                    LayoutCachedWidth =4750
-                    LayoutCachedHeight =2585
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =4950
-                    Top =2035
-                    Width =1900
-                    Height =550
-                    FontSize =10
-                    TabIndex =10
-                    ForeColor =4205854
-                    Name ="uxMode1"
-                    Caption ="Defaults for new reports"
-                    OnClick ="=UXOpenGroupDefaults()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =4950
-                    LayoutCachedTop =2035
-                    LayoutCachedWidth =6850
-                    LayoutCachedHeight =2585
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =7050
-                    Top =2035
-                    Width =1900
-                    Height =550
-                    FontSize =10
-                    TabIndex =11
-                    ForeColor =4205854
-                    Name ="uxMode2"
-                    Caption ="Review"
-                    OnClick ="=UXWorkbenchMode(\"Review\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =7050
-                    LayoutCachedTop =2035
-                    LayoutCachedWidth =8950
-                    LayoutCachedHeight =2585
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =9150
-                    Top =2035
-                    Width =1900
-                    Height =550
-                    FontSize =10
-                    TabIndex =12
-                    ForeColor =4205854
-                    Name ="uxMode3"
-                    Caption ="Comparison"
-                    OnClick ="=UXOpenComparison()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =9150
-                    LayoutCachedTop =2035
-                    LayoutCachedWidth =11050
-                    LayoutCachedHeight =2585
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =11250
-                    Top =2035
-                    Width =1900
-                    Height =550
-                    FontSize =10
-                    TabIndex =13
-                    ForeColor =4205854
-                    Name ="uxMode4"
-                    Caption ="History"
-                    OnClick ="=UXWorkbenchMode(\"History\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =11250
-                    LayoutCachedTop =2035
-                    LayoutCachedWidth =13150
-                    LayoutCachedHeight =2585
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =6330
@@ -3074,7 +1787,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =38
+                    TabIndex =20
                     ForeColor =4205854
                     Name ="uxBulk"
                     Caption ="Change blocks on existing reports"
@@ -3115,7 +1828,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =39
+                    TabIndex =21
                     ForeColor =4205854
                     Name ="uxBack"
                     Caption ="Back to summary groups"
@@ -3156,7 +1869,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =31
+                    TabIndex =18
                     ForeColor =4205854
                     Name ="uxMembers"
                     Caption ="Choose group members"
@@ -3197,7 +1910,7 @@ Begin Form
                     Width =10450
                     Height =550
                     FontSize =10
-                    TabIndex =36
+                    TabIndex =19
                     ForeColor =4205854
                     Name ="uxComparison"
                     Caption ="Open editable trait comparison"
@@ -3238,7 +1951,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =50
+                    TabIndex =31
                     ForeColor =4205854
                     Name ="uxRSCA"
                     Caption ="Reporting senior and PSG RSCA"
@@ -3354,7 +2067,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =70
+                    TabIndex =39
                     ForeColor =4205854
                     Name ="uxOpenGroupReport"
                     Caption ="Open selected report"
@@ -3448,7 +2161,7 @@ Begin Form
                     Width =10450
                     Height =550
                     FontSize =10
-                    TabIndex =71
+                    TabIndex =40
                     ForeColor =4205854
                     Name ="uxDefaultsEditor"
                     Caption ="Defaults for new reports"
@@ -3489,7 +2202,7 @@ Begin Form
                     Width =10360
                     Height =550
                     FontSize =10
-                    TabIndex =72
+                    TabIndex =41
                     ForeColor =4205854
                     Name ="uxFocusedReview"
                     Caption ="Review selected member (saved revision)"
@@ -3530,7 +2243,7 @@ Begin Form
                     Width =3300
                     Height =550
                     FontSize =10
-                    TabIndex =73
+                    TabIndex =42
                     ForeColor =4205854
                     Name ="uxValidation"
                     Caption ="All summary-group validation issues"
@@ -3571,7 +2284,7 @@ Begin Form
                     Width =5000
                     Height =450
                     FontSize =10
-                    TabIndex =74
+                    TabIndex =43
                     ForeColor =4205854
                     Name ="uxNAVFITExport"
                     Caption ="Export group to NAVFIT98A"
@@ -3611,7 +2324,7 @@ Begin Form
                     Width =5000
                     Height =450
                     FontSize =10
-                    TabIndex =75
+                    TabIndex =44
                     ForeColor =4205854
                     Name ="uxPolicyReview"
                     Caption ="Grouping policy and roster review"
@@ -3653,7 +2366,7 @@ Begin Form
                     Width =100
                     Height =100
                     FontSize =10
-                    TabIndex =76
+                    TabIndex =45
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxGroupContext"
@@ -3676,7 +2389,7 @@ Begin Form
                     Width =1900
                     Height =450
                     FontSize =10
-                    TabIndex =77
+                    TabIndex =46
                     ForeColor =4205854
                     Name ="uxGroupTab0"
                     Caption ="Members"
@@ -3716,7 +2429,7 @@ Begin Form
                     Width =4050
                     Height =450
                     FontSize =10
-                    TabIndex =78
+                    TabIndex =47
                     ForeColor =4205854
                     Name ="uxGroupTab1"
                     Caption ="Defaults"
@@ -3756,7 +2469,7 @@ Begin Form
                     Width =1950
                     Height =450
                     FontSize =10
-                    TabIndex =79
+                    TabIndex =48
                     ForeColor =4205854
                     Name ="uxGroupTab2"
                     Caption ="Review"
@@ -3796,7 +2509,7 @@ Begin Form
                     Width =2100
                     Height =450
                     FontSize =10
-                    TabIndex =80
+                    TabIndex =49
                     ForeColor =4205854
                     Name ="uxGroupTab4"
                     Caption ="History"
@@ -3836,7 +2549,7 @@ Begin Form
                     Width =2750
                     Height =450
                     FontSize =10
-                    TabIndex =81
+                    TabIndex =50
                     ForeColor =4205854
                     Name ="uxAddGroupReport"
                     Caption ="New report in this group"
@@ -3897,7 +2610,7 @@ Begin Form
                     Width =2550
                     Height =450
                     FontSize =10
-                    TabIndex =82
+                    TabIndex =51
                     ForeColor =4205854
                     Name ="uxCurrentSenior"
                     Caption ="PSG RSCA..."
@@ -3938,7 +2651,7 @@ Begin Form
                     Width =2550
                     Height =450
                     FontSize =10
-                    TabIndex =83
+                    TabIndex =52
                     ForeColor =4205854
                     Name ="uxCurrentExport"
                     Caption ="Export to NAVFIT98A..."
@@ -3978,7 +2691,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =84
+                    TabIndex =53
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -4148,7 +2861,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =85
+                    TabIndex =54
                     Name ="uxSortActivateOriginal"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -4165,7 +2878,7 @@ Begin Form
                     Width =2550
                     Height =450
                     FontSize =10
-                    TabIndex =86
+                    TabIndex =55
                     Name ="uxCurrentPDF"
                     Caption ="Create PDFs..."
                     OnClick ="=PDFOutputOpenGroup(\"frmMajorWorkbench\")"
@@ -4191,7 +2904,7 @@ Begin Form
                     Width =6200
                     Height =450
                     FontSize =10
-                    TabIndex =87
+                    TabIndex =56
                     Name ="uxRefreshDirectory"
                     Caption ="Update reports from member / senior records"
                     OnClick ="=UXGroupDirectoryRefresh(\"frmMajorWorkbench\")"

@@ -66,13 +66,10 @@ Public Function TestPartyNames() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first): values = Seed()
         For i = 0 To 9: Check Stored(id, CStr(keys(i))) = values(i), "Restore lost field": Next
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenPartyNames(), "Panel failed"
-        For i = 0 To 9: Check Forms!frmPartyNames.Controls("txt" & keys(i)) = values(i), "Panel lost field": Next
-        Forms!frmPartyNames!txtMemberFirstName = "CANCEL ME": Call CancelPartyNames()
-        Check Forms!frmEditor!txtMemberFirstName = "MARY-JANE", "Cancel changed pending values"
-        Call OpenPartyNames(): Forms!frmPartyNames!txtReportingSeniorLastName = "NEW SENIOR"
-        Forms!frmPartyNames!txtCounselorLastName = "NEW COUNSELOR": Forms!frmPartyNames!txtMemberFirstName = "NEW MEMBER"
-        Check ApplyPartyNames(), "Apply failed"
+        For i = 0 To 9: Check Forms!frmEditor.Controls("txt" & keys(i)) = values(i), "Editor lost field": Next
+        Forms!frmEditor!txtReportingSeniorLastName = "NEW SENIOR"
+        Forms!frmEditor!txtCounselorLastName = "NEW COUNSELOR": Forms!frmEditor!txtMemberFirstName = "NEW MEMBER"
+        Check CheckpointEditor(), "Checkpoint failed"
         Check Stored(id, "MemberFirstName") = "MARY-JANE" And Forms!frmEditor!txtMemberFirstName = "NEW MEMBER", "Apply committed revision"
         Check DLookup("CounselorLastName", "RecoveryDraft", "ReportID=" & id) = "NEW COUNSELOR", "Apply did not checkpoint"
         Check SaveEditor(), "Editor save failed"
@@ -114,19 +111,19 @@ Public Function TestPartyNames() As String
     Check Rejected(id, values), "Late write failure accepted"
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check Stored(id, "MemberFirstName") = "MARY-JANE" And Stored(id, "ReportingSeniorLastName") = "SENIOR" And DCount("*", "ReportRevision") = before, "Late failure did not roll back"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenPartyNames()
-    Forms!frmPartyNames!txtReportingSeniorLastName = "PENDING OVERLONG SENIOR LAST NAME"
-    Forms!frmPartyNames!txtCounselorLastName = String$(45, "X")
-    Forms!frmPartyNames!txtCounselorFirstInitial = "AB"
-    Call ApplyPartyNames(): Call FixtureCloseEditor()
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Forms!frmEditor!txtReportingSeniorLastName = "PENDING OVERLONG SENIOR LAST NAME"
+    Forms!frmEditor!txtCounselorLastName = String$(45, "X")
+    Forms!frmEditor!txtCounselorFirstInitial = "AB"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtReportingSeniorLastName = "PENDING OVERLONG SENIOR LAST NAME" And Forms!frmEditor!txtCounselorLastName = String$(45, "X") And Forms!frmEditor!txtCounselorFirstInitial = "AB", "Raw recovery truncated"
     Check Stored(id, "ReportingSeniorLastName") = "SENIOR" And Stored(id, "CounselorFirstInitial") = "M", "Recovery auto committed"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenPartyNames()
-    Check Not Forms!frmPartyNames!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelPartyNames(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestPartyNames = "PASS: " & checks & " structured name assertions": Exit Function
 Failed:
     TestPartyNames = "FAIL: " & Err.Number & " " & Err.Description

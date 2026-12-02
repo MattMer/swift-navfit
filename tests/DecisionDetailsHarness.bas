@@ -59,15 +59,12 @@ Public Function TestDecisionDetails() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first)
         Check Stored(id, "AssignmentRecommendationA") = "DUTY A" And Stored(id, "RetentionYes") = "Yes" And Stored(id, "StatementNo") = "No", "Restore lost features"
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenDecisionDetails(), "Panel failed"
-        Check Forms!frmDecisionDetails!txtAssignmentRecommendationB = "DUTY B", "Panel lost counselor"
-        Forms!frmDecisionDetails!txtAssignmentRecommendationB = "CANCEL ME": Call CancelDecisionDetails()
-        Check Forms!frmEditor!txtAssignmentRecommendationB = "DUTY B", "Cancel changed pending values"
-        Call OpenDecisionDetails(): Forms!frmDecisionDetails!txtAssignmentRecommendationB = "NEW DUTY B"
-        Forms!frmDecisionDetails!txtRetentionNo = "Yes": Forms!frmDecisionDetails!txtStatementNo = "Yes"
-        Check ApplyDecisionDetails(), "Apply failed"
-        Check Stored(id, "AssignmentRecommendationB") = "DUTY B" And Forms!frmEditor!txtAssignmentRecommendationB = "NEW DUTY B", "Apply committed revision"
-        Check DLookup("RetentionNo", "RecoveryDraft", "ReportID=" & id) = "Yes", "Apply did not checkpoint"
+        Check Forms!frmEditor!txtAssignmentRecommendationB = "DUTY B", "Editor lost counselor"
+        Forms!frmEditor!txtAssignmentRecommendationB = "NEW DUTY B"
+        Forms!frmEditor!txtRetentionNo = "Yes": Forms!frmEditor!txtStatementNo = "Yes"
+        Check CheckpointEditor(), "Checkpoint failed"
+        Check Stored(id, "AssignmentRecommendationB") = "DUTY B" And Forms!frmEditor!txtAssignmentRecommendationB = "NEW DUTY B", "Pending edit committed revision"
+        Check DLookup("RetentionNo", "RecoveryDraft", "ReportID=" & id) = "Yes", "Pending edit did not checkpoint"
         Check SaveEditor(), "Editor save failed"
         Check Stored(id, "AssignmentRecommendationB") = "NEW DUTY B" And Stored(id, "RetentionNo") = "Yes" And Stored(id, "StatementNo") = "Yes", "Editor save lost features"
         Call FixtureCloseEditor()
@@ -118,19 +115,19 @@ Public Function TestDecisionDetails() As String
     Check Rejected(id, Seed()), "Late write failure accepted"
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check IsNull(Stored(id, "RetentionYes")) And DCount("*", "ReportRevision") = before, "Late failure did not roll back features"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenDecisionDetails()
-    Forms!frmDecisionDetails!txtAssignmentRecommendationA = "PENDING OVERLONG RECOMMENDATION"
-    Forms!frmDecisionDetails!txtRetentionNo = "UNKNOWN RETENTION"
-    Forms!frmDecisionDetails!txtStatementNo = "UNKNOWN STATEMENT"
-    Call ApplyDecisionDetails(): Call FixtureCloseEditor()
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Forms!frmEditor!txtAssignmentRecommendationA = "PENDING OVERLONG RECOMMENDATION"
+    Forms!frmEditor!txtRetentionNo = "UNKNOWN RETENTION"
+    Forms!frmEditor!txtStatementNo = "UNKNOWN STATEMENT"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtAssignmentRecommendationA = "PENDING OVERLONG RECOMMENDATION" And Forms!frmEditor!txtRetentionNo = "UNKNOWN RETENTION" And Forms!frmEditor!txtStatementNo = "UNKNOWN STATEMENT", "Raw recovery truncated"
     Check Stored(id, "AssignmentRecommendationA") = "" And IsNull(Stored(id, "StatementNo")), "Recovery auto committed"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenDecisionDetails()
-    Check Not Forms!frmDecisionDetails!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelDecisionDetails(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestDecisionDetails = "PASS: " & checks & " decision details assertions": Exit Function
 Failed:
     TestDecisionDetails = "FAIL: " & Err.Number & " " & Err.Description

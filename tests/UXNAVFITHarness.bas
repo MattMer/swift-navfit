@@ -7,7 +7,7 @@ Private Sub Check(ByVal result As Boolean, ByVal message As String)
     If Not result Then Err.Raise vbObjectError + 5600, , message
 End Sub
 Public Function TestUXNAVFIT(ByVal source As String, ByVal template As String) As String
-    Dim before As Long, id As Long, file As String, changes As Object, db As DAO.Database, groupID As Long, phase As String, revision As Long, recovery As Long, c As Access.Control
+    Dim before As Long, id As Long, file As String, changes As Object, db As DAO.Database, groupID As Long, phase As String, revision As Long, recovery As Long, c As Access.Control, rows As Collection
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC NAVFIT UI", "Synthetic tester"
     Call OpenReviewFile(source)
@@ -42,13 +42,9 @@ Public Function TestUXNAVFIT(ByVal source As String, ByVal template As String) A
     Check UXLeaveEditor("Discard"), "Explicit test cleanup failed"
     Call CloseReviewFile
     Check UXOpenNAVFITExchange(), "Exchange workspace cannot open"
-    Check Not Forms!frmNAVFITExchange!cmdApply.Enabled, "Return Apply enabled without preview"
-    Check Forms!frmNAVFITExchange!txtReturned.AfterUpdate = "=UXNAVFITInputChanged()", "Changed returned path retains stale preview"
     Check Forms!frmNAVFITExchange.OnUnload = "=UXCloseNAVFITExport()", "Export resources survive closing"
     Check SourceFileHash(Forms!frmNAVFITExchange!txtTemplate) = NAVFITTemplateHash(), "Internal native template differs from the reviewed blank"
-    Check Not Forms!frmNAVFITExchange!txtTemplate.Visible And Not Forms!frmNAVFITExchange!cboReport.Visible, "Export exposes template or single-report picker"
-    Check Not Forms!frmNAVFITExchange!txtReturned.Visible And Not Forms!frmNAVFITExchange!txtBaseline.Visible, "Export exposes returned-file workflow"
-    Check Not Forms!frmNAVFITExchange!cmdResumeReturn.Visible And Not Forms!frmNAVFITExchange!cmdCancelReturn.Visible, "Export exposes saved-return actions"
+    Check Not Forms!frmNAVFITExchange!txtTemplate.Visible, "Export exposes the template"
     Check Not Forms!frmNAVFITExchange!txtExportPath.Locked And Forms!frmNAVFITExchange!txtExportPath.TabStop And Forms!frmNAVFITExchange!txtExportPath.AfterUpdate = "=UXPreviewNAVFITGroup()", "Export directory cannot be entered by keyboard with a refreshed preview"
     Check Forms!frmNAVFITExchange!cboISIC.TabStop And Forms!frmNAVFITExchange!cboISIC.AfterUpdate = "=UXPreviewNAVFITGroup()", "ISIC choice cannot be made by keyboard with a refreshed preview"
     Check Forms!frmNAVFITExchange!cmdtxtExportPath.TabIndex < Forms!frmNAVFITExchange!cboISIC.TabIndex And Forms!frmNAVFITExchange!cboISIC.TabIndex < Forms!frmNAVFITExchange!cmdExportGroup.TabIndex, "ISIC is out of keyboard order between the export folder and Export"
@@ -61,17 +57,13 @@ Public Function TestUXNAVFIT(ByVal source As String, ByVal template As String) A
     db.Execute "UPDATE Reports SET Comments='Native return UI conflict' WHERE ReportType Is Not Null", dbFailOnError: db.Close
     Set changes = CreateObject("Scripting.Dictionary"): changes.Add "OfficialComments", "Keep this local UI value"
     Call CommitSavedFields(id, CurrentRevision(id), changes, "UI conflict test")
-    Forms!frmNAVFITExchange!txtReturned = file
-    Forms!frmNAVFITExchange!txtBaseline = file & ".swift-baseline.accdb"
-    Check UXPreviewNAVFITReturn(), "Return UI preview failed"
-    Forms!frmNAVFITExchange!lstChoices = "OfficialComments"
-    Check UXNAVFITReturnDetail(), "Return detail unavailable"
-    Check Forms!frmNAVFITExchange!lstChoices.Column(2) = "Conflict", "Conflict row missing"
-    Check UXResolveNAVFITReturn("Keep current"), "UI resolution failed"
-    Check Forms!frmNAVFITExchange!lstChoices.Column(2) = "Keep current", "Resolved row still shows Conflict"
-    Check InStr(Forms!frmNAVFITExchange!txtDetail, "Keep this local UI value") > 0, "Full local value absent"
-    Check UXApplyNAVFITReturn(), "Resolved UI return cannot apply"
-    Check SavedFields(id)("OfficialComments") = "Keep this local UI value", "UI return lost local value"
+    Set rows = NAVFITPreviewReturned(file, file & ".swift-baseline.accdb", 2000)
+    Check NAVFITReturnedDecision("OfficialComments") = "Conflict", "Conflict row missing"
+    NAVFITResolveReturned "OfficialComments", "Keep current"
+    Check NAVFITReturnedDecision("OfficialComments") = "Keep current", "Resolved row still shows Conflict"
+    Check InStr(NAVFITReturnedDetails("OfficialComments"), "Keep this local UI value") > 0, "Full local value absent"
+    Check NAVFITApplyReturned() = id, "Resolved return cannot apply"
+    Check SavedFields(id)("OfficialComments") = "Keep this local UI value", "Return lost local value"
     phase = "Create group": groupID = CreateSummaryGroup("Synthetic UI export group", "FITREP", "O3")
     phase = "Add member"
     AddGroupMember groupID, id, "O3"
@@ -80,22 +72,19 @@ Public Function TestUXNAVFIT(ByVal source As String, ByVal template As String) A
     CurrentDb.Execute "UPDATE Report SET IsArchived=True,WorkflowState='Approved' WHERE ReportID=" & id, dbFailOnError
     CurrentDb.Execute "UPDATE SummaryGroup SET IsArchived=True WHERE GroupID=" & groupID, dbFailOnError
     Check UXOpenNAVFITExchange(), "Archived export screen failed"
-    Check InStr(Forms!frmNAVFITExchange!cboReport.RowSource, "WHERE IsArchived=False") = 0 And InStr(Forms!frmNAVFITExchange!cboGroup.RowSource, "WHERE IsArchived=False") = 0, "Archived exports hidden"
+    Check InStr(Forms!frmNAVFITExchange!cboGroup.RowSource, "WHERE IsArchived=False") = 0, "Archived exports hidden"
     phase = "Set export controls"
     Forms!frmNAVFITExchange!cboGroup = groupID
     Forms!frmNAVFITExchange!txtTemplate = template
-    Forms!frmNAVFITExchange!cboReport = id
-    Forms!frmNAVFITExchange!txtExportPath = source & ".incomplete-ui-report.accdb"
-    If Not UXExportNAVFIT() Then Err.Raise vbObjectError + 5600, "UXNAVFITHarness", "Issue-bearing UI report blocked: " & Forms!frmNAVFITExchange!txtStatus
-    Check True, "Issue-bearing UI report exported"
-    Check InStr(Forms!frmNAVFITExchange!txtStatus, "Export complete") > 0, "Export result missing"
-    Check InStr(Forms!frmNAVFITExchange!txtExportPath, "UNSPECIFIED.accdb") > 0, "Missing end date blocked safe naming"
+    file = UXExportDestination(source & ".incomplete-ui-report.accdb", 0, id)
+    Check InStr(file, "UNSPECIFIED.accdb") > 0, "Missing end date blocked safe naming"
+    Check NAVFITExportReport(id, file, template) <> "", "Issue-bearing report export blocked"
+    Check Len(Dir$(file)) > 0, "Issue-bearing report not exported"
     Forms!frmNAVFITExchange!txtExportPath = source & ".ui-group.accdb"
     Forms!frmNAVFITExchange!chkPSG = True
     Check UXPreviewNAVFITGroup(), "Group UI preview failed"
     Check Forms!frmNAVFITExchange!cmdExportGroup.Enabled, "Reviewed group export unavailable"
     Check InStr(Forms!frmNAVFITExchange!txtStatus, "1 saved reports") > 0, "Saved-group scope missing"
-    Check UXNAVFITInputChanged() And Not Forms!frmNAVFITExchange!cmdExportGroup.Enabled, "Group preview not invalidated"
     Check UXExportNAVFITGroup(), "Group export did not refresh its preview automatically"
     Check Len(Dir$(Forms!frmNAVFITExchange!txtExportPath & ".swift-baseline.accdb")) > 0, "Group baseline absent at the actual generated export path"
     Set db = DBEngine.OpenDatabase(Forms!frmNAVFITExchange!txtExportPath, False, True)

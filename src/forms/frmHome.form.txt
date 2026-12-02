@@ -249,7 +249,7 @@ Begin Form
                     Width =2900
                     Height =450
                     FontSize =10
-                    TabIndex =12
+                    TabIndex =11
                     ForeColor =4205854
                     Name ="cmdRecovery"
                     Caption ="Recovery"
@@ -260,47 +260,6 @@ Begin Form
                     LayoutCachedTop =2900
                     LayoutCachedWidth =10400
                     LayoutCachedHeight =3350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2866
-                    Top =4150
-                    Width =4819
-                    Height =550
-                    FontSize =10
-                    TabIndex =11
-                    ForeColor =4205854
-                    Name ="cmdSnippets"
-                    Caption ="Resources"
-                    OnClick ="=UXNavigate(\"frmUXResources\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =4150
-                    LayoutCachedWidth =7685
-                    LayoutCachedHeight =4700
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -815,7 +774,7 @@ Begin Form
                     Width =10450
                     Height =1500
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =13
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="uxRecentReports"
@@ -863,7 +822,7 @@ Begin Form
                     Width =3300
                     Height =450
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =14
                     ForeColor =4205854
                     Name ="uxOpenRecent"
                     Caption ="Open selected report"
@@ -903,7 +862,7 @@ Begin Form
                     Width =3300
                     Height =450
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =15
                     ForeColor =4205854
                     Name ="uxNewReport"
                     Caption ="New report"
@@ -966,7 +925,7 @@ Begin Form
                     Height =900
                     ColumnOrder =0
                     FontSize =10
-                    TabIndex =19
+                    TabIndex =18
                     MultiSelect =2
                     Name ="uxReportsDue"
                     FontName ="Segoe UI"
@@ -1122,7 +1081,7 @@ Begin Form
                     Width =6100
                     Height =450
                     FontSize =10
-                    TabIndex =23
+                    TabIndex =22
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtDueReason"
@@ -1165,7 +1124,7 @@ Begin Form
                     Width =3000
                     Height =450
                     FontSize =10
-                    TabIndex =20
+                    TabIndex =19
                     ForeColor =4205854
                     Name ="cmdDueCreate"
                     Caption ="Create draft"
@@ -1205,7 +1164,7 @@ Begin Form
                     Width =3900
                     Height =450
                     FontSize =10
-                    TabIndex =21
+                    TabIndex =20
                     ForeColor =4205854
                     Name ="cmdDueCreateGroup"
                     ControlTipText ="Create drafts for every selected due report and put them in new summary groups, one per report type, paygrade and due date."
@@ -1247,7 +1206,7 @@ Begin Form
                     Width =3250
                     Height =450
                     FontSize =10
-                    TabIndex =22
+                    TabIndex =21
                     ForeColor =4205854
                     Name ="cmdDueDismiss"
                     Caption ="Dismiss..."
@@ -1287,7 +1246,7 @@ Begin Form
                     Width =3300
                     Height =420
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =17
                     ForeColor =4205854
                     Name ="cmdDueDepartures"
                     Caption ="Departures to confirm"
@@ -1466,7 +1425,7 @@ Begin Form
                     Width =2750
                     Height =450
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =12
                     ForeColor =4205854
                     Name ="uxNoteRecovery"
                     Caption ="Unposted notes"
@@ -1505,7 +1464,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =17
+                    TabIndex =16
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"

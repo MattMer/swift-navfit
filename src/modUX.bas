@@ -38,7 +38,7 @@ Public Function UXViewContracts(ByVal view As String) As Variant
         Case "frmUXCounselingDate": UXViewContracts = Array("txtDate", "cmdSave|OnClick|=UXCounselingCalendarUse()", "cmdCancel", "lblStatus")
         Case UX_EDITOR_VIEW: UXViewContracts = Array("uxPreviousReport", "uxNextReport", "cmdSave|OnClick|=UXSaveEditor()", "txtReportID", "cboKind", "lblSaved", "lblRecovery", "uxFrontPage", "uxBackPage", "uxToolsSurface", "uxRecoverySession", "uxRecoveryRevision", "uxReturnGroup")
         Case UX_MEMBERS_VIEW: UXViewContracts = Array("uxTraitGrid|SourceObject|Form.frmUXTraitRows", "uxGroupContext", "txtMeeting", "lblStatus", "cmdRetryCells|OnClick|=UXGridDrain()", "cmdDiscardCells|OnClick|=UXGridDiscardPending()", "uxCurrentExport|OnClick|=UXCurrentGroupTool(""frmUXComparison"",""Export"")", "uxCurrentPDF|OnClick|=PDFOutputOpenGroup(""frmUXComparison"")")
-        Case "frmMyWork": UXViewContracts = Array("lstWork|AfterUpdate|=UXWorkSelection()", "lstWork|OnDblClick|=UXWorkOpen()", "cmdOpenWork|OnClick|=UXWorkOpen()", "cmdDraft|OnClick|=UXWorkOpen(True)", "cmdRefresh|OnClick|=LoadMyWork()", "uxContributor", "chkAll", "txtHistory", "txtNotes", "uxWorkStatus", "cmdAccept|OnClick|=FinishReviewUI(""Accepted"")", "cmdReturn|OnClick|=FinishReviewUI(""Returned"")", "cmdCancel|OnClick|=FinishReviewUI(""Cancelled"")")
+        Case "frmMyWork": UXViewContracts = Array("lstWork|AfterUpdate|=UXWorkSelection()", "lstWork|OnDblClick|=UXWorkOpen()", "cmdOpenWork|OnClick|=UXWorkOpen()", "cmdDraft|OnClick|=UXWorkOpen(True)", "cmdRefresh|OnClick|=LoadMyWork()", "uxContributor", "chkAll", "txtHistory", "txtNotes", "uxWorkStatus")
         Case "frmUXNativeGroups": UXViewContracts = Array("cmdPreview|OnClick|=UXPreviewNativeGroups()", "cmdApply|OnClick|=UXApplyNativeGroups()", "cmdBack|OnClick|=UXCloseNativeGroups()", "cmdAssignImportGrade|OnClick|=UXAssignNativeGroupGrade()", "lstGroups|OnClick|=UXNativeGroupSelectionChanged()", "txtSource", "txtPreview", "lblStatus", "cboImportGrade")
         Case "frmUXMoveGroup": UXViewContracts = Array("cmdPreview|OnClick|=UXPreviewMoveGroup()", "cmdApply|OnClick|=UXApplyMoveGroup()", "cmdClose|OnClick|=UXCloseScreen(""frmUXMoveGroup"")", "reportID", "cboGroup", "txtPreview", "lblStatus", "lblMember")
         Case "frmUXDirectoryMerge": UXViewContracts = Array("cmdPreview|OnClick|=UXDirectoryMergePreview()", "cmdApply|OnClick|=UXDirectoryMergeApply()", "cmdUndo|OnClick|=UXDirectoryMergeUndo()", "cmdClose|OnClick|=UXDirectoryClose(""frmUXDirectoryMerge"")", "cboSource|AfterUpdate|=UXDirectoryMergeChanged()", "cboTarget|AfterUpdate|=UXDirectoryMergeChanged()", "lstPairs|OnClick|=UXDirectoryMergePair()", "chkShowDismissed|AfterUpdate|=UXDirectoryMergePairs()", "cmdDismiss|OnClick|=UXDirectoryMergeDismiss()", "cmdRestore|OnClick|=UXDirectoryMergeRestore()", "txtPreview", "txtReason", "lstHistory")
@@ -56,17 +56,6 @@ End Function
 'callers. The file-only build checker expands these families independently.
 Public Function UXDynamicViewControls(ByVal view As String) As Collection
     Dim result As New Collection, keys As Variant, key As Variant, i As Long, routes As Variant
-    keys = Array()
-    Select Case view
-        Case "frmMemberDetails": keys = MemberDetailsKeys()
-        Case "frmDecisionDetails": keys = DecisionDetailsKeys()
-        Case "frmPartyNames": keys = PartyNamesKeys()
-        Case "frmReportingSenior": keys = ReportingSeniorKeys()
-        Case "frmReportPeople": keys = ReportPeopleKeys()
-        Case "frmServiceDetails": keys = ServiceDetailsKeys()
-        Case "frmContextOccasions", "frmContextCategories", "frmContextDuties": keys = ReportContextPanelKeys(Mid$(view, 11))
-    End Select
-    For Each key In keys: result.Add "txt" & key: Next
     If view = "frmUXSeniorEditor" Then
         For Each key In RSRecordKeys(): result.Add "rs" & key: Next
     End If
@@ -79,9 +68,6 @@ Public Function UXDynamicViewControls(ByVal view As String) As Collection
         For Each key In UXSharedKeys()
             If view = "frmUXBulk" Then result.Add "uxValue" & key Else result.Add "value" & key: result.Add "label" & key
         Next
-    End If
-    If view = UX_EDITOR_VIEW Then
-        For i = 0 To 9: result.Add "uxSection" & i: Next
     End If
     If view = UX_EDITOR_VIEW Or view = "frmUXPriorEditor" Then
         For i = 33 To 39: result.Add "lblTrait" & i: result.Add "cboTrait" & i: Next
@@ -394,10 +380,6 @@ Public Function UXSelectSection(ByVal section As Long, Optional ByVal page As Lo
     If UXSurfaceAvailable() Then
         For Each c In f.Controls
             If Left$(c.Tag, 6) = "LOCAL:" Then c.Visible = (CLng(Mid$(c.Tag, 7)) = section)
-            If c.Name Like "uxSection#" Then
-                c.BackColor = UXColor(IIf(c.Name = "uxSection" & section, "Active", "Neutral"))
-                c.FontBold = (c.Name = "uxSection" & section)
-            End If
         Next
         f!uxSection.Caption = Replace(UXSectionName(section), "&", "&&")
         UXEnable f!cmdSave, Not locked: f!cboKind.Locked = locked
@@ -417,7 +399,6 @@ Public Function UXSelectSection(ByVal section As Long, Optional ByVal page As Lo
     Next
     f!uxSection.Caption = Replace(UXSectionName(section), "&", "&&")
     f!uxPage.Caption = "Page " & (page + 1) & " of " & (maxPage + 1)
-    UXEnable f!uxPrevious, (page > 0): UXEnable f!uxNext, (page < maxPage)
     UXEnable f!cmdSave, Not locked
     f!cboKind.Locked = locked
     If locked Then f!uxLocked.Caption = "Read only. Reopen local approval or recover the archived report to edit." Else f!uxLocked.Caption = ""
@@ -428,10 +409,6 @@ End Function
 Public Function UXEditorKindChanged() As Boolean
     Call EditorTypeChanged()
     UXEditorKindChanged = UXSelectSection(currentSection)
-End Function
-' Move within the current section's paging layout.
-Public Function UXEditorPage(ByVal delta As Long) As Boolean
-    UXEditorPage = UXSelectSection(currentSection, currentPage + delta)
 End Function
 ' Map legacy checkbox state into canonical saved-field values, then invalidate and refresh that field.
 Public Function UXFieldChanged(ByVal controlName As String, ByVal key As String) As Boolean

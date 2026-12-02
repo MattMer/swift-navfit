@@ -296,7 +296,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =90
+                    TabIndex =82
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTitle"
@@ -344,7 +344,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =102
+                    TabIndex =94
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtMember"
@@ -372,7 +372,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =64
+                    TabIndex =56
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtStart"
@@ -402,7 +402,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =101
+                    TabIndex =93
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtEnd"
@@ -454,7 +454,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =72
+                    TabIndex =64
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtNotes"
@@ -480,7 +480,7 @@ Begin Form
                     Width =2500
                     Height =500
                     FontSize =10
-                    TabIndex =168
+                    TabIndex =155
                     ForeColor =16777215
                     Name ="cmdSave"
                     Caption ="Save draft"
@@ -520,7 +520,7 @@ Begin Form
                     Width =2350
                     Height =500
                     FontSize =10
-                    TabIndex =156
+                    TabIndex =143
                     ForeColor =4205854
                     Name ="cmdClose"
                     Caption ="Back to reports"
@@ -586,7 +586,7 @@ Begin Form
                     Width =8050
                     Height =2400
                     FontSize =10
-                    TabIndex =52
+                    TabIndex =45
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstRevisions"
@@ -633,7 +633,7 @@ Begin Form
                     Width =3900
                     Height =500
                     FontSize =10
-                    TabIndex =105
+                    TabIndex =96
                     ForeColor =4205854
                     Name ="cmdRestore"
                     Caption ="Restore as new revision"
@@ -675,7 +675,7 @@ Begin Form
                     Width =3900
                     Height =500
                     FontSize =10
-                    TabIndex =49
+                    TabIndex =43
                     ForeColor =4205854
                     Name ="cmdCompare"
                     Caption ="Compare revisions"
@@ -740,7 +740,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =70
+                    TabIndex =62
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtOfficialComments"
@@ -828,7 +828,7 @@ Begin Form
                     Width =3900
                     Height =500
                     FontSize =10
-                    TabIndex =126
+                    TabIndex =116
                     ForeColor =4205854
                     Name ="cmdChecklist"
                     Caption ="Validation checks"
@@ -865,55 +865,13 @@ Begin Form
                     Visible = NotDefault
                     OverlapFlags =255
                     TextFontFamily =34
-                    Left =4999
-                    Top =3900
-                    Width =3871
-                    Height =500
-                    FontSize =10
-                    TabIndex =50
-                    ForeColor =4205854
-                    Name ="cmdSnippets"
-                    Caption ="Insert narrative snippet"
-                    OnClick ="=UXOpenReportSnippets()"
-                    FontName ="Segoe UI"
-                    Tag ="BUFFER"
-
-                    LayoutCachedLeft =4999
-                    LayoutCachedTop =3900
-                    LayoutCachedWidth =8870
-                    LayoutCachedHeight =4400
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
                     Left =5250
                     Top =4300
                     Width =3900
                     Height =500
                     FontSize =10
                     FontWeight =700
-                    TabIndex =106
+                    TabIndex =97
                     ForeColor =4205854
                     Name ="cmdComments"
                     Caption ="Notes and replies"
@@ -955,7 +913,7 @@ Begin Form
                     Width =3900
                     Height =500
                     FontSize =10
-                    TabIndex =48
+                    TabIndex =42
                     ForeColor =4205854
                     Name ="cmdRoute"
                     Caption ="Review steps"
@@ -998,7 +956,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =109
+                    TabIndex =99
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtOfficialName"
@@ -1026,7 +984,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =124
+                    TabIndex =114
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtRankRate"
@@ -1054,7 +1012,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =132
+                    TabIndex =121
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtDesignator"
@@ -1082,7 +1040,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =141
+                    TabIndex =130
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtUnitUIC"
@@ -1110,7 +1068,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =76
+                    TabIndex =68
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtShipStation"
@@ -1139,7 +1097,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =112
+                    TabIndex =102
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboPromotionStatus"
@@ -1198,7 +1156,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =100
+                    TabIndex =92
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboPromotionRecommendation"
@@ -1248,7 +1206,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =75
+                    TabIndex =67
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait33"
@@ -1299,7 +1257,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =98
+                    TabIndex =90
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait34"
@@ -1350,7 +1308,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =113
+                    TabIndex =103
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait35"
@@ -1401,7 +1359,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =121
+                    TabIndex =111
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait36"
@@ -1452,7 +1410,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =130
+                    TabIndex =119
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait37"
@@ -1503,7 +1461,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =145
+                    TabIndex =134
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait38"
@@ -1554,7 +1512,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =81
+                    TabIndex =73
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboTrait39"
@@ -1641,7 +1599,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =51
+                    TabIndex =44
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTraitGuidance"
@@ -1668,7 +1626,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =123
+                    TabIndex =113
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorName"
@@ -1696,7 +1654,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =131
+                    TabIndex =120
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorGrade"
@@ -1724,7 +1682,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =139
+                    TabIndex =128
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorDesignator"
@@ -1752,7 +1710,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =79
+                    TabIndex =71
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorTitle"
@@ -1780,7 +1738,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =103
+                    TabIndex =95
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorUIC"
@@ -1990,7 +1948,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =74
+                    TabIndex =66
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtPrimaryDuty"
@@ -2019,7 +1977,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =77
+                    TabIndex =69
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtDutyDescription"
@@ -2047,7 +2005,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =119
+                    TabIndex =109
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtMemberSSN"
@@ -2205,7 +2163,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =108
+                    TabIndex =98
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtDateReported"
@@ -2235,7 +2193,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =83
+                    TabIndex =75
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtCounselingDate"
@@ -2266,7 +2224,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =99
+                    TabIndex =91
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtCounselorName"
@@ -2294,7 +2252,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =125
+                    TabIndex =115
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReadinessSummary"
@@ -2352,7 +2310,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =133
+                    TabIndex =122
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReadinessDate"
@@ -2383,7 +2341,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =142
+                    TabIndex =131
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtBilletSubcategory"
@@ -2417,7 +2375,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =114
+                    TabIndex =104
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtAssignmentRecommendationA"
@@ -2445,7 +2403,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =122
+                    TabIndex =112
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtAssignmentRecommendationB"
@@ -2577,7 +2535,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =87
+                    TabIndex =79
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorSSN"
@@ -2631,7 +2589,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =116
+                    TabIndex =106
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorAddress1"
@@ -2659,7 +2617,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =117
+                    TabIndex =107
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorAddress2"
@@ -2687,7 +2645,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =136
+                    TabIndex =125
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorCity"
@@ -2715,7 +2673,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =144
+                    TabIndex =133
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorState"
@@ -2743,7 +2701,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =54
+                    TabIndex =46
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorZip"
@@ -2771,7 +2729,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =97
+                    TabIndex =89
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorPhone"
@@ -2799,7 +2757,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =115
+                    TabIndex =105
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtReportingSeniorDSN"
@@ -2827,7 +2785,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =120
+                    TabIndex =110
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtRaterName"
@@ -2855,7 +2813,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =134
+                    TabIndex =123
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtRaterDate"
@@ -2885,7 +2843,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =140
+                    TabIndex =129
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtSeniorRaterName"
@@ -2913,7 +2871,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =56
+                    TabIndex =48
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtSeniorRaterDate"
@@ -3205,7 +3163,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =62
+                    TabIndex =54
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait33Comment1"
@@ -3235,7 +3193,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =67
+                    TabIndex =59
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait33Comment2"
@@ -3265,7 +3223,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =66
+                    TabIndex =58
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait33Comment3"
@@ -3295,7 +3253,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =65
+                    TabIndex =57
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait34Comment1"
@@ -3325,7 +3283,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =63
+                    TabIndex =55
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait34Comment2"
@@ -3355,7 +3313,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =71
+                    TabIndex =63
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait34Comment3"
@@ -3385,7 +3343,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =73
+                    TabIndex =65
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait35Comment1"
@@ -3415,7 +3373,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =68
+                    TabIndex =60
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait35Comment2"
@@ -3445,7 +3403,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =69
+                    TabIndex =61
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait35Comment3"
@@ -3475,7 +3433,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =59
+                    TabIndex =51
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait36Comment1"
@@ -3505,7 +3463,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =58
+                    TabIndex =50
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait36Comment2"
@@ -3535,7 +3493,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =61
+                    TabIndex =53
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait36Comment3"
@@ -3565,7 +3523,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =60
+                    TabIndex =52
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait37Comment1"
@@ -3595,7 +3553,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =55
+                    TabIndex =47
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait37Comment2"
@@ -3625,7 +3583,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =57
+                    TabIndex =49
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait37Comment3"
@@ -3655,7 +3613,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =84
+                    TabIndex =76
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait38Comment1"
@@ -3685,7 +3643,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =88
+                    TabIndex =80
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait38Comment2"
@@ -3715,7 +3673,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =86
+                    TabIndex =78
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait38Comment3"
@@ -3745,7 +3703,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =85
+                    TabIndex =77
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait39Comment1"
@@ -3775,7 +3733,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =91
+                    TabIndex =83
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait39Comment2"
@@ -3805,7 +3763,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =92
+                    TabIndex =84
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTrait39Comment3"
@@ -3835,7 +3793,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =176
+                    TabIndex =163
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtQualifications"
@@ -3864,7 +3822,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =89
+                    TabIndex =81
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtCommandEmployment"
@@ -4219,7 +4177,7 @@ Begin Form
                     Width =2000
                     Height =400
                     FontSize =10
-                    TabIndex =43
+                    TabIndex =41
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxGroup"
@@ -4309,413 +4267,6 @@ Begin Form
                     LayoutCachedHeight =2950
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =3050
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =41
-                    ForeColor =4205854
-                    Name ="uxSection0"
-                    Caption ="Admin data"
-                    OnClick ="=UXSelectSection(0)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =3050
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =3450
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2800
-                    Top =3480
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =42
-                    ForeColor =4205854
-                    Name ="uxSection1"
-                    Caption ="Admin data"
-                    OnClick ="=UXSelectSection(1)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =3480
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =3880
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2800
-                    Top =3910
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =44
-                    ForeColor =4205854
-                    Name ="uxSection2"
-                    Caption ="Command && duties"
-                    OnClick ="=UXSelectSection(2)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =3910
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =4310
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2800
-                    Top =4340
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =45
-                    ForeColor =4205854
-                    Name ="uxSection3"
-                    Caption ="Counseling"
-                    OnClick ="=UXSelectSection(3)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =4340
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =4740
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =4770
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =46
-                    ForeColor =4205854
-                    Name ="uxSection4"
-                    Caption ="Performance traits"
-                    OnClick ="=UXSelectSection(4)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =4770
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =5170
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =5200
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =47
-                    ForeColor =4205854
-                    Name ="uxSection5"
-                    Caption ="Recommendations && comments"
-                    OnClick ="=UXSelectSection(5)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =5200
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =5600
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =5630
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =53
-                    ForeColor =4205854
-                    Name ="uxSection6"
-                    Caption ="Final report details"
-                    OnClick ="=UXSelectSection(6)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =5630
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =6030
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =6060
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =104
-                    ForeColor =4205854
-                    Name ="uxSection7"
-                    Caption ="Draft notes"
-                    OnClick ="=UXSelectSection(7)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =6060
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =6460
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =6490
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =107
-                    ForeColor =4205854
-                    Name ="uxSection8"
-                    Caption ="Review"
-                    OnClick ="=UXSelectSection(8)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =6490
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =6890
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =2800
-                    Top =6920
-                    Width =2150
-                    Height =400
-                    FontSize =9
-                    TabIndex =127
-                    ForeColor =4205854
-                    Name ="uxSection9"
-                    Caption ="History"
-                    OnClick ="=UXSelectSection(9)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2800
-                    LayoutCachedTop =6920
-                    LayoutCachedWidth =4950
-                    LayoutCachedHeight =7320
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
                 End
                 Begin Label
                     Visible = NotDefault
@@ -5123,7 +4674,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =95
+                    TabIndex =87
                     Name ="uxChkObservationStatus"
                     AfterUpdate ="=UXFieldChanged(\"uxChkObservationStatus\",\"ObservationStatus\")"
                     Tag ="BUFFER"
@@ -5308,7 +4859,7 @@ Begin Form
                     Top =5050
                     Width =253
                     Height =320
-                    TabIndex =110
+                    TabIndex =100
                     Name ="uxChkOccasionPeriodic"
                     AfterUpdate ="=UXFieldChanged(\"uxChkOccasionPeriodic\",\"OccasionPeriodic\")"
                     Tag ="BUFFER"
@@ -5346,7 +4897,7 @@ Begin Form
                     Top =5050
                     Width =253
                     Height =320
-                    TabIndex =118
+                    TabIndex =108
                     Name ="uxChkOccasionDetachment"
                     AfterUpdate ="=UXFieldChanged(\"uxChkOccasionDetachment\",\"OccasionDetachment\")"
                     Tag ="BUFFER"
@@ -5384,7 +4935,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =128
+                    TabIndex =117
                     Name ="uxChkOccasionFrocking"
                     AfterUpdate ="=UXFieldChanged(\"uxChkOccasionFrocking\",\"OccasionFrocking\")"
                     Tag ="BUFFER"
@@ -5422,7 +4973,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =143
+                    TabIndex =132
                     Name ="uxChkOccasionSpecial"
                     AfterUpdate ="=UXFieldChanged(\"uxChkOccasionSpecial\",\"OccasionSpecial\")"
                     Tag ="BUFFER"
@@ -5460,7 +5011,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =78
+                    TabIndex =70
                     Name ="uxChkReportRegular"
                     AfterUpdate ="=UXFieldChanged(\"uxChkReportRegular\",\"ReportRegular\")"
                     Tag ="BUFFER"
@@ -5498,7 +5049,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =96
+                    TabIndex =88
                     Name ="uxChkReportConcurrent"
                     AfterUpdate ="=UXFieldChanged(\"uxChkReportConcurrent\",\"ReportConcurrent\")"
                     Tag ="BUFFER"
@@ -5536,7 +5087,7 @@ Begin Form
                     Top =5050
                     Width =253
                     Height =320
-                    TabIndex =111
+                    TabIndex =101
                     Name ="uxChkReportOperationalCommander"
                     AfterUpdate ="=UXFieldChanged(\"uxChkReportOperationalCommander\",\"ReportOperationalCommander"
                         "\")"
@@ -5638,7 +5189,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =135
+                    TabIndex =124
                     Name ="uxChkComponentActive"
                     AfterUpdate ="=UXFieldChanged(\"uxChkComponentActive\",\"ComponentActive\")"
                     Tag ="BUFFER"
@@ -5676,7 +5227,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =138
+                    TabIndex =127
                     Name ="uxChkComponentTAR"
                     AfterUpdate ="=UXFieldChanged(\"uxChkComponentTAR\",\"ComponentTAR\")"
                     Tag ="BUFFER"
@@ -5714,7 +5265,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =82
+                    TabIndex =74
                     Name ="uxChkComponentInactive"
                     AfterUpdate ="=UXFieldChanged(\"uxChkComponentInactive\",\"ComponentInactive\")"
                     Tag ="BUFFER"
@@ -5752,7 +5303,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =94
+                    TabIndex =86
                     Name ="uxChkComponentATADSW"
                     AfterUpdate ="=UXFieldChanged(\"uxChkComponentATADSW\",\"ComponentATADSW\")"
                     Tag ="BUFFER"
@@ -5958,7 +5509,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =129
+                    TabIndex =118
                     Name ="uxChkRetentionYes"
                     AfterUpdate ="=UXFieldChanged(\"uxChkRetentionYes\",\"RetentionYes\")"
                     Tag ="BUFFER"
@@ -5996,7 +5547,7 @@ Begin Form
                     Top =5850
                     Width =253
                     Height =320
-                    TabIndex =137
+                    TabIndex =126
                     Name ="uxChkRetentionNo"
                     AfterUpdate ="=UXFieldChanged(\"uxChkRetentionNo\",\"RetentionNo\")"
                     Tag ="BUFFER"
@@ -6034,7 +5585,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =80
+                    TabIndex =72
                     Name ="uxChkStatementYes"
                     AfterUpdate ="=UXFieldChanged(\"uxChkStatementYes\",\"StatementYes\")"
                     Tag ="BUFFER"
@@ -6072,7 +5623,7 @@ Begin Form
                     Top =4250
                     Width =253
                     Height =320
-                    TabIndex =93
+                    TabIndex =85
                     Name ="uxChkStatementNo"
                     AfterUpdate ="=UXFieldChanged(\"uxChkStatementNo\",\"StatementNo\")"
                     Tag ="BUFFER"
@@ -6817,47 +6368,6 @@ Begin Form
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Left =4999
-                    Top =6300
-                    Width =1264
-                    Height =400
-                    FontSize =10
-                    TabIndex =146
-                    ForeColor =4205854
-                    Name ="uxPrevious"
-                    Caption ="Previous page"
-                    OnClick ="=UXEditorPage(-1)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =4999
-                    LayoutCachedTop =6300
-                    LayoutCachedWidth =6263
-                    LayoutCachedHeight =6700
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
                 Begin Label
                     Visible = NotDefault
                     OverlapFlags =255
@@ -6878,47 +6388,6 @@ Begin Form
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
-                Begin CommandButton
-                    Visible = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Left =11319
-                    Top =6300
-                    Width =1738
-                    Height =400
-                    FontSize =10
-                    TabIndex =147
-                    ForeColor =4205854
-                    Name ="uxNext"
-                    Caption ="Next page"
-                    OnClick ="=UXEditorPage(1)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =11319
-                    LayoutCachedTop =6300
-                    LayoutCachedWidth =13057
-                    LayoutCachedHeight =6700
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
                 Begin ComboBox
                     LimitToList = NotDefault
                     Visible = NotDefault
@@ -6931,7 +6400,7 @@ Begin Form
                     Width =4800
                     Height =400
                     FontSize =10
-                    TabIndex =148
+                    TabIndex =135
                     BorderColor =13285543
                     ForeColor =4205854
                     ColumnInfo ="\"\";\"\";\"\";\"\";\"10\";\"240\""
@@ -6980,7 +6449,7 @@ Begin Form
                     Width =3050
                     Height =400
                     FontSize =10
-                    TabIndex =149
+                    TabIndex =136
                     ForeColor =4205854
                     Name ="uxUseSenior"
                     Caption ="Fill from senior record"
@@ -7058,7 +6527,7 @@ Begin Form
                     Top =3650
                     Width =8100
                     Height =3700
-                    TabIndex =152
+                    TabIndex =139
                     Name ="uxFieldSurface"
                     SourceObject ="Form.frmUXEditorFields"
 
@@ -7078,7 +6547,7 @@ Begin Form
                     Width =8050
                     Height =430
                     FontSize =10
-                    TabIndex =153
+                    TabIndex =140
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="uxErrorList"
@@ -7246,7 +6715,7 @@ Begin Form
                     Width =2400
                     Height =420
                     FontSize =10
-                    TabIndex =154
+                    TabIndex =141
                     ForeColor =4205854
                     Name ="cmdCalculations"
                     Caption ="Trait calculations"
@@ -7287,7 +6756,7 @@ Begin Form
                     Width =2800
                     Height =350
                     FontSize =10
-                    TabIndex =155
+                    TabIndex =142
                     ForeColor =18298
                     Name ="uxDirty"
                     Caption ="Validation issues"
@@ -7328,7 +6797,7 @@ Begin Form
                     Width =2600
                     Height =500
                     FontSize =10
-                    TabIndex =150
+                    TabIndex =137
                     ForeColor =4205854
                     Name ="uxUndoPending"
                     Caption ="Discard unsaved changes..."
@@ -7368,7 +6837,7 @@ Begin Form
                     Width =1800
                     Height =420
                     FontSize =10
-                    TabIndex =157
+                    TabIndex =144
                     ForeColor =4205854
                     Name ="uxReviewSetup"
                     Caption ="Review steps..."
@@ -7408,7 +6877,7 @@ Begin Form
                     Width =1800
                     Height =420
                     FontSize =10
-                    TabIndex =158
+                    TabIndex =145
                     ForeColor =4205854
                     Name ="uxReviewAccept"
                     Caption ="Forward"
@@ -7451,7 +6920,7 @@ Begin Form
                     Width =1800
                     Height =420
                     FontSize =10
-                    TabIndex =159
+                    TabIndex =146
                     ForeColor =2500257
                     Name ="uxReviewReturn"
                     Caption ="Send back"
@@ -7494,7 +6963,7 @@ Begin Form
                     Width =2200
                     Height =420
                     FontSize =10
-                    TabIndex =160
+                    TabIndex =147
                     ForeColor =4205854
                     Name ="uxReviewApproval"
                     Caption ="Approve / reopen"
@@ -7536,7 +7005,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =161
+                    TabIndex =148
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxRecoverySession"
@@ -7556,7 +7025,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =162
+                    TabIndex =149
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxRecoveryRevision"
@@ -7576,7 +7045,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =163
+                    TabIndex =150
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxReturnGroup"
@@ -7597,7 +7066,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =164
+                    TabIndex =151
                     ForeColor =4205854
                     Name ="uxFrontPage"
                     Caption ="Front Page"
@@ -7637,7 +7106,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =165
+                    TabIndex =152
                     ForeColor =4205854
                     Name ="uxBackPage"
                     Caption ="Back Page"
@@ -7677,7 +7146,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =166
+                    TabIndex =153
                     ForeColor =4205854
                     Name ="uxPageReview"
                     Caption ="Report tools"
@@ -7717,7 +7186,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =167
+                    TabIndex =154
                     ForeColor =4205854
                     Name ="uxPageHistory"
                     Caption ="History"
@@ -7757,7 +7226,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =151
+                    TabIndex =138
                     ForeColor =4205854
                     Name ="uxPageValidation"
                     Caption ="Validation issues"
@@ -7797,7 +7266,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =178
+                    TabIndex =165
                     ForeColor =4205854
                     Name ="cmdEvalman"
                     ControlTipText ="F1 opens EVALMAN."
@@ -7838,7 +7307,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =179
+                    TabIndex =166
                     ForeColor =4205854
                     Name ="cmdBlockGuide"
                     ControlTipText ="Shift+F1 opens a guide that follows the field you are in."
@@ -7878,7 +7347,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =169
+                    TabIndex =156
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -7937,7 +7406,7 @@ Begin Form
                     Top =4800
                     Width =12600
                     Height =7000
-                    TabIndex =170
+                    TabIndex =157
                     Name ="uxToolsSurface"
                     SourceObject ="Form.frmReportTools"
 
@@ -7954,7 +7423,7 @@ Begin Form
                     Width =1200
                     Height =400
                     FontSize =10
-                    TabIndex =171
+                    TabIndex =158
                     Name ="uxCreatePDF"
                     Caption ="Create PDF"
                     OnClick ="=PDFOutputOpenReport()"
@@ -7979,7 +7448,7 @@ Begin Form
                     Width =1000
                     Height =400
                     FontSize =10
-                    TabIndex =177
+                    TabIndex =164
                     Name ="uxPrintPreview"
                     ControlTipText ="Print preview: this report's PDF pages, including unsaved edits. No file is created."
                     Caption ="Preview"
@@ -8006,7 +7475,7 @@ Begin Form
                     Width =1500
                     Height =400
                     FontSize =10
-                    TabIndex =172
+                    TabIndex =159
                     Name ="uxMarkSigned"
                     Caption ="Mark signed..."
                     ControlTipText ="Record that the saved report was signed outside Swift and lock it."
@@ -8031,7 +7500,7 @@ Begin Form
                     Top =4150
                     Width =3300
                     Height =450
-                    TabIndex =173
+                    TabIndex =160
                     ForeColor =16777215
                     Name ="cmdDisposeDrafts"
                     Caption ="Dispose of drafts..."
@@ -8099,7 +7568,7 @@ Begin Form
                     Width =1400
                     Height =400
                     FontSize =10
-                    TabIndex =174
+                    TabIndex =161
                     Name ="uxPreviousReport"
                     Caption ="Previous report"
                     OnClick ="=UXEditorSiblingMove(-1)"
@@ -8124,7 +7593,7 @@ Begin Form
                     Width =1400
                     Height =400
                     FontSize =10
-                    TabIndex =175
+                    TabIndex =162
                     Name ="uxNextReport"
                     Caption ="Next report"
                     OnClick ="=UXEditorSiblingMove(1)"

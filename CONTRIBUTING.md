@@ -99,7 +99,7 @@ abrupt-close assertions; lifecycle tests must exercise actual user exits.
 Snapshot completeness uses the canonical field list. New Access test sessions
 must explicitly select their synthetic contributor using the existing test
 context helper. The report-field-persistence and member-profiles suites offer an explicit
-`-PersistenceOnly` mode that skips their detail-panel bounds checks; the extended tier
+`-PersistenceOnly` mode that skips their editor bounds checks; the extended tier
 runs them in full.
 
 For schema changes, assess persistent-data impact explicitly and update build DDL,

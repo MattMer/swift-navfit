@@ -4,14 +4,6 @@ Option Explicit
 Public Function ReportContextKeys() As Variant
     ReportContextKeys = Array("OccasionPeriodic", "OccasionDetachment", "OccasionFrocking", "OccasionSpecial", "ReportRegular", "ReportConcurrent", "ReportOperationalCommander", "PrimaryDuty", "DutyDescription")
 End Function
-Public Function ReportContextPanelKeys(ByVal panel As String) As Variant
-    Select Case panel
-        Case "Occasions": ReportContextPanelKeys = Array("OccasionPeriodic", "OccasionDetachment", "OccasionFrocking", "OccasionSpecial")
-        Case "Categories": ReportContextPanelKeys = Array("ReportRegular", "ReportConcurrent", "ReportOperationalCommander")
-        Case "Duties": ReportContextPanelKeys = Array("PrimaryDuty", "DutyDescription")
-        Case Else: Err.Raise vbObjectError + 2500, "modReportContext.ReportContextPanelKeys", "Unknown report context panel."
-    End Select
-End Function
 Public Function ReportContextLabel(ByVal key As String) As String
     Select Case key
         Case "OccasionPeriodic": ReportContextLabel = "Periodic occasion"
@@ -71,34 +63,4 @@ Public Function ReportContextFromRevision(ByVal revisionID As Long) As Variant
         r.Close
     Next
     ReportContextFromRevision = ValidateReportContext(values)
-End Function
-Public Function OpenReportContext(ByVal panel As String) As Boolean
-    Dim keys As Variant, key As Variant, screen As String
-    keys = ReportContextPanelKeys(panel): screen = "frmContext" & panel
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2507, "modReportContext.OpenReportContext", "Open a draft first."
-    DoCmd.OpenForm screen
-    Call UXAssertView(screen)
-    For Each key In keys
-        Forms(screen).Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms(screen)!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms(screen).SetFocus: OpenReportContext = True
-End Function
-Public Function ApplyReportContext(ByVal panel As String) As Boolean
-    Dim key As Variant, screen As String, keys As Variant
-    keys = ReportContextPanelKeys(panel): screen = "frmContext" & panel
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2508, "modReportContext.ApplyReportContext", "Recover the archived draft before editing."
-    Call UXAssertView(screen)
-    For Each key In keys
-        Forms!frmEditor.Controls("txt" & key) = Forms(screen).Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, screen, acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyReportContext = True
-End Function
-Public Function CancelReportContext(ByVal panel As String) As Boolean
-    Dim keys As Variant
-    keys = ReportContextPanelKeys(panel)
-    DoCmd.Close acForm, "frmContext" & panel, acSaveNo
-    Forms!frmEditor.SetFocus: CancelReportContext = True
 End Function

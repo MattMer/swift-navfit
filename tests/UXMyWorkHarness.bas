@@ -12,6 +12,20 @@ Private Function RetiredResolutionRejected(ByVal id As Long) As Boolean
 Rejected:
     RetiredResolutionRejected = True
 End Function
+' Decisions on an assignment are made in the report's review panel, opened from My Work.
+Private Function AssignmentDecisions(ByVal task As Long, ByVal expected As Boolean) As Boolean
+    Dim r As Access.Form, ok As Boolean
+    If Not UXWorkOpen() Then Exit Function
+    Set r = UXReviewForm()
+    If expected Then
+        ok = r!cmdAssignmentAccept.Enabled And r!cmdAssignmentReturn.Enabled And r!cmdAssignmentCancel.Enabled
+    Else
+        ok = Not r!cmdAssignmentAccept.Enabled And Not r!cmdAssignmentReturn.Enabled
+    End If
+    If Not UXWorkBack() Then Exit Function
+    Forms!frmMyWork!lstWork = "Assignment:" & task: Call UXWorkSelection
+    AssignmentDecisions = ok
+End Function
 Private Sub CompareRows(ByVal pid As Long, ByVal history As Boolean)
     Dim before As DAO.Recordset, after As DAO.Recordset, i As Long, ignored As Long, visible As Object, rowCount As Long
     Call UXPrepareWorkRows(pid, history)
@@ -80,14 +94,14 @@ Public Function TestUXMyWork() As String
     DoCmd.OpenForm "frmMyWork": Set f = Forms!frmMyWork
     Check f!lstWork.ListCount = 3, "Unified query/headings failed"
     f!lstWork = "Assignment:" & task: Call UXWorkSelection
-    Check f!cmdAccept.Enabled And f!cmdReturn.Enabled And f!cmdCancel.Enabled, "Current assignment actions"
     Check InStr(f!txtHistory, "Saved revision 1") > 0 And InStr(f!txtHistory, "revision ID") = 0, "Raw revision ID exposed"
+    Check AssignmentDecisions(task, True), "Current assignment actions"
     Call CommitDraft(id, "FITREP", "Inbox fixture", "Synthetic tester", #1/1/2026#, #9/30/2026#, "Changed", "Test", "")
     Call CheckCount
     Call UXLoadWorkQueue
     Check f!lstWork = "Assignment:" & task, "Queue selection lost"
     ' F01: the holder's own save keeps both reviews current.
-    Check f!cmdAccept.Enabled And f!cmdReturn.Enabled And f!cmdCancel.Enabled, "Holder save disabled the assignment decisions"
+    Check AssignmentDecisions(task, True), "Holder save disabled the assignment decisions"
     Check InStr(UXWorkText("Route", run, "Action"), "forward or send back") > 0 And RouteIsCurrent(run), "Holder save staled the route"
     Check InStr(UXWorkText("Comment", thread, "Status"), "earlier revision") > 0, "Earlier thread misrepresented"
     MigrateReportMessages id
@@ -98,7 +112,7 @@ Public Function TestUXMyWork() As String
     Check Not UXWorkVisible("Route", run, author) And UXWorkVisible("Route", run, other), "Ordered step did not advance"
     Call SwitchContributor(other): Call LoadMyWork
     f!lstWork = "Route:" & run: Call UXWorkSelection
-    Check Not f!cmdAccept.Enabled And UXWorkOpen(), "Route should use focused decisions"
+    Check UXWorkOpen(), "Route should use focused decisions"
     Check UXReviewForm()!cboRun = run And UXReviewForm()!cmdAccept.Enabled, "Wrong route or reviewer opened"
     Check UXWorkBack(), "Review return failed"
     Call DecideRouteStep(run, "Accepted", "Final step complete")
@@ -113,7 +127,7 @@ Public Function TestUXMyWork() As String
     f!chkAll = True: Call LoadMyWork
     Check f!lstWork.ListCount >= 3, "Completed history unavailable"
     f!lstWork = "Assignment:" & task: Call UXWorkSelection
-    Check Not f!cmdAccept.Enabled, "Local approval assignment decision enabled"
+    Check AssignmentDecisions(task, False), "Local approval assignment decision enabled"
     For Each width In Array(9000, 14000, 20000)
         Check UXResizeWorkspace("frmMyWork", CLng(width), 10000), "Inbox resize failed"
         Check f!lstWork.Left + f!lstWork.Width < CLng(width), "Inbox horizontal bounds"

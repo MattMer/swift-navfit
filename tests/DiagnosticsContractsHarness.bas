@@ -43,7 +43,7 @@ Private Sub CheckWizardViewContracts()
 End Sub
 Private Sub CheckDynamicViewContracts()
     Dim item As Variant, view As String, c As Access.Control, original As String
-    For Each item In Array(Array("frmLibrary", "uxNav5"), Array("frmContextDuties", "txtDutyDescription"), Array("frmUXEditorFields", "errOfficialName"), Array("frmUXSeniorEditor", "rsReportingSeniorEmail"), Array("frmUXMemberEditor", "ruadPage4"), Array("frmUXSharedFields", "valueUnitUIC"), Array("frmUXRSCATable", "countO10"), Array("frmUXMemberHistory", "sort_lstCounseling_4"), Array("frmServiceDetails", "txtReadinessDetail"), Array("frmUXPriorEditor", "lblTrait39"), Array("frmEditor", "uxSection9"))
+    For Each item In Array(Array("frmLibrary", "uxNav5"), Array("frmUXEditorFields", "labelDutyDescription"), Array("frmUXEditorFields", "errOfficialName"), Array("frmUXSeniorEditor", "rsReportingSeniorEmail"), Array("frmUXMemberEditor", "ruadPage4"), Array("frmUXSharedFields", "valueUnitUIC"), Array("frmUXRSCATable", "countO10"), Array("frmUXMemberHistory", "sort_lstCounseling_4"), Array("frmUXEditorFields", "errReadinessDetail"), Array("frmUXPriorEditor", "lblTrait39"), Array("frmEditor", "cboTrait39"))
         view = CStr(item(0)): DoCmd.OpenForm view, acDesign
         Check UXAssertView(view), "Dynamic view rejected: " & view
         Set c = Forms(view).Controls(CStr(item(1))): original = c.Name: c.Name = "SyntheticDynamicMissing"

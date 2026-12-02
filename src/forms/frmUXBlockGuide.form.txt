@@ -226,6 +226,24 @@ Begin Form
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =200
+                            Top =1960
+                            Width =15
+                            Height =15
+                            FontSize =1
+                            Name ="antxtExamples"
+                            FontName ="Segoe UI"
+                            ThemeFontIndex =-1
+                            Caption ="Sample entries for this block"
+                            LayoutCachedLeft =200
+                            LayoutCachedTop =1960
+                            LayoutCachedWidth =215
+                            LayoutCachedHeight =1975
+                        End
+                    End
                 End
                 Begin Label
                     OverlapFlags =85
@@ -274,6 +292,24 @@ Begin Form
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =200
+                            Top =3660
+                            Width =15
+                            Height =15
+                            FontSize =1
+                            Name ="antxtGuide"
+                            FontName ="Segoe UI"
+                            ThemeFontIndex =-1
+                            Caption ="EVALMAN instruction for this block"
+                            LayoutCachedLeft =200
+                            LayoutCachedTop =3660
+                            LayoutCachedWidth =215
+                            LayoutCachedHeight =3675
+                        End
+                    End
                 End
                 Begin ListBox
                     RowSourceTypeInt =1

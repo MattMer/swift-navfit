@@ -27,9 +27,9 @@ Private Function ReviewAcceptedAfterEdit(ByVal task As Long, ByVal revision As L
     ReviewAcceptedAfterEdit = FinishReview(task, "Accepted", "Edited by the reviewer") And DLookup("FinishedRevisionID", "ReviewTask", "TaskID=" & task) = revision
 End Function
 Public Function TestReportContext() As String
-    Dim kind As Variant, panel As Variant, keys As Variant, key As Variant, values As Variant, bad As Variant
+    Dim kind As Variant, keys As Variant, key As Variant, values As Variant, bad As Variant
     Dim id As Long, first As Long, second As Long, copy As Long, task As Long, i As Variant, before As Long, r As DAO.Recordset
-    Dim screen As String, chosen As String, panelKeys As Variant, initialValues As Variant
+    Dim chosen As String, initialValues As Variant
     On Error GoTo Failed
     Call ConfigureWorkspace("Context tests", "Synthetic reviewer"): keys = ReportContextKeys()
     For Each kind In Array("EVAL", "CHIEFEVAL", "FITREP")
@@ -58,25 +58,18 @@ Public Function TestReportContext() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first)
         Check Stored(id, "OccasionPeriodic") = "Yes" And Stored(id, "ReportRegular") = "Yes" And Stored(id, "PrimaryDuty") = "PRIMARY DUTY", "Restore lost features"
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        For Each panel In Array("Occasions", "Categories", "Duties")
-            screen = "frmContext" & panel
-            panelKeys = ReportContextPanelKeys(CStr(panel)): key = panelKeys(0)
+        For Each key In Array("OccasionPeriodic", "ReportRegular", "PrimaryDuty")
             chosen = CStr(key)
-            Check OpenReportContext(CStr(panel)), "Panel open failed"
-            Check Forms(screen).Controls("txt" & chosen) = Stored(id, chosen), "Panel load wrong"
-            Forms(screen).Controls("txt" & chosen) = "CANCEL ME"
-            Check CancelReportContext(CStr(panel)), "Panel cancel failed"
-            Check Forms!frmEditor.Controls("txt" & chosen) = Stored(id, chosen), "Cancel changed pending values"
-            Call OpenReportContext(CStr(panel))
-            If panel = "Duties" Then Forms(screen).Controls("txt" & chosen) = "OTHER DUTY" Else Forms(screen).Controls("txt" & chosen) = "No"
-            Check ApplyReportContext(CStr(panel)), "Panel apply failed"
-            Check Forms!frmEditor.Controls("txt" & chosen) <> Stored(id, chosen), "Apply committed or lost edit"
-            Check DLookup(chosen, "RecoveryDraft", "ReportID=" & id) = Forms!frmEditor.Controls("txt" & chosen), "Apply failed to checkpoint"
+            Check Forms!frmEditor.Controls("txt" & chosen) = Stored(id, chosen), "Editor load wrong"
+            If chosen = "PrimaryDuty" Then Forms!frmEditor.Controls("txt" & chosen) = "OTHER DUTY" Else Forms!frmEditor.Controls("txt" & chosen) = "No"
+            Check CheckpointEditor(), "Checkpoint failed"
+            Check Forms!frmEditor.Controls("txt" & chosen) <> Stored(id, chosen), "Pending edit committed or lost"
+            Check DLookup(chosen, "RecoveryDraft", "ReportID=" & id) = Forms!frmEditor.Controls("txt" & chosen), "Pending edit failed to checkpoint"
         Next
         initialValues = Seed()
-        Check Forms!frmEditor!txtDutyDescription = initialValues(8), "Applying another panel lost memo"
+        Check Forms!frmEditor!txtDutyDescription = initialValues(8), "Editing another field lost memo"
         Check SaveEditor(), "Context editor save failed"
-        Check Stored(id, "OccasionPeriodic") = "No" And Stored(id, "ReportRegular") = "No" And Stored(id, "PrimaryDuty") = "OTHER DUTY", "Save lost panels"
+        Check Stored(id, "OccasionPeriodic") = "No" And Stored(id, "ReportRegular") = "No" And Stored(id, "PrimaryDuty") = "OTHER DUTY", "Save lost pending edits"
         Call FixtureCloseEditor()
     Next
     values = Seed(): values(7) = String$(14, "X"): values(8) = String$(12000, "L") & vbCrLf & "TAIL"
@@ -102,13 +95,11 @@ Public Function TestReportContext() As String
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check IsNull(Stored(id, "OccasionPeriodic")) And DCount("*", "ReportRevision") = before, "Late failure did not roll back all features"
     DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-    Call OpenReportContext("Occasions"): Forms!frmContextOccasions!txtOccasionPeriodic = "PENDING INVALID"
-    Call ApplyReportContext("Occasions")
-    Call OpenReportContext("Categories"): Forms!frmContextCategories!txtReportConcurrent = "Yes"
-    Call ApplyReportContext("Categories")
-    Call OpenReportContext("Duties"): Forms!frmContextDuties!txtPrimaryDuty = "PENDING OVERLONG DUTY"
-    Forms!frmContextDuties!txtDutyDescription = String$(4000, "R") & vbCrLf & "RECOVER"
-    Call ApplyReportContext("Duties"): Call FixtureCloseEditor()
+    Forms!frmEditor!txtOccasionPeriodic = "PENDING INVALID"
+    Forms!frmEditor!txtReportConcurrent = "Yes"
+    Forms!frmEditor!txtPrimaryDuty = "PENDING OVERLONG DUTY"
+    Forms!frmEditor!txtDutyDescription = String$(4000, "R") & vbCrLf & "RECOVER"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtOccasionPeriodic = "PENDING INVALID" And Forms!frmEditor!txtReportConcurrent = "Yes", "Recovered flags wrong"
     Check Forms!frmEditor!txtPrimaryDuty = "PENDING OVERLONG DUTY" And Len(Forms!frmEditor!txtDutyDescription) > 4000, "Raw duty recovery truncated"
@@ -116,10 +107,7 @@ Public Function TestReportContext() As String
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
     DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-    For Each panel In Array("Occasions", "Categories", "Duties")
-        Call OpenReportContext(CStr(panel)): Check Not Forms("frmContext" & panel)!cmdApply.Enabled, "Archived panel can apply"
-        Call CancelReportContext(CStr(panel))
-    Next
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
     Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestReportContext = "PASS: " & checks & " report context assertions": Exit Function
 Failed:

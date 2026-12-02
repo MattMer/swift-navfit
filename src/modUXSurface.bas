@@ -717,11 +717,6 @@ Public Function UXResizeEditor(Optional ByVal viewportWidth As Long = 0, Optiona
     f!uxGroup.Top = 2200
     f!uxAlias.Visible = True: f!uxAlias.Left = 2850: f!uxAlias.Top = 1500: f!uxAlias.Width = width - 3200: f!uxAlias.Height = 280
     contentLeft = 5900: contentWidth = width - contentLeft - 350: footer = height - 1300
-    For i = 0 To 9
-        With f.Controls("uxSection" & i)
-            .Visible = (i <> 1): .Left = 2800: .Top = 3750 + IIf(i > 1, i - 1, i) * 430: .Width = 2800: .Height = 400
-        End With
-    Next
     f!uxRail.Height = height - 100
     f!uxContext.Width = width - 3200
     f!uxITA.Width = width - 3200
@@ -799,7 +794,6 @@ Private Sub UXCompactEditorGeometry(ByVal f As Access.Form, ByVal width As Long,
     If effectiveHeight < 6000 Then effectiveHeight = 6000
     f.ScrollBars = IIf(height < 6000, 2, 0)
     f!uxCompactNav.SetFocus
-    For i = 0 To 9: f.Controls("uxSection" & i).Visible = False: Next
     UXEditorPosition f, "uxContext", 2950, 150, width - 3300, 500
     UXEditorPosition f, "uxReport", 250, 700, available - 2500, 650
     UXEditorPosition f, "uxTypeCaption", width - 2600, 650, 2250, 300

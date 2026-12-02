@@ -59,13 +59,10 @@ Public Function TestServiceDetails() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first)
         Check Stored(id, "CounselingDate") = "2024-02-29" And Stored(id, "ReadinessSummary") = "P" And Stored(id, "BilletSubcategory") = "BASIC", "Restore lost features"
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenServiceDetails(), "Panel failed"
-        Check Forms!frmServiceDetails!txtCounselorName = "O'NEIL, A", "Panel lost counselor"
-        Forms!frmServiceDetails!txtCounselorName = "CANCEL ME": Call CancelServiceDetails()
-        Check Forms!frmEditor!txtCounselorName = "O'NEIL, A", "Cancel changed pending values"
-        Call OpenServiceDetails(): Forms!frmServiceDetails!txtCounselorName = "NEW COUNSELOR"
-        Forms!frmServiceDetails!txtReadinessDetail = "Excellent": Forms!frmServiceDetails!txtBilletSubcategory = "OIC"
-        Check ApplyServiceDetails(), "Apply failed"
+        Check Forms!frmEditor!txtCounselorName = "O'NEIL, A", "Editor lost counselor"
+        Forms!frmEditor!txtCounselorName = "NEW COUNSELOR"
+        Forms!frmEditor!txtReadinessDetail = "Excellent": Forms!frmEditor!txtBilletSubcategory = "OIC"
+        Check CheckpointEditor(), "Checkpoint failed"
         Check Stored(id, "CounselorName") = "O'NEIL, A" And Forms!frmEditor!txtCounselorName = "NEW COUNSELOR", "Apply committed revision"
         Check DLookup("ReadinessDetail", "RecoveryDraft", "ReportID=" & id) = "Excellent", "Apply did not checkpoint"
         Check SaveEditor(), "Editor save failed"
@@ -107,19 +104,19 @@ Public Function TestServiceDetails() As String
     Check Rejected(id, Seed()), "Late write failure accepted"
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check IsNull(Stored(id, "ReadinessSummary")) And DCount("*", "ReportRevision") = before, "Late failure did not roll back features"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenServiceDetails()
-    Forms!frmServiceDetails!txtCounselingDate = "PENDING INVALID DATE"
-    Forms!frmServiceDetails!txtReadinessDetail = "PENDING OVERLONG READINESS"
-    Forms!frmServiceDetails!txtBilletSubcategory = "PENDING OVERLONG BILLET"
-    Call ApplyServiceDetails(): Call FixtureCloseEditor()
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Forms!frmEditor!txtCounselingDate = "PENDING INVALID DATE"
+    Forms!frmEditor!txtReadinessDetail = "PENDING OVERLONG READINESS"
+    Forms!frmEditor!txtBilletSubcategory = "PENDING OVERLONG BILLET"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtCounselingDate = "PENDING INVALID DATE" And Forms!frmEditor!txtReadinessDetail = "PENDING OVERLONG READINESS" And Forms!frmEditor!txtBilletSubcategory = "PENDING OVERLONG BILLET", "Raw recovery truncated"
     Check Stored(id, "CounselingDate") = "2000-02-29" And IsNull(Stored(id, "BilletSubcategory")), "Recovery auto committed"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenServiceDetails()
-    Check Not Forms!frmServiceDetails!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelServiceDetails(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestServiceDetails = "PASS: " & checks & " service details assertions": Exit Function
 Failed:
     TestServiceDetails = "FAIL: " & Err.Number & " " & Err.Description

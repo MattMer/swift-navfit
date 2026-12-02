@@ -60,13 +60,10 @@ Public Function TestReportPeople() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first): values = Seed()
         For i = 0 To 12: Check Stored(id, CStr(keys(i))) = values(i), "Restore lost field": Next
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenReportPeople(), "Panel failed"
-        For i = 0 To 12: Check Forms!frmReportPeople.Controls("txt" & keys(i)) = values(i), "Panel lost field": Next
-        Forms!frmReportPeople!txtRaterName = "CANCEL ME": Call CancelReportPeople()
-        Check Forms!frmEditor!txtRaterName = "O'NEIL, A", "Cancel changed pending values"
-        Call OpenReportPeople(): Forms!frmReportPeople!txtReportingSeniorSSN = "000123458"
-        Forms!frmReportPeople!txtReportingSeniorAddress1 = "NEW ADDRESS": Forms!frmReportPeople!txtRaterName = "NEW RATER"
-        Check ApplyReportPeople(), "Apply failed"
+        For i = 0 To 12: Check Forms!frmEditor.Controls("txt" & keys(i)) = values(i), "Editor lost field": Next
+        Forms!frmEditor!txtReportingSeniorSSN = "000123458"
+        Forms!frmEditor!txtReportingSeniorAddress1 = "NEW ADDRESS": Forms!frmEditor!txtRaterName = "NEW RATER"
+        Check CheckpointEditor(), "Checkpoint failed"
         Check Stored(id, "RaterName") = "O'NEIL, A" And Forms!frmEditor!txtRaterName = "NEW RATER", "Apply committed revision"
         Check DLookup("ReportingSeniorAddress1", "RecoveryDraft", "ReportID=" & id) = "NEW ADDRESS", "Apply did not checkpoint"
         Check SaveEditor(), "Editor save failed"
@@ -112,19 +109,19 @@ Public Function TestReportPeople() As String
     Check Rejected(id, Seed()), "Late write failure accepted"
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check Stored(id, "ReportingSeniorSSN") = "0" And DCount("*", "ReportRevision") = before, "Late failure did not roll back"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenReportPeople()
-    Forms!frmReportPeople!txtReportingSeniorSSN = "PENDING INVALID ID"
-    Forms!frmReportPeople!txtReportingSeniorAddress1 = String$(45, "X")
-    Forms!frmReportPeople!txtSeniorRaterDate = "PENDING INVALID DATE"
-    Call ApplyReportPeople(): Call FixtureCloseEditor()
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Forms!frmEditor!txtReportingSeniorSSN = "PENDING INVALID ID"
+    Forms!frmEditor!txtReportingSeniorAddress1 = String$(45, "X")
+    Forms!frmEditor!txtSeniorRaterDate = "PENDING INVALID DATE"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtReportingSeniorSSN = "PENDING INVALID ID" And Forms!frmEditor!txtReportingSeniorAddress1 = String$(45, "X") And Forms!frmEditor!txtSeniorRaterDate = "PENDING INVALID DATE", "Raw recovery truncated"
     Check Stored(id, "ReportingSeniorSSN") = "0" And Stored(id, "SeniorRaterDate") = "2026-10-03", "Recovery auto committed"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenReportPeople()
-    Check Not Forms!frmReportPeople!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelReportPeople(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestReportPeople = "PASS: " & checks & " reporting contact and rater assertions": Exit Function
 Failed:
     TestReportPeople = "FAIL: " & Err.Number & " " & Err.Description

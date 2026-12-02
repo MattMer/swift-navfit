@@ -75,28 +75,3 @@ Public Function ReportPeopleFromRevision(ByVal revisionID As Long) As Variant
     Next
     ReportPeopleFromRevision = ValidateReportPeople(values)
 End Function
-Public Function OpenReportPeople() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2906, "modReportPeople.OpenReportPeople", "Open a draft first."
-    DoCmd.OpenForm "frmReportPeople"
-    For Each key In ReportPeopleKeys()
-        Forms!frmReportPeople.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmReportPeople!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmReportPeople.SetFocus: OpenReportPeople = True
-End Function
-Public Function ApplyReportPeople() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2907, "modReportPeople.ApplyReportPeople", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In ReportPeopleKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmReportPeople.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmReportPeople", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyReportPeople = True
-End Function
-Public Function CancelReportPeople() As Boolean
-    DoCmd.Close acForm, "frmReportPeople", acSaveNo
-    Forms!frmEditor.SetFocus: CancelReportPeople = True
-End Function

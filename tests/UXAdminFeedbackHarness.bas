@@ -46,8 +46,8 @@ Public Function TestUXAdminFeedback() As String
     Next
     groupID = CreateSummaryGroup("Feedback group", "FITREP", "O3"): AddGroupMember groupID, id, "O3"
     DoCmd.OpenForm "frmMajorWorkbench": Forms!frmMajorWorkbench!cboGroup = groupID
-    Check Forms!frmMajorWorkbench!uxMode1.OnClick = "=UXOpenGroupDefaults()", "Defaults requires intermediate navigation"
-    Check Forms!frmMajorWorkbench!uxMode3.OnClick = "=UXOpenComparison()", "Comparison requires intermediate navigation"
+    Check Forms!frmMajorWorkbench!uxDefaultsEditor.OnClick = "=UXOpenGroupDefaults()", "Defaults requires intermediate navigation"
+    Check Forms!frmMajorWorkbench!uxComparison.OnClick = "=UXOpenComparison()", "Comparison requires intermediate navigation"
     Check Forms!frmMajorWorkbench!lstReports.OnDblClick = "=UXGroupRowOpen()", "Member double click missing"
     Forms!frmMajorWorkbench!uxMode = "Comparison"
     Check UXOpenComparison(), "Comparison failed"

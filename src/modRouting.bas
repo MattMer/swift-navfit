@@ -263,13 +263,6 @@ Public Function AssignReviewUI() As Boolean
 Failed:
     MsgBox SwiftErrorText(), vbInformation, "Assign review"
 End Function
-Public Function FinishReviewUI(ByVal outcome As String) As Boolean
-    On Error GoTo Failed
-    FinishReviewUI = FinishReview(Nz(Forms!frmMyWork!lstTasks, 0), outcome, Nz(Forms!frmMyWork!txtNotes, ""))
-    Forms!frmMyWork!txtNotes = Null: Call LoadMyWork(): Exit Function
-Failed:
-    MsgBox SwiftErrorText(), vbInformation, "Review outcome"
-End Function
 Public Function OpenReviewTaskDraft() As Boolean
  Dim id As Long, task As Long
  task = Nz(Forms!frmMyWork!lstTasks, 0)

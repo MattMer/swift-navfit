@@ -58,28 +58,3 @@ Public Function DecisionDetailsFromRevision(ByVal revisionID As Long) As Variant
     Next
     DecisionDetailsFromRevision = ValidateDecisionDetails(values)
 End Function
-Public Function OpenDecisionDetails() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2806, "modDecisionDetails.OpenDecisionDetails", "Open a draft first."
-    DoCmd.OpenForm "frmDecisionDetails"
-    For Each key In DecisionDetailsKeys()
-        Forms!frmDecisionDetails.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmDecisionDetails!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmDecisionDetails.SetFocus: OpenDecisionDetails = True
-End Function
-Public Function ApplyDecisionDetails() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2807, "modDecisionDetails.ApplyDecisionDetails", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In DecisionDetailsKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmDecisionDetails.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmDecisionDetails", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyDecisionDetails = True
-End Function
-Public Function CancelDecisionDetails() As Boolean
-    DoCmd.Close acForm, "frmDecisionDetails", acSaveNo
-    Forms!frmEditor.SetFocus: CancelDecisionDetails = True
-End Function

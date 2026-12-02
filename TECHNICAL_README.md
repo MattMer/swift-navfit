@@ -44,7 +44,7 @@ Development source (*generated*):
 | Schema version | 51 |
 | Imports accepted | Workspaces of schema 35 to 51, into a target of schema 35 to 51 |
 | Tables / enforced relationships | 85 / 169 |
-| VBA modules / forms | 131 / 80 |
+| VBA modules / forms | 131 / 71 |
 | Report fields in the catalogue | 101 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
 | Test cases / VBA test harnesses | 124 / 124 |
@@ -484,7 +484,7 @@ the native fallback. Imported provenance remains intact.
   lists and the generated parts of this document are regenerated from a build,
   and a test fails if they drift from it.
 - **Dynamic view names are checked.** The source and reopened native build
-  checks expand navigation, context-panel, detail-dialog, roster, senior and
+  checks expand navigation, report-context, roster, senior and
   report-field control families from their catalogues. Native mutation tests
   exercise missing computed controls. New dynamic families need corresponding
   contracts; arbitrary computed strings are not proved safe by literal checks.

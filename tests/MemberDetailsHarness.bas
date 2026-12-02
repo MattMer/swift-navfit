@@ -60,12 +60,9 @@ Public Function TestMemberDetails() As String
         first = DMin("RevisionID", "ReportRevision", "ReportID=" & id): Call RestoreDraft(id, first)
         Check Stored(id, "MemberSSN") = "000123456" And Stored(id, "ComponentActive") = "Yes" And Stored(id, "DateReported") = "2024-02-29", "Restore lost features"
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenMemberDetails(), "Panel failed"
-        Check Forms!frmMemberDetails!txtMemberDoDID = "0001234567", "Panel lost identifier"
-        Forms!frmMemberDetails!txtMemberSSN = "999999999": Call CancelMemberDetails()
-        Check Forms!frmEditor!txtMemberSSN = "000123456", "Cancel changed pending values"
-        Call OpenMemberDetails(): Forms!frmMemberDetails!txtDateReported = "2026-10-03"
-        Check ApplyMemberDetails(), "Apply failed"
+        Check Forms!frmEditor!txtMemberDoDID = "0001234567", "Editor lost identifier"
+        Forms!frmEditor!txtDateReported = "2026-10-03"
+        Check CheckpointEditor(), "Checkpoint failed"
         Check Forms!frmEditor!txtDateReported = "2026-10-03" And Stored(id, "DateReported") = "2024-02-29", "Apply committed revision"
         Check DLookup("DateReported", "RecoveryDraft", "ReportID=" & id) = "2026-10-03", "Apply failed to checkpoint"
         Check SaveEditor(), "Editor save failed"
@@ -93,19 +90,19 @@ Public Function TestMemberDetails() As String
     Check Rejected(id, Seed()), "Late write failure accepted"
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check Stored(id, "MemberSSN") = "001" And DCount("*", "ReportRevision") = before, "Late failure did not roll back features"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenMemberDetails()
-    Forms!frmMemberDetails!txtMemberSSN = "PENDING INVALID IDENTIFIER"
-    Forms!frmMemberDetails!txtComponentActive = "PENDING INVALID COMPONENT"
-    Forms!frmMemberDetails!txtDateReported = "PENDING INVALID DATE"
-    Call ApplyMemberDetails(): Call FixtureCloseEditor()
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Forms!frmEditor!txtMemberSSN = "PENDING INVALID IDENTIFIER"
+    Forms!frmEditor!txtComponentActive = "PENDING INVALID COMPONENT"
+    Forms!frmEditor!txtDateReported = "PENDING INVALID DATE"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtMemberSSN = "PENDING INVALID IDENTIFIER" And Forms!frmEditor!txtComponentActive = "PENDING INVALID COMPONENT" And Forms!frmEditor!txtDateReported = "PENDING INVALID DATE", "Raw recovery truncated"
     Check Stored(id, "MemberSSN") = "001" And IsNull(Stored(id, "DateReported")), "Recovery auto committed"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, Seed()), "Archive guard absent"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenMemberDetails()
-    Check Not Forms!frmMemberDetails!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelMemberDetails(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestMemberDetails = "PASS: " & checks & " member details assertions": Exit Function
 Failed:
     TestMemberDetails = "FAIL: " & Err.Number & " " & Err.Description

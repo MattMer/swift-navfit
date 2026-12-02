@@ -29,6 +29,9 @@ try {
  if($ApplyFaultsOnly){
   if(-not $pdfInput -or $CrossWorkflowOnly){throw 'Apply fault mode requires a synthetic PDF and cannot be combined with cross-workflow mode'}
   foreach($kind in @('PDFImport','NAVFITReturn')){foreach($fault in @('Rollback','Commit','Display','Uncertain')){
+   #Display and Uncertain check how a wizard window words the outcome. NAVFIT
+   #returns have no window, so their engine outcome is checked under Rollback and Commit.
+   if($kind -eq 'NAVFITReturn' -and $fault -in @('Display','Uncertain')){continue}
    $app.CloseCurrentDatabase()
    $caseFolder=Join-Path $folder ($kind+'-'+$fault);[void](New-Item -ItemType Directory -Path $caseFolder)
    $caseDatabase=Join-Path $caseFolder 'fixture.accdb';Copy-Item -LiteralPath $BuildPath -Destination $caseDatabase
@@ -37,10 +40,10 @@ try {
    if($InstallSource){foreach($module in @('modPDFImport','modNAVFITExchange','modUXImportFlow','modUXNAVFIT')){$app.LoadFromText(5,$module,(Join-Path $root ('src/'+$module+'.bas')))}}
    if($fault -ne 'Rollback'){
     $module=if($kind -eq 'PDFImport'){'modPDFImport'}else{'modNAVFITExchange'}
-    if($fault -in @('Display','Uncertain')){$module=if($kind -eq 'PDFImport'){'modUXImportFlow'}else{'modUXNAVFIT'}}
+    if($fault -in @('Display','Uncertain')){$module='modUXImportFlow'}
     $code=[IO.File]::ReadAllText((Join-Path $root ('src/'+$module+'.bas')))
     $anchor='w.CommitTrans: trans = False: outcome = "Committed"'
-    if($fault -in @('Display','Uncertain')){$anchor=if($kind -eq 'PDFImport'){[regex]::Match($code,'(?m)^    pdfCreated = ImportPDFPreview[^\r\n]+').Value}else{'    id = NAVFITApplyReturned(outcome)'}}
+    if($fault -in @('Display','Uncertain')){$anchor=[regex]::Match($code,'(?m)^    pdfCreated = ImportPDFPreview[^\r\n]+').Value}
     if(-not $anchor -or ([regex]::Matches($code,[regex]::Escape($anchor))).Count -ne 1){throw 'Expected apply fault boundary was not found exactly once'}
     $injection='    Err.Raise vbObjectError + 9602, "Synthetic apply fault", "SYNTHETIC apply finalization failed"'
     if($fault -eq 'Uncertain'){$code=$code.Replace($anchor,'    outcome = "Rollback could not be confirmed"'+"`r`n"+$injection)}else{$code=$code.Replace($anchor,$anchor+"`r`n"+$injection)}

@@ -60,28 +60,3 @@ Public Function PartyNamesFromRevision(ByVal revisionID As Long) As Variant
     Next
     PartyNamesFromRevision = ValidatePartyNames(values)
 End Function
-Public Function OpenPartyNames() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 3106, "modPartyNames.OpenPartyNames", "Open a draft first."
-    DoCmd.OpenForm "frmPartyNames"
-    For Each key In PartyNamesKeys()
-        Forms!frmPartyNames.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmPartyNames!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmPartyNames.SetFocus: OpenPartyNames = True
-End Function
-Public Function ApplyPartyNames() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 3107, "modPartyNames.ApplyPartyNames", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In PartyNamesKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmPartyNames.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmPartyNames", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyPartyNames = True
-End Function
-Public Function CancelPartyNames() As Boolean
-    DoCmd.Close acForm, "frmPartyNames", acSaveNo
-    Forms!frmEditor.SetFocus: CancelPartyNames = True
-End Function

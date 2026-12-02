@@ -13,18 +13,9 @@ function GetSwiftDynamicViewControls([string]$Root){
   if(-not $match.Success -or ([regex]::Replace($match.Groups[1].Value,'"[^"]*"','')) -notmatch '^[\s,]*$'){throw ('Dynamic view contract needs literal keys: '+$function)}
   @([regex]::Matches($match.Groups[1].Value,'"([^"]*)"')|ForEach-Object {$_.Groups[1].Value})
  }
- foreach($pair in @(@('frmMemberDetails','modMemberDetails','MemberDetailsKeys'),@('frmDecisionDetails','modDecisionDetails','DecisionDetailsKeys'),@('frmPartyNames','modPartyNames','PartyNamesKeys'),@('frmReportingSenior','modReportingSenior','ReportingSeniorKeys'),@('frmReportPeople','modReportPeople','ReportPeopleKeys'),@('frmServiceDetails','modServiceDetails','ServiceDetailsKeys'))){
-  AddControls $pair[0] @(LiteralKeys $pair[1] $pair[2]|ForEach-Object {'txt'+$_})
- }
- $context=[IO.File]::ReadAllText((Join-Path $Root 'src/modReportContext.bas'))
- $body=[regex]::Match($context,'(?ms)^Public Function ReportContextPanelKeys\b.*?^End Function').Value
- $panels=@([regex]::Matches($body,'Case "(\w+)": ReportContextPanelKeys = Array\(([^\r\n]*)\)'))
- if($panels.Count -ne 3){throw 'Dynamic context panel inventory changed; update the contract expansion.'}
- foreach($panel in $panels){
-  $keys=@([regex]::Matches($panel.Groups[2].Value,'"([^"]+)"')|ForEach-Object {'txt'+$_.Groups[1].Value})
-  AddControls ('frmContext'+$panel.Groups[1].Value) $keys
-  AddControls 'frmEditor' $keys
- }
+ $keys=@(LiteralKeys 'modReportContext' 'ReportContextKeys'|ForEach-Object {'txt'+$_})
+ if($keys.Count -ne 9){throw 'Dynamic report context inventory changed; update the contract expansion.'}
+ AddControls 'frmEditor' $keys
  AddControls 'frmUXSeniorEditor' @(@(LiteralKeys 'modRSDirectory' 'RSSeniorKeys')+@(LiteralKeys 'modRSDirectory' 'RSRecordOnlyKeys')|ForEach-Object {'rs'+$_})
  $ruad=[IO.File]::ReadAllText((Join-Path $Root 'src/modRUADProfiles.bas'))
  $keys=[regex]::Match($ruad,'RUADKeys = Split\("([^"]+)"').Groups[1].Value -split '\|'
@@ -38,7 +29,6 @@ function GetSwiftDynamicViewControls([string]$Root){
  }
  AddControls 'frmUXEditorFields' @(0..2|ForEach-Object {'uxGroupBox'+$_})
  AddControls 'frmUXEditorFields' @(33..39|ForEach-Object {'uxChiefGuidance'+$_})
- AddControls 'frmEditor' @(0..9|ForEach-Object {'uxSection'+$_})
  foreach($view in @('frmEditor','frmUXPriorEditor')){AddControls $view @(33..39|ForEach-Object {'lblTrait'+$_;'cboTrait'+$_})}
  AddControls 'frmUXTraitRows' @(33..39|ForEach-Object {'heading'+$_;'Trait'+$_})
  foreach($grade in @(LiteralKeys 'modUXSeniorTable' 'RSTableGrades')){

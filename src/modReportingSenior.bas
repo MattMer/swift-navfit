@@ -48,28 +48,3 @@ Public Function ReportingSeniorFromRevision(ByVal revisionID As Long) As Variant
     Next
     ReportingSeniorFromRevision = ValidateReportingSenior(values)
 End Function
-Public Function OpenReportingSenior() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2406, "modReportingSenior.OpenReportingSenior", "Open a draft first."
-    DoCmd.OpenForm "frmReportingSenior"
-    For Each key In ReportingSeniorKeys()
-        Forms!frmReportingSenior.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmReportingSenior!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmReportingSenior.SetFocus: OpenReportingSenior = True
-End Function
-Public Function ApplyReportingSenior() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2407, "modReportingSenior.ApplyReportingSenior", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In ReportingSeniorKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmReportingSenior.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmReportingSenior", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyReportingSenior = True
-End Function
-Public Function CancelReportingSenior() As Boolean
-    DoCmd.Close acForm, "frmReportingSenior", acSaveNo
-    Forms!frmEditor.SetFocus: CancelReportingSenior = True
-End Function

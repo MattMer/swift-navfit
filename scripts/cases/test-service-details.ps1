@@ -15,10 +15,9 @@ try {
     if(-not $result.StartsWith('PASS:')){throw $result}
     $reference=Get-Content (Join-Path $root 'src/service-reference.json') -Raw | ConvertFrom-Json
     [void]$app.Eval('OpenScreen("frmEditor")')
-    [void]$app.Eval('OpenServiceDetails()')
     $referenceChecks=0
     foreach($spec in @(@{Control='txtReadinessDetail';Values=$reference.Readiness},@{Control='txtBilletSubcategory';Values=$reference.Billet})){
-        $actual=[string]$app.Forms.Item('frmServiceDetails').Controls.Item($spec.Control).RowSource
+        $actual=[string]$app.Eval('Forms("frmEditor").Controls("'+$spec.Control+'").RowSource')
         $entries=$actual.Split(';')
         if($entries.Count -ne $spec.Values.Count){throw 'Reference suggestion count changed'}
         $referenceChecks++
@@ -27,7 +26,6 @@ try {
             $referenceChecks++
         }
     }
-    [void]$app.Eval('CancelServiceDetails()')
     $app.DoCmd.Close(2,'frmEditor',2)
     $app.CloseCurrentDatabase(); $app.Quit(2); $app=$null
     $app=New-Object -ComObject Access.Application

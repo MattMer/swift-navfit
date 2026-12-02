@@ -48,13 +48,9 @@ Public Function TestReportingSenior() As String
         DoCmd.Close acForm, "frmRevisionCompare", acSaveNo
         Call RestoreDraft(id, first): Check Stored(id, "ReportingSeniorName") = "O'NEIL, A", "Restore lost senior"
         DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-        Check OpenReportingSenior(), "Panel failed to open"
-        Check Forms!frmReportingSenior!txtReportingSeniorUIC = "00001", "Panel lost values"
-        Forms!frmReportingSenior!txtReportingSeniorUIC = "99999"
-        Check CancelReportingSenior(), "Cancel failed"
-        Check Forms!frmEditor!txtReportingSeniorUIC = "00001", "Cancel changed pending values"
-        Call OpenReportingSenior(): Forms!frmReportingSenior!txtReportingSeniorUIC = "00002"
-        Check ApplyReportingSenior(), "Apply failed"
+        Check Forms!frmEditor!txtReportingSeniorUIC = "00001", "Editor lost values"
+        Forms!frmEditor!txtReportingSeniorUIC = "00002"
+        Check CheckpointEditor(), "Checkpoint failed"
         Check Forms!frmEditor!txtReportingSeniorUIC = "00002" And Stored(id, "ReportingSeniorUIC") = "00001", "Apply committed report"
         Check DLookup("ReportingSeniorUIC", "RecoveryDraft", "ReportID=" & id) = "00002", "Apply did not checkpoint"
         Check SaveEditor(), "Editor save failed"
@@ -80,25 +76,24 @@ Public Function TestReportingSenior() As String
     CurrentDb.TableDefs("RevisionValue").Fields("FieldKey").ValidationRule = ""
     Check IsNull(Stored(id, "ReportingSeniorName")) And DCount("*", "ReportRevision") = before, "Late failure did not roll back"
     DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
-    Call OpenReportingSenior(): Forms!frmReportingSenior!txtReportingSeniorName = "PENDING NAME EXCEEDS LIMIT"
-    Call ApplyReportingSenior(): Call FixtureCloseEditor()
+    Forms!frmEditor!txtReportingSeniorName = "PENDING NAME EXCEEDS LIMIT"
+    Call CheckpointEditor(): Call FixtureCloseEditor()
     Check RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft")), "Recovery failed"
     Check Forms!frmEditor!txtReportingSeniorName = "PENDING NAME EXCEEDS LIMIT", "Raw pending value truncated"
     Check IsNull(Stored(id, "ReportingSeniorName")), "Recovery committed invalid name"
     Call FixtureCloseEditor()
     Call ArchiveDraft(id, True): Check Rejected(id, values), "Archived senior edit accepted"
-    DoCmd.OpenForm "frmEditor", , , , , , CStr(id): Call OpenReportingSenior()
-    Check Not Forms!frmReportingSenior!cmdApply.Enabled, "Archived panel can apply"
-    Call CancelReportingSenior(): Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
+    Check Not Forms!frmEditor!cmdSave.Enabled, "Archived editor can save"
+    Call FixtureCloseEditor(): Call ArchiveDraft(id, False)
     TestReportingSenior = "PASS: " & checks & " reporting senior assertions": Exit Function
 Failed:
     TestReportingSenior = "FAIL: " & Err.Number & " " & Err.Description
 End Function
 Public Function VerifyReportingSeniorRecovery() As Boolean
     Call RestoreRecoveryDraft(DMax("RecoveryDraftID", "RecoveryDraft"))
-    Call OpenReportingSenior()
-    VerifyReportingSeniorRecovery = (Forms!frmReportingSenior!txtReportingSeniorName = "PENDING NAME EXCEEDS LIMIT")
-    Call CancelReportingSenior(): Call FixtureCloseEditor()
+    VerifyReportingSeniorRecovery = (Forms!frmEditor!txtReportingSeniorName = "PENDING NAME EXCEEDS LIMIT")
+    Call FixtureCloseEditor()
 End Function
 
 Private Sub FixtureCloseEditor()

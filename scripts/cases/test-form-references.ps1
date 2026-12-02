@@ -195,7 +195,7 @@ Check (@((Get-FormReferenceFailures $gone).Failures|Where-Object {$_ -like '*for
 $sorted=Mutated 'frmUXSeniors' {param($f) [void]$f.Controls.Remove('lstSeniors')}
 Check (@((Get-FormReferenceFailures $sorted).Failures|Where-Object {$_ -like '*frmUXSeniors.lstSeniors*'}).Count -gt 0) 'Sort tag list removal was not detected'
 Write-Output ('PASS: '+$result.References+' literal form/control references resolve; '+$checks+' contract and mutation checks')
-foreach($pair in @(@('frmLibrary','uxNav5'),@('frmContextDuties','txtDutyDescription'),@('frmUXEditorFields','errOfficialName'),@('frmUXSeniorEditor','rsReportingSeniorEmail'),@('frmUXMemberEditor','ruadPage4'),@('frmUXSharedFields','valueUnitUIC'),@('frmUXRSCATable','countO10'),@('frmUXMemberHistory','sort_lstCounseling_4'),@('frmServiceDetails','txtReadinessDetail'),@('frmUXPriorEditor','lblTrait39'),@('frmEditor','uxSection9'))){
+foreach($pair in @(@('frmLibrary','uxNav5'),@('frmEditor','txtDutyDescription'),@('frmUXEditorFields','errOfficialName'),@('frmUXSeniorEditor','rsReportingSeniorEmail'),@('frmUXMemberEditor','ruadPage4'),@('frmUXSharedFields','valueUnitUIC'),@('frmUXRSCATable','countO10'),@('frmUXMemberHistory','sort_lstCounseling_4'),@('frmUXEditorFields','labelReadinessDetail'),@('frmUXPriorEditor','lblTrait39'),@('frmEditor','cboTrait39'))){
     $copy=ReadSource $root;[void]$copy.Forms[$pair[0]].Controls.Remove($pair[1])
     $needle=$pair[0]+'.'+$pair[1]
     Check (@((Get-FormReferenceFailures $copy).Failures|Where-Object {$_ -like ('*dynamic view contract*'+$needle+'*')}).Count -gt 0) ('Dynamic control removal was missed: '+$needle)

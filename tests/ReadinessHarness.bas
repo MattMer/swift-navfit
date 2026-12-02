@@ -215,7 +215,7 @@ Public Function TestReadiness() As String
  Set preview = NAVFITGroupPreview(groupID): Set result = preview("Readiness")
  Check Has(result, "VR-DUTIES") And InStr(preview("Text"), "Readiness:") > 0, "Group export omitted shared findings"
  Check UXOpenNAVFITGroupExport(groupID), "Export view failed"
- Check UXExportReadiness(True), "Full group issues not available"
+ Check UXOpenValidation(True, groupID), "Full group issues not available"
  Check Forms!frmUXValidation.OpenArgs = "G:" & groupID, "Wrong findings context"
  DoCmd.Close acForm, "frmUXValidation", acSaveNo
  stage = "Historical applicability paths": CheckReadinessPaths id, groupID

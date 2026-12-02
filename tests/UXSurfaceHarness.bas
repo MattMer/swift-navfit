@@ -49,7 +49,7 @@ Public Function TestUXSurface() As String
     Check FieldGeometry(s) = geometry And f!cmdSave.Height = 450 And f!uxFieldSurface.Left = 2850, "Restoring window displaced controls"
 
     Check s!txtOfficialName.Visible And Not f!txtOfficialName.Visible, "Editor did not use native section surface"
-    Check Not f!uxNext.Visible And Not f!uxPrevious.Visible, "Legacy field pagination still visible"
+    Check Not UXHasControl(f, "uxNext") And Not UXHasControl(f, "uxPrevious"), "Legacy field pagination still present"
     Check UXResizeEditor(25000, 13500), "Wide viewport layout failed"
     Check f!uxFieldSurface.Width = 21750 And f.Section(acDetail).Height = 13500 And f!cmdSave.Top = f!uxFieldSurface.Top + f!uxFieldSurface.Height + 490, "Wide viewport not filled exactly: detail " & f.Section(acDetail).Height
     Check FieldGeometry(s) = geometry, "Wide viewport changed the field layout"

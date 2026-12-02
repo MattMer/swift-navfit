@@ -92,7 +92,7 @@ Public Function TestRouting() As String
     Call SwitchContributor(reviewer)
     Forms!frmMyWork!chkAll = True: Call LoadMyWork(): Forms!frmMyWork!lstTasks = task
     Forms!frmMyWork!txtNotes = "Accepted internal review"
-    Check FinishReviewUI("Accepted"), "UI accept failed"
+    Check FinishReview(task, "Accepted", Nz(Forms!frmMyWork!txtNotes, "")), "Accept failed"
     Check DLookup("TaskState", "ReviewTask", "TaskID=" & task) = "Accepted", "Accepted state missing"
     Check DLookup("WorkflowState", "Report", "ReportID=" & reportID) = "Draft", "Internal outcome changed draft state"
     Call SwitchContributor(requester)

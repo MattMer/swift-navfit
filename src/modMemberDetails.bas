@@ -82,28 +82,3 @@ Public Function MemberDetailsFromRevision(ByVal revisionID As Long) As Variant
     Next
     MemberDetailsFromRevision = ValidateMemberDetails(values)
 End Function
-Public Function OpenMemberDetails() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2606, "modMemberDetails.OpenMemberDetails", "Open a draft first."
-    DoCmd.OpenForm "frmMemberDetails"
-    For Each key In MemberDetailsKeys()
-        Forms!frmMemberDetails.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmMemberDetails!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmMemberDetails.SetFocus: OpenMemberDetails = True
-End Function
-Public Function ApplyMemberDetails() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2607, "modMemberDetails.ApplyMemberDetails", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In MemberDetailsKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmMemberDetails.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmMemberDetails", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyMemberDetails = True
-End Function
-Public Function CancelMemberDetails() As Boolean
-    DoCmd.Close acForm, "frmMemberDetails", acSaveNo
-    Forms!frmEditor.SetFocus: CancelMemberDetails = True
-End Function

@@ -16,10 +16,7 @@ try {
     if(-not $PersistenceOnly){
     [void]$app.Eval('OpenScreen("frmEditor")')
     $app.LoadFromText(5,'FormBoundsHarness',(Join-Path $root 'tests/FormBoundsHarness.bas'))
-    [void]$app.Eval('OpenPartyNames()')
     [void]$app.Eval('TestFormBounds("frmEditor")')
-    [void]$app.Eval('TestFormBounds("frmPartyNames")')
-    [void]$app.Eval('CancelPartyNames()')
     $app.DoCmd.Close(2,'frmEditor',2)
     }
     $app.CloseCurrentDatabase(); $app.Quit(2); $app=$null
@@ -28,6 +25,6 @@ try {
     SelectSyntheticContributor $app
     if(-not $app.Eval('VerifyPartyNamesRecovery()')){throw 'New-session structured name recovery failed'}
     $app.CloseCurrentDatabase()
-    @{Status=$result;LayoutChecks=$(if($PersistenceOnly){0}else{2});LegacyButtonLayoutSkipped=[bool]$PersistenceOnly;RecoveryInNewSession=$true;BuildSHA256=(Get-FileHash -LiteralPath $BuildPath).Hash;TestDatabase=$scratch} | ConvertTo-Json | Set-Content (Join-Path $root 'build/tests/party-names-results.json')
+    @{Status=$result;LayoutChecks=$(if($PersistenceOnly){0}else{1});LegacyButtonLayoutSkipped=[bool]$PersistenceOnly;RecoveryInNewSession=$true;BuildSHA256=(Get-FileHash -LiteralPath $BuildPath).Hash;TestDatabase=$scratch} | ConvertTo-Json | Set-Content (Join-Path $root 'build/tests/party-names-results.json')
     Write-Output $result
 } finally {if($null -ne $app){$app.Quit(2)}}

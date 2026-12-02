@@ -61,28 +61,3 @@ Public Function ServiceDetailsFromRevision(ByVal revisionID As Long) As Variant
     Next
     ServiceDetailsFromRevision = ValidateServiceDetails(values)
 End Function
-Public Function OpenServiceDetails() As Boolean
-    Dim key As Variant
-    If Not CurrentProject.AllForms("frmEditor").IsLoaded Then Err.Raise vbObjectError + 2706, "modServiceDetails.OpenServiceDetails", "Open a draft first."
-    DoCmd.OpenForm "frmServiceDetails"
-    For Each key In ServiceDetailsKeys()
-        Forms!frmServiceDetails.Controls("txt" & key) = Forms!frmEditor.Controls("txt" & key).Value
-    Next
-    UXEnable Forms!frmServiceDetails!cmdApply, Forms!frmEditor!cmdSave.Enabled
-    Forms!frmServiceDetails.SetFocus: OpenServiceDetails = True
-End Function
-Public Function ApplyServiceDetails() As Boolean
-    Dim key As Variant
-    If Not Forms!frmEditor!cmdSave.Enabled Then Err.Raise vbObjectError + 2707, "modServiceDetails.ApplyServiceDetails", "Recover the archived draft before editing."
-    'Transfer raw pending values; full validation occurs at the atomic draft save.
-    For Each key In ServiceDetailsKeys()
-        Forms!frmEditor.Controls("txt" & key) = Forms!frmServiceDetails.Controls("txt" & key).Value
-    Next
-    DoCmd.Close acForm, "frmServiceDetails", acSaveNo
-    Call CheckpointEditor()
-    Forms!frmEditor.SetFocus: ApplyServiceDetails = True
-End Function
-Public Function CancelServiceDetails() As Boolean
-    DoCmd.Close acForm, "frmServiceDetails", acSaveNo
-    Forms!frmEditor.SetFocus: CancelServiceDetails = True
-End Function

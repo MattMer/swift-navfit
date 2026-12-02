@@ -189,49 +189,6 @@ Begin Form
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
-                Begin ComboBox
-                    LimitToList = NotDefault
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =223
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    ColumnCount =2
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    BorderColor =13285543
-                    ForeColor =4205854
-                    Name ="cboReport"
-                    RowSourceType ="Table/Query"
-                    ColumnWidths ="0;9000"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ThemeFontIndex =-1
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            Visible = NotDefault
-                            OverlapFlags =223
-                            TextFontFamily =34
-                            Width =500
-                            Height =350
-                            FontSize =10
-                            ForeColor =4205854
-                            Name ="lblReport"
-                            Caption ="Saved report"
-                            FontName ="Segoe UI"
-                            LayoutCachedWidth =500
-                            LayoutCachedHeight =350
-                            ThemeFontIndex =-1
-                            ForeThemeColorIndex =-1
-                        End
-                    End
-                End
                 Begin TextBox
                     Visible = NotDefault
                     TabStop = NotDefault
@@ -241,11 +198,9 @@ Begin Form
                     Width =500
                     Height =350
                     FontSize =10
-                    TabIndex =1
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtTemplate"
-                    AfterUpdate ="=UXNAVFITInputChanged()"
                     FontName ="Segoe UI"
 
                     LayoutCachedWidth =500
@@ -273,44 +228,6 @@ Begin Form
                         End
                     End
                 End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =2
-                    ForeColor =4205854
-                    Name ="cmdtxtTemplate"
-                    Caption ="Choose..."
-                    OnClick ="=UXChooseNAVFITPath(\"txtTemplate\",False)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
                 Begin TextBox
                     OverlapFlags =85
                     TextFontFamily =34
@@ -320,7 +237,7 @@ Begin Form
                     Width =7300
                     Height =450
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =1
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtExportPath"
@@ -367,7 +284,7 @@ Begin Form
                     Width =1900
                     Height =450
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =2
                     ForeColor =4205854
                     Name ="cmdtxtExportPath"
                     Caption ="Choose folder"
@@ -399,396 +316,6 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin TextBox
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =6
-                    BorderColor =13285543
-                    ForeColor =4205854
-                    Name ="txtReturned"
-                    AfterUpdate ="=UXNAVFITInputChanged()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            Visible = NotDefault
-                            OverlapFlags =255
-                            TextFontFamily =34
-                            Width =500
-                            Height =350
-                            FontSize =10
-                            ForeColor =4205854
-                            Name ="lbltxtReturned"
-                            Caption ="Returned NAVFIT file"
-                            FontName ="Segoe UI"
-                            LayoutCachedWidth =500
-                            LayoutCachedHeight =350
-                            ThemeFontIndex =-1
-                            ForeThemeColorIndex =-1
-                        End
-                    End
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =7
-                    ForeColor =2500257
-                    Name ="cmdtxtReturned"
-                    Caption ="Choose..."
-                    OnClick ="=UXChooseNAVFITPath(\"txtReturned\",False)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15263996
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15263996
-                    HoverThemeColorIndex =-1
-                    PressedColor =15263996
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =2500257
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =2500257
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin TextBox
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =8
-                    BorderColor =13285543
-                    ForeColor =4205854
-                    Name ="txtBaseline"
-                    AfterUpdate ="=UXNAVFITInputChanged()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            Visible = NotDefault
-                            OverlapFlags =255
-                            TextFontFamily =34
-                            Width =500
-                            Height =350
-                            FontSize =10
-                            ForeColor =4205854
-                            Name ="lbltxtBaseline"
-                            Caption ="Original Swift baseline"
-                            FontName ="Segoe UI"
-                            LayoutCachedWidth =500
-                            LayoutCachedHeight =350
-                            ThemeFontIndex =-1
-                            ForeThemeColorIndex =-1
-                        End
-                    End
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =9
-                    ForeColor =4205854
-                    Name ="cmdtxtBaseline"
-                    Caption ="Choose..."
-                    OnClick ="=UXChooseNAVFITPath(\"txtBaseline\",False)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =10
-                    ForeColor =16777215
-                    Name ="cmdExport"
-                    Caption ="Export saved report to NAVFIT"
-                    OnClick ="=UXExportNAVFIT()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =9394980
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =9394980
-                    HoverThemeColorIndex =-1
-                    PressedColor =9394980
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =16777215
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =16777215
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =11
-                    ForeColor =4205854
-                    Name ="cmdPreview"
-                    Caption ="Preview returned file"
-                    OnClick ="=UXPreviewNAVFITReturn()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin ListBox
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =247
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    ColumnCount =3
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =12
-                    ForeColor =4205854
-                    BorderColor =13285543
-                    Name ="lstChoices"
-                    RowSourceType ="Table/Query"
-                    ColumnWidths ="0;3500;1800"
-                    AfterUpdate ="=UXNAVFITReturnDetail()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ThemeFontIndex =-1
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            Visible = NotDefault
-                            OverlapFlags =127
-                            Width =15
-                            Height =15
-                            FontSize =1
-                            Name ="anlstChoices"
-                            FontName ="Segoe UI"
-                            ThemeFontIndex =-1
-                            Caption ="Returned report choices"
-                            LayoutCachedWidth =15
-                            LayoutCachedHeight =15
-                        End
-                    End
-                End
-                Begin TextBox
-                    Visible = NotDefault
-                    Locked = NotDefault
-                    TabStop = NotDefault
-                    ScrollBars =2
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =13
-                    BorderColor =13285543
-                    ForeColor =4205854
-                    Name ="txtDetail"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            Visible = NotDefault
-                            OverlapFlags =127
-                            Width =15
-                            Height =15
-                            FontSize =1
-                            Name ="antxtDetail"
-                            FontName ="Segoe UI"
-                            ThemeFontIndex =-1
-                            Caption ="Returned report details"
-                            LayoutCachedWidth =15
-                            LayoutCachedHeight =15
-                        End
-                    End
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =14
-                    ForeColor =4205854
-                    Name ="cmdKeep"
-                    Caption ="Keep current Swift value"
-                    OnClick ="=UXResolveNAVFITReturn(\"Keep current\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =15
-                    ForeColor =4205854
-                    Name ="cmdAccept"
-                    Caption ="Accept returned value"
-                    OnClick ="=UXResolveNAVFITReturn(\"Accept returned\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin TextBox
                     Locked = NotDefault
                     TabStop = NotDefault
                     ScrollBars =2
@@ -800,7 +327,7 @@ Begin Form
                     Width =12600
                     Height =1000
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =4
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtStatus"
@@ -834,45 +361,6 @@ Begin Form
                     End
                 End
                 Begin CommandButton
-                    Visible = NotDefault
-                    Enabled = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =17
-                    ForeColor =8746084
-                    Name ="cmdApply"
-                    Caption ="Apply resolved return"
-                    OnClick ="=UXApplyNAVFITReturn()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =8746084
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =8746084
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
@@ -880,7 +368,7 @@ Begin Form
                     Width =12600
                     Height =450
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdBack"
                     Caption ="Close"
@@ -922,7 +410,7 @@ Begin Form
                     Width =7300
                     Height =450
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =3
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboISIC"
@@ -975,7 +463,7 @@ Begin Form
                     Width =500
                     Height =350
                     FontSize =10
-                    TabIndex =19
+                    TabIndex =6
                     BorderColor =13285543
                     ForeColor =4205854
                     ColumnInfo ="\"\";\"\";\"\";\"\";\"10\";\"0\""
@@ -984,7 +472,6 @@ Begin Form
                     RowSource ="SELECT GroupID, Title & ' | ' & FormKind & ' | ' & Paygrade & IIf(IsArchived,' |"
                         " Archived','') FROM SummaryGroup ORDER BY Title; "
                     ColumnWidths ="0;9000"
-                    AfterUpdate ="=UXNAVFITInputChanged()"
                     FontName ="Segoe UI"
 
                     LayoutCachedWidth =500
@@ -1021,9 +508,8 @@ Begin Form
                     OverlapFlags =255
                     Width =500
                     Height =350
-                    TabIndex =20
+                    TabIndex =7
                     Name ="chkPSG"
-                    AfterUpdate ="=UXNAVFITInputChanged()"
                     DefaultValue ="False"
 
                     LayoutCachedWidth =500
@@ -1045,44 +531,6 @@ Begin Form
                     End
                 End
                 Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =21
-                    ForeColor =4205854
-                    Name ="cmdPreviewGroup"
-                    Caption ="Preview saved group members and counts"
-                    OnClick ="=UXPreviewNAVFITGroup()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
                     Enabled = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
@@ -1091,7 +539,7 @@ Begin Form
                     Width =12600
                     Height =550
                     FontSize =10
-                    TabIndex =22
+                    TabIndex =8
                     ForeColor =8746084
                     Name ="cmdExportGroup"
                     Caption ="Export to NAVFIT98A"
@@ -1123,165 +571,13 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =23
-                    ForeColor =2500257
-                    Name ="cmdResumeReturn"
-                    Caption ="Resume saved return preview"
-                    OnClick ="=UXResumeNAVFITReturn()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15263996
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15263996
-                    HoverThemeColorIndex =-1
-                    PressedColor =15263996
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =2500257
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =2500257
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =24
-                    ForeColor =2500257
-                    Name ="cmdCancelReturn"
-                    Caption ="Cancel saved return preview"
-                    OnClick ="=UXCancelNAVFITReturn()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15263996
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15263996
-                    HoverThemeColorIndex =-1
-                    PressedColor =15263996
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =2500257
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =2500257
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =25
-                    ForeColor =4205854
-                    Name ="cmdReportReadiness"
-                    Caption ="All report readiness issues"
-                    OnClick ="=UXExportReadiness(False)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    Visible = NotDefault
-                    TabStop = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =10
-                    TabIndex =26
-                    ForeColor =4205854
-                    Name ="cmdGroupReadiness"
-                    Caption ="All group readiness issues"
-                    OnClick ="=UXExportReadiness(True)"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
                     OverlapFlags =215
                     Left =12500
                     Top =250
                     Width =500
                     Height =450
                     FontWeight =700
-                    TabIndex =27
+                    TabIndex =9
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -1314,63 +610,6 @@ Begin Form
                     WebImagePaddingBottom =1
                     Overlaps =1
                 End
-                Begin Label
-                    Visible = NotDefault
-                    FontUnderline = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstChoices_0"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmNAVFITExchange\",\"lstChoices\",0)"
-                    Tag ="SORT:lstChoices:0"
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin Label
-                    Visible = NotDefault
-                    FontUnderline = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstChoices_1"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmNAVFITExchange\",\"lstChoices\",1)"
-                    Tag ="SORT:lstChoices:1"
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin Label
-                    Visible = NotDefault
-                    FontUnderline = NotDefault
-                    OverlapFlags =255
-                    TextFontFamily =34
-                    Width =500
-                    Height =350
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstChoices_2"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmNAVFITExchange\",\"lstChoices\",2)"
-                    Tag ="SORT:lstChoices:2"
-                    LayoutCachedWidth =500
-                    LayoutCachedHeight =350
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
                 Begin TextBox
                     Visible = NotDefault
                     TabStop = NotDefault
@@ -1378,7 +617,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =500
                     Height =350
-                    TabIndex =28
+                    TabIndex =10
                     Name ="uxSortActivateOriginal"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1

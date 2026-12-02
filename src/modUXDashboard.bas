@@ -107,7 +107,7 @@ Private Sub GroupPosition(ByVal name As String, ByVal x As Long, ByVal y As Long
     End With
 End Sub
 Public Function UXFocusedGroupMode(ByVal mode As String) As Boolean
-    Dim f As Access.Form, c As Access.Control, id As Long, grade As String, average As Variant, psg As Object, name As Variant, i As Long, modes As Variant
+    Dim f As Access.Form, c As Access.Control, id As Long, grade As String, average As Variant, psg As Object, name As Variant
     Set f = Forms!frmMajorWorkbench
     UXRestoreViewport f
     If Not UXHasControl(f, "uxGroupTitle") Then Exit Function
@@ -150,11 +150,6 @@ Public Function UXFocusedGroupMode(ByVal mode As String) As Boolean
         GroupPosition "lstDetails", 2850, 4200, 10450, 1200
         GroupPosition "txtDetail", 2850, 5550, 10450, 1250
     End If
-    modes = Array("Members", "Defaults", "Review", "Comparison", "History")
-    For i = 0 To 4
-        f.Controls("uxMode" & i).Visible = False
-        f.Controls("uxMode" & i).FontBold = (modes(i) = mode)
-    Next
     UXResizeWorkspace f.Name
     f!uxGroupContext = id
     UXGroupTabState f.Name, Switch(mode = "Members", 0, mode = "Defaults", 1, mode = "Review", 2, mode = "Comparison", 3, mode = "History", 4), psg

@@ -12,6 +12,12 @@ Private Function ApplyRejected() As Boolean
 Rejected:
  ApplyRejected = True
 End Function
+Private Function ReturnApplied(ByRef outcome As String) As Boolean
+ On Error GoTo Rejected
+ Call NAVFITApplyReturned(outcome)
+ ReturnApplied = True
+Rejected:
+End Function
 Private Function RejectLiveCancel(ByVal kind As String) As Boolean
  On Error GoTo Rejected
  If kind = "PDFImport" Then PDFClearPreview Else NAVFITClearReturned
@@ -52,7 +58,7 @@ Public Function TestWizardTaskOrders(ByVal folder As String, ByVal template As S
  NAVFITResolveReturned "OfficialComments", "Keep current": Set bReturn = WizardPreviewLoad("NAVFITReturn")
  Check PDFClearPreview(False) And NAVFITClearReturned(False), "Second live release failed"
  Check SwitchContributor(first), "First contributor failed"
- DoCmd.OpenForm "frmPDFImport": Check UXOpenNAVFITExchange(), "Return wizard did not open"
+ DoCmd.OpenForm "frmPDFImport"
  Set source = PDFResumePreview(): Set rows = NAVFITResumeReturned()
  Set aPDF = WizardPreviewLoad("PDFImport"): Set aReturn = WizardPreviewLoad("NAVFITReturn")
  Check SwitchContributor(second), "Switch with stale first-contributor contexts failed"
@@ -63,8 +69,6 @@ Public Function TestWizardTaskOrders(ByVal folder As String, ByVal template As S
  Check WizardPreviewLoad("PDFImport")("StageGuid") = bPDF("StageGuid"), "Stale PDF cancel deleted the current contributor's saved choices"
  stage = "stale contributor return cancel"
  Check RejectLiveCancel("NAVFITReturn"), "Stale contributor return cancel was accepted"
- Check Not UXCancelNAVFITReturn(), "Return cancel callback did not reject stale ownership"
- Check InStr(Forms!frmNAVFITExchange!txtStatus, "Saved choices are retained") > 0, "Return cancel callback omitted recovery guidance"
  Check WizardPreviewLoad("NAVFITReturn")("StageGuid") = bReturn("StageGuid"), "Stale return cancel deleted the current contributor's saved choices"
  Set source = PDFResumePreview(): Check PDFClearPreview(), "Deliberate second PDF cancel failed"
  Set rows = NAVFITResumeReturned(): Check NAVFITClearReturned(), "Deliberate second return cancel failed"
@@ -96,7 +100,7 @@ Public Function TestWizardTaskOrders(ByVal folder As String, ByVal template As S
  Check UXLeaveEditor("Discard"), "Explicit task-order discard failed"
  Check DCount("*", "ReportNoteDraft") = 2 And DCount("*", "ReportMessage") = 0, "Task order published or lost private note drafts"
  Check DCount("*", "WizardPreview") = 0, "Explicit cancellations retained wizard rows"
- DoCmd.Close acForm, "frmPDFImport", acSaveNo: DoCmd.Close acForm, "frmNAVFITExchange", acSaveNo
+ DoCmd.Close acForm, "frmPDFImport", acSaveNo
  If workspaceSource <> "" Then
   stage = "workspace contributor cancellation"
   Check UXPreviewSwiftWorkspace(workspaceSource), "First workspace preview failed"
@@ -180,12 +184,10 @@ Public Function VerifyWizardReset(Optional ByVal includePDFUI As Boolean = False
  End If
  Check PDFClearPreview(), "PDF saved preview cancellation failed"
  Set saved = WizardPreviewLoad("NAVFITReturn")
- Check UXOpenNAVFITExchange(), "Return screen did not open after reset"
- Check UXResumeNAVFITReturn(), "Return Resume callback failed: " & Nz(Forms!frmNAVFITExchange!txtStatus, "")
- Check Forms!frmNAVFITExchange!lstChoices.RowSourceType = "Value List" And Forms!frmNAVFITExchange!lstChoices.ListCount > 75, "Resumed choice list did not populate"
- Check Forms!frmNAVFITExchange!cmdApply.Enabled, "Reviewed resumed return cannot be applied"
- DoCmd.Close acForm, "frmNAVFITExchange", acSaveNo
- Check ApplyRejected() And DCount("*", "WizardPreview", "WizardKind='NAVFITReturn'") = 1, "Closing return did not release live ownership while retaining saved choices"
+ Set rows = NAVFITResumeReturned()
+ Check rows.Count > 75, "Resumed choice rows did not load"
+ Check NAVFITClearReturned(False), "Releasing the resumed return failed"
+ Check ApplyRejected() And DCount("*", "WizardPreview", "WizardKind='NAVFITReturn'") = 1, "Releasing the return did not release live ownership while retaining saved choices"
  Set rows = NAVFITResumeReturned()
  Check NAVFITReturnedDecision("OfficialComments") = "Keep current", "Reset resume lost reviewed decision"
  Check DCount("*", "ReportRevision") = 1, "Resume applied automatically"
@@ -235,39 +237,43 @@ Failed:
  TestPDFWizardApply = "FAIL: " & Err.Number & ": " & Err.Description
 End Function
 Public Function TestApplyOutcomeFault(ByVal folder As String, ByVal template As String, ByVal pdfPath As String, ByVal kind As String, ByVal fault As String) As String
- Dim result As String, reports As Long, revisions As Long, ok As Boolean, status As String, db As DAO.Database
+ Dim result As String, reports As Long, revisions As Long, ok As Boolean, status As String, db As DAO.Database, rows As Collection, outcome As String
  On Error GoTo Failed
  checks = 0
  result = PrepareWizardState(folder, template, pdfPath): Check Left$(result, 5) = "PASS:", result
  If kind = "PDFImport" Then
   DoCmd.OpenForm "frmPDFImport": Check UXResumePDFImport(), "PDF UI resume failed"
  Else
-  Check UXOpenNAVFITExchange() And UXResumeNAVFITReturn(), "Return UI resume failed"
+  Set rows = NAVFITResumeReturned()
   NAVFITResolveReturned "OfficialComments", "Accept returned"
  End If
  reports = DCount("*", "Report"): revisions = DCount("*", "ReportRevision")
  Set db = CurrentDb
  If fault = "Rollback" Then db.TableDefs("ImportReceipt").Fields("AdapterVersion").ValidationRule = "='SYNTHETIC REJECT'"
- If kind = "PDFImport" Then ok = UXApplyPDFImport() Else ok = UXApplyNAVFITReturn()
+ If kind = "PDFImport" Then ok = UXApplyPDFImport() Else ok = ReturnApplied(outcome)
  Check Not ok, "Fault was reported as success"
  If kind = "PDFImport" Then
   status = Forms!frmPDFImport!uxState.Caption
   Check Not Forms!frmPDFImport!cmdImport.Enabled, "Failed PDF Apply remained enabled"
+ ElseIf fault = "Rollback" Then
+  'The return engine reports its outcome; the PDF wizard words it for the user.
+  Check outcome = "Rolled back", "Confirmed rollback was not reported: " & outcome
+ ElseIf fault = "Commit" Then
+  Check outcome = "Committed", "Committed data was reported as unapplied: " & outcome
  Else
-  status = Forms!frmNAVFITExchange!txtStatus
-  Check Not Forms!frmNAVFITExchange!cmdApply.Enabled, "Failed return Apply remained enabled"
+  Err.Raise vbObjectError + 9250, , "Return faults cover the engine only: " & fault
  End If
  If fault = "Rollback" Then
   db.TableDefs("ImportReceipt").Fields("AdapterVersion").ValidationRule = ""
-  Check InStr(status, "rolled back") > 0, "Confirmed rollback was not disclosed"
+  If kind = "PDFImport" Then Check InStr(status, "rolled back") > 0, "Confirmed rollback was not disclosed"
   Check DCount("*", "Report") = reports And DCount("*", "ReportRevision") = revisions, "Rollback retained imported data"
   Check DCount("*", "WizardPreview", "WizardKind='" & kind & "'") = 1, "Rollback lost reviewed choices"
   If kind = "PDFImport" Then
    Check UXResumePDFImport() And UXApplyPDFImport(), "PDF rollback retry failed"
   Else
-   Check UXResumeNAVFITReturn(), "Return rollback resume failed"
+   Set rows = NAVFITResumeReturned()
    NAVFITResolveReturned "OfficialComments", "Accept returned"
-   Check UXApplyNAVFITReturn(), "Return rollback retry failed"
+   Check ReturnApplied(outcome), "Return rollback retry failed"
   End If
  ElseIf fault = "Uncertain" Then
   Check InStr(status, "could not be confirmed") > 0, "Uncertain outcome was reported as a confirmed rollback"
@@ -276,11 +282,13 @@ Public Function TestApplyOutcomeFault(ByVal folder As String, ByVal template As 
   Check DCount("*", "WizardPreview", "WizardKind='" & kind & "'") = 1, "Uncertain outcome deleted saved choices"
   TestApplyOutcomeFault = "PASS: " & checks & " " & kind & " " & fault & " outcome/recovery assertions": Exit Function
  Else
-  Check InStr(status, "data was committed") > 0, "Committed data was described as unapplied"
-  Check InStr(status, "rolled back") = 0 And InStr(status, "Nothing applied") = 0, "False rollback feedback after commit"
-  Check InStr(status, "Close and reopen") > 0, "Committed failure omitted recovery guidance"
+  If kind = "PDFImport" Then
+   Check InStr(status, "data was committed") > 0, "Committed data was described as unapplied"
+   Check InStr(status, "rolled back") = 0 And InStr(status, "Nothing applied") = 0, "False rollback feedback after commit"
+   Check InStr(status, "Close and reopen") > 0, "Committed failure omitted recovery guidance"
+  End If
   Check DCount("*", "WizardPreview", "WizardKind='" & kind & "'") = 0, "Committed import left an applicable preview"
-  If kind = "PDFImport" Then ok = UXApplyPDFImport() Else ok = UXApplyNAVFITReturn()
+  If kind = "PDFImport" Then ok = UXApplyPDFImport() Else ok = ReturnApplied(outcome)
   Check Not ok, "Repeated Apply succeeded after committed failure"
  End If
  Check DCount("*", "ReportRevision") = revisions + IIf(kind = "PDFImport", 2, 1), "Apply/retry duplicated or lost its normal revision sequence"

@@ -310,8 +310,9 @@ when a live token is stale, rather than exposing an unhandled event-expression e
 Use the existing wizard runner with `-ApplyFaultsOnly -PDFPath <synthetic-filled-eval.pdf>`
 for PDF/return application outcomes. It owns a separate disposable database for each
 case: native precommit rejection and retry, an explicitly instrumented postcommit
-fault, a display fault after successful service return, and a simulated uncertain
-outcome. Check saved rows/revisions/receipts, consumed versus retained descriptors,
+fault, and, for PDF imports only, a display fault after successful service return
+and a simulated uncertain outcome (NAVFIT returns have no wizard window).
+Check saved rows/revisions/receipts, consumed versus retained descriptors,
 disabled Apply, honest recovery feedback and source hashes. This mode does not run
 or claim VBA reset/restart. `-InstallSource` is for early focused copies; omit it on
 the final fresh artifact. Fault injection remains local to disposable modules.
