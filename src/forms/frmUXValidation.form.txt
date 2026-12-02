@@ -499,7 +499,7 @@ Begin Form
                     TabIndex =5
                     ForeColor =4205854
                     Name ="cmdBack"
-                    Caption ="Close validation window"
+                    Caption ="Close"
                     OnClick ="=UXValidationClose()"
                     FontName ="Segoe UI"
 

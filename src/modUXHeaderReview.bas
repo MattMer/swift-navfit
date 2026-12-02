@@ -60,12 +60,12 @@ Public Function UXHeaderReviewState() As Boolean
             f!uxReviewApproval.Caption = "Local approval"
         End If
         editable = editable And state = "Draft"
-        reason = "Review setup starts a route. The contributor holding the report can edit it, then forward it or send it back; local approval requires the final reviewer."
+        reason = "Review steps starts a route. The contributor holding the report can edit it, then forward it or send it back; local approval requires the final reviewer."
         Set r = CurrentDb.OpenRecordset("SELECT TOP 1 * FROM RouteRun WHERE ReportID=" & id & " ORDER BY RunID DESC", dbOpenSnapshot)
         If Not r.EOF Then
             run = r!RunID: current = RouteIsCurrent(run): routeState = r!RunState
             If Not current And (r!RunState = "Pending" Or r!RunState = "Accepted") Then
-                reason = "The group's membership changed: open Review setup and restart the route. Only its requester can restart it."
+                reason = "The group's membership changed: open Review steps and restart the route. Only its requester can restart it."
             ElseIf r!RunState = "Pending" Then
                 UXEnable f!uxReviewAccept, editable And current And RouteHolder(run) = author
                 UXEnable f!uxReviewReturn, f!uxReviewAccept.Enabled And r!CurrentStep > 0
@@ -93,9 +93,9 @@ Public Function UXHeaderReviewState() As Boolean
     ElseIf f!uxReviewAccept.Enabled Then
         primary = "uxReviewAccept": nextAction = "Next: You hold this report. Edit if needed, then Forward, or Send back with a note."
     ElseIf run > 0 And Not current And (routeState = "Pending" Or routeState = "Accepted") Then
-        primary = "uxReviewSetup": nextAction = "Next: Open Review setup; the group's membership changed, so the requester must restart this review."
+        primary = "uxReviewSetup": nextAction = "Next: Open Review steps; the group's membership changed, so the requester must restart this review."
     ElseIf routeState = "Pending" Then
-        primary = "uxReviewSetup": nextAction = "Under review " & Mid$(ReviewHolderText(id), 1) & ". Only they can save changes; Review setup can pull it back."
+        primary = "uxReviewSetup": nextAction = "Under review " & Mid$(ReviewHolderText(id), 1) & ". Only they can save changes; Review steps can pull it back."
     ElseIf routeState = "Accepted" Then
         primary = "uxReviewSetup": nextAction = "Waiting for the final reviewer to record local approval."
     Else
@@ -103,7 +103,7 @@ Public Function UXHeaderReviewState() As Boolean
         If UXHasControl(f, "uxMarkSigned") Then
             If f!uxMarkSigned.Enabled Then primary = "uxMarkSigned"
         End If
-        nextAction = "Next: Mark signed once the report is signed. A review route is optional (Review setup)."
+        nextAction = "Next: Mark signed once the report is signed. A review route is optional (Review steps)."
     End If
     f!uxLocked.Caption = nextAction: f!uxLocked.ControlTipText = reason
     For Each action In Array("cmdSave", "uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval", "uxMarkSigned")

@@ -127,8 +127,8 @@ Begin Form
                     FontSize =10
                     ForeColor =4205854
                     Name ="cmdBackup"
-                    ControlTipText ="Saves a verified copy of all your data. Existing files are never overwritten."
-                    Caption ="Checkpoint and write a verified backup"
+                    ControlTipText ="Save pending edits as checkpoints, then write a verified copy of all your data."
+                    Caption ="Back up now"
                     OnClick ="=GuidedWorkspaceBackup()"
                     FontName ="Segoe UI"
 
@@ -157,6 +157,7 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Restore a backup into this workspace. Only a blank workspace can be restored into."
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =6800
@@ -167,7 +168,7 @@ Begin Form
                     TabIndex =1
                     ForeColor =4205854
                     Name ="cmdRestore"
-                    Caption ="Restore a backup into this blank workspace"
+                    Caption ="Restore a backup..."
                     OnClick ="=UXChooseSwiftWorkspace()"
                     FontName ="Segoe UI"
 
@@ -196,23 +197,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Read the verification result saved beside a backup."
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
                     Top =1750
-                    Width =12600
+                    Width =6000
                     Height =550
                     FontSize =10
                     TabIndex =2
                     ForeColor =4205854
                     Name ="cmdStatus"
-                    Caption ="Read a backup verification result"
+                    Caption ="Check a backup..."
                     OnClick ="=ShowCopyVerification()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
                     LayoutCachedTop =1750
-                    LayoutCachedWidth =13000
+                    LayoutCachedWidth =6400
                     LayoutCachedHeight =2300
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -302,19 +304,19 @@ Begin Form
                     TextFontFamily =34
                     Left =400
                     Top =8200
-                    Width =12600
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =4
                     ForeColor =4205854
                     Name ="cmdHome"
-                    Caption ="Return home"
-                    OnClick ="=OpenScreen(\"frmHome\")"
+                    Caption ="Back to Settings && Help"
+                    OnClick ="=OpenScreen(\"frmUXSettings\")"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
                     LayoutCachedTop =8200
-                    LayoutCachedWidth =13000
+                    LayoutCachedWidth =4400
                     LayoutCachedHeight =8650
                     ForeThemeColorIndex =-1
                     Gradient =0

@@ -175,9 +175,9 @@ Begin Form
                     Default = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2600
+                    Left =1800
                     Top =2125
-                    Width =2100
+                    Width =2300
                     Height =550
                     FontSize =10
                     TabIndex =1
@@ -187,9 +187,9 @@ Begin Form
                     OnClick ="=UXCounselingCalendarUse()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2600
+                    LayoutCachedLeft =1800
                     LayoutCachedTop =2125
-                    LayoutCachedWidth =4700
+                    LayoutCachedWidth =4100
                     LayoutCachedHeight =2675
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -215,7 +215,7 @@ Begin Form
                     Cancel = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =200
+                    Left =4200
                     Top =2125
                     Width =2100
                     Height =550
@@ -227,9 +227,9 @@ Begin Form
                     OnClick ="=UXCloseScreen(\"frmUXCounselingDate\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =200
+                    LayoutCachedLeft =4200
                     LayoutCachedTop =2125
-                    LayoutCachedWidth =2300
+                    LayoutCachedWidth =6300
                     LayoutCachedHeight =2675
                     ForeThemeColorIndex =-1
                     Gradient =0

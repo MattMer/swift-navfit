@@ -140,6 +140,7 @@ Public Function RefreshLibrary() As Boolean
     shown = f!lstReports.ListCount - 1
     If shown < 0 Then shown = 0
     f!lblCount.Caption = shown & " reports shown"
+    Call UXLibraryArchiveState
     RefreshLibrary = True
     Exit Function
 Failed:

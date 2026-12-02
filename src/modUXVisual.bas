@@ -10,6 +10,9 @@ Private Type HighContrastInfo
  scheme As LongPtr
 End Type
 Private contrastKnown As Boolean, contrastOn As Boolean, contrastTest As Variant
+' The main action of each window, by control name. Mark signed is the last step,
+' not the main one, so it is not here.
+Private Const UX_MAIN_BUTTONS As String = "|cmdsave|cmdapply|cmdcreate|cmdimport|cmdexport|cmdopen|cmdsetup|cmdcontinue|cmdgenerate|cmdexportgroup|cmdbackup|cmdswitch|"
 Public Function UXHighContrast() As Boolean
  Dim info As HighContrastInfo
  If Not IsEmpty(contrastTest) Then UXHighContrast = contrastTest: Exit Function
@@ -134,6 +137,14 @@ Private Function UXActiveNav(ByVal formName As String) As Long
 End Function
 ' A button's color role and text tone. An unavailable button is always Neutral with
 ' muted text, so the colors follow Enabled whenever the button is repainted.
+' Buttons that lose work or end something for good: red, at the end of their row.
+Private Function UXDangerButton(ByVal f As Access.Form, ByVal key As String) As Boolean
+ If key Like "*archive*" Or key Like "*discard*" Or key Like "*delete*" Then UXDangerButton = True: Exit Function
+ Select Case key
+  Case "uxundopending", "cmddisposedrafts", "cmdunlink", "cmdundo", "cmdundobatch": UXDangerButton = True
+  Case "cmdcancel": UXDangerButton = (f.Name = "frmReportReviewPanel")
+ End Select
+End Function
 Private Sub UXButtonRole(ByVal f As Access.Form, ByVal c As Access.Control, ByVal active As Long, ByRef role As String, ByRef tone As String)
  Dim key As String
  key = LCase$(c.Name)
@@ -145,11 +156,10 @@ Private Sub UXButtonRole(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
   role = "Help": tone = "HelpInk"
  ElseIf c.FontBold And (InStr(key, "tab") > 0 Or InStr(key, "page") > 0 Or key Like "uxsection#") Then
   role = "Active": tone = "White"
- ElseIf key Like "*archive*" Or key Like "*discard*" Or key Like "*delete*" Or key Like "*return*" Then
+ ElseIf UXDangerButton(f, key) And c.Caption <> "Unarchive" Then
+  'Red marks loss or a large effect, named explicitly, never by a word in the name.
   role = "Error": tone = "ErrorInk"
- ElseIf key = "uxmarksigned" Or key = "uxmarksignedmember" Or key = "uxmarkgroupsigned" Then
-  role = "Primary": tone = "White"
- ElseIf c.FontBold Or key = "cmdsave" Or key = "cmdapply" Or key = "cmdcreate" Or key = "cmdimport" Or key = "cmdexport" Or key = "cmdopen" Then
+ ElseIf c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0 Then
   role = "Primary": tone = "White"
  ElseIf key = "cmdnew" Then
   'One main action per screen: New leads only where there is no available Open, or no Save.

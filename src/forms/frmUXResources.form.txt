@@ -885,7 +885,7 @@ Begin Form
                     TabIndex =13
                     ForeColor =4205854
                     Name ="cmdNavyWords"
-                    Caption ="Save Navy word list for spell check"
+                    Caption ="Save Navy word list file..."
                     OnClick ="=UXSaveNavyWords()"
                     FontName ="Segoe UI"
 

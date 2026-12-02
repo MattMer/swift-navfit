@@ -142,7 +142,9 @@ Public Function TestUXGroupDirectory() As String
         Check f!uxContributor.Top + f!uxContributor.Height <= f!cmdMyWork.Top, "Contributor overlaps My Work"
         Check f!uxContributorStatus.Top + f!uxContributorStatus.Height <= f!cmdMyWork.Top, "Contributor status overlaps My Work"
         Check f!uxNoteRecovery.Top = f!cmdRecovery.Top And f!uxNoteRecovery.Left >= f!cmdRecovery.Left + f!cmdRecovery.Width, "Unposted notes is not beside recovery"
-        Check f!cmdRecovery.Top >= f!uxRecoveryStatus.Top + f!uxRecoveryStatus.Height And f!uxNoteRecovery.Top + f!uxNoteRecovery.Height < f!uxRecentCaption.Top, "Recovery row overlaps its status or recent reports"
+        'The recovery status and its two buttons share one row, above Recent reports.
+        Check f!cmdRecovery.Left >= f!uxRecoveryStatus.Left + f!uxRecoveryStatus.Width And f!uxNoteRecovery.Top + f!uxNoteRecovery.Height < f!uxRecentCaption.Top, "Recovery row overlaps its status or recent reports"
+        Check f!cmdDueDismiss.Top + f!cmdDueDismiss.Height <= 9500, "Reports due actions are below the first screen"
     Next
     TestUXGroupDirectory = "PASS: " & checks & " group/RUAD/Overview checks": Exit Function
 Failed:

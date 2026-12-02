@@ -166,19 +166,19 @@ Begin Form
                     TextFontFamily =34
                     Left =400
                     Top =6150
-                    Width =2800
+                    Width =3600
                     Height =550
                     FontSize =10
                     TabIndex =1
                     ForeColor =4205854
                     Name ="cmdHome"
-                    Caption ="Home"
-                    OnClick ="=OpenScreen(\"frmHome\")"
+                    Caption ="Back to Settings && Help"
+                    OnClick ="=OpenScreen(\"frmUXSettings\")"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
                     LayoutCachedTop =6150
-                    LayoutCachedWidth =3200
+                    LayoutCachedWidth =4000
                     LayoutCachedHeight =6700
                     ForeThemeColorIndex =-1
                     Gradient =0

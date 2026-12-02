@@ -522,7 +522,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =2500257
                     Name ="cmdReturn"
-                    Caption ="Return to operations"
+                    Caption ="Back to operation history"
                     OnClick ="=OpenScreen(\"frmOperations\")"
                     FontName ="Segoe UI"
 

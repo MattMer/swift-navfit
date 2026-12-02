@@ -252,19 +252,19 @@ Begin Form
                     TextFontFamily =34
                     Left =2850
                     Top =6085
-                    Width =3024
+                    Width =3300
                     Height =550
                     FontSize =10
                     TabIndex =1
                     ForeColor =4205854
                     Name ="cmdRecover"
-                    Caption ="Recover pending edits"
+                    Caption ="Recover into the report"
                     OnClick ="=RecoverSelectedUI()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =6085
-                    LayoutCachedWidth =5874
+                    LayoutCachedWidth =6150
                     LayoutCachedHeight =6635
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -289,21 +289,21 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6126
+                    Left =6250
                     Top =6085
-                    Width =3024
+                    Width =3300
                     Height =550
                     FontSize =10
                     TabIndex =2
                     ForeColor =4205854
                     Name ="cmdRecoverNew"
-                    Caption ="Recover as new draft"
+                    Caption ="Recover as a new draft"
                     OnClick ="=RecoverSelectedUI(True)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6126
+                    LayoutCachedLeft =6250
                     LayoutCachedTop =6085
-                    LayoutCachedWidth =9150
+                    LayoutCachedWidth =9550
                     LayoutCachedHeight =6635
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -328,21 +328,21 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =9402
+                    Left =10600
                     Top =6085
-                    Width =3024
+                    Width =2834
                     Height =550
                     FontSize =10
                     TabIndex =3
                     ForeColor =2500257
                     Name ="cmdDiscard"
-                    Caption ="Discard checkpoint"
+                    Caption ="Discard checkpoint..."
                     OnClick ="=DeleteRecoveryUI()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9402
+                    LayoutCachedLeft =10600
                     LayoutCachedTop =6085
-                    LayoutCachedWidth =12426
+                    LayoutCachedWidth =13434
                     LayoutCachedHeight =6635
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -358,45 +358,6 @@ Begin Form
                     HoverForeColor =2500257
                     HoverForeThemeColorIndex =-1
                     PressedForeColor =2500257
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2850
-                    Top =6935
-                    Width =2520
-                    Height =550
-                    FontSize =10
-                    TabIndex =4
-                    ForeColor =4205854
-                    Name ="cmdHome"
-                    Caption ="Home"
-                    OnClick ="=OpenScreen(\"frmHome\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =6935
-                    LayoutCachedWidth =5370
-                    LayoutCachedHeight =7485
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
                     PressedForeThemeColorIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -449,7 +410,7 @@ Begin Form
                     Width =2100
                     Height =550
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =4
                     ForeColor =16777215
                     Name ="uxNav0"
                     Caption ="Overview"
@@ -490,7 +451,7 @@ Begin Form
                     Width =2100
                     Height =550
                     FontSize =10
-                    TabIndex =6
+                    TabIndex =5
                     ForeColor =16777215
                     Name ="uxNav1"
                     Caption ="Reports"
@@ -531,7 +492,7 @@ Begin Form
                     Width =2100
                     Height =550
                     FontSize =10
-                    TabIndex =7
+                    TabIndex =6
                     ForeColor =16777215
                     Name ="uxNav2"
                     Caption ="Summary groups"
@@ -572,7 +533,7 @@ Begin Form
                     Width =2100
                     Height =550
                     FontSize =10
-                    TabIndex =8
+                    TabIndex =7
                     ForeColor =16777215
                     Name ="uxNav3"
                     Caption ="My Work"
@@ -613,7 +574,7 @@ Begin Form
                     Width =2100
                     Height =550
                     FontSize =10
-                    TabIndex =9
+                    TabIndex =8
                     ForeColor =16777215
                     Name ="uxNav4"
                     Caption ="Resources"
@@ -655,7 +616,7 @@ Begin Form
                     Height =550
                     FontSize =10
                     FontWeight =700
-                    TabIndex =10
+                    TabIndex =9
                     ForeColor =16777215
                     Name ="uxNav5"
                     Caption ="Settings && Help"
@@ -720,7 +681,7 @@ Begin Form
                     Width =2500
                     Height =400
                     FontSize =10
-                    TabIndex =11
+                    TabIndex =10
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxCompactNav"
@@ -766,7 +727,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =12
+                    TabIndex =11
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -893,7 +854,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =13
+                    TabIndex =12
                     Name ="uxSortActivateOriginal"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1

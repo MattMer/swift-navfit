@@ -3831,19 +3831,19 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =10800
+                    Left =10550
                     Top =1000
-                    Width =2500
+                    Width =2750
                     Height =450
                     FontSize =10
                     TabIndex =81
                     ForeColor =4205854
                     Name ="uxAddGroupReport"
-                    Caption ="Add report"
+                    Caption ="New report in this group"
                     OnClick ="=UXGroupAddReport(\"frmMajorWorkbench\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10800
+                    LayoutCachedLeft =10550
                     LayoutCachedTop =1000
                     LayoutCachedWidth =13300
                     LayoutCachedHeight =1450
@@ -3889,24 +3889,25 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
+                    ControlTipText ="Reporting senior and PSG RSCA for this group."
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =2850
                     Top =18630
-                    Width =3300
+                    Width =2550
                     Height =450
                     FontSize =10
                     TabIndex =82
                     ForeColor =4205854
                     Name ="uxCurrentSenior"
-                    Caption ="Reporting senior / PSG RSCA"
+                    Caption ="PSG RSCA..."
                     OnClick ="=UXCurrentGroupTool(\"frmMajorWorkbench\",\"Senior\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =18630
-                    LayoutCachedWidth =6150
+                    LayoutCachedWidth =5400
                     LayoutCachedHeight =19080
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -3932,22 +3933,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =247
                     TextFontFamily =34
-                    Left =6350
+                    Left =8150
                     Top =18630
-                    Width =3300
+                    Width =2550
                     Height =450
                     FontSize =10
                     TabIndex =83
                     ForeColor =4205854
                     Name ="uxCurrentExport"
-                    Caption ="Export group to NAVFIT98A"
+                    Caption ="Export to NAVFIT98A..."
                     OnClick ="=UXCurrentGroupTool(\"frmMajorWorkbench\",\"Export\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"
 
-                    LayoutCachedLeft =6350
+                    LayoutCachedLeft =8150
                     LayoutCachedTop =18630
-                    LayoutCachedWidth =9650
+                    LayoutCachedWidth =10700
                     LayoutCachedHeight =19080
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -4159,21 +4160,21 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =247
                     TextFontFamily =34
-                    Left =9850
+                    Left =5500
                     Top =18630
-                    Width =3450
+                    Width =2550
                     Height =450
                     FontSize =10
                     TabIndex =86
                     Name ="uxCurrentPDF"
-                    Caption ="Preview / create PDFs"
+                    Caption ="Create PDFs..."
                     OnClick ="=PDFOutputOpenGroup(\"frmMajorWorkbench\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"
 
-                    LayoutCachedLeft =9850
+                    LayoutCachedLeft =5500
                     LayoutCachedTop =18630
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =8050
                     LayoutCachedHeight =19080
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2

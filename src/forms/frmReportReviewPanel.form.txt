@@ -249,7 +249,7 @@ Begin Form
                     Left =200
                     Top =650
                     Width =11800
-                    Height =600
+                    Height =400
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblSaved"
@@ -258,18 +258,19 @@ Begin Form
                     LayoutCachedLeft =200
                     LayoutCachedTop =650
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =1250
+                    LayoutCachedHeight =1050
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin ComboBox
+                    TabIndex =12
                     LimitToList = NotDefault
                     OverlapFlags =93
                     TextFontFamily =34
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =200
-                    Top =1700
+                    Top =6500
                     Width =5300
                     Height =420
                     FontSize =10
@@ -282,9 +283,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =6500
                     LayoutCachedWidth =5500
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =6920
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -294,19 +295,19 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =200
-                            Top =1350
+                            Top =6200
                             Width =5300
                             Height =300
                             FontSize =10
                             ForeColor =4205854
                             Name ="lblTemplate"
-                            Caption ="Review route template"
+                            Caption ="Start a route with this template"
                             FontName ="Segoe UI"
                             Tag ="ROUTE"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =1350
+                            LayoutCachedTop =6200
                             LayoutCachedWidth =5500
-                            LayoutCachedHeight =1650
+                            LayoutCachedHeight =6500
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -316,11 +317,11 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =5700
-                    Top =1685
+                    Top =6485
                     Width =6300
                     Height =450
                     FontSize =10
-                    TabIndex =1
+                    TabIndex =13
                     ForeColor =4205854
                     Name ="cmdStart"
                     Caption ="Start review of current saved revision"
@@ -329,9 +330,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =5700
-                    LayoutCachedTop =1685
+                    LayoutCachedTop =6485
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =2135
+                    LayoutCachedHeight =6935
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -360,11 +361,11 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =200
-                    Top =2650
+                    Top =7400
                     Width =11800
                     Height =420
                     FontSize =10
-                    TabIndex =2
+                    TabIndex =14
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboRun"
@@ -375,9 +376,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =2650
+                    LayoutCachedTop =7400
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =3070
+                    LayoutCachedHeight =7820
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -387,7 +388,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =200
-                            Top =2300
+                            Top =7100
                             Width =11800
                             Height =300
                             FontSize =10
@@ -397,9 +398,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="ROUTE"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =2300
+                            LayoutCachedTop =7100
                             LayoutCachedWidth =12000
-                            LayoutCachedHeight =2600
+                            LayoutCachedHeight =7400
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -409,18 +410,18 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =200
-                    Top =3250
+                    Top =1050
                     Width =11800
-                    Height =900
+                    Height =600
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
                     LayoutCachedLeft =200
-                    LayoutCachedTop =3250
+                    LayoutCachedTop =1050
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =4150
+                    LayoutCachedHeight =1650
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -431,11 +432,11 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =5
                     Left =200
-                    Top =4300
+                    Top =4550
                     Width =5800
                     Height =1500
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =10
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstSteps"
@@ -447,9 +448,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =4300
+                    LayoutCachedTop =4550
                     LayoutCachedWidth =6000
-                    LayoutCachedHeight =5800
+                    LayoutCachedHeight =6050
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -458,7 +459,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =200
-                            Top =4300
+                            Top =4550
                             Width =15
                             Height =15
                             FontSize =1
@@ -467,9 +468,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Route steps"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =4300
+                            LayoutCachedTop =4550
                             LayoutCachedWidth =215
-                            LayoutCachedHeight =4315
+                            LayoutCachedHeight =4565
                         End
                     End
                 End
@@ -480,11 +481,11 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =6200
-                    Top =4300
+                    Top =4550
                     Width =5800
                     Height =1500
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =11
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtStep"
@@ -492,9 +493,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =6200
-                    LayoutCachedTop =4300
+                    LayoutCachedTop =4550
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =5800
+                    LayoutCachedHeight =6050
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -503,7 +504,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =6200
-                            Top =4300
+                            Top =4550
                             Width =15
                             Height =15
                             FontSize =1
@@ -512,9 +513,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Step details"
                             LayoutCachedLeft =6200
-                            LayoutCachedTop =4300
+                            LayoutCachedTop =4550
                             LayoutCachedWidth =6215
-                            LayoutCachedHeight =4315
+                            LayoutCachedHeight =4565
                         End
                     End
                 End
@@ -524,11 +525,11 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =6350
+                    Top =3050
                     Width =11800
                     Height =850
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =9
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtNote"
@@ -536,9 +537,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =6350
+                    LayoutCachedTop =3050
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =3900
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -548,7 +549,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =200
-                            Top =6000
+                            Top =2750
                             Width =11800
                             Height =300
                             FontSize =10
@@ -558,9 +559,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="ROUTE"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =6000
+                            LayoutCachedTop =2750
                             LayoutCachedWidth =12000
-                            LayoutCachedHeight =6300
+                            LayoutCachedHeight =3050
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -570,11 +571,11 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =200
-                    Top =7385
-                    Width =2800
-                    Height =450
+                    Top =1700
+                    Width =2300
+                    Height =420
                     FontSize =10
-                    TabIndex =6
+                    TabIndex =2
                     ForeColor =4205854
                     Name ="cmdAccept"
                     Caption ="Forward"
@@ -583,9 +584,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =7385
-                    LayoutCachedWidth =3000
-                    LayoutCachedHeight =7835
+                    LayoutCachedTop =1700
+                    LayoutCachedWidth =2500
+                    LayoutCachedHeight =2120
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -610,12 +611,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =3200
-                    Top =7385
-                    Width =2800
-                    Height =450
+                    Left =2600
+                    Top =1700
+                    Width =2300
+                    Height =420
                     FontSize =10
-                    TabIndex =7
+                    TabIndex =3
                     ForeColor =2500257
                     Name ="cmdReturn"
                     Caption ="Send back"
@@ -623,10 +624,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =3200
-                    LayoutCachedTop =7385
-                    LayoutCachedWidth =6000
-                    LayoutCachedHeight =7835
+                    LayoutCachedLeft =2600
+                    LayoutCachedTop =1700
+                    LayoutCachedWidth =4900
+                    LayoutCachedHeight =2120
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -651,12 +652,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =6200
-                    Top =7385
-                    Width =2800
-                    Height =450
+                    Left =5000
+                    Top =1700
+                    Width =2100
+                    Height =420
                     FontSize =10
-                    TabIndex =8
+                    TabIndex =4
                     ForeColor =4205854
                     Name ="cmdPullBack"
                     Caption ="Pull back"
@@ -664,10 +665,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =6200
-                    LayoutCachedTop =7385
-                    LayoutCachedWidth =9000
-                    LayoutCachedHeight =7835
+                    LayoutCachedLeft =5000
+                    LayoutCachedTop =1700
+                    LayoutCachedWidth =7100
+                    LayoutCachedHeight =2120
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -692,12 +693,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =9200
-                    Top =7385
+                    Left =200
+                    Top =2200
                     Width =2800
-                    Height =450
+                    Height =420
                     FontSize =10
-                    TabIndex =9
+                    TabIndex =7
                     ForeColor =4205854
                     Name ="cmdRestart"
                     Caption ="Restart stale route"
@@ -705,10 +706,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =9200
-                    LayoutCachedTop =7385
-                    LayoutCachedWidth =12000
-                    LayoutCachedHeight =7835
+                    LayoutCachedLeft =200
+                    LayoutCachedTop =2200
+                    LayoutCachedWidth =3000
+                    LayoutCachedHeight =2620
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -733,12 +734,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =200
-                    Top =7935
-                    Width =3800
-                    Height =450
+                    Left =10000
+                    Top =1700
+                    Width =2000
+                    Height =420
                     FontSize =10
-                    TabIndex =10
+                    TabIndex =6
                     ForeColor =4205854
                     Name ="cmdCancel"
                     Caption ="Cancel route"
@@ -746,10 +747,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =200
-                    LayoutCachedTop =7935
-                    LayoutCachedWidth =4000
-                    LayoutCachedHeight =8385
+                    LayoutCachedLeft =10000
+                    LayoutCachedTop =1700
+                    LayoutCachedWidth =12000
+                    LayoutCachedHeight =2120
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -773,12 +774,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =4200
-                    Top =7935
-                    Width =3800
-                    Height =450
+                    Left =7200
+                    Top =1700
+                    Width =2400
+                    Height =420
                     FontSize =10
-                    TabIndex =11
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdApprove"
                     Caption ="Local approval"
@@ -786,10 +787,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =4200
-                    LayoutCachedTop =7935
-                    LayoutCachedWidth =8000
-                    LayoutCachedHeight =8385
+                    LayoutCachedLeft =7200
+                    LayoutCachedTop =1700
+                    LayoutCachedWidth =9600
+                    LayoutCachedHeight =2120
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -813,12 +814,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =8200
-                    Top =7935
-                    Width =3800
-                    Height =450
+                    Left =3100
+                    Top =2200
+                    Width =3200
+                    Height =420
                     FontSize =10
-                    TabIndex =12
+                    TabIndex =8
                     ForeColor =4205854
                     Name ="cmdReopen"
                     Caption ="Reopen local approval"
@@ -826,10 +827,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =8200
-                    LayoutCachedTop =7935
-                    LayoutCachedWidth =12000
-                    LayoutCachedHeight =8385
+                    LayoutCachedLeft =3100
+                    LayoutCachedTop =2200
+                    LayoutCachedWidth =6300
+                    LayoutCachedHeight =2620
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -854,22 +855,23 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =200
-                    Top =8650
+                    Top =3950
                     Width =11800
-                    Height =750
+                    Height =500
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblUnavailable"
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
                     LayoutCachedLeft =200
-                    LayoutCachedTop =8650
+                    LayoutCachedTop =3950
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =9400
+                    LayoutCachedHeight =4450
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
+                    Visible = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =200
@@ -877,7 +879,7 @@ Begin Form
                     Width =5700
                     Height =450
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =19
                     ForeColor =4205854
                     Name ="cmdBack"
                     Caption ="Back to My Work"
@@ -911,23 +913,23 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6200
-                    Top =9535
-                    Width =5800
-                    Height =450
+                    Left =9500
+                    Top =100
+                    Width =2500
+                    Height =420
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =1
                     ForeColor =4205854
                     Name ="cmdRefresh"
-                    Caption ="Refresh saved review state"
+                    Caption ="Refresh"
                     OnClick ="=UXLoadReview()"
                     FontName ="Segoe UI"
                     Tag ="ROUTE"
 
-                    LayoutCachedLeft =6200
-                    LayoutCachedTop =9535
+                    LayoutCachedLeft =9500
+                    LayoutCachedTop =100
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =9985
+                    LayoutCachedHeight =520
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -956,10 +958,10 @@ Begin Form
                     IMESentenceMode =3
                     Left =200
                     Top =100
-                    Width =11800
+                    Width =5000
                     Height =420
                     FontSize =10
-                    TabIndex =19
+                    TabIndex =0
                     Name ="cboReviewMode"
                     RowSourceType ="Value List"
                     RowSource ="Route steps;Assigned reviews"
@@ -969,7 +971,7 @@ Begin Form
 
                     LayoutCachedLeft =200
                     LayoutCachedTop =100
-                    LayoutCachedWidth =12000
+                    LayoutCachedWidth =5200
                     LayoutCachedHeight =520
                     ThemeFontIndex =-1
                     Begin
@@ -998,7 +1000,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =4
                     Left =200
-                    Top =1350
+                    Top =1100
                     Width =11800
                     Height =1800
                     FontSize =10
@@ -1012,27 +1014,27 @@ Begin Form
                     Tag ="ASSIGNMENT"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =1350
+                    LayoutCachedTop =1100
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =3150
+                    LayoutCachedHeight =2900
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
                             OverlapFlags =215
                             TextFontFamily =34
                             Left =200
-                            Top =750
+                            Top =650
                             Width =11800
-                            Height =500
+                            Height =400
                             FontSize =10
                             Name ="lblAssignments"
                             Caption ="Assigned reviews"
                             FontName ="Segoe UI"
                             Tag ="ASSIGNMENT"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =750
+                            LayoutCachedTop =650
                             LayoutCachedWidth =12000
-                            LayoutCachedHeight =1250
+                            LayoutCachedHeight =1050
                             ThemeFontIndex =-1
                         End
                     End
@@ -1044,25 +1046,25 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =3350
+                    Top =3550
                     Width =11800
-                    Height =1700
+                    Height =1300
                     FontSize =10
-                    TabIndex =21
+                    TabIndex =24
                     Name ="txtAssignmentHistory"
                     FontName ="Segoe UI"
                     Tag ="ASSIGNMENT"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =3350
+                    LayoutCachedTop =3550
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =5050
+                    LayoutCachedHeight =4850
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
                             OverlapFlags =95
                             Left =200
-                            Top =3350
+                            Top =3550
                             Width =15
                             Height =15
                             FontSize =1
@@ -1071,9 +1073,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Assignment history"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =3350
+                            LayoutCachedTop =3550
                             LayoutCachedWidth =215
-                            LayoutCachedHeight =3365
+                            LayoutCachedHeight =3565
                         End
                     End
                 End
@@ -1084,26 +1086,26 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =5700
+                    Top =5350
                     Width =11800
                     Height =1300
                     FontSize =10
-                    TabIndex =22
+                    TabIndex =25
                     Name ="txtAssignmentNote"
                     FontName ="Segoe UI"
                     Tag ="ASSIGNMENT"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =5700
+                    LayoutCachedTop =5350
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =7000
+                    LayoutCachedHeight =6650
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
                             OverlapFlags =255
                             TextFontFamily =34
                             Left =200
-                            Top =5250
+                            Top =4950
                             Width =11800
                             Height =350
                             FontSize =10
@@ -1112,9 +1114,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="ASSIGNMENT"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =5250
+                            LayoutCachedTop =4950
                             LayoutCachedWidth =12000
-                            LayoutCachedHeight =5600
+                            LayoutCachedHeight =5300
                             ThemeFontIndex =-1
                         End
                     End
@@ -1123,11 +1125,11 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =200
-                    Top =7350
-                    Width =3800
-                    Height =450
+                    Top =3000
+                    Width =3000
+                    Height =420
                     FontSize =10
-                    TabIndex =23
+                    TabIndex =21
                     ForeColor =4205854
                     Name ="cmdAssignmentAccept"
                     Caption ="Accept assignment"
@@ -1136,9 +1138,9 @@ Begin Form
                     Tag ="ASSIGNMENT"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =7350
-                    LayoutCachedWidth =4000
-                    LayoutCachedHeight =7800
+                    LayoutCachedTop =3000
+                    LayoutCachedWidth =3200
+                    LayoutCachedHeight =3420
                     ForeThemeColorIndex =-1
                     UseTheme =0
                     Gradient =0
@@ -1154,12 +1156,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =4200
-                    Top =7350
-                    Width =3800
-                    Height =450
+                    Left =3300
+                    Top =3000
+                    Width =3000
+                    Height =420
                     FontSize =10
-                    TabIndex =24
+                    TabIndex =22
                     ForeColor =4205854
                     Name ="cmdAssignmentReturn"
                     Caption ="Return assignment"
@@ -1167,10 +1169,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ASSIGNMENT"
 
-                    LayoutCachedLeft =4200
-                    LayoutCachedTop =7350
-                    LayoutCachedWidth =8000
-                    LayoutCachedHeight =7800
+                    LayoutCachedLeft =3300
+                    LayoutCachedTop =3000
+                    LayoutCachedWidth =6300
+                    LayoutCachedHeight =3420
                     ForeThemeColorIndex =-1
                     UseTheme =0
                     Gradient =0
@@ -1186,12 +1188,12 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =8200
-                    Top =7350
-                    Width =3800
-                    Height =450
+                    Left =9000
+                    Top =3000
+                    Width =3000
+                    Height =420
                     FontSize =10
-                    TabIndex =25
+                    TabIndex =23
                     ForeColor =4205854
                     Name ="cmdAssignmentCancel"
                     Caption ="Cancel assignment"
@@ -1199,10 +1201,10 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="ASSIGNMENT"
 
-                    LayoutCachedLeft =8200
-                    LayoutCachedTop =7350
+                    LayoutCachedLeft =9000
+                    LayoutCachedTop =3000
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =7800
+                    LayoutCachedHeight =3420
                     ForeThemeColorIndex =-1
                     UseTheme =0
                     Gradient =0

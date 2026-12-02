@@ -130,7 +130,7 @@ Public Sub UXPositionGroupFooter(ByVal f As Access.Form)
     If Not f!uxCurrentExport.Visible Then Exit Sub
     bottom = 2600
     For Each c In f.Controls
-        If c.Visible And c.Left >= 200 And c.Tag <> "GroupFooter" And c.Name <> "uxRail" Then
+        If c.Visible And c.Left >= 200 And c.Tag <> "GroupFooter" And c.Name <> "uxRail" And c.Name <> "uxMarkGroupSigned" Then
             If c.Top + c.Height > bottom Then bottom = c.Top + c.Height
         End If
     Next
@@ -138,6 +138,8 @@ Public Sub UXPositionGroupFooter(ByVal f As Access.Form)
     f!uxSeniorCaption.Top = bottom + 150: f!uxSeniorCaption.Height = 560
     f!uxCurrentSenior.Top = bottom + 760: f!uxCurrentExport.Top = bottom + 760
     If UXHasControl(f, "uxCurrentPDF") Then f!uxCurrentPDF.Top = bottom + 760
+    'Marking every report signed finishes the group, so it ends the finishing row.
+    If UXHasControl(f, "uxMarkGroupSigned") Then f!uxMarkGroupSigned.Top = bottom + 760
     f!uxRefreshDirectory.Top = bottom + 1260
     If f.Section(acDetail).Height < bottom + 1910 Then f.Section(acDetail).Height = bottom + 1910
 End Sub

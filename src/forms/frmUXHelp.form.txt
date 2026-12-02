@@ -246,7 +246,7 @@ Begin Form
                     TabIndex =2
                     ForeColor =4205854
                     Name ="cmdClose"
-                    Caption ="Close guide"
+                    Caption ="Close"
                     OnClick ="=UXCloseScreen(\"frmUXHelp\")"
                     FontName ="Segoe UI"
 

@@ -42,6 +42,18 @@ Failed:
     If HasActiveContributor() Then Forms!frmHome!uxContributor = MajorAuthor() Else Forms!frmHome!uxContributor = Null
     Forms!frmHome!uxContributorStatus.Caption = message
 End Function
+' The editor's Discard button: every unsaved change is lost, so it asks first.
+Public Function UXDiscardPendingAsk() As Boolean
+    On Error GoTo Failed
+    Call UXFlushSurface
+    If EditorHasPending() Then
+        If MsgBox("Discard every unsaved change in this report? This cannot be undone.", vbYesNo + vbExclamation + vbDefaultButton2, "Discard unsaved changes") <> vbYes Then Exit Function
+    End If
+    UXDiscardPendingAsk = UXUndoPending()
+    Exit Function
+Failed:
+    If CurrentProject.AllForms("frmEditor").IsLoaded Then UXShowSaveError "Unable to discard changes: " & Err.Description
+End Function
 Public Function UXUndoPending() As Boolean
     Dim id As Long
     On Error GoTo Failed

@@ -464,7 +464,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =4205854
                     Name ="cmdBack"
-                    Caption ="Back to group"
+                    Caption ="Back to summary group"
                     OnClick ="=UXCloseScreen(\"frmUXGroupPolicy\")"
                     FontName ="Segoe UI"
 

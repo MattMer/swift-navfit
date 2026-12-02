@@ -149,7 +149,13 @@ End Sub
 ' The list or grid on a screen that takes spare window height: the group
 ' members grid, or the staged-changes list that replaces it in preview.
 Private Function UXTallControl(ByVal f As Access.Form) As String
-    If f.Name = "frmUXComparison" Then UXTallControl = IIf(f!uxTraitGrid.Visible, "uxTraitGrid", "lstProposals")
+    Select Case f.Name
+        Case "frmUXComparison": UXTallControl = IIf(f!uxTraitGrid.Visible, "uxTraitGrid", "lstProposals")
+        'Lists that start short, so their actions are on the first screen, and take
+        'the spare height of a taller window.
+        Case "frmLibrary": UXTallControl = "lstReports"
+        Case "frmHome": UXTallControl = "uxReportsDue"
+    End Select
 End Function
 ' Height the tall control gains: the window height left under the visible
 ' content and the group footer, in whole grid rows, up to TALL_MAX_GROWTH.
@@ -159,7 +165,10 @@ Private Function UXTallGrowth(ByVal f As Access.Form, ByVal geometry As Object, 
         Set c = f.Controls(key): p = geometry(key)
         If c.Visible And c.Tag <> "GroupFooter" And p(1) + p(3) > content Then content = p(1) + p(3)
     Next
-    spare = height - content - IIf(f!uxCurrentExport.Visible, GROUP_FOOTER_HEIGHT, 0) - 300
+    spare = height - content - 300
+    If UXHasControl(f, "uxCurrentExport") Then
+        If f!uxCurrentExport.Visible Then spare = spare - GROUP_FOOTER_HEIGHT
+    End If
     If spare <= 0 Then Exit Function
     spare = (spare \ TALL_ROW_HEIGHT) * TALL_ROW_HEIGHT
     UXTallGrowth = IIf(spare > TALL_MAX_GROWTH, TALL_MAX_GROWTH, spare)

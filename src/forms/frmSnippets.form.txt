@@ -650,7 +650,7 @@ Begin Form
                     TabIndex =11
                     ForeColor =4205854
                     Name ="cmdClose"
-                    Caption ="Close snippets"
+                    Caption ="Close"
                     OnClick ="=UXReturnSnippets()"
                     FontName ="Segoe UI"
 

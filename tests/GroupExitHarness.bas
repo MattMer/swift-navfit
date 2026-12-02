@@ -141,7 +141,10 @@ Public Function TestUnifiedMembers() As String
  Check Not CurrentProject.AllForms("frmMajorWorkbench").IsLoaded, "New group opened alternate workbench Members"
  For Each name In Array("uxMembers", "uxBulk", "uxPolicyReview", "uxOpenGroupReport", "uxValidation", "cmdBack", "uxCurrentSenior", "uxCurrentExport")
   Check Forms!frmUXComparison.Controls(name).Visible, "Missing unified member action: " & name
-  Check Forms!frmUXComparison.Controls(name).Top >= Forms!frmUXComparison!uxTraitGrid.Top + Forms!frmUXComparison!uxTraitGrid.Height, "Action overlaps table: " & name
+  With Forms!frmUXComparison.Controls(name)
+   'Member actions sit above the table, group actions below it; none may cover it.
+   Check .Top >= Forms!frmUXComparison!uxTraitGrid.Top + Forms!frmUXComparison!uxTraitGrid.Height Or .Top + .Height <= Forms!frmUXComparison!uxTraitGrid.Top, "Action overlaps table: " & name
+  End With
  Next
  before = DCount("*", "ReportRevision"): snapshots = DCount("*", "ComparisonSet")
  Check UXShowGroupMembers(g, True), "Empty refresh failed"

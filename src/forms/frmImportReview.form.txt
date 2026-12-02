@@ -373,7 +373,7 @@ Begin Form
                     TabIndex =11
                     ForeColor =4205854
                     Name ="cmdLeave"
-                    Caption ="Back to Reports"
+                    Caption ="Back to reports"
                     OnClick ="=UXLeaveImportReview()"
                     FontName ="Segoe UI"
 

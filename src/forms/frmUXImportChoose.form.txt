@@ -233,7 +233,7 @@ Begin Form
                     TabIndex =2
                     ForeColor =4205854
                     Name ="cmdBack"
-                    Caption ="Back to Reports"
+                    Caption ="Back to reports"
                     OnClick ="=UXNavigate(\"frmLibrary\")"
                     FontName ="Segoe UI"
 

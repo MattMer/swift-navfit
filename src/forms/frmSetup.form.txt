@@ -142,6 +142,26 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
+                    Top =5550
+                    Width =9950
+                    Height =350
+                    FontSize =11
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxOtherStarts"
+                    Caption ="Other ways to start"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =5550
+                    LayoutCachedWidth =10350
+                    LayoutCachedHeight =5900
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =400
                     Top =3810
                     Width =6900
                     Height =850
@@ -332,24 +352,25 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Restore a Swift NAVFIT backup, or import a workspace from an earlier version."
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =5510
-                    Width =9950
-                    Height =550
+                    Top =5950
+                    Width =4900
+                    Height =500
                     FontSize =10
                     TabIndex =5
                     ForeColor =4205854
                     Name ="cmdImportSwift"
-                    Caption ="Restore a backup or import from a previous version"
+                    Caption ="Restore a backup or import..."
                     OnClick ="=UXSetupImport()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =5510
-                    LayoutCachedWidth =10350
-                    LayoutCachedHeight =6060
+                    LayoutCachedTop =5950
+                    LayoutCachedWidth =5300
+                    LayoutCachedHeight =6450
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -373,22 +394,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
-                    Top =6285
-                    Width =9950
-                    Height =550
+                    Left =5450
+                    Top =5950
+                    Width =4900
+                    Height =500
                     FontSize =10
                     TabIndex =6
                     ForeColor =4205854
                     Name ="cmdOpenDataFile"
-                    Caption ="Open an existing data file"
+                    Caption ="Open an existing data file..."
                     OnClick ="=UXOpenDataFile()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =6285
+                    LayoutCachedLeft =5450
+                    LayoutCachedTop =5950
                     LayoutCachedWidth =10350
-                    LayoutCachedHeight =6835
+                    LayoutCachedHeight =6450
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -492,9 +513,9 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =7060
-                    Width =9950
-                    Height =550
+                    Top =6800
+                    Width =3600
+                    Height =450
                     TabIndex =8
                     Name ="cmdCancelSetup"
                     Caption ="Exit without setting up"
@@ -502,9 +523,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =7060
-                    LayoutCachedWidth =10350
-                    LayoutCachedHeight =7610
+                    LayoutCachedTop =6800
+                    LayoutCachedWidth =4000
+                    LayoutCachedHeight =7250
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2

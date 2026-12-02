@@ -261,7 +261,7 @@ Up to 10 people can work in one data file at the same time.
 **Coordinator duties:**
 
 - Make backups on the command's schedule (17.1, 17.2). A backup can be made while others work. If they save during the copy, Swift NAVFIT tries again; if the copy still cannot be checked, it deletes the copy and asks you to try again later. No unchecked backup is left behind.
-- Once a month, when nobody else is connected, choose **Settings & Help > Compact data file** (17.7). A shared Access file grows with use; compacting keeps it small and healthy.
+- Once a month, when nobody else is connected, choose **Settings & Help > Compact data file...** (17.7). A shared Access file grows with use; compacting keeps it small and healthy.
 - Keep the contributor list current, one name per person (3.1).
 
 ## 2.6 Continue from an older Swift NAVFIT workspace
@@ -296,11 +296,11 @@ Swift NAVFIT records your name as the **contributor** on everything you save, po
 
 Never switch to someone else's name to act for them. Each person keeps their own contributor, even when several people share a data file.
 
-**Add a contributor (Coordinator).** Type a name in **New contributor name** and choose **Add contributor**. Or choose **Add from directory** and pick a command member; the contributor is then named like *LCDR JONES, PAUL A* and linked to that member.
+**Add a contributor (Coordinator).** Type a name in **New contributor name** and choose **Add contributor**. Or choose **Add from directory...** and pick a command member; the contributor is then named like *LCDR JONES, PAUL A* and linked to that member.
 
 > **Important:** Deleting a contributor removes them from every review route template and active route, and cancels review requests assigned to them. If they held a report, the next reviewer now holds it. Their name stays on everything they already did. You cannot delete the active contributor.
 
-To delete a contributor, select them and choose **Delete contributor**. Adding the same name again brings their profile back.
+To delete a contributor, select them and choose **Delete contributor...** (Swift NAVFIT asks first). Adding the same name again brings their profile back.
 
 ## 3.2 Main destinations
 
@@ -324,7 +324,7 @@ The **?** at the top right of each window opens help for that window.
 | Header | Member, report form, period, ITA, group average and review status. |
 | Page buttons | **Front Page**, **Back Page**, **Report tools** and **History**. |
 | Report tools | **Notes and replies**, **Review steps**, **Validation checks** and **Trait calculations**. |
-| Action area | **Back to reports**, **Undo pending changes**, **Validation issues**, **Save draft** and the save status. |
+| Action area | **Discard unsaved changes...** (at the left, asks first), **Validation issues**, **Back to reports**, **Save draft** and the save status. |
 
 ## 3.4 Find reports and save filter sets
 
@@ -561,7 +561,7 @@ A route template is an ordered list of reviewers, such as division officer, depa
 
 ## 6.1 Import from a NAVFIT98A database
 
-1. Choose **Reports > Import reports**.
+1. Choose **Reports > Import reports...**.
 2. Choose **Choose NAVFIT database - groups and reports**.
 3. Pick the NAVFIT98A database file.
 4. Check the reports and groups it lists. Select the ones you want, or **Select all**.
@@ -575,7 +575,7 @@ A route template is an ordered list of reviewers, such as division officer, depa
 Swift NAVFIT reads the May 2025 fillable NAVPERS EVAL, CHIEFEVAL and FITREP forms. It does not need Acrobat or the internet.
 
 1. Close the report you want to fill, if it is open.
-2. Choose **Reports > Import reports > Choose structured PDF - supported field mappings**.
+2. Choose **Reports > Import reports... > Choose structured PDF - supported field mappings**.
 3. Choose **Choose PDF** and pick the file.
 4. To make a new draft, leave the target blank. To fill an existing draft, pick it, then choose **Fill empty fields** or **Replace mapped values**.
 5. Choose **Preview mapping and merge** and check every before-and-after value.
@@ -608,11 +608,11 @@ A row clears when a matching Regular draft exists: one ending on the due date, o
 To act on rows:
 
 - **Create draft** makes the report for one member: the right form, ending on the due date and starting the day after their last report. It opens in the editor.
-- **Drafts + group** makes drafts for several rows (select with Ctrl+click or Shift+click) and a summary group for each report form, paygrade and due date. If one row cannot be made, none are, and the message says which row.
-- **Dismiss** needs a reason in **Dismiss reason**, for example when a detachment report is not needed.
-- **Departures (N)** opens **My Work > Departures**.
+- **Create drafts and a group** makes drafts for several rows (select with Ctrl+click or Shift+click) and a summary group for each report form, paygrade and due date. If one row cannot be made, none are, and the message says which row.
+- **Dismiss...** asks why the report is not required, for example when a detachment report is not needed. A reason is needed.
+- **Departures to confirm (N)**, beside the **Reports due** heading, opens **My Work > Departures**.
 
-![Overview: recent reports and the Reports due list, with Create draft, Drafts + group, Departures and Dismiss.](images/overview-reports-due.png)
+![Overview: recent reports and the Reports due list, and its actions.](images/overview-reports-due.png)
 
 ## 7.2 Create a summary group
 
@@ -620,7 +620,7 @@ To act on rows:
 2. Type the **Summary group name**, and choose the **Report type** and **Member paygrade**.
 3. Choose **Create group**.
 4. Choose **Open summary group**.
-5. Choose **Reporting senior / PSG RSCA** and pick the reporting senior (10.4).
+5. Choose **PSG RSCA...** and pick the reporting senior (10.4).
 
 **Result:** the group opens on its **Members** page with no members.
 
@@ -628,14 +628,14 @@ To act on rows:
 
 **Existing reports:**
 
-1. In the group, choose **Choose group members**.
+1. In the group, choose **Choose members**.
 2. Tick the reports. Each shows its report number, period, status and current groups.
 3. Choose **Preview membership consequences** and read it.
 4. Choose **Apply previewed membership**.
 
 **A new report for one member:**
 
-1. In the group, choose **Add report**.
+1. In the group, choose **New report in this group**.
 2. Choose a member, or enter a new one.
 3. Check the dates in **14. From** and **15. To**.
 4. Choose **Create report**.
@@ -660,7 +660,7 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 
 > **Important:** A default does not just fill blanks. It replaces that block in every active report in the group, including values someone typed, and returns locally approved reports to editing. A **global** default does this in every active group.
 
-1. In the group, choose **Defaults**. (For all groups, choose **Summary groups > Edit global defaults**.)
+1. In the group, choose **Defaults**. (For all groups, choose **Summary groups > Edit defaults for all groups**.)
 2. Change one block.
 3. Read the confirmation: it says which reports will change.
 4. Confirm only if that is what you want.
@@ -680,7 +680,7 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 
 **Ending year** shows the groups whose reports end in that calendar year. A group with mixed ending dates shows under each of its years. An empty group shows under the year of its default ending date.
 
-Archiving a group hides it but keeps its reports. To find it again, change the archive filter and choose **Recover summary group**.
+Archiving a group hides it but keeps its reports. To find it again, change the archive filter, select it and choose **Unarchive**. Only the button that applies to the selected group is shown: **Archive** or **Unarchive**.
 
 ---
 
@@ -773,7 +773,7 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 
 **Add the Navy word list (once per computer).** Office flags many Navy terms such as ITCS, LCDR, RSCA and watchbill. Swift NAVFIT includes about 800 of them:
 
-1. Choose **Resources > Save Navy word list for spell check** and save it in a folder you keep, such as Documents.
+1. Choose **Resources > Save Navy word list file...** and save it in a folder you keep, such as Documents.
 2. In Access, choose **File > Options > Proofing > Custom Dictionaries**.
 3. Choose **Add**, pick *Swift NAVFIT Navy words.dic* and choose **OK**.
 
@@ -791,10 +791,10 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 
 - Switching between **Front Page** and **Back Page** keeps your changes without saving.
 - Leaving a report saves it. If it cannot be saved, your entries go to a recovery checkpoint and you can leave once that works.
-- In a summary group, **Previous** and **Next** move between the group's reports in the order of its **Members** page.
-- Locally approved and archived reports are read-only. Reopen approval (12.6) or recover the report (16.4) to edit.
+- In a summary group, **Previous report** and **Next report**, under the summary group box, move between the group's reports in the order of its **Members** page.
+- Locally approved and archived reports are read-only. Reopen approval (12.6) or unarchive the report (16.4) to edit.
 
-> **Important:** **Undo pending changes** throws away every unsaved change in the report. It cannot be undone.
+> **Important:** **Discard unsaved changes...** throws away every unsaved change in the report. It asks first; once confirmed, it cannot be undone.
 
 ---
 
@@ -814,7 +814,7 @@ Swift NAVFIT checks the report against BUPERSINST 1610.10H as you type, includin
 
 **Result:** the finding is gone from the list.
 
-To keep findings in view while you work, choose **Validation issues**, or **Pop out validation issues**, and move the window beside the report. Choose **Close validation window** when done.
+To keep findings in view while you work, choose **Validation issues**, or **Pop out validation issues**, and move the window beside the report. Choose **Close** when done.
 
 > **Note:** The checks cover only the rules built into Swift NAVFIT. An empty list does not mean the report meets every rule.
 
@@ -899,7 +899,7 @@ Next to the PSG RSCA, the group shows promotion recommendations against the limi
 
 ## 10.4 Set up the PSG RSCA
 
-1. In the group, choose **Reporting senior / PSG RSCA**.
+1. In the group, choose **PSG RSCA...**.
 2. Choose the reporting senior and the paygrade's RSCA history.
 3. Confirm whether that history excludes this group's contribution, as the calculator asks.
 4. Read the PSG RSCA and its explanation.
@@ -959,7 +959,7 @@ A route is optional. A report can be signed without one. For a single reviewer, 
 ## 12.2 Start a route
 
 1. Save the report and fix the findings your command expects fixed first.
-2. Choose **Review setup** (or **Report tools > Review steps**).
+2. Choose **Review steps...** (or **Report tools > Review steps**). Forward, Send back and the other decisions are at the top of the Review steps page; starting a route is below them.
 3. Choose a route template (5.9).
 4. Choose **Start review of current saved revision**.
 
@@ -1040,11 +1040,11 @@ Choose **Preview** at the top of a report. It shows the printed pages, unsaved c
 
 ## 14.2 Create PDFs and the summary letter
 
-1. In a report, choose **Create PDF**. For a whole group, choose **Preview / create PDFs**.
+1. In a report, choose **Create PDF**. For a whole group, choose **Create PDFs...**.
 2. For a group, leave **Summary letter first** ticked to put the summary letter (NAVPERS 1610/1) at the front.
 3. Choose the **ISIC (summary letter)** and whether the reports were **Submitted on time**.
 4. Choose **Choose folder** and pick where the PDFs go.
-5. Choose **Preview printed pages (close preview to return)** to check, then **Create print-ready PDFs**.
+5. Choose **Preview printed pages (close preview to return)** to check, then **Create PDFs**.
 6. Read **Findings and output information** for the folder and file names. Choose **Open first PDF** or **Open output folder**. If your workstation blocks this, copy the path shown and paste it into File Explorer.
 
 **Result:** one PDF per report, and the summary letter, in the folder you chose.
@@ -1058,7 +1058,7 @@ Choose **Preview** at the top of a report. It shows the printed pages, unsaved c
 ## 14.3 Export a group to NAVFIT98A
 
 1. Select the group in **Summary groups**, or open it.
-2. Choose **Export selected group to NAVFIT98A** (or **Export group to NAVFIT98A**).
+2. Choose **Export to NAVFIT98A...** (on the summary group list or inside the group).
 3. Check the group shown and choose a folder.
 4. Optionally choose an **ISIC**. NAVFIT98A then has a summary letter profile with its address and the senior's e-mail and phone.
 5. Choose **Export summary group to NAVFIT98A**.
@@ -1085,7 +1085,7 @@ When the report has been signed on paper or in the official system, record it so
 > **Important:** Marking a report signed ends any review: an open route or assignment is cancelled, with a history entry. Reopening the report later does not restart it.
 
 1. Save any changes. Mark signed records the saved version.
-2. Choose **Mark signed** in the report header. In a group's **Members** page, choose **Mark selected report signed** or **Mark all reports signed**.
+2. Choose **Mark signed...** in the report header. In a group's **Members** page, choose **Mark signed...** beside the grid for the selected member, or **Mark all signed...** for the group.
 3. Enter the date it was signed.
 4. Choose **Mark signed**.
 
@@ -1109,7 +1109,7 @@ BUPERSINST 1610.10H says drafts should be destroyed once the report is signed.
 > **Important:** Disposal cannot be undone. It deletes the contents of earlier draft versions, recovery checkpoints, unposted note drafts and imported source values. Backups and exports made earlier still contain the drafts.
 
 1. Open the signed report and choose **History**.
-2. Choose **Dispose of drafts** and confirm. (Or tick **Dispose of drafts now** when you mark it signed.)
+2. Choose **Dispose of drafts...** (at the right of the History page) and confirm. (Or tick **Dispose of drafts now** when you mark it signed.)
 
 **Result:** draft versions show **[Draft contents disposed]**. Every signed version, message, review and RSCA total is kept.
 
@@ -1132,7 +1132,7 @@ A group's status is for local tracking:
 2. Check report and group findings. Check that the group is complete and within promotion limits yourself.
 3. Check that reviews and approvals are done on the saved reports.
 4. Check the PSG RSCA and its explanation.
-5. In **Summary groups**, select the group, choose **Completed** in **Local group status** and choose **Set group status**.
+5. In **Summary groups**, select the group, choose **Completed** in **Group status** and choose **Set status**.
 6. Choose **Resources > Reporting seniors and RSCA history > View RSCA history** and check the totals.
 
 **Result:** the group is Completed, its reports are signed, and the senior's RSCA history lists it.
@@ -1152,7 +1152,7 @@ A group's status is for local tracking:
 
 | To undo | Use |
 | --- | --- |
-| Changes you have not saved | **Undo pending changes** in the report. |
+| Changes you have not saved | **Discard unsaved changes...** in the report. |
 | A saved change to one report, or an import into it | The report's **History** (16.3). |
 | An import that made a new draft | Archive the draft in **Reports** before changing it. |
 | Everything since a backup | Restore the backup into a new workspace (17.2). |
@@ -1167,10 +1167,10 @@ Three things protect your work, and they are different:
 
 1. Choose **Overview > Recovery** (or **Settings & Help > Recover pending edits**).
 2. Select the checkpoint. Check its member and time.
-3. Choose **Recover pending edits**. If the saved report has changed since, choose **Recover as new draft** so newer work is not overwritten.
+3. Choose **Recover into the report**. If the saved report has changed since, choose **Recover as a new draft** so newer work is not overwritten.
 4. Check the report and choose **Save draft**.
 
-**Discard checkpoint** deletes the checkpoint. A checkpoint is not a backup.
+**Discard checkpoint...** deletes the checkpoint. A checkpoint is not a backup.
 
 ## 16.3 Go back to an earlier version
 
@@ -1191,7 +1191,7 @@ History keeps: the first save, review and signing steps, changes from the group 
 In **Reports**, select a report, then:
 
 - **Archive** hides it from active lists and keeps its history. If it is under review, the review ends (Swift NAVFIT asks first).
-- **Recover** brings an archived report back. Change the archive filter to find it. Its review does not restart.
+- **Unarchive** brings an archived report back. Change the archive filter to find it; when the selected report is archived, **Unarchive** takes the place of **Archive**. Its review does not restart.
 - **Duplicate** makes a separate new report. It is not a revision of the first.
 
 ## 16.5 Operation history
@@ -1213,17 +1213,17 @@ Back up before every import, upgrade or large change, and on a regular schedule 
 **Back up:**
 
 1. Choose **Settings & Help > Backup and restore**.
-2. Choose **Checkpoint and write a verified backup**.
+2. Choose **Back up now**.
 3. Pick a folder.
 
-**Result:** a backup file, checked row by row against the open workspace, and a `.verification.json` record beside it. **Read a backup verification result** shows the record. Access stays open.
+**Result:** a backup file, checked row by row against the open workspace, and a `.verification.json` record beside it. **Check a backup...** shows the record. Access stays open.
 
 A backup holds the data, not the application.
 
 **Restore:**
 
 1. Open a new copy of the Swift NAVFIT application.
-2. On setup, choose **Restore a backup or import from a previous version**. (In a workspace that is set up but empty, choose **Settings & Help > Backup and restore > Restore a backup into this blank workspace**.)
+2. On setup, under **Other ways to start**, choose **Restore a backup or import...**. (In a workspace that is set up but empty, choose **Settings & Help > Backup and restore > Restore a backup...**.)
 3. Pick the backup.
 
 **Result:** the workspace holds the backup's data, every value checked. Restore only fills an empty workspace.
@@ -1274,7 +1274,7 @@ When the warning appears, back up and start a new workspace for new reports. Kee
 An Access data file grows as records are saved and deleted. The space is given back only when the file is compacted. Compact once a month.
 
 1. Ask everyone else to close Swift NAVFIT.
-2. Choose **Settings & Help > Compact data file**.
+2. Choose **Settings & Help > Compact data file...**.
 3. Read the message and confirm.
 
 **Result:** Swift NAVFIT makes a verified backup beside the data file, closes your other windows, compacts the data file and checks that every table has the same number of rows. If the check fails, the original file is put back. If anyone else is connected, it refuses, names who, and changes nothing.

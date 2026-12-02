@@ -529,9 +529,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
+                    Left =5300
                     Top =7225
-                    Width =5300
+                    Width =3800
                     Height =550
                     FontSize =10
                     TabIndex =8
@@ -541,9 +541,9 @@ Begin Form
                     OnClick ="=UXGroupReportCreate()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
+                    LayoutCachedLeft =5300
                     LayoutCachedTop =7225
-                    LayoutCachedWidth =5700
+                    LayoutCachedWidth =9100
                     LayoutCachedHeight =7775
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -568,9 +568,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6100
+                    Left =9300
                     Top =7225
-                    Width =5300
+                    Width =3500
                     Height =550
                     FontSize =10
                     TabIndex =9
@@ -580,9 +580,9 @@ Begin Form
                     OnClick ="=UXDirectoryClose(\"frmUXGroupReport\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6100
+                    LayoutCachedLeft =9300
                     LayoutCachedTop =7225
-                    LayoutCachedWidth =11400
+                    LayoutCachedWidth =12800
                     LayoutCachedHeight =7775
                     ForeThemeColorIndex =-1
                     Gradient =0

@@ -378,7 +378,7 @@ Begin Form
                     TabIndex =5
                     ForeColor =4205854
                     Name ="cmdClose"
-                    Caption ="Back to reports"
+                    Caption ="Close"
                     OnClick ="=UXCloseScreen(\"frmUXMoveGroup\")"
                     FontName ="Segoe UI"
 

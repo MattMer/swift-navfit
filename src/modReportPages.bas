@@ -45,21 +45,23 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  'Two short lines (workspace, then contributor) fit left of the report buttons.
  Place f, "uxContext", 250, 40, 4700, 500
  If f!uxContext.FontSize <> 9 Then f!uxContext.FontSize = 9
- Place f, "uxPreviousReport", 5100, 100, 1400, 400
- Place f, "uxNextReport", 6700, 100, 1400, 400
+ 'Previous and next report step through the summary group, so they sit under its
+ 'drop-down; the top row holds only the output actions.
+ Place f, "uxPreviousReport", 8600, 1985, 1700, 350
+ Place f, "uxNextReport", 10350, 1985, 1700, 350
  UXEditorSiblingState
  Place f, "uxReport", 250, 550, 8700, 650
  'Output actions share the top row and end at the content edge with the fields below.
- If UXHasControl(f, "uxCreatePDF") Then Place f, "uxCreatePDF", 9200, 100, 1300, 400
- If UXHasControl(f, "uxPrintPreview") Then Place f, "uxPrintPreview", 8150, 100, 1000, 400
- If UXHasControl(f, "uxMarkSigned") Then Place f, "uxMarkSigned", 10600, 100, 1450, 400
+ If UXHasControl(f, "uxPrintPreview") Then Place f, "uxPrintPreview", 7600, 100, 1150, 400
+ If UXHasControl(f, "uxCreatePDF") Then Place f, "uxCreatePDF", 8850, 100, 1400, 400
+ If UXHasControl(f, "uxMarkSigned") Then Place f, "uxMarkSigned", 10350, 100, 1700, 400
  Place f, "uxTypeCaption", 9200, 550, 2850, 300
  Place f, "cboKind", 9200, 850, 2850, 350
  Place f, "uxITA", 250, 1250, 5500, 350
  Place f, "uxSGA", 5800, 1250, 6200, 350
- Place f, "uxLocked", 250, 1630, 8700, 350
- Place f, "uxAlias", 250, 1980, 8700, 300
- Place f, "uxGroup", 9200, 1750, 2850, 350
+ Place f, "uxLocked", 250, 1630, 8200, 350
+ Place f, "uxAlias", 250, 1980, 8200, 300
+ Place f, "uxGroup", 9200, 1620, 2850, 350
  names = Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
  For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, 2350, 2850, 400: Next
  names = Array("uxFrontPage", "uxBackPage", "uxPageReview", "uxPageHistory")
@@ -94,10 +96,11 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  footer = f!uxFieldSurface.Top + body + 120
  Place f, "lblSaved", 250, footer, 5600, 300
  Place f, "uxDirty", 6000, footer, 6000, 300
- Place f, "cmdClose", 250, footer + 370, 2250, 450
- Place f, "uxUndoPending", 2700, footer + 370, 3000, 450
- Place f, "uxPageValidation", 5950, footer + 370, 2700, 450
- Place f, "cmdSave", 9000, footer + 370, 3000, 450
+ 'Discard sits alone at the far left, away from Back and Save; Save draft ends the row.
+ Place f, "uxUndoPending", 250, footer + 370, 3300, 450
+ Place f, "uxPageValidation", 5400, footer + 370, 2500, 450
+ Place f, "cmdClose", 8000, footer + 370, 1950, 450
+ Place f, "cmdSave", 10050, footer + 370, 2000, 450
  Place f, "lblRecovery", 250, footer + 860, 11750, 300
  If UXHasControl(f, "uxToolsSurface") Then
   With f!uxToolsSurface
@@ -112,7 +115,7 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
   f!uxReviewCommentGuide.Visible = False
  ElseIf sheet = 9 Then
   Place f, "cmdCompare", 250, 4150, 2800, 450: Place f, "cmdRestore", 3250, 4150, 2800, 450
-  If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 6250, 4150, 3300, 450
+  If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 8750, 4150, 3300, 450
   Place f, "lstRevisions", 250, 4750, 11800, body - 700
  End If
  f.Section(acDetail).Height = footer + 1250

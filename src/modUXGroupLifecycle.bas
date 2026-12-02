@@ -12,7 +12,7 @@ Public Sub ChangeSummaryGroup(ByVal id As Long, ByVal stamp As String, ByVal act
     If GroupStamp(id) <> stamp Then Err.Raise vbObjectError + 4902, "modUXGroupLifecycle.ChangeSummaryGroup", "This group changed. Refresh the list and try again."
     Set r = db.OpenRecordset("SELECT * FROM SummaryGroup WHERE GroupID=" & id, dbOpenDynaset)
     oldTitle = r!Title
-    If action = "Rename" And r!IsArchived Then Err.Raise vbObjectError + 4904, "modUXGroupLifecycle.ChangeSummaryGroup", "Recover this group before renaming it."
+    If action = "Rename" And r!IsArchived Then Err.Raise vbObjectError + 4904, "modUXGroupLifecycle.ChangeSummaryGroup", "Unarchive this group before renaming it."
     If action = "Archive" And r!IsArchived Then Err.Raise vbObjectError + 4904, "modUXGroupLifecycle.ChangeSummaryGroup", "Group is already archived."
     If action = "Recover" And Not r!IsArchived Then Err.Raise vbObjectError + 4904, "modUXGroupLifecycle.ChangeSummaryGroup", "Group is already active."
     If action = "Rename" And StrComp(title, oldTitle, vbBinaryCompare) = 0 Then r.Close: w.CommitTrans: Exit Sub
@@ -129,7 +129,9 @@ Public Function UXGroupSelection() As Boolean
     On Error GoTo 0
     UXEnable f!cmdOpen, (id > 0): UXEnable f!uxRename, (id > 0 And Not archived)
     UXEnable f!uxArchive, (id > 0 And Not archived): UXEnable f!uxRecover, (id > 0 And archived)
-    f!uxLifecycleStatus.Caption = IIf(id = 0, "Choose a group.", IIf(archived, "Archived group. Recover it to work in it.", ""))
+    'Archive and Unarchive share one place; only the one that applies is shown.
+    If archived Then f!uxRecover.Visible = True: f!uxArchive.Visible = False Else f!uxArchive.Visible = True: f!uxRecover.Visible = False
+    f!uxLifecycleStatus.Caption = IIf(id = 0, "Choose a group.", IIf(archived, "Archived group. Unarchive it to work in it.", ""))
     f!uxLifecycleStatus.ControlTipText = "Group status is separate from member review and official submission."
     UXGroupSelection = True
 End Function
@@ -144,7 +146,7 @@ Public Function UXGroupAction(ByVal action As String) As Boolean
     Else
         ChangeSummaryGroup id, GroupStamp(id), action
         Call UXGroupList
-        f!uxLifecycleStatus.Caption = title & IIf(action = "Archive", " archived. Select Archived to recover it.", " recovered. Select Active to continue.")
+        f!uxLifecycleStatus.Caption = title & IIf(action = "Archive", " archived. Select Archived to unarchive it.", " unarchived. Select Active to continue.")
         UXRefreshGroupWorkspace id
     End If
     UXGroupAction = True: Exit Function
@@ -188,5 +190,5 @@ Public Sub UXGroupLocks(ByVal f As Access.Form, ByVal id As Long)
     For Each name In Array("uxMode1", "uxMode3", "uxMembers", "uxBulk", "uxRSCA", "uxComparison", "uxPolicyReview", "uxAddGroupReport", "uxDefaultsEditor", "cmdStartRoute", "cmdCreateRoute", "cmdAcceptStep", "cmdReturnStep", "cmdCancelRoute", "cmdApproveRoute", "cmdReopenApproval", "cmdApplyBatch", "cmdPreviewUndo")
         If UXHasControl(f, CStr(name)) Then UXEnable f.Controls(name), Not archived
     Next
-    If archived Then f!lblStatus.Caption = "Archived group: read only. Recover it from Summary groups to manage it."
+    If archived Then f!lblStatus.Caption = "Archived group: read only. Unarchive it from Summary groups to manage it."
 End Sub

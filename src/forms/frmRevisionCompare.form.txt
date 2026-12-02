@@ -400,7 +400,7 @@ Begin Form
                     TabIndex =6
                     ForeColor =4205854
                     Name ="cmdClose"
-                    Caption ="Return to editor"
+                    Caption ="Back to report"
                     OnClick ="=CloseRevisionComparison()"
                     FontName ="Segoe UI"
 

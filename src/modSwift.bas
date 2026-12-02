@@ -510,6 +510,21 @@ Public Function LoadLibrary() As Boolean
     Call RefreshLibrary()
     LoadLibrary = True
 End Function
+' Archive and Unarchive share one place on Reports: the selected report decides
+' which one is shown, so the two are never offered together.
+Public Function UXLibraryArchiveState() As Boolean
+    Dim f As Access.Form, id As Long, archived As Boolean
+    On Error GoTo Finished
+    Set f = Forms!frmLibrary
+    id = Nz(f!lstReports.Value, 0)
+    If id > 0 Then archived = Nz(DLookup("IsArchived", "Report", "ReportID=" & id), False) Else archived = (Nz(f!cboArchive, "Active") = "Archived")
+    On Error Resume Next
+    If Screen.ActiveControl.Name = IIf(archived, "cmdArchive", "cmdRecover") Then f!lstReports.SetFocus
+    On Error GoTo Finished
+    If archived Then f!cmdRecover.Visible = True: f!cmdArchive.Visible = False Else f!cmdArchive.Visible = True: f!cmdRecover.Visible = False
+    UXLibraryArchiveState = True
+Finished:
+End Function
 
 Public Function EditSelected(Optional ByVal createNew As Boolean = False) As Boolean
     Dim id As Long

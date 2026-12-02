@@ -230,7 +230,7 @@ Begin Form
                     Left =7500
                     Top =1510
                     Width =3300
-                    Height =450
+                    Height =480
                     FontSize =10
                     TabIndex =1
                     ForeColor =4205854
@@ -242,7 +242,7 @@ Begin Form
                     LayoutCachedLeft =7500
                     LayoutCachedTop =1510
                     LayoutCachedWidth =10800
-                    LayoutCachedHeight =1960
+                    LayoutCachedHeight =1990
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -268,61 +268,61 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =7500
-                    Top =2060
-                    Width =3300
-                    Height =450
-                    FontSize =10
-                    TabIndex =2
-                    ForeColor =4205854
-                    Name ="cmdDeleteContributor"
-                    Caption ="Delete contributor"
-                    OnClick ="=ContributorUI(\"Delete\")"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =7500
-                    LayoutCachedTop =2060
-                    LayoutCachedWidth =10800
-                    LayoutCachedHeight =2510
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =7500
-                    Top =2610
+                    Top =4060
                     Width =3300
                     Height =450
                     FontSize =10
                     TabIndex =3
                     ForeColor =4205854
+                    Name ="cmdDeleteContributor"
+                    Caption ="Delete contributor..."
+                    OnClick ="=ContributorUI(\"Delete\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =7500
+                    LayoutCachedTop =4060
+                    LayoutCachedWidth =10800
+                    LayoutCachedHeight =4510
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =93
+                    TextFontFamily =34
+                    Left =7500
+                    Top =2090
+                    Width =3300
+                    Height =450
+                    FontSize =10
+                    TabIndex =2
+                    ForeColor =4205854
                     Name ="cmdAddDirectory"
-                    Caption ="Add from directory"
+                    Caption ="Add from directory..."
                     OnClick ="=ContributorUI(\"Directory\")"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =7500
-                    LayoutCachedTop =2610
+                    LayoutCachedTop =2090
                     LayoutCachedWidth =10800
-                    LayoutCachedHeight =3060
+                    LayoutCachedHeight =2540
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893

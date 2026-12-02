@@ -646,7 +646,7 @@ Begin Form
                     TabIndex =12
                     ForeColor =4205854
                     Name ="cmdHome"
-                    Caption ="Back to Reports"
+                    Caption ="Back to reports"
                     OnClick ="=UXNavigate(\"frmLibrary\")"
                     FontName ="Segoe UI"
 

@@ -384,8 +384,8 @@ Begin Form
                     TabIndex =5
                     ForeColor =4205854
                     Name ="cmdHome"
-                    Caption ="Home"
-                    OnClick ="=OpenScreen(\"frmHome\")"
+                    Caption ="Back to Settings && Help"
+                    OnClick ="=OpenScreen(\"frmUXSettings\")"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400

@@ -332,6 +332,7 @@ Begin Form
                     End
                 End
                 Begin ListBox
+                    AfterUpdate ="=UXLibraryArchiveState()"
                     ColumnHeads = NotDefault
                     OverlapFlags =247
                     TextFontFamily =34
@@ -340,7 +341,7 @@ Begin Form
                     Left =2850
                     Top =4200
                     Width =10450
-                    Height =3700
+                    Height =2700
                     FontSize =10
                     TabIndex =11
                     ForeColor =4205854
@@ -353,9 +354,9 @@ Begin Form
                     OnMouseDown ="[Event Procedure]"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =3250
+                    LayoutCachedTop =4200
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6950
+                    LayoutCachedHeight =6900
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -383,7 +384,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2880
-                    Top =7990
+                    Top =6950
                     Width =4424
                     Height =350
                     FontSize =10
@@ -392,30 +393,31 @@ Begin Form
                     Caption ="0 reports shown"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2880
-                    LayoutCachedTop =7040
+                    LayoutCachedTop =6950
                     LayoutCachedWidth =7304
-                    LayoutCachedHeight =7390
+                    LayoutCachedHeight =7300
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
+                    Width =1750
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2880
-                    Top =8470
-                    Height =576
+                    Left =4700
+                    Top =7350
+                    Height =520
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =14
                     ForeColor =16777215
                     Name ="cmdNew"
                     Caption ="New report"
                     OnClick ="=UXNewReport()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =4320
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =4700
+                    LayoutCachedTop =7350
+                    LayoutCachedWidth =6450
+                    LayoutCachedHeight =7870
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -437,23 +439,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Width =1750
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =4470
-                    Top =8470
-                    Height =576
+                    Left =2850
+                    Top =7350
+                    Height =520
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =13
                     ForeColor =16777215
                     Name ="cmdOpen"
                     Caption ="Open report"
                     OnClick ="=EditSelected()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =4470
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =5910
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =7350
+                    LayoutCachedWidth =4600
+                    LayoutCachedHeight =7870
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -475,23 +478,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Width =1500
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6045
-                    Top =8470
-                    Height =576
+                    Left =6550
+                    Top =7350
+                    Height =520
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =15
                     ForeColor =4205854
                     Name ="cmdDuplicate"
                     Caption ="Duplicate"
                     OnClick ="=LibraryAction(\"Duplicate\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6045
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =7485
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =6550
+                    LayoutCachedTop =7350
+                    LayoutCachedWidth =8050
+                    LayoutCachedHeight =7870
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -513,23 +517,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Width =2000
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =7635
-                    Top =8470
-                    Height =576
+                    Left =11300
+                    Top =7950
+                    Height =450
                     FontSize =10
-                    TabIndex =17
+                    TabIndex =18
                     ForeColor =2500257
                     Name ="cmdArchive"
                     Caption ="Archive"
                     OnClick ="=LibraryAction(\"Archive\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =7635
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =9075
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =11300
+                    LayoutCachedTop =7950
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =8400
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -551,23 +556,25 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Visible = NotDefault
+                    Width =2000
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =9210
-                    Top =8470
-                    Height =576
+                    Left =11300
+                    Top =7950
+                    Height =450
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =19
                     ForeColor =4205854
                     Name ="cmdRecover"
-                    Caption ="Recover"
+                    Caption ="Unarchive"
                     OnClick ="=LibraryAction(\"Recover\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9210
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =10650
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =11300
+                    LayoutCachedTop =7950
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =8400
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -589,23 +596,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Width =2300
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2880
-                    Top =9190
-                    Height =576
+                    Left =8150
+                    Top =7350
+                    Height =520
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =16
                     ForeColor =4205854
                     Name ="cmdMoveReport"
-                    Caption ="Move report"
+                    Caption ="Move to group..."
                     OnClick ="=UXChooseReportGroup()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =8240
-                    LayoutCachedWidth =4320
-                    LayoutCachedHeight =8816
+                    LayoutCachedLeft =8150
+                    LayoutCachedTop =7350
+                    LayoutCachedWidth =10450
+                    LayoutCachedHeight =7870
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -628,23 +636,24 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
+                    Width =2750
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =10800
-                    Top =8470
-                    Height =576
+                    Left =10550
+                    Top =7350
+                    Height =520
                     FontSize =10
-                    TabIndex =21
+                    TabIndex =17
                     ForeColor =4205854
                     Name ="cmdChecklist"
-                    Caption ="Validation"
+                    Caption ="Validation issues"
                     OnClick ="=ChecklistFromLibrary()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10800
-                    LayoutCachedTop =7520
-                    LayoutCachedWidth =12240
-                    LayoutCachedHeight =8096
+                    LayoutCachedLeft =10550
+                    LayoutCachedTop =7350
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =7870
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1077,23 +1086,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =5904
+                    Left =10700
                     Top =815
-                    Width =2590
-                    Height =550
+                    Width =2600
+                    Height =500
                     FontSize =10
-                    FontWeight =700
-                    TabIndex =19
+                    TabIndex =21
                     ForeColor =16777215
                     Name ="uxImport"
-                    Caption ="Import reports"
+                    Caption ="Import reports..."
                     OnClick ="=UXOpenImportChooser()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =5904
+                    LayoutCachedLeft =10700
                     LayoutCachedTop =815
-                    LayoutCachedWidth =8494
-                    LayoutCachedHeight =1365
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =1315
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980

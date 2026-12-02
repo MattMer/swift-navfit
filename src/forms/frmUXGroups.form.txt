@@ -480,7 +480,7 @@ Begin Form
                     Width =10239
                     Height =2900
                     FontSize =10
-                    TabIndex =7
+                    TabIndex =9
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstGroups"
@@ -525,9 +525,9 @@ Begin Form
                     Left =2850
                     Top =6335
                     Width =3300
-                    Height =550
+                    Height =520
                     FontSize =10
-                    TabIndex =8
+                    TabIndex =10
                     ForeColor =16777215
                     Name ="cmdOpen"
                     Caption ="Open summary group"
@@ -537,7 +537,7 @@ Begin Form
                     LayoutCachedLeft =2850
                     LayoutCachedTop =6335
                     LayoutCachedWidth =6150
-                    LayoutCachedHeight =6885
+                    LayoutCachedHeight =6855
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -564,9 +564,9 @@ Begin Form
                     Left =6350
                     Top =6335
                     Width =3300
-                    Height =550
+                    Height =520
                     FontSize =10
-                    TabIndex =9
+                    TabIndex =11
                     ForeColor =16777215
                     Name ="cmdNew"
                     Caption ="Create summary group"
@@ -576,7 +576,7 @@ Begin Form
                     LayoutCachedLeft =6350
                     LayoutCachedTop =6335
                     LayoutCachedWidth =9650
-                    LayoutCachedHeight =6885
+                    LayoutCachedHeight =6855
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -698,7 +698,7 @@ Begin Form
                     Width =3300
                     Height =400
                     FontSize =10
-                    TabIndex =10
+                    TabIndex =7
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxArchiveFilter"
@@ -750,7 +750,7 @@ Begin Form
                     Width =2700
                     Height =400
                     FontSize =10
-                    TabIndex =11
+                    TabIndex =8
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxYearFilter"
@@ -797,19 +797,19 @@ Begin Form
                     Left =9850
                     Top =6335
                     Width =3450
-                    Height =550
+                    Height =520
                     FontSize =10
                     TabIndex =12
                     ForeColor =4205854
                     Name ="uxRename"
-                    Caption ="Rename summary group"
+                    Caption ="Rename..."
                     OnClick ="=UXGroupAction(\"Rename\")"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =9850
                     LayoutCachedTop =6335
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6885
+                    LayoutCachedHeight =6855
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -833,22 +833,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2850
-                    Top =6985
-                    Width =3300
-                    Height =550
+                    Left =11000
+                    Top =7575
+                    Width =2300
+                    Height =520
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =20
                     ForeColor =2500257
                     Name ="uxArchive"
-                    Caption ="Archive summary group"
+                    Caption ="Archive"
                     OnClick ="=UXGroupAction(\"Archive\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =6985
-                    LayoutCachedWidth =6150
-                    LayoutCachedHeight =7535
+                    LayoutCachedLeft =11000
+                    LayoutCachedTop =7575
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =8095
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -870,24 +870,25 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    Visible = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6350
-                    Top =6985
-                    Width =3300
-                    Height =550
+                    Left =11000
+                    Top =7575
+                    Width =2300
+                    Height =520
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =21
                     ForeColor =4205854
                     Name ="uxRecover"
-                    Caption ="Recover summary group"
+                    Caption ="Unarchive"
                     OnClick ="=UXGroupAction(\"Recover\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6350
-                    LayoutCachedTop =6985
-                    LayoutCachedWidth =9650
-                    LayoutCachedHeight =7535
+                    LayoutCachedLeft =11000
+                    LayoutCachedTop =7575
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =8095
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -930,22 +931,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =9850
-                    Top =6985
-                    Width =3450
-                    Height =550
+                    Left =2850
+                    Top =7575
+                    Width =3300
+                    Height =520
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =18
                     ForeColor =4205854
                     Name ="uxEditDefaults"
-                    Caption ="Edit selected group defaults"
+                    Caption ="Edit group defaults"
                     OnClick ="=UXListGroupDefaults()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9850
-                    LayoutCachedTop =6985
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =7535
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =7575
+                    LayoutCachedWidth =6150
+                    LayoutCachedHeight =8095
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -993,12 +994,12 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2850
-                    Top =8800
-                    Width =3300
-                    Height =500
+                    Left =10000
+                    Top =6985
+                    Width =1700
+                    Height =450
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =15
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxGroupState"
@@ -1006,10 +1007,10 @@ Begin Form
                     RowSource ="Initialized;In-Work;Ready for Signature;Completed"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =8800
-                    LayoutCachedWidth =6150
-                    LayoutCachedHeight =9300
+                    LayoutCachedLeft =10000
+                    LayoutCachedTop =6985
+                    LayoutCachedWidth =11700
+                    LayoutCachedHeight =7435
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1018,19 +1019,19 @@ Begin Form
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
-                            Left =2850
-                            Top =8450
-                            Width =3300
+                            Left =8600
+                            Top =7020
+                            Width =1400
                             Height =350
                             FontSize =10
                             ForeColor =4205854
                             Name ="uxStateLabel"
-                            Caption ="Local group status"
+                            Caption ="Group status"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =2850
-                            LayoutCachedTop =8450
-                            LayoutCachedWidth =6150
-                            LayoutCachedHeight =8800
+                            LayoutCachedLeft =8600
+                            LayoutCachedTop =7020
+                            LayoutCachedWidth =10000
+                            LayoutCachedHeight =7370
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1039,61 +1040,100 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6350
-                    Top =8775
-                    Width =3300
-                    Height =550
-                    FontSize =10
-                    TabIndex =19
-                    ForeColor =4205854
-                    Name ="uxSaveState"
-                    Caption ="Set group status"
-                    OnClick ="=UXSetGroupWorkflow()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =6350
-                    LayoutCachedTop =8775
-                    LayoutCachedWidth =9650
-                    LayoutCachedHeight =9325
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =2850
-                    Top =7635
-                    Width =3300
-                    Height =550
+                    Left =11800
+                    Top =6955
+                    Width =1500
+                    Height =520
                     FontSize =10
                     TabIndex =16
                     ForeColor =4205854
+                    Name ="uxSaveState"
+                    Caption ="Set status"
+                    OnClick ="=UXSetGroupWorkflow()"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =11800
+                    LayoutCachedTop =6955
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =7475
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =6350
+                    Top =7575
+                    Width =3300
+                    Height =520
+                    FontSize =10
+                    TabIndex =19
+                    ForeColor =4205854
                     Name ="uxGlobalDefaults"
-                    Caption ="Edit global defaults"
+                    Caption ="Edit defaults for all groups"
                     OnClick ="=UXOpenGlobalDefaults()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =7635
-                    LayoutCachedWidth =6150
-                    LayoutCachedHeight =8185
+                    LayoutCachedLeft =6350
+                    LayoutCachedTop =7575
+                    LayoutCachedWidth =9650
+                    LayoutCachedHeight =8095
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =5550
+                    Top =6955
+                    Width =2900
+                    Height =520
+                    FontSize =10
+                    TabIndex =14
+                    ForeColor =4205854
+                    Name ="uxExportSelected"
+                    Caption ="Export to NAVFIT98A..."
+                    OnClick ="=UXExportSelectedGroup()"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =5550
+                    LayoutCachedTop =6955
+                    LayoutCachedWidth =8450
+                    LayoutCachedHeight =7475
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1118,60 +1158,21 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =9575
-                    Width =5100
-                    Height =550
+                    Top =6955
+                    Width =2600
+                    Height =520
                     FontSize =10
-                    TabIndex =20
-                    ForeColor =4205854
-                    Name ="uxExportSelected"
-                    Caption ="Export selected group to NAVFIT98A"
-                    OnClick ="=UXExportSelectedGroup()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =2850
-                    LayoutCachedTop =9575
-                    LayoutCachedWidth =7950
-                    LayoutCachedHeight =10125
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin CommandButton
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =8250
-                    Top =9575
-                    Width =5050
-                    Height =550
-                    FontSize =10
-                    TabIndex =21
+                    TabIndex =13
                     ForeColor =4205854
                     Name ="uxPDFSelected"
-                    Caption ="Preview / create selected group PDFs"
+                    Caption ="Create PDFs..."
                     OnClick ="=PDFOutputOpenGroup(\"frmUXGroups\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =8250
-                    LayoutCachedTop =9575
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =10125
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =6955
+                    LayoutCachedWidth =5450
+                    LayoutCachedHeight =7475
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893

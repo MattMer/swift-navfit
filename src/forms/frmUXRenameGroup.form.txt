@@ -213,9 +213,9 @@ Begin Form
                     Default = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =5200
+                    Left =5300
                     Top =2125
-                    Width =4200
+                    Width =3800
                     Height =550
                     FontSize =10
                     TabIndex =3
@@ -225,9 +225,9 @@ Begin Form
                     OnClick ="=UXSaveGroupName()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =5200
+                    LayoutCachedLeft =5300
                     LayoutCachedTop =2125
-                    LayoutCachedWidth =9400
+                    LayoutCachedWidth =9100
                     LayoutCachedHeight =2675
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -253,9 +253,9 @@ Begin Form
                     Cancel = NotDefault
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
+                    Left =9300
                     Top =2125
-                    Width =4200
+                    Width =3500
                     Height =550
                     FontSize =10
                     TabIndex =4
@@ -265,9 +265,9 @@ Begin Form
                     OnClick ="=UXCloseScreen(\"frmUXRenameGroup\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
+                    LayoutCachedLeft =9300
                     LayoutCachedTop =2125
-                    LayoutCachedWidth =4600
+                    LayoutCachedWidth =12800
                     LayoutCachedHeight =2675
                     ForeThemeColorIndex =-1
                     Gradient =0

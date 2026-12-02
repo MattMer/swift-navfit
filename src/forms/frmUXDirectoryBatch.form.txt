@@ -519,7 +519,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =4205854
                     Name ="cmdClose"
-                    Caption ="Back to directory"
+                    Caption ="Back to member directory"
                     OnClick ="=UXDirectoryClose(\"frmUXDirectoryBatch\")"
                     FontName ="Segoe UI"
 

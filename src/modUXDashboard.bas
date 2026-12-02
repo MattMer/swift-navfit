@@ -241,12 +241,16 @@ Public Function UXDashboardRefresh() As Boolean
     f!uxReportCount.Caption = CStr(DCount("*", "Report", "IsArchived=False"))
     f!uxGroupCount.Caption = CStr(DCount("*", "SummaryGroup", "IsArchived=False"))
     f!uxWorkCount.Caption = CStr(UXWorkCount())
+    'The destination buttons carry their counts.
+    f!cmdLibrary.Caption = UXCountText(CLng(f!uxReportCount.Caption), "report", "reports")
+    f!cmdMajor.Caption = UXCountText(CLng(f!uxGroupCount.Caption), "summary group", "summary groups")
+    f!cmdMyWork.Caption = UXCountText(CLng(f!uxWorkCount.Caption), "work item for you", "work items for you")
     recoveryCount = DCount("*", "RecoveryDraft", "AuthorProfileID=" & pid)
     If UXHasControl(f, "uxNoteRecovery") Then
         f!uxNoteRecovery.Caption = "Unposted notes (" & DCount("*", "ReportNoteDraft", "AuthorProfileID=" & pid) & ")"
         UXEnable f!uxNoteRecovery, DCount("*", "ReportNoteDraft", "AuthorProfileID=" & pid) > 0
     End If
-    f!uxRecoveryStatus.Caption = IIf(recoveryCount > 0, recoveryCount & " recovery checkpoint(s) available. Review before continuing that report.", "No recovery checkpoints.")
+    f!uxRecoveryStatus.Caption = IIf(recoveryCount > 0, recoveryCount & IIf(recoveryCount = 1, " recovery checkpoint available.", " recovery checkpoints available."), "No recovery checkpoints.")
     UXEnable f!cmdRecovery, (recoveryCount > 0)
     f!uxRecentReports.RowSource = "SELECT TOP 5 ReportID,UXIdentity(OfficialName,MemberName) AS Member,FormKind AS [Report type],Format(PeriodStart,'yyyy-mm-dd') AS [Period from],Format(PeriodEnd,'yyyy-mm-dd') AS [Period to],UXReportState(ReportID) AS [Local status] FROM Report WHERE IsArchived=False ORDER BY ModifiedAt DESC,ReportID DESC"
     f!uxContext.Caption = CommandHeading() & " | Contributor: " & Nz(DLookup("DisplayName", "UserProfile", "UserProfileID=" & pid), "")
@@ -261,7 +265,7 @@ Public Function UXDueRefresh() As Boolean
     rows = ReportsDueRows(count, missing)
     f!uxReportsDue.RowSourceType = "Value List": f!uxReportsDue.RowSource = rows
     f!uxDueHeading.Caption = "Reports due (" & count & ")"
-    f!cmdDueDepartures.Caption = "Departures (" & PendingDepartureCount() & ")"
+    f!cmdDueDepartures.Caption = "Departures to confirm (" & PendingDepartureCount() & ")"
     note = "Periodic reports due within " & DUE_LEAD_DAYS & " days, or up to " & DUE_OVERDUE_DAYS & " days overdue, plus detachment reports. A report clears once its draft exists."
     If missing > 0 Then note = missing & IIf(missing = 1, " active member has", " active members have") & " no rank/rate, so no due date can be worked out. " & note
     f!uxDueNote.Caption = note
@@ -285,7 +289,7 @@ Private Function UXDueKey() As String
     Select Case selected.Count
         Case 0: Forms!frmHome!uxDueNote.Caption = "Select a due report first."
         Case 1: UXDueKey = selected(1)
-        Case Else: Forms!frmHome!uxDueNote.Caption = "Select one due report for this action, or use Drafts + group for several."
+        Case Else: Forms!frmHome!uxDueNote.Caption = "Select one due report for this action, or use Create drafts and a group for several."
     End Select
 End Function
 'Drafts for every selected due report, in new summary groups by report type,
@@ -326,6 +330,11 @@ Public Function UXDueDismiss() As Boolean
     Dim key As String
     On Error GoTo Failed
     key = UXDueKey(): If Len(key) = 0 Then Exit Function
+    'The reason is asked for here unless one was already typed.
+    If Len(Trim$(Nz(Forms!frmHome!txtDueReason, ""))) = 0 Then
+        Forms!frmHome!txtDueReason = InputBox("Why is this report not required? (for example, the member transferred and the gaining command reports)", "Dismiss due report")
+        If Len(Trim$(Nz(Forms!frmHome!txtDueReason, ""))) = 0 Then Exit Function
+    End If
     Call DismissDue(key, Nz(Forms!frmHome!txtDueReason, ""))
     Forms!frmHome!txtDueReason = Null
     UXDueRefresh
@@ -376,4 +385,8 @@ Public Function UXClearReportFilters() As Boolean
         !txtPeriodFrom = Null: !txtPeriodThrough = Null: !cboSavedFilter = Null
     End With
     UXClearReportFilters = RefreshLibrary()
+End Function
+' "1 report", "12 reports".
+Public Function UXCountText(ByVal count As Long, ByVal one As String, ByVal many As String) As String
+    UXCountText = count & " " & IIf(count = 1, one, many)
 End Function

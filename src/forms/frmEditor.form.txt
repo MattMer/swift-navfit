@@ -480,7 +480,7 @@ Begin Form
                     Width =2500
                     Height =500
                     FontSize =10
-                    TabIndex =151
+                    TabIndex =168
                     ForeColor =16777215
                     Name ="cmdSave"
                     Caption ="Save draft"
@@ -520,7 +520,7 @@ Begin Form
                     Width =2350
                     Height =500
                     FontSize =10
-                    TabIndex =150
+                    TabIndex =156
                     ForeColor =4205854
                     Name ="cmdClose"
                     Caption ="Back to reports"
@@ -6971,6 +6971,7 @@ Begin Form
                     End
                 End
                 Begin CommandButton
+                    ControlTipText ="Copy the chosen reporting senior record into blocks 22-27 and the senior address."
                     Visible = NotDefault
                     OverlapFlags =223
                     TextFontFamily =34
@@ -6982,7 +6983,7 @@ Begin Form
                     TabIndex =149
                     ForeColor =4205854
                     Name ="uxUseSenior"
-                    Caption ="Use record in pending draft"
+                    Caption ="Fill from senior record"
                     OnClick ="=RSUseSeniorInEditor()"
                     FontName ="Segoe UI"
                     Tag ="LOCAL:0"
@@ -7319,6 +7320,7 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Throw away every change made since the last save. Asks first."
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =10750
@@ -7326,11 +7328,11 @@ Begin Form
                     Width =2600
                     Height =500
                     FontSize =10
-                    TabIndex =156
+                    TabIndex =150
                     ForeColor =4205854
                     Name ="uxUndoPending"
-                    Caption ="Undo pending changes"
-                    OnClick ="=UXUndoPending()"
+                    Caption ="Discard unsaved changes..."
+                    OnClick ="=UXDiscardPendingAsk()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =10750
@@ -7369,7 +7371,7 @@ Begin Form
                     TabIndex =157
                     ForeColor =4205854
                     Name ="uxReviewSetup"
-                    Caption ="Review setup"
+                    Caption ="Review steps..."
                     OnClick ="=UXEditorReview(\"Routes\")"
                     FontName ="Segoe UI"
 
@@ -7755,7 +7757,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =168
+                    TabIndex =151
                     ForeColor =4205854
                     Name ="uxPageValidation"
                     Caption ="Validation issues"
@@ -8006,7 +8008,7 @@ Begin Form
                     FontSize =10
                     TabIndex =172
                     Name ="uxMarkSigned"
-                    Caption ="Mark signed"
+                    Caption ="Mark signed..."
                     ControlTipText ="Record that the saved report was signed outside Swift and lock it."
                     OnClick ="=UXSignoffOpen()"
                     FontName ="Segoe UI"
@@ -8032,7 +8034,7 @@ Begin Form
                     TabIndex =173
                     ForeColor =16777215
                     Name ="cmdDisposeDrafts"
-                    Caption ="Dispose of drafts"
+                    Caption ="Dispose of drafts..."
                     OnClick ="=UXDisposeDrafts()"
                     FontName ="Segoe UI"
                     Tag ="LOCAL:9"
@@ -8099,7 +8101,7 @@ Begin Form
                     FontSize =10
                     TabIndex =174
                     Name ="uxPreviousReport"
-                    Caption ="Previous"
+                    Caption ="Previous report"
                     OnClick ="=UXEditorSiblingMove(-1)"
                     FontName ="Segoe UI"
 
@@ -8124,7 +8126,7 @@ Begin Form
                     FontSize =10
                     TabIndex =175
                     Name ="uxNextReport"
-                    Caption ="Next"
+                    Caption ="Next report"
                     OnClick ="=UXEditorSiblingMove(1)"
                     FontName ="Segoe UI"
 
