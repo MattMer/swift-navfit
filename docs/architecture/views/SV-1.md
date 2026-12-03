@@ -1,7 +1,8 @@
 # SV-1 Systems Interface Description
 
 Swift NAVFIT is one system. Every interface is a file the user selects. There
-are no network interfaces, services or background connections.
+are no network interfaces, services or background connections. A data file on a
+mapped network drive is opened through Windows file sharing like any local file.
 
 ```mermaid
 flowchart LR

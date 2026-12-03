@@ -11,7 +11,8 @@ It is part of the [architecture description](Swift_NAVFIT_Architecture_Descripti
 **Context for the tailoring:** Swift NAVFIT is a Microsoft Access application
 with a separate data file, which up to 10 people can share on a mapped network
 drive:
-- It has no server, cloud tenancy, network service, API or container.
+- It has no server, cloud tenancy, network service, API or container. A shared
+  data file is reached through Windows file sharing, not a service of Swift's.
 - One maintainer develops it in a git repository, with automated native tests
   run through Access COM.
 - Releases are files a command copies onto storage it approves for PII.

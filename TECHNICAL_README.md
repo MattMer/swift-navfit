@@ -67,8 +67,10 @@ fitness reports (1610/2). It:
 
 **What it does not do.** Swift does not sign, submit or route reports outside
 the command. Official signature and submission stay with the existing process
-(NAVFIT98A, the official forms and BUPERS Online). Swift has no network
-connection, authenticates no one, and stores no credentials.
+(NAVFIT98A, the official forms and BUPERS Online). Swift makes no network
+calls of its own, authenticates no one, and stores no credentials. A data file
+on a mapped network drive is read and written through ordinary Windows file
+sharing, like any other shared Office file.
 
 **Users.** Command administrative staff, the reporting senior, and local
 reviewers (for example, division officers and department heads). Rated members
@@ -105,7 +107,7 @@ assessment. The decisions belong to the command and its approvers.
 | Tested host | Access 16.0.20430.20182 x64 |
 | Language | VBA, with Access forms, queries and one macro (`AutoExec`) |
 | Installation | None. Copy the `.accdb` to approved storage and open it. No administrator rights, registry changes, services or drivers. |
-| Network | None. No telemetry, update check, sync or web service. |
+| Network | No network calls of its own: no telemetry, update check, sync or web service. A data file on a mapped network drive is reached through Windows file sharing (SMB), under the share's permissions. |
 | Third-party runtime code | None. Everything called at run time is part of Windows or Microsoft Office ([SBOM](docs/architecture/SBOM.md)). |
 
 ### 4.2 Architecture
@@ -355,7 +357,9 @@ workbooks) are read as data:
 - **No third-party runtime code.** The [SBOM](docs/architecture/SBOM.md)
   (also [CycloneDX](docs/architecture/sbom.cdx.json)) is generated from each
   build and lists every Windows API and COM class the code calls.
-- **No network use.** Runtime external calls are limited to MSXML 6,
+- **No network calls of its own.** A data file on a mapped network drive is
+  opened by Access through Windows file sharing. Runtime external calls are
+  limited to MSXML 6,
   `Scripting.FileSystemObject`, `ADODB.Stream` and Windows GDI and crypto API
   declarations. Swift starts no other programs itself: it opens a generated PDF
   or its folder through Access's own `Application.FollowHyperlink`, and always
@@ -398,7 +402,7 @@ assets, trust boundaries and interfaces. The main residual risks:
 | The workspace or a backup is copied off approved storage | Command storage and handling controls | Command |
 | A modified copy of the release file circulates | Partly mitigated by published hashes; code signing planned | Maintainer and ISSM |
 | Direct table edits bypass Swift's rules | Partly mitigated by table rules and relationships; integrity hash optional | Maintainer |
-| Enabling content runs Swift's code with the user's rights | Partly mitigated: no network, no admin rights; signing would narrow trust to one publisher | Maintainer and ISSM |
+| Enabling content runs Swift's code with the user's rights | Partly mitigated: no network calls of its own, no admin rights; signing would narrow trust to one publisher | Maintainer and ISSM |
 
 Open recommendations: sign releases; optionally hash each saved revision.
 
