@@ -220,6 +220,44 @@ Begin Form
                     WebImagePaddingRight =1
                     WebImagePaddingBottom =1
                 End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =400
+                    Top =1560
+                    Width =300
+                    Height =300
+                    TabIndex =2
+                    Name ="chkShowDeparted"
+                    DefaultValue ="False"
+                    AfterUpdate ="=UXDirectoryLoad()"
+                    ControlTipText ="Also list members whose confirmed detachment date has passed."
+
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1560
+                    LayoutCachedWidth =700
+                    LayoutCachedHeight =1860
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =750
+                            Top =1530
+                            Width =4500
+                            Height =340
+                            FontSize =10
+                            ForeColor =4205854
+                            Name ="lblShowDeparted"
+                            Caption ="Show departed Sailors"
+                            FontName ="Segoe UI"
+                            LayoutCachedLeft =750
+                            LayoutCachedTop =1530
+                            LayoutCachedWidth =5250
+                            LayoutCachedHeight =1870
+                            ThemeFontIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
                 Begin ListBox
                     ColumnHeads = NotDefault
                     OverlapFlags =215
@@ -227,11 +265,11 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =5
                     Left =400
-                    Top =1600
+                    Top =1950
                     Width =12600
-                    Height =3200
+                    Height =2850
                     FontSize =10
-                    TabIndex =2
+                    TabIndex =3
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstMembers"
@@ -242,7 +280,7 @@ Begin Form
                     OnMouseDown ="[Event Procedure]"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =1600
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =13000
                     LayoutCachedHeight =4800
                     ThemeFontIndex =-1
@@ -253,7 +291,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =400
-                            Top =1600
+                            Top =1950
                             Width =15
                             Height =15
                             FontSize =1
@@ -276,7 +314,7 @@ Begin Form
                     Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =4
                     ForeColor =16777215
                     Name ="cmdNew"
                     Caption ="Add member"
@@ -315,7 +353,7 @@ Begin Form
                     Width =4100
                     Height =550
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdEdit"
                     ControlTipText ="Editing a profile does not change reports."
@@ -355,7 +393,7 @@ Begin Form
                     Width =4000
                     Height =500
                     FontSize =10
-                    TabIndex =10
+                    TabIndex =11
                     ForeColor =4205854
                     Name ="cmdClose"
                     Caption ="Back to Resources"
@@ -394,7 +432,7 @@ Begin Form
                     Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =5
+                    TabIndex =6
                     ForeColor =4205854
                     Name ="cmdHistory"
                     Caption ="Member history"
@@ -434,7 +472,7 @@ Begin Form
                     Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =8
+                    TabIndex =9
                     ForeColor =4205854
                     Name ="cmdCreateReports"
                     Caption ="Create reports for members..."
@@ -473,7 +511,7 @@ Begin Form
                     Width =4000
                     Height =550
                     FontSize =10
-                    TabIndex =6
+                    TabIndex =7
                     ForeColor =4205854
                     Name ="cmdRUADImport"
                     Caption ="Import / refresh roster..."
@@ -511,7 +549,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =9
+                    TabIndex =10
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -551,7 +589,7 @@ Begin Form
                     Top =5775
                     Width =4100
                     Height =550
-                    TabIndex =7
+                    TabIndex =8
                     ForeColor =16777215
                     Name ="cmdMerge"
                     FontName ="Segoe UI"

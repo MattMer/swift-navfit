@@ -162,6 +162,45 @@ Public Function TestReportsDue() As String
     SetRecommendation e5Group, "Early Promote", "Early Promote"
     Check InStr(GroupPromotionSpread(e5Group), "EP 2 of 1") = 1 And InStr(GroupPromotionSpread(e5Group), "over limit") > 0, "Over-limit spread not flagged: " & GroupPromotionSpread(e5Group)
     Check InStr(UXGroupSeniorCaption(e5Group), "| EP 2 of 1") > 0, "Group caption lacks the spread"
+
+    ' The Create drafts and a group window: defaults from the selection, a list of the
+    ' drafts, an editable name and an optional senior; one window per planned group.
+    Dim fox As Long, senior As Long, values As Object, dueGroup As Long, f As Access.Form, foxKey As String
+    Call SaveDirectoryMember(0, 0, "DIXON FIVE", "DIXON, FIVE", "IT2", "")
+    Call SaveDirectoryMember(0, 0, "ELLIS FIVE", "ELLIS, FIVE", "IT2", "")
+    fox = SaveDirectoryMember(0, 0, "FOX THREE", "FOX, THREE", "LT", "")
+    Set values = RSSeniorValues(0): values("ReportingSeniorName") = "SENIOR, DUE R": values("ReportingSeniorSSN") = "000000029"
+    senior = RSSaveSenior(0, "Synthetic due senior", values)
+    Set items = ReportsDueItems(asOf): foxKey = DueKey(items, "FOX THREE", "Periodic")
+    Set keys = New Collection
+    keys.Add DueKey(items, "DIXON FIVE", "Periodic"): keys.Add DueKey(items, "ELLIS FIVE", "Periodic")
+    Check Len(foxKey) > 0, "O-3 member not due": keys.Add foxKey
+    groupsBefore = DCount("*", "SummaryGroup")
+    Check UXDueCreateGroupFor(keys), "Create drafts and a group window did not open"
+    Set f = Forms!frmUXDueGroup
+    Check f!cboKind = "EVAL" And f!cboPaygrade = "E5" And f!txtTitle = "E5 EVAL periodic, ending 2026-03-15 (2)", "Window defaults wrong: " & f!txtTitle & " / " & f!cboKind & " / " & f!cboPaygrade
+    Check f!lstPlan.ListCount = 2 And InStr(f!lstPlan.Column(1, 0) & f!lstPlan.Column(1, 1), "DIXON FIVE") > 0, "Drafts to be created not listed"
+    If Len(foxKey) > 0 Then Check InStr(f!lblStatus.Caption, "Group 1 of 2") > 0, "Several groups not explained: " & f!lblStatus.Caption
+    f!cboPaygrade = "E4"
+    Check Not UXDueGroupCreate(), "A paygrade that does not suit the Sailors was accepted"
+    Check InStr(f!lblStatus.Caption, "cannot be in") > 0 And DCount("*", "SummaryGroup") = groupsBefore, "Refused group left something behind: " & f!lblStatus.Caption
+    f!cboPaygrade = "E5": f!txtTitle = "Synthetic due group": f!cboSenior = senior
+    Dim made As Boolean
+    made = UXDueGroupCreate()
+    If Not made Then Check False, "Create group and drafts failed: " & f!lblStatus.Caption
+    Check made, "Create group and drafts failed"
+    dueGroup = Nz(DLookup("GroupID", "SummaryGroup", "Title='Synthetic due group'"), 0)
+    Check dueGroup > 0 And DCount("*", "GroupMember", "GroupID=" & dueGroup) = 2, "Named group does not hold both drafts"
+    Check DLookup("SeniorID", "GroupRSCABaseline", "GroupID=" & dueGroup) = senior, "Group senior not saved"
+    Check DCount("*", "Report", "ReportingSeniorSSN='000000029' AND ReportID In (SELECT ReportID FROM GroupMember WHERE GroupID=" & dueGroup & ")") = 2, "Drafts lack the senior's details"
+    If Len(foxKey) > 0 Then
+        Check CurrentProject.AllForms("frmUXDueGroup").IsLoaded, "Second group window did not open"
+        Check Forms!frmUXDueGroup!cboPaygrade = "O3" And Forms!frmUXDueGroup!cboKind = "FITREP" And Forms!frmUXDueGroup!lstPlan.ListCount = 1 And InStr(Forms!frmUXDueGroup!lblStatus.Caption, "Created Synthetic due group") = 1, "Second group window wrong"
+        DoCmd.Close acForm, "frmUXDueGroup", acSaveNo
+        Check DueKey(ReportsDueItems(asOf), "FOX THREE", "Periodic") <> "", "Cancelled group still made its draft"
+    Else
+        Check Not CurrentProject.AllForms("frmUXDueGroup").IsLoaded, "Window stayed open after its only group"
+    End If
     TestReportsDue = "PASS: " & checks & " reports-due calendar, draft, dismissal, detachment and date-reported assertions": Exit Function
 Failed:
     TestReportsDue = "FAIL after " & checks & ": " & Err.Number & " " & Err.Description

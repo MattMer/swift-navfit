@@ -12,7 +12,7 @@ Begin Form
     DefaultView =0
     ScrollBars =0
     Width =13800
-    ItemSuffix =11
+    ItemSuffix =13
     Left =5235
     Top =1530
     Right =24960
@@ -119,7 +119,7 @@ Begin Form
             GridlineShade =65.0
         End
         Begin Section
-            Height =5200
+            Height =6050
             BackColor =16513012
             Name ="Detail"
             Begin
@@ -285,15 +285,67 @@ Begin Form
                         End
                     End
                 End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =4500
+                    Top =3600
+                    Width =8200
+                    Height =450
+                    FontSize =10
+                    TabIndex =3
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    Name ="cboSenior"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT SeniorID,Title FROM ReportingSeniorRecord ORDER BY Title"
+                    ColumnWidths ="0;8200"
+                    FontName ="Segoe UI"
+                    ControlTipText ="Optional. The group uses this senior's latest RSCA history for the paygrade, and"
+                        " new drafts start with the senior's details."
+
+                    LayoutCachedLeft =4500
+                    LayoutCachedTop =3600
+                    LayoutCachedWidth =12700
+                    LayoutCachedHeight =4050
+                    ThemeFontIndex =-1
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =400
+                            Top =3650
+                            Width =4000
+                            Height =350
+                            FontSize =10
+                            ForeColor =4205854
+                            Name ="lblSenior"
+                            Caption ="Reporting senior (optional)"
+                            FontName ="Segoe UI"
+                            LayoutCachedLeft =400
+                            LayoutCachedTop =3650
+                            LayoutCachedWidth =4400
+                            LayoutCachedHeight =4000
+                            ThemeFontIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =5900
-                    Top =3650
+                    Top =4500
                     Width =3800
                     Height =550
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =4
                     ForeColor =16777215
                     Name ="cmdCreate"
                     Caption ="Create group"
@@ -301,9 +353,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =5900
-                    LayoutCachedTop =3650
+                    LayoutCachedTop =4500
                     LayoutCachedWidth =9700
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =5050
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -328,11 +380,11 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =9900
-                    Top =3650
+                    Top =4500
                     Width =3500
                     Height =550
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdCancel"
                     Caption ="Cancel"
@@ -340,9 +392,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =9900
-                    LayoutCachedTop =3650
+                    LayoutCachedTop =4500
                     LayoutCachedWidth =13400
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =5050
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -367,7 +419,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =4500
+                    Top =5350
                     Width =12300
                     Height =500
                     FontSize =10
@@ -375,9 +427,9 @@ Begin Form
                     Name ="lblStatus"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =400
-                    LayoutCachedTop =4500
+                    LayoutCachedTop =5350
                     LayoutCachedWidth =12700
-                    LayoutCachedHeight =5000
+                    LayoutCachedHeight =5850
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -388,7 +440,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =5
+                    TabIndex =6
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"

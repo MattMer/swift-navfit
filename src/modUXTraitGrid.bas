@@ -102,7 +102,7 @@ End Function
 ' Use a separate DAO workspace to avoid locking the report save transaction; cached row
 ' state serves display-time guards. Refuse reload while unsaved queue values exist.
 Public Function UXGridLoad() As Boolean
-    Dim f As Access.Form, r As DAO.Recordset, p As DAO.Recordset, db As DAO.Database, sql As String, block As Long, id As Long, kind As String, previous As Object, priorRows As Object, savedValues As Object, proposals As Object, entries As Collection, entry As Variant, reportSQL As String, revisionSQL As String, trans As Boolean, loadFailure As Object, savedValue As Variant, memberLabel As String
+    Dim f As Access.Form, r As DAO.Recordset, p As DAO.Recordset, db As DAO.Database, sql As String, block As Long, id As Long, kind As String, previous As Object, priorRows As Object, savedValues As Object, proposals As Object, noteCounts As Object, entries As Collection, entry As Variant, reportSQL As String, revisionSQL As String, trans As Boolean, loadFailure As Object, savedValue As Variant, memberLabel As String
     Call UXAssertView(UX_MEMBERS_VIEW): Call UXAssertView(UX_TRAIT_ROWS_VIEW)
     If UXGridPendingCount() > 0 Then Err.Raise vbObjectError + 4814, "modUXTraitGrid.UXGridLoad", "Retry or discard pending cells before refreshing the comparison."
     On Error GoTo Failed
@@ -116,7 +116,7 @@ Public Function UXGridLoad() As Boolean
     Set cacheDB = cacheWorkspace.CreateDatabase(cachePath, dbLangGeneral, dbVersion120)
     sql = "CREATE TABLE PendingTraits (ReportID LONG PRIMARY KEY, SortOrdinal LONG, RevisionID LONG, Member TEXT(120), RowStatus TEXT(120), ObservationStatus TEXT(8), ITA TEXT(12)"
     For block = 33 To 39: sql = sql & ", Trait" & block & " TEXT(3)": Next
-    sql = sql & ", PromotionRecommendation TEXT(20), AssignmentRecommendationA TEXT(255), AssignmentRecommendationB TEXT(255), PriorITA TEXT(12), PriorPromotion TEXT(30), PriorPeriod TEXT(32), PriorSource TEXT(255))": cacheDB.Execute sql, dbFailOnError
+    sql = sql & ", PromotionRecommendation TEXT(20), AssignmentRecommendationA TEXT(255), AssignmentRecommendationB TEXT(255), PriorITA TEXT(12), PriorPromotion TEXT(30), PriorPeriod TEXT(32), PriorSource TEXT(255), NoteCount LONG)": cacheDB.Execute sql, dbFailOnError
     Set cacheRows = cacheDB.OpenRecordset("PendingTraits", dbOpenDynaset)
     Set rowStates = CreateObject("Scripting.Dictionary")
     Set db = CurrentDb
@@ -132,6 +132,16 @@ Public Function UXGridLoad() As Boolean
         Set r = db.OpenRecordset("SELECT m.*,r.IsArchived,r.WorkflowState,r.CurrentRevisionID FROM ComparisonMember AS m INNER JOIN Report AS r ON m.ReportID=r.ReportID WHERE m.SetID=" & Forms!frmUXComparison!txtMeeting & " ORDER BY m.SortOrdinal", dbOpenSnapshot)
     End If
     Set priorRows = PreviousMemberEvaluationBatch(reportSQL)
+    'Report notes per member, for the Notes column; a report with none shows blank.
+    Set noteCounts = CreateObject("Scripting.Dictionary")
+    If liveGroup > 0 Then
+        sql = "SELECT n.ReportID,Count(*) AS NoteTotal FROM GroupMember AS m INNER JOIN ReportMessage AS n ON m.ReportID=n.ReportID WHERE m.GroupID=" & liveGroup & " GROUP BY n.ReportID"
+    Else
+        sql = "SELECT n.ReportID,Count(*) AS NoteTotal FROM ComparisonMember AS m INNER JOIN ReportMessage AS n ON m.ReportID=n.ReportID WHERE m.SetID=" & CLng(Forms!frmUXComparison!txtMeeting) & " GROUP BY n.ReportID"
+    End If
+    Set p = db.OpenRecordset(sql, dbOpenSnapshot)
+    Do While Not p.EOF: noteCounts(CStr(p!ReportID)) = CLng(p!NoteTotal): p.MoveNext: Loop
+    p.Close
     Set savedValues = CreateObject("Scripting.Dictionary"): Set proposals = CreateObject("Scripting.Dictionary")
     'Joins, not RevisionID In (subquery): the engine scans RevisionValue for the latter.
     If liveGroup > 0 Then
@@ -186,6 +196,7 @@ Public Function UXGridLoad() As Boolean
         End If
         Set previous = priorRows(CStr(id))
         cacheRows!PriorITA = previous("ITA"): cacheRows!PriorPromotion = previous("Promotion"): cacheRows!PriorPeriod = previous("Period"): cacheRows!PriorSource = previous("Source")
+        If noteCounts.Exists(CStr(id)) Then cacheRows!NoteCount = noteCounts(CStr(id))
         If proposals.Exists(CStr(id)) Then
             Set entries = proposals(CStr(id))
             For Each entry In entries
@@ -226,7 +237,7 @@ Public Function UXGridLoad() As Boolean
     UXGridHeading f!headingAssignmentRecommendationB, UXFieldCaption("AssignmentRecommendationB", kind)
     UXGridRowFlags f!Member
     Call UXGridRefreshAverages: loading = False
-    Call UXGridCurrent: Call UXGridViewport: UXGridLoad = True
+    Call UXGridCurrent: Call UXGridViewport: Call UXGroupNotesRefresh: UXGridLoad = True
     Exit Function
 Failed:
     Set loadFailure = SwiftFailure("modUXTraitGrid", "UXGridLoad", "Build comparison cache", Err.Number, Err.Description, IIf(Len(Err.Source) = 0, "modUXTraitGrid.UXGridLoad", Err.Source), IIf(trans, "Active", "Not started"))
@@ -286,7 +297,9 @@ Public Function UXGridCurrent(Optional ByVal authoritative As Boolean = False) A
     If loading Or saving Or cacheRows Is Nothing Then Exit Function
     If Not CurrentProject.AllForms("frmUXComparison").IsLoaded Then Exit Function
     Set f = Forms!frmUXComparison!uxTraitGrid.Form
+    Call UXGroupNotesFollow
     UXEnable Forms!frmUXComparison!uxOpenGroupReport, Not f.Recordset.EOF
+    UXEnable Forms!frmUXComparison!uxGroupNotes, Not f.Recordset.EOF
     If f.Recordset.EOF Then Exit Function
     f!PriorITA.ControlTipText = Nz(f!PriorPeriod, "") & " - " & Nz(f!PriorSource, "")
     f!PriorPromotion.ControlTipText = f!PriorITA.ControlTipText
@@ -587,6 +600,7 @@ Public Function UXGridUnload(ByVal f As Access.Form) As Boolean
     loading = True
     Set f!uxTraitGrid.Form.Recordset = Nothing
     UXGridClose
+    Call UXGroupNotesGridClosed
     UXGridUnload = True
 End Function
 ' Expose the cache path for diagnostics and cleanup verification.

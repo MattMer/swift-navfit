@@ -149,7 +149,7 @@ Public Function TestUnifiedMembers() As String
  before = DCount("*", "ReportRevision"): snapshots = DCount("*", "ComparisonSet")
  Check UXShowGroupMembers(g, True), "Empty refresh failed"
  Check DCount("*", "ReportRevision") = before And DCount("*", "ComparisonSet") = snapshots, "Empty open/refresh wrote history"
- id = CommitDraft(0, "EVAL", "Unified member", "Synthetic member", Null, Null, "")
+ id = CommitDraft(0, "EVAL", "Unified member", "Synthetic member", #1/1/2026#, #9/30/2026#, "")
  other = CreateSummaryGroup("Unrelated context", "EVAL", "E5")
  Check UXMemberAction("Members"), "Choose members failed"
  Check Not Forms!frmMajorWorkbench.Visible And Forms!frmMajorWorkbench!cboGroup = g, "Legacy adapter context is visible or incorrect"
@@ -157,11 +157,41 @@ Public Function TestUnifiedMembers() As String
  DoCmd.Close acForm, "frmUXMembers", acSaveNo
  Check UXMemberAction("Members"), "Reopening membership failed"
  Check Forms!frmMajorWorkbench!cboGroup = g, "Toolbar used stale hidden group"
- With Forms!frmUXMembers!lstReports
-  For i = 0 To .ListCount - 1: .Selected(i) = (.ItemData(i) = id): Next
+ 'The draft's member joins through their existing draft ending on the To date.
+ Forms!frmUXMembers!chkShowAll = True: Check UXMembersLoad(), "Show all failed"
+ Forms!frmUXMembers!txtTo = CurrentDb.OpenRecordset("SELECT PeriodEnd FROM Report WHERE ReportID=" & id)!PeriodEnd
+ With Forms!frmUXMembers!lstMembers
+  For i = 0 To .ListCount - 1: .Selected(i) = (CLng(.ItemData(i)) = MajorScalar("SELECT MemberID FROM MemberReport WHERE ReportID=" & id)): Next
  End With
- Check UXPreviewGroupMembers(), "Membership preview failed"
- Check UXApplyGroupMembers(), "Membership apply failed"
+ Check UXSaveMembers(), "Membership save failed"
+ Check DCount("*", "GroupMember", "GroupID=" & g & " AND ReportID=" & id) = 1, "Existing draft did not join the group"
+ Dim sameGrade As Long, otherGrade As Long, found As Boolean
+ sameGrade = SaveDirectoryMember(0, 0, "Synthetic same grade", "GRADE, SAME", "YN2", "")
+ otherGrade = SaveDirectoryMember(0, 0, "Synthetic other grade", "GRADE, OTHER", "YN1", "")
+ Check UXMemberAction("Members"), "Choose members reopen failed"
+ Check Not Forms!frmUXMembers!chkShowAll, "Show all ticked at start"
+ With Forms!frmUXMembers!lstMembers
+  For i = 0 To .ListCount - 1
+   Check CLng(.ItemData(i)) <> otherGrade, "Other paygrade listed without Show all"
+   If CLng(.ItemData(i)) = sameGrade Then .Selected(i) = True: found = True
+   If CLng(.ItemData(i)) = MajorScalar("SELECT MemberID FROM MemberReport WHERE ReportID=" & id) Then Check .Selected(i), "Group member not selected at start"
+  Next
+ End With
+ Check found, "Group paygrade member not listed"
+ Check InStr(Forms!frmUXMembers!lblStatus.Caption, "Show all") > 0, "Hidden members not mentioned"
+ Forms!frmUXMembers!chkShowAll = True: Check UXMembersLoad(), "Show all reload failed"
+ found = False
+ With Forms!frmUXMembers!lstMembers
+  For i = 0 To .ListCount - 1
+   If CLng(.ItemData(i)) = otherGrade Then found = True: Check Not .Selected(i), "Other paygrade preselected"
+   If CLng(.ItemData(i)) = sameGrade Then Check .Selected(i), "Selection lost when showing all"
+  Next
+ End With
+ Check found, "Show all did not list other paygrades"
+ Forms!frmUXMembers!txtFrom = #10/1/2026#: Forms!frmUXMembers!txtTo = #3/15/2027#
+ Check UXSaveMembers(), "Creating a draft from a member failed"
+ Check MajorScalar("SELECT Count(*) FROM (GroupMember AS m INNER JOIN MemberReport AS l ON m.ReportID=l.ReportID) INNER JOIN Report AS r ON r.ReportID=m.ReportID WHERE m.GroupID=" & g & " AND l.MemberID=" & sameGrade & " AND r.PeriodEnd=#2027-03-15#") = 1, "Member's new draft not in the group"
+ Check DCount("*", "GroupMember", "GroupID=" & g) = 2, "Group should hold two reports"
  Check Forms!frmUXComparison!uxGroupContext = g And Not Forms!frmUXComparison!uxTraitGrid.Form.Recordset.EOF, "First member switched Members implementation"
  Check Not Forms!frmMajorWorkbench.Visible, "First member exposed workbench"
  before = CurrentRevision(id)
@@ -193,10 +223,11 @@ Public Function TestUnifiedMembers() As String
  Check UXGroupNavigate("frmMajorWorkbench", 0), "Review return to Members failed"
  Check Not Forms!frmMajorWorkbench.Visible, "Review return exposed alternate Members"
  Check UXMemberAction("Members"), "Remove-last membership dialog failed"
- With Forms!frmUXMembers!lstReports
+ With Forms!frmUXMembers!lstMembers
   For i = 0 To .ListCount - 1: .Selected(i) = False: Next
  End With
- Check UXPreviewGroupMembers() And UXApplyGroupMembers(), "Remove-last membership failed"
+ Check UXSaveMembers(), "Remove-last membership failed"
+ Check DCount("*", "Report", "ReportID=" & id & " AND IsArchived=False") = 1, "Taking a report out of the group archived it"
  Check Forms!frmUXComparison!uxTraitGrid.Form.Recordset.EOF, "Empty-after-removal changed view or retained row"
  Check Forms!frmUXComparison!uxMembers.Visible And Not Forms!frmMajorWorkbench.Visible, "Empty-after-removal lost actions"
  Check UXGroupAddReport("frmUXComparison"), "Empty-roster Add report failed"

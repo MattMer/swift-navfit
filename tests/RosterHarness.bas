@@ -110,8 +110,27 @@ Public Function TestRoster() As String
     Check PendingDepartureCount() = 1 And InStr(DepartureRows(), "CHARLIE THREE") > 0, "Departure list wrong"
     ResolveDeparture id, DLookup("VersionCounter", "MemberDeparture", "DepartureID=" & id), "Confirm", DateValue(soon), "Orders received"
     Check DLookup("DepartureState", "MemberDeparture", "DepartureID=" & id) = "Confirmed" And DLookup("ConfirmedDate", "MemberDeparture", "DepartureID=" & id) = DateValue(soon), "Confirm not recorded"
-    Check PendingDepartureCount() = 0 And InStr(DepartureRows(), "CHARLIE THREE") > 0 And InStr(DepartureRows(), "BRAVO TWO") = 0 And InStr(DepartureRows(True), "BRAVO TWO") > 0, "Open and all-history lists wrong"
+    ' My Work lists pending departures only; the box adds confirmed, dismissed and returned.
+    Check PendingDepartureCount() = 0 And InStr(DepartureRows(), "CHARLIE THREE") = 0 And InStr(DepartureRows(True), "CHARLIE THREE") > 0 And InStr(DepartureRows(True), "BRAVO TWO") > 0, "Open and all-history lists wrong"
     Check ResolveRefused(id, "Dismiss", Null, "Changed mind"), "A confirmed departure was dismissed"
+
+    ' Departed in the member profile: a past detachment date hides the member; clearing it dismisses.
+    Dim charlie As Long, alpha As Long
+    charlie = DLookup("MemberID", "CommandMember", "FullName='CHARLIE THREE'"): alpha = DLookup("MemberID", "CommandMember", "FullName='ALPHA ONE'")
+    Check ConfirmedDeparture(charlie)(1) = DateValue(soon) And DCount("*", "CommandMember", DepartedMemberSQL() & " AND MemberID=" & charlie) = 0, "A future detachment hid the member"
+    SetMemberDeparted charlie, True, DateAdd("d", -1, Date)
+    Check DLookup("ConfirmedDate", "MemberDeparture", "DepartureID=" & id) = DateAdd("d", -1, Date) And DCount("*", "CommandMember", DepartedMemberSQL() & " AND MemberID=" & charlie) = 1, "Profile date did not confirm the open departure"
+    SetMemberDeparted alpha, True, DateAdd("d", -10, Date)
+    Check Departures("ALPHA ONE", "Confirmed", "Member profile") = 1 And DCount("*", "CommandMember", DepartedMemberSQL() & " AND MemberID=" & alpha) = 1, "Profile departure not recorded"
+    SetMemberDeparted alpha, True, DateAdd("d", -10, Date)
+    Check Departures("ALPHA ONE", "Confirmed") = 1, "Saving the profile again added a departure"
+    SetMemberDeparted alpha, False, Null
+    Check Departures("ALPHA ONE", "Dismissed", "Member profile") = 1 And IsNull(ConfirmedDeparture(alpha)) And DCount("*", "CommandMember", DepartedMemberSQL() & " AND MemberID=" & alpha) = 0, "Clearing Departed did not dismiss"
+    ' No periodic report is due after a member's confirmed detachment date.
+    Dim item As Variant
+    For Each item In ReportsDueItems(DateAdd("d", 60, Date))
+        Check Not (item(0) = charlie And item(3) = "Periodic" And item(5) > DateAdd("d", -1, Date)), "Periodic report due after detachment"
+    Next
 
     ' A member entered by hand matches a roster row written in report format.
     Dim quinn As Long, path As String
@@ -154,6 +173,16 @@ Public Function TestMNARoster(ByVal folder As String) As String
     Check FillRankFromLatestReport(officer) And DLookup("RankRate", "CommandMember", "MemberID=" & officer) = "LCDR", "Officer rank not taken from the latest report"
     Check Not FillRankFromLatestReport(officer), "A profile rank was replaced"
     Check Departures("SYNCHARLIE PAUL", "Pending", "PRD") = 1 And Departures("SYNALPHA JOHN QUINCY", "Pending") = 0, "MNA PRD window wrong"
+    ' Cross-assigned out (we are the TRUIC, another unit the UMUIC): no reports due.
+    ' Cross-assigned in (UMUIC here) and IAP (no UMUIC) members stay.
+    Dim crossOut As Long, item As Variant, charlie As Long
+    charlie = DLookup("MemberID", "CommandMember", "FullName='SYNCHARLIE PAUL'")
+    Check RUADCrossAssignedOut(DLookup("RUADData", "CommandMember", "MemberID=" & charlie)), "CAO member not recognized"
+    Check Not RUADCrossAssignedOut(DLookup("RUADData", "CommandMember", "FullName='SYNBRAVO MARK ALLEN JR'")) And Not RUADCrossAssignedOut(DLookup("RUADData", "CommandMember", "FullName='SYNDELTA ANNE MARIE'")) And Not RUADCrossAssignedOut(Null), "CAI or IAP member taken for CAO"
+    For Each item In ReportsDueItems(#4/2/2025#, , crossOut)
+        Check item(0) <> charlie, "CAO member listed in Reports due"
+    Next
+    Check crossOut = 1, "CAO count wrong: " & crossOut
 
     ' A renamed member matches by DoD ID; a missing one is flagged.
     Call RUADLoad(folder & "\mna-2.xlsx"): Call RUADSuggest

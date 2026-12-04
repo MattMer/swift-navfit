@@ -1,6 +1,8 @@
 Attribute VB_Name = "modUXDashboard"
 Option Compare Binary
 Option Explicit
+'Reports due > Create drafts and a group: the planned groups and progress through them.
+Private duePlan As Object, dueOrder As Collection, dueNext As Long, dueCreated As Long, dueTitles As String
 Public Function UXIdentity(ByVal official As Variant, ByVal localName As Variant) As String
     UXIdentity = Trim$(Nz(official, ""))
     If Len(UXIdentity) = 0 Then UXIdentity = Trim$(Nz(localName, ""))
@@ -78,18 +80,34 @@ Public Function UXNewGroup() As Boolean
     UXNewGroup = True
 End Function
 Public Function UXCreateGroupUI() As Boolean
-    Dim id As Long
+    Dim id As Long, w As DAO.Workspace, started As Boolean
     On Error GoTo Failed
+    Set w = DBEngine.Workspaces(0): w.BeginTrans: started = True
     With Forms!frmUXNewGroup
         id = CreateSummaryGroup(Nz(!txtTitle, ""), Nz(!cboKind, ""), Nz(!cboPaygrade, ""))
+        If Nz(!cboSenior, 0) > 0 Then UseGroupSenior id, CLng(!cboSenior)
     End With
+    w.CommitTrans: started = False
     DoCmd.Close acForm, "frmUXNewGroup", acSaveNo
     UXShowGroupMembers id
     If CurrentProject.AllForms("frmUXGroups").IsLoaded Then UXLoadGroups
     UXCreateGroupUI = True: Exit Function
 Failed:
-    Forms!frmUXNewGroup!lblStatus.Caption = SwiftErrorText()
+    Dim failure As Long, source As String, message As String
+    failure = Err.Number: source = Err.Source: message = SwiftErrorText()
+    If started Then w.Rollback
+    'Once the group is saved and the window closed, a failure opening it is raised.
+    If Not CurrentProject.AllForms("frmUXNewGroup").IsLoaded Then Err.Raise failure, source, message
+    Forms!frmUXNewGroup!lblStatus.Caption = message
 End Function
+'A new group's reporting senior, with the senior's latest RSCA history for the
+'group's paygrade (none yet is fine: the group page then offers to start one).
+Public Sub UseGroupSenior(ByVal groupID As Long, ByVal seniorID As Long)
+    Dim baseline As Long
+    'MajorScalar, not DLookup: the group may be uncommitted in the caller's transaction.
+    baseline = RSLatestBaseline(seniorID, CStr(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & groupID)))
+    RSSetGroupBaseline groupID, seniorID, baseline, RSBaselineExcludesOpenGroups(baseline)
+End Sub
 Public Function UXOpenGroupReport() As Boolean
     Dim id As Long, selected As Variant
     For Each selected In Forms!frmMajorWorkbench!lstReports.ItemsSelected
@@ -262,14 +280,15 @@ End Function
 ' Reports due (F03): what the command owes, worked out from the directory, the
 ' periodic calendar and departures. It clears once a matching draft exists.
 Public Function UXDueRefresh() As Boolean
-    Dim f As Access.Form, rows As String, count As Long, missing As Long, note As String
+    Dim f As Access.Form, rows As String, count As Long, missing As Long, note As String, crossOut As Long
     Set f = Forms!frmHome
-    rows = ReportsDueRows(count, missing)
+    rows = ReportsDueRows(count, missing, crossOut)
     f!uxReportsDue.RowSourceType = "Value List": f!uxReportsDue.RowSource = rows
     f!uxDueHeading.Caption = "Reports due (" & count & ")"
     f!cmdDueDepartures.Caption = "Departures to confirm (" & PendingDepartureCount() & ")"
     note = "Periodic reports due within " & DUE_LEAD_DAYS & " days, or up to " & DUE_OVERDUE_DAYS & " days overdue, plus detachment reports. A report clears once its draft exists."
-    If missing > 0 Then note = missing & IIf(missing = 1, " active member has", " active members have") & " no rank/rate, so no due date can be worked out. " & note
+    If crossOut > 0 Then note = note & " " & crossOut & IIf(crossOut = 1, " cross-assigned out (CAO) member is", " cross-assigned out (CAO) members are") & " left out: their UMUIC writes their reports."
+    If missing > 0 Then note = missing &IIf(missing = 1, " active member has", " active members have") & " no rank/rate, so no due date can be worked out. " & note
     f!uxDueNote.Caption = note
     UXDueRefresh = True
 End Function
@@ -294,24 +313,73 @@ Private Function UXDueKey() As String
         Case Else: Forms!frmHome!uxDueNote.Caption = "Select one due report for this action, or use Create drafts and a group for several."
     End Select
 End Function
-'Drafts for every selected due report, in new summary groups by report type,
-'paygrade, basis and due date. All or nothing.
+'Drafts for the selected due reports and a summary group for them. A window shows
+'the group's name, report type, paygrade and reporting senior, ready to change, and
+'lists the drafts it will create. A selection that spans several report types,
+'paygrades or due dates makes one group each: their windows open one after another.
 Public Function UXDueCreateGroup() As Boolean
-    Dim selected As Collection, groups As New Collection, count As Long, g As Variant, titles As String
+    Dim selected As Collection
     On Error GoTo Failed
     Set selected = UXDueSelected()
     If selected.Count = 0 Then Forms!frmHome!uxDueNote.Caption = "Select the due reports to create (Ctrl+click or Shift+click for several).": Exit Function
     If Not UXLeaveEditor() Then Exit Function
-    count = CreateDueBatch(selected, groups)
-    For Each g In groups
-        If titles <> "" Then titles = titles & "; "
-        titles = titles & Nz(DLookup("Title", "SummaryGroup", "GroupID=" & g), "")
-    Next
-    UXDueRefresh
-    Forms!frmHome!uxDueNote.Caption = "Created " & count & IIf(count = 1, " draft", " drafts") & " in " & groups.Count & IIf(groups.Count = 1, " summary group: ", " summary groups: ") & titles & ". Open them from Summary groups."
-    UXDueCreateGroup = True: Exit Function
+    UXDueCreateGroup = UXDueCreateGroupFor(selected)
+    Exit Function
 Failed:
     Forms!frmHome!uxDueNote.Caption = SwiftErrorText()
+End Function
+'Plan the groups for these due items ("member|basis|yyyy-mm-dd") and open the first window.
+Public Function UXDueCreateGroupFor(ByVal keys As Collection) As Boolean
+    Set duePlan = PlanDueBatch(keys, dueOrder): dueNext = 1: dueCreated = 0: dueTitles = ""
+    UXDueCreateGroupFor = UXDueGroupShow()
+End Function
+'Open the window for the next planned group, filled in from its members.
+Private Function UXDueGroupShow() As Boolean
+    Dim f As Access.Form, slot As String, parts As Variant, key As Variant, rows As String, memberID As Long, r As DAO.Recordset, keyParts As Variant
+    slot = dueOrder(dueNext): parts = Split(slot, "|")
+    If Not CurrentProject.AllForms("frmUXDueGroup").IsLoaded Then DoCmd.OpenForm "frmUXDueGroup"
+    Set f = Forms!frmUXDueGroup
+    f!txtTitle = DueGroupTitle(slot): f!cboKind = parts(0): f!cboPaygrade = parts(1): f!cboSenior = Null
+    For Each key In duePlan(slot)
+        keyParts = Split(CStr(key), "|"): memberID = CLng(keyParts(0))
+        Set r = CurrentDb.OpenRecordset("SELECT FullName,RankRate FROM CommandMember WHERE MemberID=" & memberID, dbOpenSnapshot)
+        If rows <> "" Then rows = rows & ";"
+        rows = rows & UXListCell(key) & ";" & UXListCell(r!FullName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(parts(0) & " " & LCase$(keyParts(1)) & ", ending " & keyParts(2))
+        r.Close
+    Next
+    f!lstPlan.RowSource = rows
+    UXSortHeaders f
+    f!lblPlan.Caption = "Reports to be created (" & duePlan(slot).Count & ")"
+    If dueOrder.Count > 1 Then
+        f!lblStatus.Caption = "Group " & dueNext & " of " & dueOrder.Count & ": the selected reports differ in report type, paygrade or due date, so each kind gets its own group. Cancel stops before this group."
+    Else
+        f!lblStatus.Caption = ""
+    End If
+    UXDueGroupShow = True
+End Function
+Public Function UXDueGroupCreate() As Boolean
+    Dim f As Access.Form, g As Long, slot As String
+    On Error GoTo Failed
+    Set f = Forms!frmUXDueGroup: slot = dueOrder(dueNext)
+    g = CreateDueGroup(Nz(f!txtTitle, ""), Nz(f!cboKind, ""), Nz(f!cboPaygrade, ""), Nz(f!cboSenior, 0), duePlan(slot))
+    dueCreated = dueCreated + duePlan(slot).Count
+    dueTitles = dueTitles & IIf(Len(dueTitles) > 0, "; ", "") & Nz(MajorScalar("SELECT Title FROM SummaryGroup WHERE GroupID=" & g), "")
+    dueNext = dueNext + 1
+    If dueNext <= dueOrder.Count Then
+        UXDueGroupCreate = UXDueGroupShow()
+        f!lblStatus.Caption = "Created " & Nz(MajorScalar("SELECT Title FROM SummaryGroup WHERE GroupID=" & g), "") & ". " & f!lblStatus.Caption
+    Else
+        DoCmd.Close acForm, "frmUXDueGroup", acSaveNo
+        UXDueGroupCreate = True
+    End If
+    If CurrentProject.AllForms("frmHome").IsLoaded Then
+        UXDueRefresh
+        Forms!frmHome!uxDueNote.Caption = "Created " & dueCreated & IIf(dueCreated = 1, " draft", " drafts") & " in " & dueTitles & ". Open them from Summary groups."
+    End If
+    If CurrentProject.AllForms("frmUXGroups").IsLoaded Then UXLoadGroups
+    Exit Function
+Failed:
+    Forms!frmUXDueGroup!lblStatus.Caption = SwiftErrorText()
 End Function
 Public Function UXDueCreate() As Boolean
     Dim key As String, id As Long

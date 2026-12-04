@@ -9,6 +9,17 @@ Public Function RSLatestBaseline(ByVal seniorID As Long, ByVal grade As String) 
  If Not r.EOF Then RSLatestBaseline = r!BaselineID
  r.Close
 End Function
+'True when a baseline cannot already count a group that is not yet completed: it has
+'no earlier traits, or Swift wrote it when completing other groups (a group it did
+'count is taken back out by RSExcludePostedGroup). BOL totals entered by hand still
+'need the user to confirm they leave the group out.
+Public Function RSBaselineExcludesOpenGroups(ByVal baselineID As Long) As Boolean
+ Dim r As DAO.Recordset
+ If baselineID <= 0 Then Exit Function
+ Set r = CurrentDb.OpenRecordset("SELECT TraitCount,SourceNote FROM RSCABaseline WHERE BaselineID=" & baselineID, dbOpenSnapshot)
+ If Not r.EOF Then RSBaselineExcludesOpenGroups = (Nz(r!TraitCount, -1) = 0 Or Nz(r!SourceNote, "") Like LocalPrefix & "*")
+ r.Close
+End Function
 Public Function RSBaselineIncludes(ByVal baselineID As Long, ByVal ancestor As Long) As Boolean
  Dim note As String, parent As Long
  Do While baselineID > 0 And ancestor > 0

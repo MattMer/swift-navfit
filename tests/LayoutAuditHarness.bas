@@ -309,6 +309,11 @@ Public Function TestLayoutAudit(ByVal reportPath As String) As String
         UXResizeWorkspace "frmUXComparison", CLng(size(0)), CLng(size(1))
         Scene "group members " & size(0) & "x" & size(1), "frmUXComparison"
     Next
+    'Group notes beside the members, showing a member's notes.
+    stage = "group notes"
+    UXOpenGroupNotes
+    Scene "group notes", "frmUXGroupNotes"
+    DoCmd.Close acForm, "frmUXGroupNotes", acSaveNo
     file = FreeFile
     Open reportPath For Output As #file
     For Each item In findings

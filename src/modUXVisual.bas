@@ -129,7 +129,7 @@ End Function
 Private Function UXActiveNav(ByVal formName As String) As Long
  Select Case formName
   Case "frmLibrary", "frmEditor": UXActiveNav = 1
-  Case "frmUXGroups", "frmMajorWorkbench", "frmUXComparison", "frmUXBulk", "frmUXGroupRSCA", "frmUXNewGroup", "frmUXGroupReport": UXActiveNav = 2
+  Case "frmUXGroups", "frmMajorWorkbench", "frmUXComparison", "frmUXBulk", "frmUXGroupRSCA", "frmUXNewGroup", "frmUXDueGroup", "frmUXGroupReport": UXActiveNav = 2
   Case "frmMyWork", "frmUXReview", "frmReviewComments": UXActiveNav = 3
   Case "frmUXResources", "frmUXSeniors", "frmUXSeniorEditor", "frmUXDirectory", "frmUXNavyWriter", "frmSnippets": UXActiveNav = 4
   Case "frmUXSettings", "frmBackup", "frmRecovery", "frmOperations": UXActiveNav = 5

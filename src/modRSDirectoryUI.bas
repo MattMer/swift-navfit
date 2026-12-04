@@ -301,6 +301,10 @@ Public Function RSAddBaselineUI() As Boolean
     count = CDbl(f!txtTraitCount)
     If count <> Fix(count) Or count < 0 Or count > 2147483647# Then Err.Raise vbObjectError + 4821, "modRSDirectoryUI.RSAddBaselineUI", "Enter a whole trait count from 0 to 2147483647."
     average = f!txtRSCA.Value: If Len(Nz(average, "")) = 0 Then average = Null
+    'No earlier traits means no RSCA yet: a 0 typed there means the same as blank.
+    If count = 0 And Not IsNull(average) Then
+        If IsNumeric(average) Then If CDbl(average) = 0 Then average = Null
+    End If
     total = f!txtTraitSum.Value: If Len(Nz(total, "")) = 0 Then total = Null
     dateEntry = Nz(UXDateEntry(f!txtAsOf.Value), "")
     If Not dateEntry Like "####-##-##" Then Err.Raise vbObjectError + 4822, "modRSDirectoryUI.RSAddBaselineUI", "Enter an as-of date as YYYY-MM-DD."
@@ -337,12 +341,19 @@ Public Function RSLoadGroupCalculator() As Boolean
     On Error GoTo Failed
     loadingGroupCalculation = True
     Set f = Forms!frmUXGroupRSCA: id = CLng(f.OpenArgs): f!txtGroupID = id
-    f!lblHeading.Caption = Nz(MajorScalar("SELECT Title FROM SummaryGroup WHERE GroupID=" & id), "Group PSG RSCA")
+    f!lblHeading.Caption = Nz(MajorScalar("SELECT Title FROM SummaryGroup WHERE GroupID=" & id), "Reporting senior and RSCA")
     f!cboSenior.RowSource = "SELECT SeniorID,Title FROM ReportingSeniorRecord ORDER BY Title"
     f!cboSenior = MajorScalar("SELECT SeniorID FROM GroupRSCABaseline WHERE GroupID=" & id)
     RSGroupSeniorChanged
-    f!cboBaseline = MajorScalar("SELECT BaselineID FROM GroupRSCABaseline WHERE GroupID=" & id)
-    f!chkExcludes = Nz(MajorScalar("SELECT ExcludesGroup FROM GroupRSCABaseline WHERE GroupID=" & id), False)
+    'A saved baseline wins; otherwise the senior's latest one for this paygrade stays chosen and is saved.
+    If Not IsNull(MajorScalar("SELECT BaselineID FROM GroupRSCABaseline WHERE GroupID=" & id)) Then
+        f!cboBaseline = MajorScalar("SELECT BaselineID FROM GroupRSCABaseline WHERE GroupID=" & id)
+        f!chkExcludes = Nz(MajorScalar("SELECT ExcludesGroup FROM GroupRSCABaseline WHERE GroupID=" & id), False)
+        loadingGroupCalculation = False
+    ElseIf Not IsNull(f!cboBaseline) Then
+        loadingGroupCalculation = False
+        RSSaveGroupCalculation
+    End If
     loadingGroupCalculation = False
     Call RSShowGroupCalculation: RSLoadGroupCalculator = True
     Exit Function
@@ -356,8 +367,35 @@ Public Function RSGroupSeniorChanged() As Boolean
     f!cboBaseline = Null: f!chkExcludes = False
     f!cboBaseline.RowSource = "SELECT BaselineID,Format(AsOfDate,'yyyy-mm-dd') & ' / RSCA ' & Nz(CurrentRSCA,'none') & ' / ' & TraitCount & ' traits' FROM RSCABaseline WHERE SeniorID=" & Nz(f!cboSenior, 0) & " AND Paygrade=" & QuoteSQL(grade) & " ORDER BY AsOfDate DESC,BaselineID DESC"
     f!cboBaseline.Requery: f!lblStatus.Caption = "Choose historical totals for " & grade & ". Selections save automatically. Confirm these reports are not included in the BOL totals."
+    'Start from the senior's latest historical RSCA for this paygrade.
+    If Nz(f!cboSenior, 0) > 0 Then
+        If RSLatestBaseline(f!cboSenior, grade) > 0 Then
+            f!cboBaseline = RSLatestBaseline(f!cboSenior, grade)
+            f!chkExcludes = RSBaselineExcludesOpenGroups(f!cboBaseline)
+        End If
+    End If
     If Not loadingGroupCalculation Then RSSaveGroupCalculation
     RSGroupSeniorChanged = True
+End Function
+'A reporting senior's first group at a paygrade: record that there are no earlier
+'reports (0 traits, no RSCA yet) and use it, so the group's own marks set the RSCA.
+'Asked first, because a senior with BOL history should have it entered instead.
+Public Function RSGroupFirstBaseline(Optional ByVal decision As VbMsgBoxResult = 0) As Boolean
+    Dim f As Access.Form, grade As String, senior As Long, id As Long
+    On Error GoTo Failed
+    Set f = Forms!frmUXGroupRSCA
+    senior = Nz(f!cboSenior, 0)
+    If senior = 0 Then Err.Raise vbObjectError + 4800, "modRSDirectoryUI.RSGroupFirstBaseline", "Choose a reporting senior first."
+    grade = Nz(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & f!txtGroupID), "")
+    If decision = 0 Then decision = MsgBox("Record that " & f!cboSenior.Column(1) & " has no earlier " & grade & " reports?" & vbCrLf & vbCrLf & _
+        "The RSCA then starts from this group's marks. If BOL shows earlier " & grade & " reports, choose No and enter their totals with Manage reporting seniors.", vbYesNo + vbQuestion, "First reports at this paygrade")
+    If decision <> vbYes Then Exit Function
+    id = RSAddBaseline(senior, grade, Date, Null, 0, Null, "No earlier " & grade & " reports; first group at this paygrade")
+    f!cboBaseline.Requery: f!cboBaseline = id: f!chkExcludes = True
+    RSGroupFirstBaseline = RSSaveGroupCalculation()
+    Exit Function
+Failed:
+    Forms!frmUXGroupRSCA!lblStatus.Caption = SwiftErrorText()
 End Function
 Public Function RSGroupBaselineChanged() As Boolean
     Forms!frmUXGroupRSCA!chkExcludes = False

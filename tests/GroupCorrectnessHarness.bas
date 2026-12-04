@@ -97,17 +97,17 @@ Public Function TestGroupCorrectness() As String
     Check InStr(Forms!frmUXGroupPolicy!txtEvidence, "Table 1-4") > 0, "Policy locator absent from review"
     DoCmd.Close acForm, "frmUXGroupPolicy", acSaveNo
     Check UXChooseMembers(), "Membership entry failed"
-    Check Not UXApplyGroupMembers(), "Unpreviewed membership applied"
-    Check UXPreviewGroupMembers(), "Native membership consequence preview failed"
-    Check InStr(Forms!frmUXMembers!txtImpact, "AFTER SELECTED MEMBERS") > 0, "Membership before/after missing"
-    Forms!frmUXMembers!txtNote = "Changed after preview"
-    Check Not UXApplyGroupMembers(), "Changed note bypassed preview guard"
+    Dim member3 As Long
+    member3 = Nz(MajorScalar("SELECT MemberID FROM MemberReport WHERE ReportID=" & ids(3)), 0)
+    Check member3 > 0, "Group report has no command member"
     SaveGroupPolicy g, GroupStamp(g), "Separate enlisted UICs", "Unconfirmed", "Synthetic complete roster before membership change", True
-    For i = 0 To Forms!frmUXMembers!lstReports.ListCount - 1
-        If Nz(Forms!frmUXMembers!lstReports.Column(0, i), 0) = ids(3) Then Forms!frmUXMembers!lstReports.Selected(i) = False
+    For i = 0 To Forms!frmUXMembers!lstMembers.ListCount - 1
+        If CLng(Forms!frmUXMembers!lstMembers.ItemData(i)) = member3 Then
+            Check Forms!frmUXMembers!lstMembers.Selected(i), "Group member not selected at start"
+            Forms!frmUXMembers!lstMembers.Selected(i) = False
+        End If
     Next
-    Check UXPreviewGroupMembers(), "Changed membership could not be previewed again"
-    Check UXApplyGroupMembers(), "Fresh membership preview could not be applied"
+    Check UXSaveMembers(), "Membership change could not be saved"
     Check DCount("*", "GroupMember", "GroupID=" & g & " AND ReportID=" & ids(3)) = 0 And Not GroupReviewCurrent(g), "Applied membership did not invalidate completeness"
     Check InStr(GroupImpactText(g, , ""), "promotion capacity is unavailable") > 0, "Empty proposed roster implied capacity"
     stage = "unanswered check boxes"

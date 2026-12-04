@@ -85,6 +85,31 @@ Public Function TestUXDirectory() As String
     Forms!frmUXMemberEditor!txtRank = "IT1": Forms!frmUXMemberEditor!txtReportName = "PARK, RILEY J"
     Check UXDirectorySave(), "Second save from the open editor failed (stale version)"
     Check DLookup("OfficialName", "Report", "ReportID=" & draft) = "PARK, RILEY J", "Second profile change not applied"
+    ' Date reported is a date picker; Departed records a confirmed departure, and the
+    ' directory hides the member once the date has passed unless Show departed is ticked.
+    stage = "departed"
+    Forms!frmUXDirectory!lstMembers = p
+    Check UXDirectoryEdit(False), "Profile did not reopen"
+    Set f = Forms!frmUXMemberEditor
+    Check f!txtDateReported.ShowDatePicker = 1 And f!txtDepartedOn.ShowDatePicker = 1, "Date boxes have no date picker"
+    Check Not f!chkDeparted And Not f!txtDepartedOn.Enabled, "New profile shows Departed"
+    f!txtDateReported = #3/4/2025#: f!chkDeparted = True: UXMemberDepartedChanged
+    Check f!txtDepartedOn = Date And f!txtDepartedOn.Enabled, "Departed did not offer today's date"
+    f!txtDepartedOn = DateAdd("d", -3, Date)
+    Check UXDirectorySave(), "Departed profile save failed"
+    Check ConfirmedDeparture(p)(1) = DateAdd("d", -3, Date) And DLookup("DateReported", "CommandMember", "MemberID=" & p) = #3/4/2025#, "Departed or date reported not saved"
+    UXDirectoryClose "frmUXMemberEditor": UXDirectoryLoad
+    Dim k As Long
+    For k = 0 To Forms!frmUXDirectory!lstMembers.ListCount - 1
+        Check Nz(Forms!frmUXDirectory!lstMembers.ItemData(k), "") <> CStr(p), "Departed member listed by default"
+    Next
+    Forms!frmUXDirectory!chkShowDeparted = True: UXDirectoryLoad: Forms!frmUXDirectory!lstMembers = p
+    Check Forms!frmUXDirectory!lstMembers = p And UXDirectoryEdit(False), "Show departed did not list the member"
+    Set f = Forms!frmUXMemberEditor
+    Check f!chkDeparted And f!txtDepartedOn = DateAdd("d", -3, Date) And f!txtDateReported = #3/4/2025#, "Profile did not reopen as departed"
+    f!chkDeparted = False: UXMemberDepartedChanged
+    Check IsNull(f!txtDepartedOn) And UXDirectorySave() And IsNull(ConfirmedDeparture(p)), "Clearing Departed not saved"
+    Forms!frmUXDirectory!chkShowDeparted = False
     UXDirectoryClose "frmUXMemberEditor": UXDirectoryClose "frmUXDirectory"
     ' Continuity: every period in date order across report types; a gap is only possible,
     ' an overlap only counts between Swift Regular reports, and a repeated period counts once.

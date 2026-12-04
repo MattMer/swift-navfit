@@ -44,6 +44,11 @@ Public Function TestUXGroupDirectory() As String
     Check UXDirectoryEdit(False), "Profile editor did not open"
     Set f = Forms!frmUXMemberEditor
     Check f!ruad5 = "00123", "Profile did not load UIC"
+    Check f!ruad5.ControlType = acComboBox And f!txtRank.ControlType = acComboBox, "Profile list fields are not drop-downs"
+    Check InStr(f!ruad5.RowSource, """00123""") > 0 And InStr(f!ruad21.RowSource, """00123""") > 0 And InStr(f!ruad22.RowSource, """00123""") > 0, "UIC lists do not offer the directory's UICs"
+    Check InStr(f!ruad12.RowSource, """Officer""") > 0 And InStr(f!ruad4.RowSource, """VA""") > 0, "Fixed E/O or state list missing"
+    Check InStr(f!txtRank.RowSource, """YNC""") > 0 And InStr(f!txtRank.RowSource, """LCDR""") > 0 And InStr(f!txtRank.RowSource, """IT2""") > 0, "Rank/rate list missing rates or the directory's ranks"
+    Check InStr(f!ruad4.RowSource, """AK"";""AL""") > 0, "Lists are not sorted"
     f!ruad5 = "00009"
     For page = 0 To 4
         Check UXRUADPage(page), "Profile page failed"

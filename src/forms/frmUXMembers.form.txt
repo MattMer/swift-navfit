@@ -10,11 +10,11 @@ Begin Form
     DefaultView =0
     ScrollBars =2
     Width =13800
-    ItemSuffix =18
+    ItemSuffix =40
     Right =19725
     Bottom =13245
     Caption ="Choose group members"
-    OnActivate ="=UXSortActivate(\"frmUXMembers\")"
+    OnActivate ="=UXVisualEvent(\"frmUXMembers\",\"\")"
     OnResize ="=UXHelpResize(\"frmUXMembers\",\"\")"
     FilterOnLoad =0
     AllowLayoutView =0
@@ -114,12 +114,12 @@ Begin Form
             GridlineShade =65.0
         End
         Begin Section
-            Height =9900
+            Height =9000
             BackColor =16513012
             Name ="Detail"
             Begin
                 Begin Label
-                    OverlapFlags =93
+                    OverlapFlags =85
                     TextFontFamily =34
                     Left =400
                     Top =250
@@ -137,28 +137,174 @@ Begin Form
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =400
+                    Top =950
+                    Width =12600
+                    Height =400
+                    FontSize =10
+                    ForeColor =4205854
+                    Name ="lblGroup"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =950
+                    LayoutCachedWidth =13000
+                    LayoutCachedHeight =1350
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =400
+                    Top =1500
+                    Width =300
+                    Height =300
+                    Name ="chkShowAll"
+                    DefaultValue ="False"
+                    AfterUpdate ="=UXMembersLoad()"
+                    ControlTipText ="Also list command members of other paygrades."
+
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1500
+                    LayoutCachedWidth =700
+                    LayoutCachedHeight =1800
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =750
+                            Top =1490
+                            Width =6000
+                            Height =320
+                            FontSize =10
+                            ForeColor =4205854
+                            Name ="lblShowAll"
+                            Caption ="Show all command members"
+                            FontName ="Segoe UI"
+                            LayoutCachedLeft =750
+                            LayoutCachedTop =1490
+                            LayoutCachedWidth =6750
+                            LayoutCachedHeight =1810
+                            ThemeFontIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
+                Begin Label
+                    FontUnderline = NotDefault
+                    OverlapFlags =93
+                    TextFontFamily =34
+                    Left =400
+                    Top =1870
+                    Width =800
+                    Height =300
+                    FontSize =9
+                    ForeColor =6177536
+                    Name ="sort_lstMembers_0"
+                    Caption ="Sort"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstMembers\",0)"
+                    Tag ="SORT:lstMembers:0"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1870
+                    LayoutCachedWidth =1200
+                    LayoutCachedHeight =2170
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    FontUnderline = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =400
+                    Top =1870
+                    Width =800
+                    Height =300
+                    FontSize =9
+                    ForeColor =6177536
+                    Name ="sort_lstMembers_1"
+                    Caption ="Sort"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstMembers\",1)"
+                    Tag ="SORT:lstMembers:1"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1870
+                    LayoutCachedWidth =1200
+                    LayoutCachedHeight =2170
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    FontUnderline = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =400
+                    Top =1870
+                    Width =800
+                    Height =300
+                    FontSize =9
+                    ForeColor =6177536
+                    Name ="sort_lstMembers_2"
+                    Caption ="Sort"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstMembers\",2)"
+                    Tag ="SORT:lstMembers:2"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1870
+                    LayoutCachedWidth =1200
+                    LayoutCachedHeight =2170
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    FontUnderline = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =400
+                    Top =1870
+                    Width =800
+                    Height =300
+                    FontSize =9
+                    ForeColor =6177536
+                    Name ="sort_lstMembers_3"
+                    Caption ="Sort"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstMembers\",3)"
+                    Tag ="SORT:lstMembers:3"
+                    LayoutCachedLeft =400
+                    LayoutCachedTop =1870
+                    LayoutCachedWidth =1200
+                    LayoutCachedHeight =2170
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
                 Begin ListBox
-                    OverlapFlags =215
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
                     TextFontFamily =34
                     MultiSelect =2
                     IMESentenceMode =3
                     ColumnCount =4
                     Left =400
-                    Top =1350
+                    Top =2200
                     Width =12600
-                    Height =2650
+                    Height =3600
                     FontSize =10
+                    TabIndex =1
                     ForeColor =4205854
                     BorderColor =13285543
-                    Name ="lstReports"
-                    RowSourceType ="Table/Query"
-                    ColumnWidths ="0;5000;2000;5000"
+                    Name ="lstMembers"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;4800;1500;6200"
                     FontName ="Segoe UI"
+                    ControlTipText ="Select the Sailors who should have a report in this group (Ctrl+click or Shift+click for several)."
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =1350
+                    LayoutCachedTop =2200
                     LayoutCachedWidth =13000
-                    LayoutCachedHeight =4000
+                    LayoutCachedHeight =5800
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -167,18 +313,18 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =400
-                            Top =1350
+                            Top =2200
                             Width =15
                             Height =15
                             FontSize =1
-                            Name ="anlstReports"
+                            Name ="anlstMembers"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
-                            Caption ="Reports"
+                            Caption ="Command members"
                             LayoutCachedLeft =400
-                            LayoutCachedTop =1350
+                            LayoutCachedTop =2200
                             LayoutCachedWidth =415
-                            LayoutCachedHeight =1365
+                            LayoutCachedHeight =2015
                         End
                     End
                 End
@@ -187,20 +333,23 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =400
-                    Top =4600
-                    Width =12600
-                    Height =550
+                    Top =6500
+                    Width =3000
+                    Height =450
                     FontSize =10
-                    TabIndex =1
+                    Format ="yyyy-mm-dd"
+                    ShowDatePicker =1
+                    TabIndex =2
                     BorderColor =13285543
                     ForeColor =4205854
-                    Name ="txtNote"
+                    Name ="txtFrom"
+                    ControlTipText ="Period start for new drafts (block 14)."
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =4600
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =5150
+                    LayoutCachedTop =6500
+                    LayoutCachedWidth =3400
+                    LayoutCachedHeight =6950
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -210,42 +359,109 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =400
-                            Top =4200
-                            Width =12600
+                            Top =6100
+                            Width =3000
                             Height =350
                             FontSize =10
                             ForeColor =4205854
-                            Name ="lblNote"
-                            Caption ="Membership / exception note"
+                            Name ="lblFrom"
+                            Caption ="New reports from"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =400
-                            LayoutCachedTop =4200
-                            LayoutCachedWidth =13000
-                            LayoutCachedHeight =4550
+                            LayoutCachedTop =6100
+                            LayoutCachedWidth =3400
+                            LayoutCachedHeight =6450
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
                     End
                 End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =3700
+                    Top =6500
+                    Width =3000
+                    Height =450
+                    FontSize =10
+                    Format ="yyyy-mm-dd"
+                    ShowDatePicker =1
+                    TabIndex =3
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    Name ="txtTo"
+                    ControlTipText ="Period end for new drafts (block 15)."
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =3700
+                    LayoutCachedTop =6500
+                    LayoutCachedWidth =6700
+                    LayoutCachedHeight =6950
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =3700
+                            Top =6100
+                            Width =3000
+                            Height =350
+                            FontSize =10
+                            ForeColor =4205854
+                            Name ="lblTo"
+                            Caption ="New reports to"
+                            FontName ="Segoe UI"
+                            LayoutCachedLeft =3700
+                            LayoutCachedTop =6100
+                            LayoutCachedWidth =6700
+                            LayoutCachedHeight =6450
+                            ThemeFontIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =7000
+                    Top =6450
+                    Width =6000
+                    Height =600
+                    FontSize =9
+                    ForeColor =4205854
+                    Name ="lblDatesNote"
+                    Caption ="Used only for new drafts. Selected Sailors who already have a draft ending on that date join with it."
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =7000
+                    LayoutCachedTop =6450
+                    LayoutCachedWidth =13000
+                    LayoutCachedHeight =7050
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =5900
-                    Top =8500
+                    Top =7400
                     Width =3800
                     Height =550
                     FontSize =10
-                    TabIndex =3
+                    TabIndex =4
                     ForeColor =16777215
                     Name ="cmdSave"
-                    Caption ="Apply membership changes"
-                    OnClick ="=UXApplyGroupMembers()"
+                    Caption ="Save group members"
+                    OnClick ="=UXSaveMembers()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =5900
-                    LayoutCachedTop =8500
+                    LayoutCachedTop =7400
                     LayoutCachedWidth =9700
-                    LayoutCachedHeight =9050
+                    LayoutCachedHeight =7950
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -270,11 +486,11 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =9900
-                    Top =8500
+                    Top =7400
                     Width =3500
                     Height =550
                     FontSize =10
-                    TabIndex =4
+                    TabIndex =5
                     ForeColor =4205854
                     Name ="cmdCancel"
                     Caption ="Cancel"
@@ -282,9 +498,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =9900
-                    LayoutCachedTop =8500
+                    LayoutCachedTop =7400
                     LayoutCachedWidth =13400
-                    LayoutCachedHeight =9050
+                    LayoutCachedHeight =7950
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -309,102 +525,19 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =9100
+                    Top =8100
                     Width =12600
-                    Height =450
+                    Height =700
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =400
-                    LayoutCachedTop =9100
+                    LayoutCachedTop =8100
                     LayoutCachedWidth =13000
-                    LayoutCachedHeight =9550
+                    LayoutCachedHeight =8800
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
-                End
-                Begin CommandButton
-                    OverlapFlags =85
-                    TextFontFamily =34
-                    Left =400
-                    Top =5350
-                    Width =12600
-                    Height =450
-                    FontSize =10
-                    TabIndex =2
-                    ForeColor =4205854
-                    Name ="cmdPreviewImpact"
-                    Caption ="Preview membership changes"
-                    OnClick ="=UXPreviewGroupMembers()"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =5350
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =5800
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                End
-                Begin TextBox
-                    Locked = NotDefault
-                    ScrollBars =2
-                    OverlapFlags =215
-                    TextFontFamily =34
-                    IMESentenceMode =3
-                    Left =400
-                    Top =6000
-                    Width =12600
-                    Height =2250
-                    FontSize =10
-                    TabIndex =5
-                    BorderColor =13285543
-                    ForeColor =4205854
-                    Name ="txtImpact"
-                    FontName ="Segoe UI"
-
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =6000
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =8250
-                    BackThemeColorIndex =-1
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                    Begin
-                        Begin Label
-                            OverlapFlags =93
-                            Left =400
-                            Top =6000
-                            Width =15
-                            Height =15
-                            FontSize =1
-                            Name ="antxtImpact"
-                            FontName ="Segoe UI"
-                            ThemeFontIndex =-1
-                            Caption ="Impact"
-                            LayoutCachedLeft =400
-                            LayoutCachedTop =6000
-                            LayoutCachedWidth =415
-                            LayoutCachedHeight =6015
-                        End
-                    End
                 End
                 Begin CommandButton
                     OverlapFlags =215
@@ -445,109 +578,6 @@ Begin Form
                     WebImagePaddingRight =1
                     WebImagePaddingBottom =1
                     Overlaps =1
-                End
-                Begin Label
-                    FontUnderline = NotDefault
-                    OverlapFlags =93
-                    TextFontFamily =34
-                    Left =400
-                    Top =1000
-                    Width =800
-                    Height =300
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstReports_0"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstReports\",0)"
-                    Tag ="SORT:lstReports:0"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1000
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =1300
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin Label
-                    FontUnderline = NotDefault
-                    OverlapFlags =223
-                    TextFontFamily =34
-                    Left =400
-                    Top =1000
-                    Width =800
-                    Height =300
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstReports_1"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstReports\",1)"
-                    Tag ="SORT:lstReports:1"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1000
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =1300
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin Label
-                    FontUnderline = NotDefault
-                    OverlapFlags =223
-                    TextFontFamily =34
-                    Left =400
-                    Top =1000
-                    Width =800
-                    Height =300
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstReports_2"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstReports\",2)"
-                    Tag ="SORT:lstReports:2"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1000
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =1300
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin Label
-                    FontUnderline = NotDefault
-                    OverlapFlags =215
-                    TextFontFamily =34
-                    Left =400
-                    Top =1000
-                    Width =800
-                    Height =300
-                    FontSize =9
-                    ForeColor =6177536
-                    Name ="sort_lstReports_3"
-                    Caption ="Sort"
-                    FontName ="Segoe UI"
-                    OnClick ="=UXSortList(\"frmUXMembers\",\"lstReports\",3)"
-                    Tag ="SORT:lstReports:3"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1000
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =1300
-                    ThemeFontIndex =-1
-                    ForeThemeColorIndex =-1
-                End
-                Begin TextBox
-                    Visible = NotDefault
-                    OverlapFlags =85
-                    IMESentenceMode =3
-                    Width =100
-                    Height =100
-                    TabIndex =7
-                    Name ="uxSortActivateOriginal"
-                    FontName ="Segoe UI"
-                    ThemeFontIndex =-1
-                    DefaultValue ="\"=UXVisualEvent(\"\"frmUXMembers\"\",\"\"\"\")\""
-
-                    LayoutCachedWidth =100
-                    LayoutCachedHeight =100
                 End
             End
         End

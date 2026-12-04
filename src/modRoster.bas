@@ -175,11 +175,62 @@ Public Sub ResolveDeparture(ByVal departureID As Long, ByVal expectedVersion As 
     FinishOperation operation, "Completed", "Departure " & LCase$(outcome) & "ed; the member profile is unchanged."
 End Sub
 
+'The member's confirmed departure as Array(DepartureID, ConfirmedDate), or Null.
+Public Function ConfirmedDeparture(ByVal memberID As Long) As Variant
+    Dim r As DAO.Recordset
+    ConfirmedDeparture = Null
+    Set r = CurrentDb.OpenRecordset("SELECT DepartureID,ConfirmedDate FROM MemberDeparture WHERE MemberID=" & memberID & " AND DepartureState='Confirmed' ORDER BY DepartureID DESC", dbOpenSnapshot)
+    If Not r.EOF Then ConfirmedDeparture = Array(CLng(r!DepartureID), r!ConfirmedDate.Value)
+    r.Close
+End Function
+'Departed: a confirmed detachment date on or before today. A SQL condition on
+'CommandMember.MemberID, for lists that hide departed members.
+Public Function DepartedMemberSQL() As String
+    DepartedMemberSQL = "MemberID In (SELECT MemberID FROM MemberDeparture WHERE DepartureState='Confirmed' AND ConfirmedDate<=Date())"
+End Function
+'The Departed box in the member profile. Ticked: confirm the open departure, or
+'record a confirmed one, with the detachment date. Cleared: a confirmed departure
+'is dismissed. Both keep the history and are journaled.
+Public Sub SetMemberDeparted(ByVal memberID As Long, ByVal departed As Boolean, ByVal detachDate As Variant)
+    Dim r As DAO.Recordset, operation As Long, id As Long
+    If departed And Not IsDate(detachDate) Then Err.Raise vbObjectError + 9707, "modRoster.SetMemberDeparted", "Enter the detachment date for a departed member."
+    Set r = CurrentDb.OpenRecordset("SELECT DepartureID,DepartureState,ConfirmedDate,VersionCounter FROM MemberDeparture WHERE MemberID=" & memberID & " AND DepartureState In ('Pending','Confirmed') ORDER BY DepartureID DESC", dbOpenSnapshot)
+    If departed Then
+        If r.EOF Then
+            r.Close
+            operation = BeginOperation("Confirm departure", "Member " & memberID & ", marked departed in the member profile")
+            Set r = CurrentDb.OpenRecordset("MemberDeparture", dbOpenDynaset, dbAppendOnly)
+            r.AddNew: r!MemberID = memberID: r!Basis = "Member profile": r!ExpectedDate = DateValue(detachDate): r!ConfirmedDate = DateValue(detachDate)
+            r!DepartureState = "Confirmed": r!Reason = "Marked departed in the member profile": r!CreatedBy = MajorAuthor(): r!CreatedAt = Now()
+            r!ResolvedBy = MajorAuthor(): r!ResolvedAt = Now(): r!VersionCounter = 1
+            r.Update: r.Close
+            FinishOperation operation, "Completed", "Departure confirmed from the member profile."
+            Exit Sub
+        End If
+        If r!DepartureState = "Pending" Or Nz(r!ConfirmedDate, #1/1/1900#) <> DateValue(detachDate) Then
+            id = r!DepartureID: operation = r!VersionCounter: r.Close
+            ResolveDeparture id, operation, "Confirm", detachDate, "Marked departed in the member profile"
+            Exit Sub
+        End If
+    ElseIf Not r.EOF Then
+        If r!DepartureState = "Confirmed" Then
+            id = r!DepartureID: r.Close
+            operation = BeginOperation("Dismiss departure", "Departure " & id & ", member " & memberID & ", Departed cleared in the member profile")
+            CurrentDb.Execute "UPDATE MemberDeparture SET DepartureState='Dismissed',Reason='Departed cleared in the member profile',ResolvedBy=" & MajorAuthor() & ",ResolvedAt=Now(),VersionCounter=VersionCounter+1 WHERE DepartureID=" & id & " AND DepartureState='Confirmed'", dbFailOnError
+            FinishOperation operation, "Completed", "Departure dismissed from the member profile."
+            Exit Sub
+        End If
+    End If
+    r.Close
+End Sub
+
 'My Work list rows: id; member; rate; basis; expected date; state; detected.
+'Pending departures only, unless includeAll also lists confirmed, dismissed and
+'returned ones.
 Public Function DepartureRows(Optional ByVal includeAll As Boolean = False) As String
     Dim r As DAO.Recordset, rows As String, sql As String
     sql = "SELECT d.DepartureID,c.FullName,c.RankRate,d.Basis,d.ExpectedDate,d.DepartureState,d.CreatedAt FROM MemberDeparture AS d INNER JOIN CommandMember AS c ON d.MemberID=c.MemberID WHERE c.IsArchived=False"
-    If Not includeAll Then sql = sql & " AND d.DepartureState In ('Pending','Confirmed')"
+    If Not includeAll Then sql = sql & " AND d.DepartureState='Pending'"
     Set r = CurrentDb.OpenRecordset(sql & " ORDER BY d.ExpectedDate,c.FullName", dbOpenSnapshot)
     Do While Not r.EOF
         If rows <> "" Then rows = rows & ";"

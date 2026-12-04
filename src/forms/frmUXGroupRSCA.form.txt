@@ -10,10 +10,10 @@ Begin Form
     DefaultView =0
     ScrollBars =2
     Width =15850
-    ItemSuffix =30
+    ItemSuffix =31
     Right =19725
     Bottom =13245
-    Caption ="Group PSG RSCA"
+    Caption ="Reporting senior and RSCA"
     OnActivate ="=UXVisualEvent(\"frmUXGroupRSCA\",\"UXLoadContext()\")"
     OnResize ="=UXHelpResize(\"frmUXGroupRSCA\",\"UXResizeWorkspace(\"\"frmUXGroupRSCA\"\")\")"
     OnLoad ="=RSLoadGroupCalculator()"
@@ -166,7 +166,7 @@ Begin Form
                     FontSize =22
                     ForeColor =4205854
                     Name ="lblHeading"
-                    Caption ="Group PSG RSCA"
+                    Caption ="Reporting senior and RSCA"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
                     LayoutCachedTop =1200
@@ -524,7 +524,7 @@ Begin Form
                     ColumnCount =2
                     Left =2866
                     Top =3350
-                    Width =9954
+                    Width =5900
                     Height =450
                     FontSize =10
                     TabIndex =9
@@ -538,7 +538,7 @@ Begin Form
 
                     LayoutCachedLeft =2866
                     LayoutCachedTop =3350
-                    LayoutCachedWidth =12820
+                    LayoutCachedWidth =8766
                     LayoutCachedHeight =3800
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -566,13 +566,54 @@ Begin Form
                         End
                     End
                 End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =8920
+                    Top =3350
+                    Width =3900
+                    Height =450
+                    FontSize =10
+                    TabIndex =10
+                    ForeColor =4205854
+                    Name ="cmdFirstBaseline"
+                    Caption ="First group at this paygrade..."
+                    OnClick ="=RSGroupFirstBaseline()"
+                    FontName ="Segoe UI"
+                    ControlTipText ="The reporting senior has no earlier reports at this paygrade: start the RSCA fro"
+                        "m this group's marks."
+
+                    LayoutCachedLeft =8920
+                    LayoutCachedTop =3350
+                    LayoutCachedWidth =12820
+                    LayoutCachedHeight =3800
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
                 Begin CheckBox
                     OverlapFlags =85
                     Left =2866
                     Top =4250
                     Width =276
                     Height =350
-                    TabIndex =10
+                    TabIndex =11
                     Name ="chkExcludes"
                     AfterUpdate ="=RSSaveGroupCalculation()"
                     ControlTipText ="Confirm the historical RSCA and graded trait count exclude every report in this "
@@ -612,7 +653,7 @@ Begin Form
                     Width =9954
                     Height =550
                     FontSize =10
-                    TabIndex =11
+                    TabIndex =12
                     ForeColor =4205854
                     Name ="cmdStage"
                     Caption ="Apply reporting senior details to reports"
@@ -688,7 +729,7 @@ Begin Form
                     Width =4740
                     Height =550
                     FontSize =10
-                    TabIndex =12
+                    TabIndex =13
                     ForeColor =4205854
                     Name ="cmdDirectory"
                     Caption ="Manage reporting seniors"
@@ -727,7 +768,7 @@ Begin Form
                     Width =4740
                     Height =550
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =14
                     ForeColor =4205854
                     Name ="cmdBack"
                     Caption ="Back to summary group"
@@ -859,7 +900,7 @@ Begin Form
                     Width =9954
                     Height =1500
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =15
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtCalculationContext"
@@ -901,7 +942,7 @@ Begin Form
                     Width =10450
                     Height =450
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =16
                     ForeColor =4205854
                     Name ="cmdViewSenior"
                     Caption ="Open selected reporting senior record"
@@ -940,7 +981,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =16
+                    TabIndex =17
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"

@@ -585,44 +585,134 @@ Public Function UXWorkbenchMode(ByVal mode As String) As Boolean
     UXFocusedGroupMode mode
     UXWorkbenchMode = True
 End Function
-' Populate available/member selections for explicit group membership editing.
+' Choose group members: the command members who should have a report in this group.
+' The list starts at the group's paygrade (Show all lists everyone) and leaves out
+' archived and departed members. Members whose report is already in the group start
+' selected; saving creates drafts for the newly selected and takes out the cleared.
 Public Function UXChooseMembers() As Boolean
-    Dim f As Access.Form, i As Long, id As Long, kind As String
+    Dim f As Access.Form, r As DAO.Recordset, value As Variant
     groupContext = Nz(Forms!frmMajorWorkbench!cboGroup, 0)
     If groupContext = 0 Then MsgBox "Create or choose a group first.": Exit Function
-    kind = Nz(MajorScalar("SELECT FormKind FROM SummaryGroup WHERE GroupID=" & groupContext), "")
     DoCmd.OpenForm "frmUXMembers": Set f = Forms!frmUXMembers
-    'Unnamed drafts look alike, so each row also shows its report number, period, state and groups.
-    f!lstReports.RowSource = "SELECT ReportID,UXIdentity(OfficialName,MemberName) & ' (report ' & ReportID & ')' AS Member,RankRate,Nz(Format(PeriodEnd,'yyyy-mm-dd'),'No period') & ' | ' & UXReportState(ReportID) & ' | ' & UXTableGroups(ReportID) AS Details FROM Report WHERE IsArchived=False AND FormKind=" & QuoteSQL(kind) & " ORDER BY UXIdentity(OfficialName,MemberName),ReportID"
-    f!lstReports.Requery
-    For i = 0 To f!lstReports.ListCount - 1
-        id = Nz(f!lstReports.Column(0, i), 0)
-        f!lstReports.Selected(i) = (DCount("*", "GroupMember", "GroupID=" & groupContext & " AND ReportID=" & id) > 0)
-    Next
-    GroupMembersStart groupContext
-    UXChooseMembers = True
+    Set r = CurrentDb.OpenRecordset("SELECT Title,FormKind,Paygrade FROM SummaryGroup WHERE GroupID=" & groupContext, dbOpenSnapshot)
+    f!lblGroup.Caption = r!Title & " | " & r!FormKind & " | " & r!Paygrade: r.Close
+    f!chkShowAll = False: f!lstMembers.RowSource = "": f!lblStatus.Caption = ""
+    'New drafts take the group's period: its starting defaults, else its reports' period.
+    value = UXEffectiveDefault(groupContext, "PeriodStart")
+    If Not IsDate(value) Then value = MajorScalar("SELECT Min(r.PeriodStart) FROM Report AS r INNER JOIN GroupMember AS g ON r.ReportID=g.ReportID WHERE g.GroupID=" & groupContext)
+    If IsDate(value) Then f!txtFrom = CDate(value) Else f!txtFrom = Null
+    value = UXEffectiveDefault(groupContext, "PeriodEnd")
+    If Not IsDate(value) Then value = MajorScalar("SELECT Max(r.PeriodEnd) FROM Report AS r INNER JOIN GroupMember AS g ON r.ReportID=g.ReportID WHERE g.GroupID=" & groupContext)
+    If IsDate(value) Then f!txtTo = CDate(value) Else f!txtTo = Null
+    UXChooseMembers = UXMembersLoad(True)
 End Function
-' Apply selected membership changes and return to the group member view.
-Public Function UXSaveMembers() As Boolean
-    Dim f As Access.Form, i As Long, id As Long, grade As String, w As DAO.Workspace, started As Boolean
-    On Error GoTo Failed
-    Set f = Forms!frmUXMembers: grade = Nz(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & groupContext), "")
-    Set w = DBEngine.Workspaces(0): w.BeginTrans: started = True
-    For i = 0 To f!lstReports.ListCount - 1
-        id = CLng(f!lstReports.Column(0, i))
-        If f!lstReports.Selected(i) Then
-            If DCount("*", "GroupMember", "GroupID=" & groupContext & " AND ReportID=" & id) = 0 Then AddGroupMember groupContext, id, grade, Nz(f!txtNote, "")
+' The member IDs selected in the list.
+Private Function UXMembersSelected() As Object
+    Dim result As Object, item As Variant
+    Set result = CreateObject("Scripting.Dictionary")
+    For Each item In Forms!frmUXMembers!lstMembers.ItemsSelected
+        result(CStr(Forms!frmUXMembers!lstMembers.ItemData(item))) = True
+    Next
+    Set UXMembersSelected = result
+End Function
+' Reports in this group, by the member they belong to ("memberID" -> "id,id").
+Private Function UXMembersInGroup() As Object
+    Dim result As Object, r As DAO.Recordset, key As String
+    Set result = CreateObject("Scripting.Dictionary")
+    Set r = CurrentDb.OpenRecordset("SELECT l.MemberID,g.ReportID FROM GroupMember AS g INNER JOIN MemberReport AS l ON g.ReportID=l.ReportID WHERE g.GroupID=" & groupContext & " AND l.MemberID Is Not Null ORDER BY g.ReportID", dbOpenSnapshot)
+    Do Until r.EOF
+        key = CStr(r!MemberID)
+        If result.Exists(key) Then result(key) = result(key) & "," & r!ReportID Else result.Add key, CStr(r!ReportID)
+        r.MoveNext
+    Loop
+    r.Close
+    Set UXMembersInGroup = result
+End Function
+' Fill the member list, keeping what is selected (the first time, the group's members).
+Public Function UXMembersLoad(Optional ByVal firstTime As Boolean = False) As Boolean
+    Dim f As Access.Form, r As DAO.Recordset, grade As String, showAll As Boolean, inGroup As Object, chosen As Object
+    Dim rows As String, status As String, i As Long, key As String, hidden As Long
+    Set f = Forms!frmUXMembers
+    grade = Nz(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & groupContext), "")
+    showAll = Nz(f!chkShowAll, False): Set inGroup = UXMembersInGroup()
+    If firstTime Then Set chosen = inGroup Else Set chosen = UXMembersSelected()
+    Set r = CurrentDb.OpenRecordset("SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False AND Not " & DepartedMemberSQL() & " ORDER BY FullName,MemberID", dbOpenSnapshot)
+    Do Until r.EOF
+        key = CStr(r!MemberID)
+        'Members already in the group always show, whatever their rank/rate.
+        If showAll Or inGroup.Exists(key) Or ValidationWornPaygrade(Nz(r!RankRate, "")) = grade Then
+            If inGroup.Exists(key) Then
+                status = "In this group (report " & inGroup(key) & ")"
+            ElseIf ValidationWornPaygrade(Nz(r!RankRate, "")) <> grade Then
+                status = "Paygrade " & IIf(Len(ValidationWornPaygrade(Nz(r!RankRate, ""))) = 0, "unknown", ValidationWornPaygrade(Nz(r!RankRate, ""))) & ", not " & grade
+            Else
+                status = ""
+            End If
+            If rows <> "" Then rows = rows & ";"
+            rows = rows & key & ";" & UXListCell(r!FullName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(status)
         Else
-            If DCount("*", "GroupMember", "GroupID=" & groupContext & " AND ReportID=" & id) > 0 Then RemoveGroupMember groupContext, id
+            hidden = hidden + 1
+        End If
+        r.MoveNext
+    Loop
+    r.Close
+    f!lstMembers.RowSource = rows
+    'Lay out the sort headings before selecting: new column widths can clear a selection.
+    UXSortHeaders f
+    For i = 0 To f!lstMembers.ListCount - 1
+        f!lstMembers.Selected(i) = chosen.Exists(CStr(f!lstMembers.ItemData(i)))
+    Next
+    If hidden > 0 And Not showAll Then f!lblStatus.Caption = hidden & IIf(hidden = 1, " member of another paygrade is", " members of other paygrades are") & " not listed. Tick Show all command members to see them." Else f!lblStatus.Caption = ""
+    UXMembersLoad = True
+End Function
+' Save: newly selected members get a report in the group (their draft ending on the
+' To date if they have one outside any group, else a new draft); members cleared from
+' the list have their reports taken out of the group (the reports are kept). One
+' transaction: if any member cannot be saved, nothing changes.
+Public Function UXSaveMembers() As Boolean
+    Dim f As Access.Form, chosen As Object, inGroup As Object, key As Variant, id As Variant, grade As String, kind As String
+    Dim w As DAO.Workspace, started As Boolean, create As String, created As Long, added As Long, removed As Long, existing As Variant, i As Long
+    On Error GoTo Failed
+    Set f = Forms!frmUXMembers
+    grade = Nz(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & groupContext), "")
+    kind = Nz(MajorScalar("SELECT FormKind FROM SummaryGroup WHERE GroupID=" & groupContext), "")
+    Set chosen = UXMembersSelected(): Set inGroup = UXMembersInGroup()
+    Set w = DBEngine.Workspaces(0): w.BeginTrans: started = True
+    'Cleared rows: only members listed now can be cleared.
+    For i = 0 To f!lstMembers.ListCount - 1
+        key = CStr(f!lstMembers.ItemData(i))
+        If inGroup.Exists(key) And Not chosen.Exists(key) Then
+            For Each id In Split(inGroup(key), ","): RemoveGroupMember groupContext, CLng(id): removed = removed + 1: Next
         End If
     Next
+    For Each key In chosen.Keys
+        If Not inGroup.Exists(key) Then
+            existing = Null
+            If IsDate(f!txtTo) Then existing = MajorScalar("SELECT TOP 1 r.ReportID FROM Report AS r INNER JOIN MemberReport AS l ON r.ReportID=l.ReportID WHERE l.MemberID=" & CLng(key) & _
+                " AND r.IsArchived=False AND r.FormKind=" & QuoteSQL(kind) & " AND r.PeriodEnd=#" & Format$(CDate(f!txtTo), "yyyy-mm-dd") & "# AND r.ReportID Not In (SELECT m.ReportID FROM GroupMember AS m INNER JOIN SummaryGroup AS s ON m.GroupID=s.GroupID WHERE s.IsArchived=False) ORDER BY r.ReportID DESC")
+            If Not IsNull(existing) Then
+                AddGroupMember groupContext, CLng(existing), grade: added = added + 1
+            Else
+                create = create & IIf(Len(create) > 0, ",", "") & key
+            End If
+        End If
+    Next
+    If Len(create) > 0 Then
+        If Not IsDate(f!txtFrom) Or Not IsDate(f!txtTo) Then Err.Raise vbObjectError + 6609, "modUX.UXSaveMembers", "Enter the From and To dates for the new drafts."
+        Call PreviewDirectoryReports(groupContext, create, CDate(f!txtFrom), CDate(f!txtTo))
+        created = ApplyDirectoryReports()
+    End If
     w.CommitTrans: started = False: DoCmd.Close acForm, "frmUXMembers", acSaveNo
-    UXSaveMembers = UXShowGroupMembers(groupContext, True): Exit Function
+    UXSaveMembers = UXShowGroupMembers(groupContext, True)
+    If created + added + removed > 0 And CurrentProject.AllForms("frmUXComparison").IsLoaded Then
+        Forms!frmUXComparison!lblStatus.Caption = "Group members saved: " & created & IIf(created = 1, " new draft", " new drafts") & ", " & added & IIf(added = 1, " existing draft", " existing drafts") & " added, " & removed & IIf(removed = 1, " report", " reports") & " taken out of the group."
+    End If
+    Exit Function
 Failed:
     Dim swiftPrimary As Object
     Set swiftPrimary = SwiftFailure("modUX", "UXSaveMembers", "Execute", Err.number, Err.description, Err.source, "Unknown")
     If started Then SwiftRollback w, swiftPrimary
-    Forms!frmUXMembers!lblStatus.caption = CStr(swiftPrimary("Description"))
+    Forms!frmUXMembers!lblStatus.caption = CStr(swiftPrimary("Description")) & " Nothing was saved."
 End Function
 ' Open live Members or an explicitly requested historical comparison according to
 ' the workbench mode; reuse an existing window rather than replacing its pending edits.

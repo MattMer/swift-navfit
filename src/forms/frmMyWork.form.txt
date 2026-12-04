@@ -2092,7 +2092,7 @@ Begin Form
                             Name ="lblDeparturesAll"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
-                            Caption ="Also show dismissed and returned departures"
+                            Caption ="Also show confirmed, dismissed and returned departures"
                             Tag ="MWX:body"
                             LayoutCachedLeft =3300
                             LayoutCachedTop =3150

@@ -11,7 +11,7 @@ Begin Form
     AllowAdditions = NotDefault
     ScrollBars =2
     Width =17050
-    ItemSuffix =49
+    ItemSuffix =51
     Right =19725
     Bottom =13245
     Caption ="Trait comparison"
@@ -130,7 +130,7 @@ Begin Form
                     TextFontFamily =34
                     Left =30
                     Top =20
-                    Width =2720
+                    Width =2150
                     Height =900
                     FontSize =8
                     ForeColor =4205854
@@ -138,11 +138,33 @@ Begin Form
                     Caption ="Member"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Member\")"
-                    Tag ="30:2720"
+                    Tag ="30:2150"
                     ControlTipText ="Click to sort; click again to reverse. Click a name to open its report."
                     LayoutCachedLeft =30
                     LayoutCachedTop =20
-                    LayoutCachedWidth =2750
+                    LayoutCachedWidth =2180
+                    LayoutCachedHeight =920
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =2230
+                    Top =20
+                    Width =620
+                    Height =900
+                    FontSize =8
+                    ForeColor =4205854
+                    Name ="headingNotes"
+                    Caption ="Notes"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortGrid(\"NoteCount\")"
+                    Tag ="2230:620"
+                    ControlTipText ="Report notes on each member. Click to sort; the Notes button shows them."
+                    LayoutCachedLeft =2230
+                    LayoutCachedTop =20
+                    LayoutCachedWidth =2850
                     LayoutCachedHeight =920
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
@@ -449,7 +471,7 @@ Begin Form
                     IMESentenceMode =3
                     Left =30
                     Top =40
-                    Width =2720
+                    Width =2150
                     Height =360
                     FontSize =10
                     BorderColor =13285543
@@ -459,11 +481,11 @@ Begin Form
                     ControlSource ="Member"
                     OnClick ="=UXGridOpenReport()"
                     FontName ="Segoe UI"
-                    Tag ="30:2720"
+                    Tag ="30:2150"
 
                     LayoutCachedLeft =30
                     LayoutCachedTop =40
-                    LayoutCachedWidth =2750
+                    LayoutCachedWidth =2180
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1239,6 +1261,55 @@ Begin Form
                             LayoutCachedLeft =14950
                             LayoutCachedTop =40
                             LayoutCachedWidth =14965
+                            LayoutCachedHeight =55
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =2230
+                    Top =40
+                    Width =620
+                    Height =360
+                    FontSize =10
+                    TabIndex =18
+                    BackColor =15985893
+                    BorderColor =13285543
+                    ForeColor =8746084
+                    Name ="NoteCount"
+                    ControlSource ="NoteCount"
+                    FontName ="Segoe UI"
+                    Tag ="2230:620"
+
+                    LayoutCachedLeft =2230
+                    LayoutCachedTop =40
+                    LayoutCachedWidth =2850
+                    LayoutCachedHeight =400
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =2230
+                            Top =40
+                            Width =15
+                            Height =15
+                            FontSize =1
+                            Name ="anNoteCount"
+                            FontName ="Segoe UI"
+                            ThemeFontIndex =-1
+                            Caption ="Report notes"
+                            LayoutCachedLeft =2230
+                            LayoutCachedTop =40
+                            LayoutCachedWidth =2245
                             LayoutCachedHeight =55
                         End
                     End

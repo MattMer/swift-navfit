@@ -75,6 +75,47 @@ Public Function TestMemberPSG(ByVal directory As String) As String
  Forms!frmUXGroupRSCA!cboBaseline = baseline: RSGroupBaselineChanged
  Set result = RSGroupPSG(groupID): Check IsNull(result("Value")), "Unconfirmed changed baseline calculated"
  DoCmd.Close acForm, "frmUXGroupRSCA", acSaveNo
+ stage = "New group with a senior"
+ DoCmd.OpenForm "frmUXNewGroup"
+ Forms!frmUXNewGroup!txtTitle = "Synthetic E5 with senior": Forms!frmUXNewGroup!cboKind = "EVAL": Forms!frmUXNewGroup!cboPaygrade = "E5": Forms!frmUXNewGroup!cboSenior = senior
+ Check UXCreateGroupUI(), "New group with a senior failed"
+ other = DLookup("GroupID", "SummaryGroup", "Title='Synthetic E5 with senior'")
+ Check MajorScalar("SELECT SeniorID FROM GroupRSCABaseline WHERE GroupID=" & other) = senior And MajorScalar("SELECT BaselineID FROM GroupRSCABaseline WHERE GroupID=" & other) = baseline, "New group did not take the senior's latest baseline"
+ Check Not MajorScalar("SELECT ExcludesGroup FROM GroupRSCABaseline WHERE GroupID=" & other), "BOL totals marked as excluding the group without asking"
+ If CurrentProject.AllForms("frmUXComparison").IsLoaded Then DoCmd.Close acForm, "frmUXComparison", acSaveNo
+ DoCmd.OpenForm "frmUXNewGroup"
+ Forms!frmUXNewGroup!txtTitle = "Synthetic E4 no senior": Forms!frmUXNewGroup!cboKind = "EVAL": Forms!frmUXNewGroup!cboPaygrade = "E4"
+ Check UXCreateGroupUI(), "New group without a senior failed"
+ Check DCount("*", "GroupRSCABaseline", "GroupID=" & DLookup("GroupID", "SummaryGroup", "Title='Synthetic E4 no senior'")) = 0, "Group without a senior got one"
+ If CurrentProject.AllForms("frmUXComparison").IsLoaded Then DoCmd.Close acForm, "frmUXComparison", acSaveNo
+ stage = "First group at a paygrade"
+ Set values = RSSeniorValues(0): values("ReportingSeniorName") = "EXAMPLE, NEW S": values("ReportingSeniorSSN") = "000000019"
+ senior = RSSaveSenior(0, "Synthetic new senior", values)
+ other = CreateSummaryGroup("Synthetic first E6", "EVAL", "E6")
+ id = CommitDraft(0, "EVAL", "First E6 report", "EXAMPLE, FIRST", #1/1/2027#, #9/30/2027#, "", administration:=Array("EXAMPLE, FIRST", "YN1", Null, Null, Null))
+ Set values = CreateObject("Scripting.Dictionary"): values.Add "ReportingSeniorSSN", "000000019": values.Add "ObservationStatus", "Observed"
+ For Each key In TraitKeys(): values.Add CStr(key), "4.0": Next
+ Call CommitSavedFields(id, CurrentRevision(id), values, "First E6 marks")
+ AddGroupMember other, id, "E6"
+ Check RSOpenGroupCalculator(other), "Open calculator for first group"
+ Forms!frmUXGroupRSCA!cboSenior = senior: RSGroupSeniorChanged
+ Check IsNull(Forms!frmUXGroupRSCA!cboBaseline), "Senior with no history got a baseline"
+ Check IsNull(RSGroupPSG(other)("Value")), "PSG calculated without history"
+ Check Forms!frmUXGroupRSCA!cmdFirstBaseline.Caption = "First group at this paygrade...", "First-group button missing"
+ Check RSGroupFirstBaseline(vbYes), "First group baseline failed: " & Forms!frmUXGroupRSCA!lblStatus.Caption
+ baseline = MajorScalar("SELECT BaselineID FROM GroupRSCABaseline WHERE GroupID=" & other)
+ Check MajorScalar("SELECT TraitCount FROM RSCABaseline WHERE BaselineID=" & baseline) = 0 And IsNull(MajorScalar("SELECT CurrentRSCA FROM RSCABaseline WHERE BaselineID=" & baseline)), "First group baseline is not empty"
+ Check Forms!frmUXGroupRSCA!chkExcludes, "Empty history not marked as excluding the group"
+ Set result = RSGroupPSG(other)
+ Check Not IsNull(result("Value")), "First group PSG unavailable: " & result("Reason")
+ Check Abs(CDbl(result("Value")) - 4) < 0.001 And IsNull(result("Current")), "First group PSG is not the group's own average"
+ DoCmd.Close acForm, "frmUXGroupRSCA", acSaveNo
+ Check RSOpenGroupCalculator(other), "Reopen calculator"
+ Check Forms!frmUXGroupRSCA!cboBaseline = baseline And Forms!frmUXGroupRSCA!chkExcludes, "First group baseline not restored"
+ DoCmd.Close acForm, "frmUXGroupRSCA", acSaveNo
+ stage = "Complete first group"
+ SetGroupWorkflow other, GroupStamp(other), "Completed"
+ Check GroupWorkflow(other) = "Completed", "First group could not be completed"
  TestMemberPSG = "PASS: " & n & " PDF member identity/history and automatic PSG assertions": Exit Function
 Failed:
  TestMemberPSG = "FAIL after " & n & " / " & stage & ": " & Err.Number & " " & Err.Description

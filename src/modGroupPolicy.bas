@@ -1,7 +1,5 @@
 Attribute VB_Name = "modGroupPolicy"
 Option Explicit
-Private memberGroup As Long
-Private memberPreviewToken As String
 Private Function PolicyDocument(ByVal groupID As Long) As Object
     Dim d As Object, raw As String
     Set d = CreateObject("MSXML2.DOMDocument.6.0"): d.async = False: d.resolveExternals = False
@@ -211,45 +209,4 @@ Public Function GroupBulkImpact(ByVal groupID As Long, ByVal batchID As Long) As
     Loop
     r.Close
     GroupBulkImpact = "BEFORE GROUP:" & vbCrLf & GroupImpactText(groupID) & vbCrLf & vbCrLf & "AFTER PROPOSED GROUP:" & vbCrLf & GroupImpactText(groupID, changes)
-End Function
-'UI membership previews carry a saved candidate-revision baseline as well as selection.
-Public Sub GroupMembersStart(ByVal groupID As Long)
-    memberGroup = groupID: memberPreviewToken = ""
-End Sub
-Private Function SelectedMembers() As String
-    Dim f As Access.Form, i As Long, id As Variant
-    Set f = Forms!frmUXMembers
-    For i = 0 To f!lstReports.ListCount - 1
-        id = f!lstReports.Column(0, i)
-        If IsNumeric(id) And f!lstReports.Selected(i) Then
-            If Len(SelectedMembers) > 0 Then SelectedMembers = SelectedMembers & ","
-            SelectedMembers = SelectedMembers & CStr(id)
-        End If
-    Next
-End Function
-Private Function MemberToken(ByVal csv As String) As String
-    Dim ids As Object, key As Variant
-    MemberToken = GroupStamp(memberGroup) & "|selection:" & csv & "|note:" & Nz(Forms!frmUXMembers!txtNote, "")
-    If Len(csv) = 0 Then Exit Function
-    Set ids = MajorIDs(csv)
-    For Each key In ids.Keys
-        MemberToken = MemberToken & "|" & key & ":" & CurrentRevision(CLng(ids(key))) & ":" & Nz(DLookup("IsArchived", "Report", "ReportID=" & ids(key)), True) & ":" & Nz(DLookup("WorkflowState", "Report", "ReportID=" & ids(key)), "")
-    Next
-End Function
-Public Function UXPreviewGroupMembers() As Boolean
-    Dim csv As String
-    On Error GoTo Failed
-    csv = SelectedMembers()
-    Forms!frmUXMembers!txtImpact = "BEFORE GROUP:" & vbCrLf & GroupImpactText(memberGroup) & vbCrLf & vbCrLf & "AFTER SELECTED MEMBERS:" & vbCrLf & GroupImpactText(memberGroup, , csv)
-    memberPreviewToken = MemberToken(csv): UXPreviewGroupMembers = True: Exit Function
-Failed:
-    memberPreviewToken = "": Forms!frmUXMembers!lblStatus.Caption = SwiftErrorText()
-End Function
-Public Function UXApplyGroupMembers() As Boolean
-    On Error GoTo Failed
-    If Len(memberPreviewToken) = 0 Or memberPreviewToken <> MemberToken(SelectedMembers()) Then Err.Raise vbObjectError + 6608, "modGroupPolicy.UXApplyGroupMembers", "Selection, candidates or group changed. Preview membership again."
-    UXApplyGroupMembers = UXSaveMembers(): If UXApplyGroupMembers Then memberPreviewToken = ""
-    Exit Function
-Failed:
-    Forms!frmUXMembers!lblStatus.Caption = SwiftErrorText()
 End Function

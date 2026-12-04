@@ -205,8 +205,9 @@ Private Function Heading(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
   Case "lstMembers"
    If f.Name = "frmUXDirectoryBatch" Then labels = Array("ID", "Member", "Rank/rate")
    If f.Name = "frmUXSeniorPicker" Then labels = Array("ID", "Member", "Rank/rate", "Desig", "UIC", "Status")
+   If f.Name = "frmUXMembers" Then labels = Array("ID", "Member", "Rank/rate", "Status")
+  Case "lstPlan": labels = Array("ID", "Member", "Rank/rate", "Report to be created")
   Case "lstReports"
-   If f.Name = "frmUXMembers" Then labels = Array("ID", "Member", "Rank/rate", "Period, state and groups")
    If f.Name = "frmPDFOutput" Then labels = Array("ID", "Report", "Report type", "Source", "File name")
   Case "lstDrafts"
    If f.Name = "frmUXNoteRecovery" Then labels = Array("ID", "Member", "Saved") Else labels = Array("ID", "Your unfinished notes", "Saved")

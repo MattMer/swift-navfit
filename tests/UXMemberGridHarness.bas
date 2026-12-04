@@ -6,11 +6,13 @@ Private Sub Check(ByVal ok As Boolean, ByVal message As String)
     n = n + 1
 End Sub
 Public Function TestUXMemberGrid() As String
-    Dim id As Long, g As Long, emptyGroup As Long, rev As Long, rows As Access.Form, changes As Object
+    Dim id As Long, g As Long, emptyGroup As Long, rev As Long, rows As Access.Form, changes As Object, quiet As Long, notes As Access.Form, text As String
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC MEMBER GRID", "Tester"
     id = CommitDraft(0, "EVAL", "Member grid", "Synthetic member", #1/1/2026#, #9/30/2026#, "", "Test", "")
-    g = CreateSummaryGroup("Member grid", "EVAL", "E5"): AddGroupMember g, id, "E5"
+    quiet = CommitDraft(0, "EVAL", "Member grid quiet", "Synthetic quiet member", #1/1/2026#, #9/30/2026#, "", "Test", "")
+    g = CreateSummaryGroup("Member grid", "EVAL", "E5"): AddGroupMember g, id, "E5": AddGroupMember g, quiet, "E5"
+    AddReportMessage id, "First grid note": AddReportMessage id, "Second grid note"
     DoCmd.OpenForm "frmUXGroups": Forms!frmUXGroups!lstGroups = g
     Check UXOpenGroupMembers(), "Group did not open member grid"
     Check CurrentProject.AllForms("frmUXComparison").IsLoaded, "Default member grid absent"
@@ -18,6 +20,34 @@ Public Function TestUXMemberGrid() As String
     Check rows!Member.OnClick = "=UXGridOpenReport()" And rows!Member.FontUnderline, "Member name does not open its report"
     Check rows.Section(acDetail).Height = 430 And Not rows!RowStatus.Visible, "Member rows are not one line"
     Check rows!Member.FormatConditions.Count = 2, "Locked and unsaved rows are not flagged"
+
+    ' Notes: a count per member, and a window that follows the selected member.
+    rows.Recordset.FindFirst "ReportID=" & quiet
+    Check IsNull(rows!NoteCount), "A member with no notes shows a count"
+    rows.Recordset.FindFirst "ReportID=" & id
+    Check rows!NoteCount = 2, "Note count wrong: " & Nz(rows!NoteCount, "blank")
+    Check Forms!frmUXComparison!uxGroupNotes.Visible And Forms!frmUXComparison!uxGroupNotes.Enabled, "Notes button not available"
+    Check UXOpenGroupNotes() And CurrentProject.AllForms("frmUXGroupNotes").IsLoaded, "Group notes did not open"
+    Set notes = Forms!frmUXGroupNotes
+    Check notes.PopUp And Not notes.Modal, "Group notes is not a modeless pop-up"
+    Check Screen.ActiveForm.Name = "frmUXComparison", "Opening Group notes took focus from the group"
+    Check Not notes!txtNotes.TabStop And notes!txtNotes.Locked, "Notes text is editable"
+    Check UXGroupNotesShown() = id, "Group notes opened at the wrong member: " & UXGroupNotesShown()
+    text = Nz(notes!txtNotes, "")
+    Check InStr(text, "Second grid note") > 0 And InStr(text, "Second grid note") < InStr(text, "First grid note"), "Notes missing or not newest first: " & text
+    Check InStr(notes!lblCount.Caption, "2 notes") > 0, "Note count caption wrong: " & notes!lblCount.Caption
+    rows.Recordset.FindFirst "ReportID=" & quiet
+    Check UXGroupNotesShown() = quiet And notes!txtNotes = GROUP_NOTES_NONE, "Group notes did not follow the selection"
+    rows.Recordset.FindFirst "ReportID=" & id
+    Check UXGroupNotesShown() = id, "Group notes did not follow back"
+    ' Add a note opens the report at its notes; a note posted there shows on return.
+    Check UXGroupNotesAdd(), "Add a note did not open the report"
+    Check Forms!frmEditor!txtReportID = id And UXToolsView() = "Notes", "Add a note opened the wrong place"
+    AddReportMessage id, "Third grid note"
+    Check UXFeedbackCloseEditor(), "Return from the report failed"
+    Check rows!ReportID = id And rows!NoteCount = 3, "Count not refreshed after a new note"
+    Check CurrentProject.AllForms("frmUXGroupNotes").IsLoaded, "Group notes closed while the report was open"
+    Check InStr(Nz(notes!txtNotes, ""), "Third grid note") > 0, "Group notes not refreshed after a new note"
     Check UXGridOpenReport(), "Row report entry failed"
     Check Forms!frmEditor!txtReportID = id, "Row opened wrong report"
     rev = CurrentRevision(id)
@@ -34,6 +64,8 @@ Public Function TestUXMemberGrid() As String
     Check UXGridCurrent(True), "Row lock refresh failed"
     Check rows!AssignmentRecommendationA.Locked And rows!AssignmentRecommendationB.Locked, "Stale career fields not visibly locked"
     UXCloseComparison
+    Check Not CurrentProject.AllForms("frmUXGroupNotes").IsLoaded, "Group notes stayed open after the group closed"
+    Check Not UXGroupNotesFollow(), "Closed Group notes still follows"
     emptyGroup = CreateSummaryGroup("Empty group", "EVAL", "E5")
     Forms!frmUXGroups!lstGroups = emptyGroup
     Check UXOpenGroupMembers(), "Empty group member grid failed"

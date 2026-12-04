@@ -9,29 +9,52 @@ Public Function UXDirectoryLoad() As Boolean
     Set f = Forms!frmUXDirectory: term = Replace(Nz(f!txtSearch, ""), "'", "''")
     f!lstMembers.RowSourceType = "Table/Query"
     'Official report name (PARKER, REESE) when entered; search finds either name.
-    f!lstMembers.RowSource = "SELECT MemberID,IIf(Nz(ReportName,'')='',FullName,ReportName) AS [Member],RankRate AS [Rank/rate],IIf(MemberSSN Is Null,'Unentered','***-**-' & Right(MemberSSN,4)) AS [SSN],SourceKind AS [Source] FROM CommandMember WHERE IsArchived=False AND (InStr(1,FullName,'" & term & "',1)>0 OR InStr(1,Nz(ReportName,''),'" & term & "',1)>0) ORDER BY IIf(Nz(ReportName,'')='',FullName,ReportName)"
+    'Departed members (detachment date passed) show only when asked for.
+    f!lstMembers.RowSource = "SELECT MemberID,IIf(Nz(ReportName,'')='',FullName,ReportName) AS [Member],RankRate AS [Rank/rate],IIf(MemberSSN Is Null,'Unentered','***-**-' & Right(MemberSSN,4)) AS [SSN],SourceKind AS [Source] FROM CommandMember WHERE IsArchived=False" & IIf(Nz(f!chkShowDeparted, False), "", " AND Not " & DepartedMemberSQL()) & " AND (InStr(1,FullName,'" & term & "',1)>0 OR InStr(1,Nz(ReportName,''),'" & term & "',1)>0) ORDER BY IIf(Nz(ReportName,'')='',FullName,ReportName)"
     f!lstMembers.Requery: UXDirectoryLoad = True
 End Function
 Public Function UXDirectoryEdit(Optional ByVal createNew As Boolean = False) As Boolean
-    Dim r As DAO.Recordset, f As Access.Form, db As DAO.Database
+    Dim r As DAO.Recordset, f As Access.Form, db As DAO.Database, departure As Variant
     If Not createNew And IsNull(Forms!frmUXDirectory!lstMembers) Then Exit Function
     memberID = 0: memberVersion = 0
     If Not createNew Then memberID = CLng(Forms!frmUXDirectory!lstMembers)
     DoCmd.OpenForm "frmUXMemberEditor": Set f = Forms!frmUXMemberEditor
+    UXMemberListsFill
+    f!chkDeparted = False: f!txtDepartedOn = Null
     If memberID > 0 Then
         Set db = CurrentDb
         Set r = db.OpenRecordset("SELECT * FROM CommandMember WHERE MemberID=" & memberID, dbOpenSnapshot)
-        memberVersion = r!VersionCounter: f!txtName = r!FullName: f!txtReportName = r!ReportName: f!txtRank = r!RankRate: f!txtSSN = r!MemberSSN: f!txtDateReported = IIf(IsNull(r!DateReported), Null, Format$(r!DateReported, "yyyy-mm-dd")): UXRUADLoad r!RUADData: r.Close
+        memberVersion = r!VersionCounter: f!txtName = r!FullName: f!txtReportName = r!ReportName: f!txtRank = r!RankRate: f!txtSSN = r!MemberSSN: f!txtDateReported = r!DateReported: UXRUADLoad r!RUADData: r.Close
+        departure = ConfirmedDeparture(memberID)
+        If Not IsNull(departure) Then f!chkDeparted = True: f!txtDepartedOn = departure(1)
     Else
         UXRUADLoad Null
     End If
+    UXMemberDepartedShow
     UXDirectoryEdit = True
 End Function
+'Ticking Departed fills in today's date, which can be changed; clearing it clears the date.
+Public Function UXMemberDepartedChanged() As Boolean
+    Dim f As Access.Form
+    Set f = Forms!frmUXMemberEditor
+    If Nz(f!chkDeparted, False) Then
+        If IsNull(f!txtDepartedOn) Then f!txtDepartedOn = Date
+    Else
+        f!txtDepartedOn = Null
+    End If
+    UXMemberDepartedShow
+    UXMemberDepartedChanged = True
+End Function
+Private Sub UXMemberDepartedShow()
+    UXEnable Forms!frmUXMemberEditor!txtDepartedOn, Nz(Forms!frmUXMemberEditor!chkDeparted, False)
+End Sub
 Public Function UXDirectorySave() As Boolean
     Dim f As Access.Form
     On Error GoTo Failed
     Set f = Forms!frmUXMemberEditor
+    If Nz(f!chkDeparted, False) And Not IsDate(f!txtDepartedOn) Then f!lblStatus.Caption = "Enter the detachment date for a departed member.": Exit Function
     memberID = SaveDirectoryMember(memberID, memberVersion, Nz(f!txtName, ""), Nz(f!txtReportName, ""), Nz(f!txtRank, ""), Nz(f!txtSSN, ""), "Manual", UXRUADValues(), , Nz(f!txtDateReported, ""), True)
+    SetMemberDeparted memberID, Nz(f!chkDeparted, False), f!txtDepartedOn
     UXDirectorySave = True
     If CurrentProject.AllForms("frmUXDirectory").IsLoaded Then UXDirectoryLoad
     'Stay open to say which open reports took the change and which did not.

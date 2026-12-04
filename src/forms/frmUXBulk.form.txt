@@ -1535,7 +1535,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
-                    ControlTipText ="Reporting senior and PSG RSCA for this group."
+                    ControlTipText ="Choose the reporting senior and historical RSCA for this group."
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
@@ -1546,7 +1546,7 @@ Begin Form
                     TabIndex =41
                     ForeColor =4205854
                     Name ="uxCurrentSenior"
-                    Caption ="PSG RSCA..."
+                    Caption ="Reporting senior..."
                     OnClick ="=UXCurrentGroupTool(\"frmUXBulk\",\"Senior\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"
