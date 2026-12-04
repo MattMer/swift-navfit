@@ -28,11 +28,11 @@ connection. Data enters and leaves only through files the user chooses.
 <!-- generated:facts -->
 | Fact | Value |
 | --- | --- |
-| Application version | 0.60.0-dev |
+| Application version | 0.60.0 |
 | Schema version | 51 |
 | Tables / enforced relationships | 85 / 169 |
 | Report fields in the catalogue | 101 |
-| VBA modules / forms | 131 / 71 |
+| VBA modules / forms | 132 / 73 |
 | Validation rule packs / pack rules / expanded rules | 2 / 6 / 10 |
 <!-- end generated:facts -->
 

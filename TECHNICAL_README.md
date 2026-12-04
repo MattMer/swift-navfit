@@ -32,7 +32,7 @@ section 5.2, no longer match the build.
 | Operated by | The command that adopts it, on its own workstations and storage |
 | Classification | Unclassified. Processes personally identifiable information (CUI, category PRVCY). |
 | License | Apache License 2.0 |
-| Latest release | 0.59.0, schema 51 (19 November 2026), tag `v0.59.0` |
+| Latest release | 0.60.0, schema 51 (3 December 2026), tag `v0.60.0` |
 | Security problems | Report privately as described in [SECURITY.md](SECURITY.md) |
 
 Development source (*generated*):
@@ -40,11 +40,11 @@ Development source (*generated*):
 <!-- generated:readme-facts -->
 | Fact | Value |
 | --- | --- |
-| Application version | 0.60.0-dev (`APP_VERSION` in `src/modSwift.bas`) |
+| Application version | 0.60.0 (`APP_VERSION` in `src/modSwift.bas`) |
 | Schema version | 51 |
 | Imports accepted | Workspaces of schema 35 to 51, into a target of schema 35 to 51 |
 | Tables / enforced relationships | 85 / 169 |
-| VBA modules / forms | 131 / 71 |
+| VBA modules / forms | 132 / 73 |
 | Report fields in the catalogue | 101 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
 | Test cases / VBA test harnesses | 124 / 124 |
@@ -649,6 +649,7 @@ document history below for each substantive change.
 
 | Date | Change |
 | --- | --- |
+| 3 Dec 2026 | Release 0.60.0, schema 51: the Block guide, PERS-32 return-reason checks, up to 10 people on one data file on a mapped network drive, one set of button names and colors with unreachable windows removed, group notes beside the Members table, cross-assigned members left out of reports due and a departure date on the profile, profile drop-down lists, **Reporting senior...** defaulting to the latest RSCA baseline with a zero-trait baseline for a first group at a paygrade (`RSGroupFirstBaseline`), members chosen from the command directory with drafts created in one transaction, and drafts plus a summary group from Reports due (`frmUXDueGroup`, `CreateDueGroup`). |
 | 22 Nov 2026 | Development only, not in a release: NAVFIT98A import reads block 8 through ImportedPromotionStatus (modPromotionStatus), in NAVFITReadFields and the folder defaults. Case and surrounding spaces are ignored; an empty value stays empty; any other value comes in blank instead of failing ValidatePromotionStatus and rolling back the whole group import. ImportRawValue keeps the original. NAVFITAdapterHarness imports a file with `regular `, `APPROVED` and `Frocked`; NAVFITExchangeHarness leaves those reports out of its unchanged-export check. |
 | 20 Nov 2026 | Development only, not in a release: Block guide (frmUXBlockGuide, modUXBlockGuide), a modeless pop-up beside the report editor opened by Block guide or Shift+F1. Every report field's OnGotFocus calls UXBlockGuideFollow with its key, so the guide follows focus without reading Screen.ActiveControl and never takes focus. It shows the field's caption for the report type, the live findings for the same block (UXLiveFindings, refreshed after each UXLivePaint), sample entries from src/block-examples.json (generated into modBlockExamples by scripts/generate-block-examples-module.py; test-narratives checks the module is current), the paragraph 1-2 section from EvalmanSectionForField, and the block's sections in other chapters, matched by EVAL-numbered block references (BlockGuideTitleRefs: FITREP 41 and CHIEFEVAL 40 are EVAL 43). Sections in the chapters the report's type implies (Concurrent 4, Ops Cdr 5, NOB 6, Inactive 9) follow the main text. EvalmanTitleForField also maps the name-part, DoD ID and counselor fields. BlockGuideHarness checks the section choice, that every typed field has examples on each report type and choice fields none, that EVALMAN examples are verbatim and examples pass live validation, and the focus following. |
 | 20 Nov 2026 | Development only, not in a release: layout audit (test-layout-audit in the core report-pages suite, LayoutAuditHarness): main windows, editor pages, the error list, Validation issues, EVALMAN, member history, group members, setup and the no-code screens, at two sizes; fails on controls outside the window, overlaps, captions that do not fit (DrawText), windows taller than their space and stale button colors, and must catch five planted defects. Fixes it found: buttons inside subforms now get the palette (UXPaintButtons, also after an editor page change); the setup data-file line fits; the group status line is shorter; the group reporting-senior line has two lines. The Enable Content screen loses its help button, which needs code that is blocked there. |

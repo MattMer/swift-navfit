@@ -1,8 +1,8 @@
 # Swift NAVFIT User Guide
 
-Version 3.1 | 19 November 2026
+Version 3.2 | 3 December 2026
 
-For Swift NAVFIT 0.59.0 | schema 51
+For Swift NAVFIT 0.60.0 | schema 51
 
 ## Draft, review and keep Navy performance evaluations
 
@@ -412,9 +412,12 @@ Reports draw names, rates, units and reporting-senior details from these records
 
 1. Choose **Resources > Command member directory**.
 2. Choose **Add member**, or select a member and choose **Edit selected member**.
-3. Fill in the member's name, rank/rate, SSN, UIC and the other fields you have.
-4. Fill in **Date reported** (block 9), the date the member reported aboard. Leave it blank if you do not know it. Rosters do not carry it.
-5. Choose **Save member profile**.
+3. Fill in the member's name, rank/rate, SSN, UIC and the other fields you have. Rank/rate, state, E/O, the UIC fields, NRA, NRC, assignment type, MAS codes and a few other fields have drop-down lists. Each list offers the values already in your directory, plus the known values for rank/rate, state and E/O. You can still type a value that is not listed.
+4. Fill in **Date reported** (block 9), the date the member reported aboard: type it or pick it from the calendar. Leave it blank if you do not know it. Rosters do not carry it.
+5. If the member has left the command, tick **Departed on** and fill in the detachment date. It starts at today's date.
+6. Choose **Save member profile**.
+
+The directory hides departed members once their detachment date has passed. Tick **Show departed Sailors** above the list to see them. Ticking **Departed on** confirms the member's departure, the same as **Confirm departure** in **My Work > Departures** (5.3). Clearing it dismisses the departure.
 
 **Result:** the profile window says how many of the member's open reports it updated, and which it did not.
 
@@ -450,6 +453,8 @@ Swift NAVFIT never deletes or archives anyone because of a roster.
 1. Choose **My Work > Departures**.
 2. Select a member.
 3. Either fill in **Detachment date** and choose **Confirm departure**, or fill in **Departure reason** and choose **Dismiss (still aboard)**.
+
+The list shows departures waiting for a decision. Tick **Also show confirmed, dismissed and returned departures** to see the rest, for example to correct a detachment date.
 
 A member who appears again on a later complete roster is marked returned. Flagged and confirmed departures show in **Reports due** as detachment reports (7.1); dismissed ones do not.
 
@@ -603,12 +608,14 @@ Swift NAVFIT reads the May 2025 fillable NAVPERS EVAL, CHIEFEVAL and FITREP form
 - **Periodic** reports, from each active member's paygrade calendar (BUPERSINST 1610.10H tables 1 and 1A), from 90 days before until 90 days after the due date.
 - **Detachment** reports, for members flagged as departing and not dismissed (5.2, 5.3): at the confirmed detachment date, or at the expected date, such as the PRD, until it is confirmed.
 
-A row clears when a matching Regular draft exists: one ending on the due date, or within 30 days of a detachment date. A Concurrent-only report does not count. Members with no rank/rate are counted below the list. Swift NAVFIT does not decide whether a report is required; check against current policy.
+A row clears when a matching Regular draft exists: one ending on the due date, or within 30 days of a detachment date. A Concurrent-only report does not count. No periodic report is listed after a member's confirmed detachment date.
+
+Members with no rank/rate are counted below the list. So are cross-assigned out (CAO) members: the roster names your unit as their TRUIC but another unit as their UMUIC, whose reporting senior writes their reports. They are left out of the list. Cross-assigned in and IAP members stay in. Swift NAVFIT does not decide whether a report is required; check against current policy.
 
 To act on rows:
 
 - **Create draft** makes the report for one member: the right form, ending on the due date and starting the day after their last report. It opens in the editor.
-- **Create drafts and a group** makes drafts for several rows (select with Ctrl+click or Shift+click) and a summary group for each report form, paygrade and due date. If one row cannot be made, none are, and the message says which row.
+- **Create drafts and a group** makes drafts for several rows (select with Ctrl+click or Shift+click) and a summary group for them. A window shows the group's name, report type, paygrade and reporting senior, filled in from the selected Sailors, and lists the drafts it will create. Change the name or pick the senior, then choose **Create group and drafts**. Rows with different report types, paygrades or due dates make one group each, and their windows open one after another. If one row cannot be made, none in that group are, and the message says which row.
 - **Dismiss...** asks why the report is not required, for example when a detachment report is not needed. A reason is needed.
 - **Departures to confirm (N)**, beside the **Reports due** heading, opens **My Work > Departures**.
 
@@ -618,20 +625,25 @@ To act on rows:
 
 1. Choose **Summary groups > Create summary group**.
 2. Type the **Summary group name**, and choose the **Report type** and **Member paygrade**.
-3. Choose **Create group**.
-4. Choose **Open summary group**.
-5. Choose **PSG RSCA...** and pick the reporting senior (10.4).
+3. Choose the **Reporting senior** if you know it. You can leave it blank and choose one later with **Reporting senior...** (10.4).
+4. Choose **Create group**.
+
+A group created with a reporting senior uses the senior's latest RSCA history for that paygrade, and its new drafts start with the senior's details.
 
 **Result:** the group opens on its **Members** page with no members.
 
 ## 7.3 Add reports to a group
 
-**Existing reports:**
+**Choose the Sailors in the group:**
 
-1. In the group, choose **Choose members**.
-2. Tick the reports. Each shows its report number, period, status and current groups.
-3. Choose **Preview membership changes** and read it.
-4. Choose **Apply membership changes**.
+1. In the group, choose **Choose members**. The list shows command members of the group's paygrade. Members whose report is already in the group are selected. Tick **Show all command members** to list every paygrade. Archived and departed members are not listed.
+2. Select the Sailors who should have a report in this group (Ctrl+click or Shift+click for several). Clear a Sailor to take their report out of the group; the report itself is kept.
+3. Check **New reports from** and **New reports to**. They start at the group's period.
+4. Choose **Save group members**.
+
+Each newly selected Sailor gets a new draft for that period, with the group's starting values. A Sailor who already has a draft of this report type ending on the **To** date, outside any group, joins with that draft instead. A member of another paygrade cannot join, and a member with no official report name needs one in their profile first (5.1).
+
+**An existing report not linked to a member:** select it in **Reports** and choose **Move to group...**.
 
 **A new report for one member:**
 
@@ -652,7 +664,7 @@ If you change the filter or selection, preview again. Creating reports in bulk d
 
 **Move a report from inside it:** in the report's summary group box, choose a group marked *(move here)* and confirm. Save a new report before you move it.
 
-![Choose group members: each report shows its number, period, status and current groups.](images/choose-group-members.png)
+![Choose group members: command members at the group's paygrade, with the members already in the group selected, and the dates for new reports.](images/choose-group-members.png)
 
 ## 7.4 Set shared values (defaults)
 
@@ -867,7 +879,7 @@ Choose **Report tools > Trait calculations**. It shows unsaved values, saved val
 
 **Result:** the cell saves straight away. A red bold name means a cell did not save; choose **Retry pending cells** or **Discard pending cells**.
 
-Click a member's name to open their report. Click a column heading to sort.
+Click a member's name to open their report. Click a column heading to sort. The **Notes** column shows how many report notes each member has; **Notes** above the table shows them (11).
 
 ![A summary group's trait table: each member on one row, with ITA, recommendation and prior values for comparison.](images/summary-group-members.png)
 
@@ -899,10 +911,12 @@ Next to the PSG RSCA, the group shows promotion recommendations against the limi
 
 ## 10.4 Set up the PSG RSCA
 
-1. In the group, choose **PSG RSCA...**.
-2. Choose the reporting senior and the paygrade's RSCA history.
-3. Confirm whether that history excludes this group's contribution, as the calculator asks.
+1. In the group, choose **Reporting senior...**.
+2. Choose the reporting senior. Swift picks the senior's latest RSCA history for the group's paygrade; choose another if you need to.
+3. Confirm whether that history excludes this group's contribution, as the calculator asks. Swift ticks this for you when the history has no earlier traits or was recorded by Swift when it completed other groups.
 4. Read the PSG RSCA and its explanation.
+
+**A senior's first group at a paygrade:** when BOL shows no earlier reports at this paygrade, choose **First group at this paygrade...** and then **Yes**. Swift records that there are no earlier traits, and the PSG RSCA comes from this group's marks alone. If the senior does have earlier reports, choose **No** and enter their totals with **Manage reporting seniors** instead. In a senior's record, an RSCA history with 0 traits has no RSCA: leave the RSCA blank or enter 0.
 
 If the PSG RSCA is unavailable, check the senior, the paygrade's history, the question in step 3, and that every report's traits are saved. **Apply reporting senior details to reports** copies the senior's name and details into the group's reports.
 
@@ -933,6 +947,8 @@ Each report has one message log that everyone in the workspace can read and add 
 If you start a message and then leave the report, Swift NAVFIT asks you to post or clear it.
 
 To read messages on all reports, choose **My Work > Report notes**, select a report and choose **Open selected report conversation**.
+
+To read notes while working a summary group, open the group's **Members** page and choose **Notes**. A window opens beside the group with the selected member's notes, newest first. Select another member and the window follows. It is read-only: **Add a note...** opens that report at **Report tools > Notes and replies**. The window stays closed until someone opens it, so notes don't show on a shared screen unless you ask for them.
 
 > **Note:** Unposted notes from earlier versions can still be recovered from **Unposted notes** on the Overview.
 
@@ -1436,7 +1452,7 @@ Note the version, what you did, the report or group, and the full message. Use *
 
 ## 21.1 Scope
 
-This guide describes Swift NAVFIT 0.59.0, schema 51. Older releases have different controls. Screenshots show the Demo's made-up data.
+This guide describes Swift NAVFIT 0.60.0, schema 51. Older releases have different controls. Screenshots show the Demo's made-up data.
 
 This guide is not a Navy instruction. Use BUPERSINST 1610.10H and your command's procedures for who gets a report, what it must say, signatures and submission.
 
@@ -1450,7 +1466,7 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | NAVADMIN 132/26 | E-9 and CWO5 periodic reports. |
 | eNavFit User Guide, Version 1.0, 10 December 2021 | A model for a training manual's parts. Its online roles and submission are not Swift NAVFIT features. |
 | U.S. Consumer Product Safety Commission, *Manufacturer's Guide to Developing Consumer Product Instructions*, October 2003 | Plain language, numbered steps, notices, layout and structure. |
-| Swift NAVFIT 0.59.0 source | Button captions, messages and behavior. |
+| Swift NAVFIT 0.60.0 source | Button captions, messages and behavior. |
 | [Architecture description](architecture/Swift_NAVFIT_Architecture_Description.md) | Interfaces, data and limits. |
 
 ## 21.3 Document history
@@ -1465,5 +1481,6 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | 2.2 | 16 November 2026 | 0.58.0 | Possible duplicate Sailors, roster refresh defaults, PDF import of YYMMMDD dates. |
 | 3.0 | 16 November 2026 | 0.58.0 | Reorganized by task; written for readers new to evaluations; plain-language procedures with results; Important and Note notices; glossary and index; larger type. |
 | 3.1 | 19 November 2026 | 0.59.0 | EVALMAN reader and F1 block instructions, member-history continuity, Current RSCA and the RSCA history workbook, the Ending year filter, the data file notice. |
+| 3.2 | 3 December 2026 | 0.60.0 | Block guide, several people on one data file, new button names, group notes, departures and cross-assigned members, profile drop-down lists, Reporting senior and a first group at a paygrade, Choose group members from the directory, drafts and a group from Reports due. |
 
 The PDF is built from this file by `scripts/build_user_guide.py`. When controls or behavior change, update the procedure, rebuild the PDF and look at it.
