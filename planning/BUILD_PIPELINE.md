@@ -33,6 +33,8 @@ cleanup. Manual preview/apply and the path/hash manifests are documented in
    - `apply-ux-field-catalogue`: `modUXFields` from `field-definitions.json`, which
      carries runtime field layout, bindings and labels; refreshes `modUX`.
    - `apply-ux-surface-catalogue`: `modUXSurfaceFields`.
+   - `resource-app-icon`: `modAppIcon`, embedding `src/swift-navfit.ico`;
+     startup writes it under ProgramData and points `AppIcon` at it.
    - `resource-navfit-template`: `modNAVFITTemplate`, embedding the reviewed
      native blank.
    - `resource-pdf-report`: the `rptPDFOutput` report with the eight template

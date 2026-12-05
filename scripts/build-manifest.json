@@ -133,6 +133,7 @@
   ],
   "generatedModules": [
     "modPDFPrintCatalogue",
+    "modAppIcon",
     "modNAVFITTemplate",
     "modTraitCatalogue",
     "modUXFields",
@@ -142,6 +143,7 @@
     "scripts/build-retention.ps1",
     "src/major-schema.json",
     "FORMS_REFERENCES_TEMPLATES/NAVFIT_BLANK.accdb",
+    "src/swift-navfit.ico",
     "src/field-definitions.json",
     "src/navfit-field-map.json",
     "src/navywriter-catalog.json",
@@ -210,6 +212,12 @@
       "id": "apply-ux-surface-catalogue",
       "phase": "resources",
       "file": "scripts/apply-ux-surface-catalogue.ps1",
+      "requires": []
+    },
+    {
+      "id": "resource-app-icon",
+      "phase": "resources",
+      "file": "scripts/resource-app-icon.ps1",
       "requires": []
     },
     {

@@ -449,6 +449,7 @@ End Function
 
 Public Function SwiftAppStartup() As Boolean
     On Error GoTo Failed
+    SwiftApplyAppIcon
     'With a separate data file, find it before anything reads a table.
     If Not DataLinkReady() Then Exit Function
     If Nz(DLookup("SchemaVersion", "AppMetadata"), 0) <> SCHEMA_VERSION Then
@@ -466,6 +467,45 @@ Public Function SwiftAppStartup() As Boolean
 Failed:
     MsgBox "Swift NAVFIT could not start. Error " & Err.Number & ": " & Err.Description, vbExclamation, "Swift NAVFIT startup"
 End Function
+
+' Shows the Swift NAVFIT icon on the title bar, taskbar and forms. Access reads AppIcon from
+' a file, so the icon in modAppIcon is written once per computer under ProgramData, a path
+' that is the same for every user. If it cannot be written, Access keeps its own icon.
+Public Sub SwiftApplyAppIcon()
+    Dim folder As String, iconPath As String, partPath As String, dom As Object, node As Object, stream As Object
+    On Error GoTo Done
+    folder = Environ$("ProgramData")
+    If Len(folder) = 0 Then folder = Environ$("LOCALAPPDATA")
+    If Len(folder) = 0 Then Exit Sub
+    folder = folder & "\Swift NAVFIT"
+    If Len(Dir$(folder, vbDirectory)) = 0 Then MkDir folder
+    iconPath = folder & "\swift-navfit-" & Left$(AppIconHash(), 12) & ".ico"
+    If Len(Dir$(iconPath)) = 0 Then
+        partPath = iconPath & "." & NewIdentity() & ".part"
+        Set dom = CreateObject("MSXML2.DOMDocument.6.0"): Set node = dom.createElement("icon")
+        node.DataType = "bin.base64": node.Text = AppIconData()
+        Set stream = CreateObject("ADODB.Stream"): stream.Type = 1: stream.Open
+        stream.Write node.nodeTypedValue: stream.SaveToFile partPath, 2: stream.Close
+        If Len(Dir$(iconPath)) = 0 Then Name partPath As iconPath Else Kill partPath
+    End If
+    SetAppIconProperty "AppIcon", dbText, iconPath
+    SetAppIconProperty "UseAppIconForFrmRpt", dbBoolean, True
+    Application.RefreshTitleBar
+Done:
+End Sub
+
+Private Sub SetAppIconProperty(ByVal propertyName As String, ByVal propertyType As Long, ByVal value As Variant)
+    Dim db As DAO.Database, current As Variant
+    Set db = CurrentDb
+    On Error Resume Next
+    current = db.Properties(propertyName).Value
+    If Err.Number <> 0 Then
+        Err.Clear
+        db.Properties.Append db.CreateProperty(propertyName, propertyType, value)
+    ElseIf current <> value Then
+        db.Properties(propertyName).Value = value
+    End If
+End Sub
 
 Public Function OpenScreen(ByVal formName As String) As Boolean
     On Error GoTo Failed

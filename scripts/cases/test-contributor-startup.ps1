@@ -21,6 +21,14 @@ try{
  $app.CloseCurrentDatabase();$app.OpenCurrentDatabase($source,$true)
  AssertChooser
  if($app.Eval('Forms!frmContributorStart!cboContributor.ListCount') -ne 3){throw 'Reopened contributor list lost rows'}
+ # Startup writes the embedded icon to a file and points AppIcon at it.
+ $db=$app.CurrentDb();$props=$db.Properties
+ try{$iconPath=[string]$props.Item('AppIcon').Value;$iconForms=[bool]$props.Item('UseAppIconForFrmRpt').Value}
+ finally{[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($props);[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($db)}
+ if(-not (Test-Path -LiteralPath $iconPath -PathType Leaf)){throw ('AppIcon file missing: '+$iconPath)}
+ if((Get-FileHash -LiteralPath $iconPath).Hash -ne [string]$app.Eval('AppIconHash()')){throw ('AppIcon file differs from embedded icon: '+$iconPath)}
+ if(-not $iconForms){throw 'UseAppIconForFrmRpt not set'}
+ Write-Output ('PASS: app icon '+$iconPath)
  $app.CloseCurrentDatabase();$sourceHash=(Get-FileHash -LiteralPath $source).Hash
  $app.OpenCurrentDatabase($target,$true)
  [void]$app.Eval('ConfigureWorkspace("SYNTHETIC IMPORT BOOTSTRAP","Temporary bootstrap")')

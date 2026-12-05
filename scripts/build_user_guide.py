@@ -224,6 +224,9 @@ def render(source, output, chapter_pages):
             if line.startswith('# '):
                 if index == 0:
                     story.append(Spacer(1, 47))
+                    logo = source.parent / 'images/logo/swift-navfit-icon-256.png'
+                    story.append(Image(str(logo), 64, 64, hAlign='LEFT'))
+                    story.append(Spacer(1, 16))
                     cover_style = ParagraphStyle('Cover', parent=styles['chapter'],
                                                  fontSize=36, leading=43)
                     story.append(Paragraph(inline(line[2:]), cover_style))

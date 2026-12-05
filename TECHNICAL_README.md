@@ -44,7 +44,7 @@ Development source (*generated*):
 | Schema version | 51 |
 | Imports accepted | Workspaces of schema 35 to 51, into a target of schema 35 to 51 |
 | Tables / enforced relationships | 85 / 169 |
-| VBA modules / forms | 132 / 73 |
+| VBA modules / forms | 133 / 73 |
 | Report fields in the catalogue | 101 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
 | Test cases / VBA test harnesses | 124 / 124 |
@@ -259,6 +259,10 @@ attempt without rewriting the earlier receipt's source identity or provenance.
   comparison grid. The first and last can contain personal data. A crash can
   leave one behind; the user profile's temporary folder must therefore sit on
   storage approved for the same data.
+- **Application icon.** At startup Swift writes its icon (no personal data) to
+  `%ProgramData%\Swift NAVFIT\swift-navfit-<hash>.ico` and points the `AppIcon`
+  database property at it, because Access reads the icon from a file. If the
+  file cannot be written, Access keeps its own icon.
 - **Nowhere else.** No network transmission and no logging to other locations.
 
 ### 5.4 Retention and disposal
@@ -649,6 +653,7 @@ document history below for each substantive change.
 
 | Date | Change |
 | --- | --- |
+| 5 Dec 2026 | Development only, not in a release: Swift NAVFIT application icon. The `resource-app-icon` build stage embeds src/swift-navfit.ico (16-48 px, about 4 KB) as `modAppIcon`; `SwiftApplyAppIcon`, first in `SwiftAppStartup`, writes it once per computer under `%ProgramData%\Swift NAVFIT` and sets `AppIcon` and `UseAppIconForFrmRpt`. A larger icon (18 KB, up to 256 px) made the built application fail to load `modAppIcon` when reopened. test-contributor-startup checks the property, the file and its hash. |
 | 3 Dec 2026 | Release 0.60.0, schema 51: the Block guide, PERS-32 return-reason checks, up to 10 people on one data file on a mapped network drive, one set of button names and colors with unreachable windows removed, group notes beside the Members table, cross-assigned members left out of reports due and a departure date on the profile, profile drop-down lists, **Reporting senior...** defaulting to the latest RSCA baseline with a zero-trait baseline for a first group at a paygrade (`RSGroupFirstBaseline`), members chosen from the command directory with drafts created in one transaction, and drafts plus a summary group from Reports due (`frmUXDueGroup`, `CreateDueGroup`). |
 | 22 Nov 2026 | Development only, not in a release: NAVFIT98A import reads block 8 through ImportedPromotionStatus (modPromotionStatus), in NAVFITReadFields and the folder defaults. Case and surrounding spaces are ignored; an empty value stays empty; any other value comes in blank instead of failing ValidatePromotionStatus and rolling back the whole group import. ImportRawValue keeps the original. NAVFITAdapterHarness imports a file with `regular `, `APPROVED` and `Frocked`; NAVFITExchangeHarness leaves those reports out of its unchanged-export check. |
 | 20 Nov 2026 | Development only, not in a release: Block guide (frmUXBlockGuide, modUXBlockGuide), a modeless pop-up beside the report editor opened by Block guide or Shift+F1. Every report field's OnGotFocus calls UXBlockGuideFollow with its key, so the guide follows focus without reading Screen.ActiveControl and never takes focus. It shows the field's caption for the report type, the live findings for the same block (UXLiveFindings, refreshed after each UXLivePaint), sample entries from src/block-examples.json (generated into modBlockExamples by scripts/generate-block-examples-module.py; test-narratives checks the module is current), the paragraph 1-2 section from EvalmanSectionForField, and the block's sections in other chapters, matched by EVAL-numbered block references (BlockGuideTitleRefs: FITREP 41 and CHIEFEVAL 40 are EVAL 43). Sections in the chapters the report's type implies (Concurrent 4, Ops Cdr 5, NOB 6, Inactive 9) follow the main text. EvalmanTitleForField also maps the name-part, DoD ID and counselor fields. BlockGuideHarness checks the section choice, that every typed field has examples on each report type and choice fields none, that EVALMAN examples are verbatim and examples pass live validation, and the focus following. |

@@ -1,4 +1,4 @@
-# Swift NAVFIT
+# <img src="docs/images/logo/swift-navfit-icon.svg" width="48" height="48" align="top" alt=""> Swift NAVFIT
 
 [![Latest release](https://img.shields.io/github/v/release/MattMer/swift-navfit?label=release)](https://github.com/MattMer/swift-navfit/releases/latest) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE) ![Platform: Windows with Microsoft Access](https://img.shields.io/badge/platform-Windows%20%7C%20Microsoft%20Access-lightgrey)
 
