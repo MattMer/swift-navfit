@@ -12,7 +12,7 @@ Swift NAVFIT is a Windows application, built in Microsoft Access, for writing EV
 
 It is meant to replace the spreadsheets, emailed copies, repeated data entry, and manual tracking that usually surround report writing. Swift works alongside NAVFIT98A: you import from it and export to it, and NAVFIT98A remains the place for final native validation and submission.
 
-The 67-page user guide covers setup, drafting, notes, validation, summary groups, RSCA, review, exchange with NAVFIT98A, recovery, and upgrades.
+The 65-page user guide covers setup, drafting, notes, validation, summary groups, RSCA, review, exchange with NAVFIT98A, recovery, and upgrades.
 
 ![A tour of Swift NAVFIT: the Overview, the Reports list, the report editor, validation findings with their citations, a summary group's member table, My Work, and the built-in EVALMAN](docs/images/swift-navfit-tour.gif)
 
