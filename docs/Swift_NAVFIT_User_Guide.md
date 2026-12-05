@@ -1,6 +1,6 @@
 # Swift NAVFIT User Guide
 
-Version 3.2 | 3 December 2026
+Version 3.3 | 5 December 2026
 
 For Swift NAVFIT 0.60.0 | schema 51
 
@@ -8,9 +8,7 @@ For Swift NAVFIT 0.60.0 | schema 51
 
 How to write EVAL, CHIEFEVAL and FITREP reports in Swift NAVFIT, route them for review, and prepare them for signature.
 
-**Keep this guide.** It covers everyday drafting and the coordinator's jobs: setup, rosters, summary groups, backups and upgrades. The newest version comes with each Swift NAVFIT release. **Settings & Help > About this version** shows where releases are published.
-
-**Swift NAVFIT does not sign or submit reports.** Signing and submission happen outside Swift NAVFIT, by your command's official process.
+It covers everyday drafting and the coordinator's jobs: setup, rosters, summary groups, backups and upgrades. Each release comes with the newest version.
 
 ---
 
@@ -71,17 +69,11 @@ These are jobs, not permissions. Swift NAVFIT lets anyone who can open the data 
 
 ## How to read the procedures
 
-1. Numbered steps are done in order. Each step is one action.
-2. **Bold text** is a button, field or window name exactly as it appears on screen.
-3. **A > B** means choose A, then choose B.
-
-**Result:** after a procedure, this line says what you should see when it has worked.
-
-> **Important:** a step that can lose data or cannot be undone. It comes just before that step.
-
-> **Note:** a tip, or a fact that is useful but not urgent.
-
-Section numbers such as 8.3 point to chapter 8, section 3.
+- **Bold text** is a button, field or window name as it appears on screen.
+- **A > B** means choose A, then B.
+- **Result:** what you should see when the procedure has worked.
+- **Important:** a step that can lose data or cannot be undone.
+- Numbers such as 8.3 point to chapter 8, section 3.
 
 ---
 
@@ -153,11 +145,8 @@ One person can do several jobs.
 
 ## 1.7 Protecting the data
 
-- Normal drafting and review send nothing to the internet, sync nothing and send no usage data.
-- Store the data file and the application in a folder your command approves for personal information. The file takes that folder's Windows permissions, unless it has its own.
-- Swift NAVFIT adds no login, password or encryption. Device encryption, your command's handling rules, backups and any folder sync still apply.
+- The data file takes its folder's Windows permissions, unless it has its own.
 - Protect backups, PDFs and NAVFIT98A exports the same way as the data file.
-- Microsoft Access and Office run under their own settings.
 
 ---
 
@@ -180,30 +169,28 @@ A release has these files:
 | `Swift_NAVFIT_Demo_<version>.accdb` | The **Demo** application, for practice. |
 | `Swift_NAVFIT_Demo_data_<version>.accdb` | The Demo's data file, with made-up data. Keep it in the same folder as the Demo application. |
 
-Your workspace's **data file** holds your data, not the program. Always open it through the application, never directly. If you open the data file by mistake, it shows a short notice telling you to open the application file instead.
+Your workspace's **data file** holds your data, not the program. Open it through the application. Opened directly, it shows a notice pointing you to the application.
 
 ## 2.2 Create a new workspace
 
-Windows blocks the code in files that come from the internet or e-mail, so the first time takes three extra steps (1–3).
+Windows blocks code in files downloaded or e-mailed, so steps 1 to 3 unblock it.
 
 1. Extract the zip to your approved folder. Right-click `Swift_NAVFIT_<version>.accdb`, choose **Properties**, tick **Unblock** and choose **OK**. Do the same for the Demo files if you use them.
 2. Open `Swift_NAVFIT_<version>.accdb`. If Access says the active content is blocked, choose **OK**.
 3. In the yellow security bar, choose **Enable Content**. If there is no yellow bar, close Access, check that the file is unblocked, and open it again. If it is still blocked, ask IT to trust the folder.
-4. On the setup screen, read the **New data file** line. By default it is `Swift NAVFIT data.accdb`, in the same folder.
-5. To use another folder, choose **Change folder...** and pick it.
-6. Type the command name and your name.
-7. Type the command's **UIC** (unit identification code, up to 5 letters and digits), if you have it. New reports start with it in their UIC block.
-8. Choose **Create workspace**.
-9. Check the command name and your name at the top of the **Overview**.
-10. Make a backup (17.2) before you enter or import much data.
+4. The **New data file** line shows where your data goes: `Swift NAVFIT data.accdb`, in the same folder. To use another folder, choose **Change folder...**.
+5. Type the command name and your name.
+6. Type the command's **UIC** (unit identification code, up to 5 letters and digits), if you have it. New reports start with it in their UIC block.
+7. Choose **Create workspace**.
+8. Make a backup (17.2) before you enter or import much data.
 
-**Result:** the data file exists in the folder you chose, and **Overview** opens with no reports. You can later replace the application with a newer version without moving the data file.
+**Result:** **Overview** opens with no reports. You can later replace the application with a newer version without moving the data file.
 
 To change the command name or UIC later, choose **Settings & Help > Command name and UIC**, change it and choose **Save**. Reports already written keep their UIC.
 
 ## 2.3 Startup warnings
 
-The setup and contributor screens show a yellow warning when the file is somewhere that puts your work at risk. You can continue, but fix the cause first.
+The setup and contributor screens show a yellow warning when the file is somewhere that puts your work at risk.
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
@@ -230,7 +217,7 @@ The first-run setup screen has two more buttons, for an application that has no 
 - **Open an existing data file** links the application to a data file you pick.
 - **Restore a backup or import...** makes a new data file and imports a backup or an earlier workspace into it (17.2, 17.3).
 
-An application that already has a workspace is never relinked by these buttons, so no saved data is lost.
+These buttons never relink an application that already has a workspace.
 
 ## 2.5 Several people on one data file
 
@@ -238,7 +225,7 @@ Up to 10 people can work in one data file at the same time.
 
 1. Put the data file in a shared folder on a mapped network drive (a Windows file share, such as `S:\Admin\Evals`) that everyone can write to.
 2. Each person saves their own copy of the application on their own computer, opens it and chooses **Open an existing data file** to pick the shared data file.
-3. Each person chooses their own name as the contributor (3.1). Never work under someone else's name, even for a moment. If two computers use the same name, Overview says so.
+3. Each person chooses their own name as the contributor (3.1). If two computers use the same name, Overview says so.
 4. Everyone uses the same version of Swift NAVFIT.
 
 > **Important:** A Teams, SharePoint or OneDrive folder synced to each computer does not work. Each computer gets its own copy of the data file, the copies never meet, and the sync can damage the file. Swift NAVFIT warns about a synced folder (2.3). Keep the shared data file on a mapped network drive.
@@ -261,7 +248,7 @@ Up to 10 people can work in one data file at the same time.
 **Coordinator duties:**
 
 - Make backups on the command's schedule (17.1, 17.2). A backup can be made while others work. If they save during the copy, Swift NAVFIT tries again; if the copy still cannot be checked, it deletes the copy and asks you to try again later. No unchecked backup is left behind.
-- Once a month, when nobody else is connected, choose **Settings & Help > Compact data file...** (17.7). A shared Access file grows with use; compacting keeps it small and healthy.
+- Once a month, when nobody else is connected, choose **Settings & Help > Compact data file...** (17.7).
 - Keep the contributor list current, one name per person (3.1).
 
 ## 2.6 Continue from an older Swift NAVFIT workspace
@@ -270,8 +257,7 @@ Workspaces from release 0.49.0 to 0.55.0 are a single file. To carry one forward
 
 1. Open a newly downloaded application. Do not overwrite the old file with it.
 2. On the setup screen, choose **Open an existing data file** and pick the old workspace.
-3. Read the message. Swift NAVFIT will make a new data file beside the old one and bring the workspace in. The old file is only read.
-4. Choose **OK**.
+3. Choose **OK**. Swift NAVFIT makes a new data file beside the old one and brings the workspace in. The old file is only read.
 
 **Result:** a new file named `<old file name> data.accdb` is in the same folder, every row and field has been checked, and contributor choice opens. If the import fails, the new data file stays empty and Swift NAVFIT says so; try again from **Settings & Help** (17.3).
 
@@ -290,11 +276,10 @@ Swift NAVFIT records your name as the **contributor** on everything you save, po
 1. Close any open report.
 2. Choose **Resources > Contributors**.
 3. Double-click your name, or select it and choose **Switch contributor**.
-4. Check that your name now shows as the active contributor.
 
 **Result:** your name is shown on **My Work** and in the message box caption.
 
-Never switch to someone else's name to act for them. Each person keeps their own contributor, even when several people share a data file.
+Do not switch to someone else's name to act for them.
 
 **Add a contributor (Coordinator).** Type a name in **New contributor name** and choose **Add contributor**. Or choose **Add from directory...** and pick a command member; the contributor is then named like *LCDR JONES, PAUL A* and linked to that member.
 
@@ -350,25 +335,19 @@ Color always comes with text: read the label and status line as well. A gray fie
 
 Swift NAVFIT is built to meet Section 508 (WCAG 2.0 Level AA) for desktop software.
 
-**Keyboard.** Everything can be done with standard Access keys:
+**Keyboard.** Everything works with the standard Windows and Access keys. On report pages, Tab follows the form's block order. Swift NAVFIT adds:
 
 | Key | Does |
 | --- | --- |
-| Tab / Shift+Tab | Next or previous field. On report pages, fields follow the form's block order. |
-| Enter or Space | Press the focused button. |
-| Space | Tick or clear the focused check box. |
-| Alt+Down Arrow | Open the focused drop-down list. |
-| Arrow keys | Move through a list. |
-| Esc | Undo typing in the current field. |
 | F7 | Check spelling in a narrative block. |
 | F1 | Open EVALMAN at the block you are in. |
 | Shift+F1 | Open the Block guide, which follows the field you are in. |
 
-**Screen readers.** Each field announces its label: the official block caption on report pages. Fields without a visible label still announce a name, such as "Trait 33" or "E5 RSCA". Status and save messages are text, so a screen reader can read them.
+**Screen readers.** Each field announces its label: the official block caption on report pages. Fields without a visible label announce a name, such as "Trait 33" or "E5 RSCA".
 
 **Color and contrast.** Text has at least 4.5:1 contrast. With a Windows contrast theme on (**Settings > Accessibility > Contrast themes**), Swift NAVFIT uses the theme's colors; reopen any window that was already open.
 
-**Magnification.** Swift NAVFIT's text does not follow the Windows text-size setting. Use Windows Magnifier: **Windows key + Plus** zooms in, **Windows key + Esc** turns it off.
+**Magnification.** Swift NAVFIT's text does not follow the Windows text-size setting. Use Windows Magnifier instead.
 
 **Known limits.** Testing with the NVDA and JAWS screen readers is not finished. PDFs reproduce the official forms and are not tagged for screen readers.
 
@@ -387,18 +366,15 @@ The Demo is a separate application with made-up members, reports, groups and rev
 3. Choose **Summary groups** and open **DEMO - Clean reports (0 report issues)**.
 4. Look at the members, their ITAs, their prior ITAs and the PSG RSCA.
 5. Click a member's name to open their report.
-6. Choose **Front Page**, then **Back Page**.
+6. Look at **Front Page** and **Back Page**.
 7. Choose **Report tools > Validation checks**. Then choose **Validation issues** and move the window beside the report.
 8. Choose **Report tools > Notes and replies**, type a message and choose **Post message**.
 9. Choose **Back to reports**, then **Summary groups**, and open **DEMO - Practice corrections (3 report issues)**.
 10. Open a report with findings. Choose a finding, choose **Go to affected report block**, fix the value and choose **Save draft**.
 11. Choose **History** and look at the saved revision.
 12. Choose **My Work** and look at the sample reviews.
-13. Close the Demo.
 
-**Result:** you have used each main window, fixed a finding and saved a revision.
-
-> **Important:** Never import real data into the Demo, and never use the Demo as your command's workspace. To start over, save a fresh copy of the two Demo files.
+> **Important:** Never put real data into the Demo. To start over, save a fresh copy of the two Demo files.
 
 ---
 
@@ -412,8 +388,8 @@ Reports draw names, rates, units and reporting-senior details from these records
 
 1. Choose **Resources > Command member directory**.
 2. Choose **Add member**, or select a member and choose **Edit selected member**.
-3. Fill in the member's name, rank/rate, SSN, UIC and the other fields you have. Rank/rate, state, E/O, the UIC fields, NRA, NRC, assignment type, MAS codes and a few other fields have drop-down lists. Each list offers the values already in your directory, plus the known values for rank/rate, state and E/O. You can still type a value that is not listed.
-4. Fill in **Date reported** (block 9), the date the member reported aboard: type it or pick it from the calendar. Leave it blank if you do not know it. Rosters do not carry it.
+3. Fill in the member's name, rank/rate, SSN, UIC and the other fields you have. Drop-down lists offer values already in your directory, plus the known values for rank/rate, state and E/O; you can type one that is not listed.
+4. Fill in **Date reported** (block 9), the date the member reported aboard. Leave it blank if you do not know it; rosters do not carry it.
 5. If the member has left the command, tick **Departed on** and fill in the detachment date. It starts at today's date.
 6. Choose **Save member profile**.
 
@@ -494,7 +470,7 @@ Prior evaluations let Swift NAVFIT show each member's previous ITA and promotion
 4. Enter the prior report's dates, form, traits and promotion recommendation exactly as on the signed report.
 5. Choose **Save prior evaluation**.
 
-If a prior value is wrong, fix the prior evaluation here. Do not change the new report's marks to make up for it.
+If a prior value is wrong, fix the prior evaluation here.
 
 **Continuity.** The history lists the member's reports by date. A break between one report's end and the next one's start shows as a **Possible gap** row, and the line below the list counts them. Prior evaluations do not record Regular or Concurrent, so check each gap against the member's Continuity page in BOL. Regular reports written in Swift that overlap show as **Overlap**.
 
@@ -535,7 +511,7 @@ Members without a rank/rate are not scheduled. Enter it in the member directory.
 - Changing a senior record does not change saved reports. To copy the details into a group's reports, use **Apply reporting senior details to reports** (10.4).
 - **Export RSCA history** saves an Excel workbook of the senior's record, to take to the next command. For each paygrade it lists the BOL baseline and its date, every report counted through a completed summary group (name, rank/rate and ITA), reports in groups not yet completed (listed but not counted), and the RSCA calculation at the bottom. It holds names and ITAs, so store it as personnel information.
 - **View RSCA history** shows, for one paygrade, the BOL value you entered and each summary group completed since. Entries before the latest BOL value are marked **Earlier**. Select a group and choose **Open selected group** to go to it.
-- An RSCA from BOL is rounded, so the total Swift NAVFIT works out from it is an estimate. Keep the **As of** date so others know how current it is.
+- An RSCA from BOL is rounded, so the total Swift NAVFIT works out from it is an estimate.
 
 ## 5.8 Keep the ISIC list
 
@@ -610,7 +586,7 @@ Swift NAVFIT reads the May 2025 fillable NAVPERS EVAL, CHIEFEVAL and FITREP form
 
 A row clears when a matching Regular draft exists: one ending on the due date, or within 30 days of a detachment date. A Concurrent-only report does not count. No periodic report is listed after a member's confirmed detachment date.
 
-Members with no rank/rate are counted below the list. So are cross-assigned out (CAO) members: the roster names your unit as their TRUIC but another unit as their UMUIC, whose reporting senior writes their reports. They are left out of the list. Cross-assigned in and IAP members stay in. Swift NAVFIT does not decide whether a report is required; check against current policy.
+Members with no rank/rate are counted below the list. So are cross-assigned out (CAO) members: the roster names your unit as their TRUIC but another unit as their UMUIC, whose reporting senior writes their reports. They are left out of the list. Cross-assigned in and IAP members stay in. The list does not decide whether a report is required.
 
 To act on rows:
 
@@ -674,9 +650,7 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 
 1. In the group, choose **Defaults**. (For all groups, choose **Summary groups > Edit defaults for all groups**.)
 2. Change one block.
-3. Read the confirmation: it says which reports will change.
-4. Confirm only if that is what you want.
-5. Open a report and check the value.
+3. Confirm. The confirmation lists the reports that will change.
 
 **Result:** the block is saved in every listed report and in new reports created in the group. Signed and archived reports are skipped. If anything fails, nothing changes.
 
@@ -692,7 +666,7 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 
 **Ending year** shows the groups whose reports end in that calendar year. A group with mixed ending dates shows under each of its years. An empty group shows under the year of its default ending date.
 
-Archiving a group hides it but keeps its reports. To find it again, change the archive filter, select it and choose **Unarchive**. Only the button that applies to the selected group is shown: **Archive** or **Unarchive**.
+Archiving a group hides it but keeps its reports. To find it again, change the archive filter, select it and choose **Unarchive**.
 
 ---
 
@@ -711,7 +685,7 @@ Archiving a group hides it but keeps its reports. To find it again, change the a
 
 **Result:** the status says the revision was saved.
 
-You can save an incomplete draft. Saving is not a check that the report is right; use **Validation checks** for that (chapter 9).
+You can save an incomplete draft. Saving does not validate the report (chapter 9).
 
 ![An EVAL Front Page: blocks 1 to 31 in the printed form's rows, with the ITA, group average, review actions and save status above.](images/report-editor.png)
 
@@ -755,19 +729,17 @@ The line meter under the box shows how many lines NAVFIT98A will print, for exam
 | "last line holds one word" | Cutting a few words would save a line. |
 | "Line count unavailable (no printer)" | Microsoft Print to PDF is turned off on this computer. Ask IT to turn it on (18.1). |
 
-Text that does not fit continues on an added page of Swift NAVFIT's PDF. Always check the final print in NAVFIT98A.
-
-Text past the PDF's room prints on an added **additional text** page. Hover over the meter to see the comments measured on Swift NAVFIT's own PDF.
+In Swift NAVFIT's PDF, text that does not fit continues on an added **additional text** page. Hover over the meter to see the comments measured on that PDF. Check the final print in NAVFIT98A.
 
 **Block 44 (EVAL only)** lists courses, degrees, qualifications, awards and community involvement during the period. It prints in two lines; longer text goes on an added page. FITREPs and CHIEFEVALs have no block 44; put qualifications in the comments. NAVFIT98A imports and exports carry block 44. A report whose block 44 was brought back from an earlier NAVFIT98A import shows **Block 44 restored from NAVFIT98A** in its History.
 
 ## 8.4 Use writing aids
 
-**Snippets.** Click in the narrative block where the text belongs, choose **Insert narrative snippet**, select a snippet and choose **Append to open draft**. Replace any bracketed capitals, such as `[MEASURABLE RESULT]`; until you do, the report shows an Information finding. Make sure borrowed wording fits the member's real work.
+**Snippets.** Click in the narrative block where the text belongs, choose **Insert narrative snippet**, select a snippet and choose **Append to open draft**. Replace any bracketed capitals, such as `[MEASURABLE RESULT]`; until you do, the report shows an Information finding.
 
 **NavyWriter examples.** **Resources > NavyWriter examples catalog** opens examples from an outside site when you choose them.
 
-**EVALMAN.** **Resources > EVALMAN (BUPERSINST 1610.10H)** holds the whole instruction as text, through CH-4 (22 Oct 2026), offline: the change transmittals, the basic instruction, both enclosures, all 19 chapters with every block, and the exhibits and tables. Choose a section under **Contents**, or type words or a "phrase in quotes" and choose **Find**. Results list each section with its number of matches; **Next match** and **Previous match** step through them, highlighted. The text was taken from the official PDF and checked against it; the PDF remains the authoritative copy.
+**EVALMAN.** **Resources > EVALMAN (BUPERSINST 1610.10H)** holds the whole instruction as text, through CH-4 (22 Oct 2026), offline: the change transmittals, the basic instruction, both enclosures, all 19 chapters with every block, and the exhibits and tables. Choose a section under **Contents**, or type words or a "phrase in quotes" and choose **Find**. Results list each section with its number of matches; **Next match** and **Previous match** step through them, highlighted. The official PDF remains the authoritative copy.
 
 In a report, press **F1** in a field, or choose **EVALMAN** beside the page heading, to open the instructions for that block. In **Validation issues**, select a finding and choose **EVALMAN** to open the paragraph it cites.
 
@@ -781,7 +753,7 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 
 **Open in EVALMAN** opens the full reader at the section shown, and **Sample wording** opens the NavyWriter examples. The guide never takes the cursor out of the report.
 
-**Spelling.** Choose **Check spelling**, or press **F7** in any narrative block. It uses Microsoft Office's spelling checker on this computer and sends nothing anywhere. Words in all capitals are checked too. If Office's proofing tools are not installed, Swift NAVFIT says so.
+**Spelling.** Choose **Check spelling**, or press **F7** in any narrative block. It uses Microsoft Office's spelling checker, and checks words in all capitals too. It needs Office's proofing tools.
 
 **Add the Navy word list (once per computer).** Office flags many Navy terms such as ITCS, LCDR, RSCA and watchbill. Swift NAVFIT includes about 800 of them:
 
@@ -796,17 +768,16 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | Pending changes | What you see is not saved yet. | Choose **Save draft** when ready. |
-| Saved revision | Your changes are saved. | Nothing. |
+| Saved revision | Your changes are saved. | |
 | Recovery checkpoint | Unsaved work was kept aside because it could not be saved. | Recover it (16.2). |
 | Save failed | Nothing was saved. Your entries are still on screen. | Fix the entry named and save again. |
-| No pending changes | Nothing to save. | Nothing. |
 
 - Switching between **Front Page** and **Back Page** keeps your changes without saving.
 - Leaving a report saves it. If it cannot be saved, your entries go to a recovery checkpoint and you can leave once that works.
 - In a summary group, **Previous report** and **Next report**, under the summary group box, move between the group's reports in the order of its **Members** page.
 - Locally approved and archived reports are read-only. Reopen approval (12.6) or unarchive the report (16.4) to edit.
 
-> **Important:** **Discard unsaved changes...** throws away every unsaved change in the report. It asks first; once confirmed, it cannot be undone.
+> **Important:** **Discard unsaved changes...** throws away every unsaved change in the report. It cannot be undone.
 
 ---
 
@@ -819,16 +790,15 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 Swift NAVFIT checks the report against BUPERSINST 1610.10H as you type, including unsaved values.
 
 1. Choose **Report tools > Validation checks**.
-2. Select a finding and read it: the message, the block and the rule it cites.
-3. Choose **Go to affected report block**.
-4. Fix the value.
-5. Choose **Refresh checks**, then **Save draft**.
+2. Select a finding. It shows the message, the block and the rule it cites.
+3. Choose **Go to affected report block** and fix the value.
+4. Choose **Refresh checks**, then **Save draft**.
 
 **Result:** the finding is gone from the list.
 
-To keep findings in view while you work, choose **Validation issues**, or **Pop out validation issues**, and move the window beside the report. Choose **Close** when done.
+To keep findings in view while you work, choose **Validation issues** or **Pop out validation issues** and move the window beside the report.
 
-> **Note:** The checks cover only the rules built into Swift NAVFIT. An empty list does not mean the report meets every rule.
+An empty list does not mean the report meets every rule (1.5).
 
 Many checks follow the reasons PERS-32 gives for sending reports back, such as a blank billet subcategory (block 21), a Special report whose comments do not start with its reason, a Promotion/Frocking report without SELECTED in block 8, and a date reported after the end of the period. A finding's reference names the PERS-32 reason, and **EVALMAN** opens the paragraph behind it. Signatures cannot be checked: before mailing, make sure the reporting senior and the member have signed. On an adverse report the member must sign, and "Certified Copy Provided" is not allowed.
 
@@ -873,11 +843,10 @@ Choose **Report tools > Trait calculations**. It shows unsaved values, saved val
 ## 10.1 Edit marks in the group table
 
 1. Open the summary group and choose **Members**, then **Trait marks**.
-2. Check the member names and their prior values.
-3. Click a trait or promotion-recommendation cell and type the new mark.
-4. Move out of the cell.
+2. Click a trait or promotion-recommendation cell and type the new mark.
+3. Move out of the cell to save it.
 
-**Result:** the cell saves straight away. A red bold name means a cell did not save; choose **Retry pending cells** or **Discard pending cells**.
+A red bold name means a cell did not save; choose **Retry pending cells** or **Discard pending cells**.
 
 Click a member's name to open their report. Click a column heading to sort. The **Notes** column shows how many report notes each member has; **Notes** above the table shows them (11).
 
@@ -893,8 +862,6 @@ Click a member's name to open their report. Click a column heading to sort. The 
 | Gray prior cells | Earlier reports. Read-only; fix them in the member's history (5.5). |
 | Gray italic name | The report is locked here. Select the row to see why. |
 | Red bold name | A cell did not save. |
-
-A color is a reminder, not advice. Marks still need to be accurate.
 
 ## 10.3 ITA, group average and PSG RSCA
 
@@ -913,8 +880,7 @@ Next to the PSG RSCA, the group shows promotion recommendations against the limi
 
 1. In the group, choose **Reporting senior...**.
 2. Choose the reporting senior. Swift picks the senior's latest RSCA history for the group's paygrade; choose another if you need to.
-3. Confirm whether that history excludes this group's contribution, as the calculator asks. Swift ticks this for you when the history has no earlier traits or was recorded by Swift when it completed other groups.
-4. Read the PSG RSCA and its explanation.
+3. Confirm whether that history excludes this group's contribution. Swift ticks this for you when the history has no earlier traits or was recorded by Swift when it completed other groups.
 
 **A senior's first group at a paygrade:** when BOL shows no earlier reports at this paygrade, choose **First group at this paygrade...** and then **Yes**. Swift records that there are no earlier traits, and the PSG RSCA comes from this group's marks alone. If the senior does have earlier reports, choose **No** and enter their totals with **Manage reporting seniors** instead. In a senior's record, an RSCA history with 0 traits has no RSCA: leave the RSCA blank or enter 0.
 
@@ -937,18 +903,15 @@ If membership or a report changes in between, preview again.
 
 Each report has one message log that everyone in the workspace can read and add to. Messages stay with the report for good. Posting a message never changes the report or its status, and messages are never part of the official report.
 
-1. Open the report and choose **Report tools > Notes and replies**.
-2. Read the log, oldest first.
-3. Type in the message box. Its caption shows who you are posting as.
-4. Choose **Post message**.
-
-**Result:** the message is added to the log at once.
+1. Open the report and choose **Report tools > Notes and replies**. The log is oldest first.
+2. Type in the message box. Its caption shows who you are posting as.
+3. Choose **Post message**.
 
 If you start a message and then leave the report, Swift NAVFIT asks you to post or clear it.
 
 To read messages on all reports, choose **My Work > Report notes**, select a report and choose **Open selected report conversation**.
 
-To read notes while working a summary group, open the group's **Members** page and choose **Notes**. A window opens beside the group with the selected member's notes, newest first. Select another member and the window follows. It is read-only: **Add a note...** opens that report at **Report tools > Notes and replies**. The window stays closed until someone opens it, so notes don't show on a shared screen unless you ask for them.
+To read notes while working a summary group, open the group's **Members** page and choose **Notes**. A window opens beside the group with the selected member's notes, newest first. Select another member and the window follows. It is read-only: **Add a note...** opens that report at **Report tools > Notes and replies**. The window stays closed until someone opens it, so notes don't show on a shared screen.
 
 > **Note:** Unposted notes from earlier versions can still be recovered from **Unposted notes** on the Overview.
 
@@ -981,7 +944,7 @@ A route is optional. A report can be signed without one. For a single reviewer, 
 
 **Result:** the first reviewer holds the report, and it is in their **My Work**.
 
-Starting a route sends no e-mail. Tell the reviewer yourself.
+Starting a route sends no e-mail.
 
 To change reviewers on a running route, choose another template and **Replace current route with this template**. The new route starts at its first step.
 
@@ -1011,8 +974,6 @@ To edit it again, choose **Reopen approval** in the report header (or **Reopen l
 
 If a summary group's membership changes, its route needs a restart: the requester chooses **Restart stale route**. **Cancel route** ends the route; its history is kept.
 
-> **Note:** Local approval is not a signature and not Navy approval.
-
 ---
 
 # 13. Use My Work and single reviews
@@ -1021,9 +982,8 @@ If a summary group's membership changes, its route needs a restart: the requeste
 
 ## 13.1 See your work
 
-1. Choose **My Work** and check the active contributor.
-2. Select a row and read its member, period, status and next action.
-3. Choose **Open review step** to go to that report's review, or **Open report** to edit it.
+1. Choose **My Work**. Each row shows the member, period, status and next action.
+2. Select a row and choose **Open review step** to go to that report's review, or **Open report** to edit it.
 
 **My review work** lists reports you hold: single reviews assigned to you, your current route steps, reports sent back to you, local approvals waiting, and routes to restart. Future route steps are not listed until they are yours. Tick **Show all contributors and completed history** to see older work.
 
@@ -1039,8 +999,6 @@ If a summary group's membership changes, its route needs a restart: the requeste
 **Result:** the reviewer holds the report until they finish.
 
 The reviewer opens it, edits and saves if needed, then chooses **Accept assignment**, or **Return assignment** with a reason. Others cannot save the report until then, unless the requester chooses **Cancel assignment**. Each report can have one assignment at a time.
-
-> **Note:** Accepting an assignment is not route approval, a signature or Navy approval.
 
 ---
 
@@ -1061,7 +1019,7 @@ Choose **Preview** at the top of a report. It shows the printed pages, unsaved c
 3. Choose the **ISIC (summary letter)** and whether the reports were **Submitted on time**.
 4. Choose **Choose folder** and pick where the PDFs go.
 5. Choose **Preview printed pages (close preview to return)** to check, then **Create PDFs**.
-6. Read **Findings and output information** for the folder and file names. Choose **Open first PDF** or **Open output folder**. If your workstation blocks this, copy the path shown and paste it into File Explorer.
+6. Read **Findings and output information** for the folder and file names. Choose **Open first PDF** or **Open output folder**, or open the path shown if your workstation blocks those.
 
 **Result:** one PDF per report, and the summary letter, in the folder you chose.
 
@@ -1222,7 +1180,7 @@ In **Reports**, select a report, then:
 
 ## 17.1 How often to back up
 
-Back up before every import, upgrade or large change, and on a regular schedule your command sets. Keep dated backups in your approved location, protected like the data file.
+Back up before every import, upgrade or large change, and on a schedule your command sets.
 
 ## 17.2 Back up and restore
 
@@ -1268,8 +1226,7 @@ From 0.56.0 on, the data file is separate, so an upgrade is a new application fi
 1. Back up (17.2).
 2. Save the new `Swift_NAVFIT_<version>.accdb` in place of the old application, or beside it.
 3. Open it. If it does not find the data file, choose **Open an existing data file** and pick it.
-4. Read the message. It names the schema before and after, and where the copy of the old data file is.
-5. Check the workspace.
+4. The message names the schema before and after, and where the copy of the old data file is.
 
 **Result:** the data file is upgraded, and a copy named `<data file name> before schema <N> <date-time>.accdb` is beside it. Keep the copy until the upgraded file has been used and backed up.
 
@@ -1277,7 +1234,7 @@ If anything fails part way, Swift NAVFIT puts the data file back as it was. It r
 
 ## 17.5 Check for a newer version
 
-**Settings & Help > About this version** shows your version, its release date and where new releases are published. Copy the address into a web browser. Once your version is 90 days old, **Overview** shows a reminder. Swift NAVFIT never checks the internet itself.
+**Settings & Help > About this version** shows your version, its release date and where new releases are published. Once your version is 90 days old, **Overview** shows a reminder. Swift NAVFIT never checks the internet itself.
 
 ## 17.6 Watch the file size
 
@@ -1290,8 +1247,7 @@ When the warning appears, back up and start a new workspace for new reports. Kee
 An Access data file grows as records are saved and deleted. The space is given back only when the file is compacted. Compact once a month.
 
 1. Ask everyone else to close Swift NAVFIT.
-2. Choose **Settings & Help > Compact data file...**.
-3. Read the message and confirm.
+2. Choose **Settings & Help > Compact data file...** and confirm.
 
 **Result:** Swift NAVFIT makes a verified backup beside the data file, closes your other windows, compacts the data file and checks that every table has the same number of rows. If the check fails, the original file is put back. If anyone else is connected, it refuses, names who, and changes nothing.
 
@@ -1452,7 +1408,7 @@ Note the version, what you did, the report or group, and the full message. Use *
 
 ## 21.1 Scope
 
-This guide describes Swift NAVFIT 0.60.0, schema 51. Older releases have different controls. Screenshots show the Demo's made-up data.
+This guide describes Swift NAVFIT 0.60.0, schema 51. Screenshots show the Demo's made-up data.
 
 This guide is not a Navy instruction. Use BUPERSINST 1610.10H and your command's procedures for who gets a report, what it must say, signatures and submission.
 
@@ -1482,5 +1438,6 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | 3.0 | 16 November 2026 | 0.58.0 | Reorganized by task; written for readers new to evaluations; plain-language procedures with results; Important and Note notices; glossary and index; larger type. |
 | 3.1 | 19 November 2026 | 0.59.0 | EVALMAN reader and F1 block instructions, member-history continuity, Current RSCA and the RSCA history workbook, the Ending year filter, the data file notice. |
 | 3.2 | 3 December 2026 | 0.60.0 | Block guide, several people on one data file, new button names, group notes, departures and cross-assigned members, profile drop-down lists, Reporting senior and a first group at a paygrade, Choose group members from the directory, drafts and a group from Reports due. |
+| 3.3 | 5 December 2026 | 0.60.0 | Cut repeated caveats, steps that state the obvious, and descriptions of what is already on screen. |
 
 The PDF is built from this file by `scripts/build_user_guide.py`. When controls or behavior change, update the procedure, rebuild the PDF and look at it.
