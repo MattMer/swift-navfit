@@ -122,7 +122,7 @@ try {
     Assert ($app.Eval('Left(Forms!frmEditor!lblSaved.Caption,6)="Saved "')) 'Editor displays save confirmation'
     [void]$app.Eval('UXWindowHelp("frmEditor")')
     Assert ($app.Eval('Screen.ActiveForm.Name') -eq 'frmUXHelp') 'Help becomes the active form'
-    Assert ($app.Eval('InStr(Forms!frmUXHelp!txtGuide,"Save draft atomically saves the current report") > 0')) 'Help contains topic-specific guidance'
+    Assert ($app.Eval('InStr(Forms!frmUXHelp!txtGuide,"Save draft saves the report") > 0')) 'Help contains topic-specific guidance'
     [void]$app.Eval('CloseHelp()')
     Assert ($app.Eval('Screen.ActiveForm.Name') -eq 'frmEditor') 'Closing help returns to the editor'
     $app.DoCmd.Close(2,'frmEditor',2)
