@@ -6,17 +6,17 @@
 
 [User guide (PDF)](docs/Swift_NAVFIT_User_Guide.pdf) | [Read the guide online](docs/Swift_NAVFIT_User_Guide.md) | [Download the latest release](https://github.com/MattMer/swift-navfit/releases/latest)
 
-To try what is in progress before the next release, download a [pre-release](https://github.com/MattMer/swift-navfit/releases). Pre-releases are for trying out new features; use the latest release for real work.
+[Pre-releases](https://github.com/MattMer/swift-navfit/releases) preview what's next. Use the latest release for real work.
 
 Swift NAVFIT is a Windows application, built in Microsoft Access, for writing EVALs, CHIEFEVALs, and FITREPs. It keeps report drafting, summary groups, member history, review, revision tracking, and recovery together in one workspace file on your computer.
 
 It is meant to replace the spreadsheets, emailed copies, repeated data entry, and manual tracking that usually surround report writing. Swift works alongside NAVFIT98A: you import from it and export to it, and NAVFIT98A remains the place for final native validation and submission.
 
-The 67-page user guide covers setup, drafting, notes, validation, summary groups, RSCA, review, exchange with NAVFIT98A, recovery, and upgrades. It follows the procedure-based layout of the eNavFit guide.
+The 67-page user guide covers setup, drafting, notes, validation, summary groups, RSCA, review, exchange with NAVFIT98A, recovery, and upgrades.
 
 ![A tour of Swift NAVFIT: the Overview, the Reports list, the report editor, validation findings with their citations, a summary group's member table, My Work, and the built-in EVALMAN](docs/images/swift-navfit-tour.gif)
 
-*A tour of the main windows. All screenshots show the Demo's made-up data.*
+*Screenshots use the Demo's made-up data.*
 
 ## What Swift helps with
 
@@ -30,7 +30,7 @@ The 67-page user guide covers setup, drafting, notes, validation, summary groups
 
 ### Coordinate review without a separate tracker
 
-- **My Work:** one list of your assigned reviews, route steps, and reports ready for local approval, plus a tab for report notes.
+- **My Work:** one list of your assigned reviews, route steps, and reports ready for local approval, with tabs for report notes, counseling and departures.
 - **Review routes:** the report moves up your chain of command as one shared draft. Whoever holds it can edit it, then forward it or send it back; earlier reviewers can pull it back.
 - **Report notes:** a running conversation inside each report, separate from its versions and approval.
 - **Clear review history:** Swift records which version each reviewer passed on, and flags when someone lower in the chain changes what a higher reviewer edited.
@@ -80,21 +80,21 @@ NAVFIT98A already provides report editing, folders and defaults, validation, imp
 | Midterm counseling | - | Who is due by paygrade, recorded sessions, and blocks 30–31 carried into the next report. |
 | Reporting-senior averages | Summary and average calculations. | Reusable senior records, dated RSCA history per paygrade with an Excel export, and each group's current RSCA beside its PSG RSCA. |
 | Shared group values | Folder defaults and common values. | Shows every affected report and asks before replacing values. |
-| Validation | Report and folder validation. | Live findings with citations and links to the field, plus checks for comments the instruction prohibits. Run NAVFIT98A validation after export as well. |
+| Validation | Report and folder validation. | Live findings with citations and links to the field, plus checks for comments the instruction prohibits. |
 | Instruction reference | - | EVALMAN (BUPERSINST 1610.10H through CH-4) built in and searchable; F1 opens a block's instructions. |
 | Report import | Other NAVFIT98A databases. | NAVFIT98A databases and filled report PDFs, with a preview before anything changes. |
 | Returned-report reconciliation | - | Compares the exported, current, and returned versions of a report. |
 | Final printing | Built-in report, folder, and summary printing. | Print-ready PDFs of each report, summary letter, and group packet; printed fit checked on paper. |
 
-The NAVFIT98A column is based on the [Navy user guide](https://www.mynavyhr.navy.mil/Portals/55/Career/PerformanceEvaluation/NAVFIT98A%20Version%2030%20user%20guide.pdf), the [v33 FAQ](https://www.mynavyhr.navy.mil/Portals/55/Career/PerformanceEvaluation/NAVFIT98A%20v2.2.0.33%20Frequently%20Asked%20Question.pdf), and the v33 Patch 2 package. A **-** means no equivalent was found in that material; it is not a claim about every NAVFIT98A version.
+The NAVFIT98A column is based on the [Navy user guide](https://www.mynavyhr.navy.mil/Portals/55/Career/PerformanceEvaluation/NAVFIT98A%20Version%2030%20user%20guide.pdf), the [v33 FAQ](https://www.mynavyhr.navy.mil/Portals/55/Career/PerformanceEvaluation/NAVFIT98A%20v2.2.0.33%20Frequently%20Asked%20Question.pdf), and the v33 Patch 2 package. A **-** means those sources show no equivalent.
 
 ## Your data stays on your computer
 
 Swift stores reports, history, review records, and recovery checkpoints in the workspace file (`.accdb`). It does not connect to the internet: it never uploads report data, syncs with an online service, or sends usage data. No online account is needed.
 
-Protect the workspace the way you protect other files with the same information. Keep it in your command's approved, access-controlled folder; it takes that folder's Windows permissions, and your device encryption, backups, and data-handling rules still apply. Swift adds no password or encryption of its own, and contributor names identify who made a change; they are not logins. SSNs are stored readable inside the file; masking on screen does not encrypt them.
+Keep the workspace in your command's approved, access-controlled folder; it relies on that folder's Windows permissions. Swift adds no password or encryption of its own, contributor names are not logins, and SSNs are stored readable inside the file (on-screen masking does not encrypt them).
 
-Optional reference links, such as NavyWriter, open a website only when you select them, and never include report contents.
+Reference links such as NavyWriter open a website only when you select them and never send report contents.
 
 ## Get Swift NAVFIT
 
@@ -102,15 +102,13 @@ Optional reference links, such as NavyWriter, open a website only when you selec
 
 ### Current release: 0.60.0
 
-Download from the [0.60.0 release page](https://github.com/MattMer/swift-navfit/releases/tag/v0.60.0), which lists each file's SHA-256 hash so you can confirm your download.
+Download from the [0.60.0 release page](https://github.com/MattMer/swift-navfit/releases/tag/v0.60.0), which lists each file's SHA-256 hash. Get the zip (or email it to your Navy account) and extract it to one folder on the workstation you'll use.
 
-**Recommended:** download the zip, or email the zip to your Navy email, then save everything in it to one folder on the workstation where you will use it.
+**First run:** in the application file's **Properties**, tick **Unblock**. Open it, choose **OK** on the blocked-content message, then **Enable Content**. [More in the user guide](docs/Swift_NAVFIT_User_Guide.md#22-create-a-new-workspace).
 
-**First run:** right-click the application file, choose **Properties**, tick **Unblock** and choose **OK**. Open it, choose **OK** if Access says the content is blocked, then choose **Enable Content** in the yellow bar. The [user guide](docs/Swift_NAVFIT_User_Guide.md#22-create-a-new-workspace) has the details.
-
-- **Swift_NAVFIT_0.60.0.zip:** everything below plus the user guide in one download.
+- **Swift_NAVFIT_0.60.0.zip:** everything below plus the user guide.
 - **Swift_NAVFIT_0.60.0.accdb:** the application. On first use it makes your data file, `Swift NAVFIT data.accdb`, beside it. Start real work here.
-- **Swift_NAVFIT_Demo_0.60.0.accdb** with **Swift_NAVFIT_Demo_data_0.60.0.accdb:** made-up members, reports, and groups for practice. Save both in the same folder. Never put real data in them.
+- **Swift_NAVFIT_Demo_0.60.0.accdb** with **Swift_NAVFIT_Demo_data_0.60.0.accdb:** made-up members, reports, and groups for practice. Keep both in the same folder and never put real data in them.
 
 > **Not yet tested:**
 > 1. screen readers (NVDA and JAWS);
@@ -123,14 +121,14 @@ Download from the [0.60.0 release page](https://github.com/MattMer/swift-navfit/
 
 ### First steps
 
-1. Download the application (or the Demo pair to practise). Keep the original and open a copy in desktop Access. Choose **Enable Content**.
-2. Set up your command and your contributor name. Swift asks you to [choose your contributor every time it opens](docs/Contributor_Startup.md).
-3. Create a summary group, add members and reports, and use **My Work** for review. The **?** at the top right of each window opens help for it.
+1. Set up your command and your contributor name. Swift asks you to [choose your contributor every time it opens](docs/Contributor_Startup.md).
+2. Import your roster or add members, then create a summary group and its reports. **My Work** tracks review.
+3. The **?** at the top right of each window opens its help.
 
 ### Upgrading from an earlier version
 
-- **From 0.56.0 or later:** open the new application and, if it does not find your data file, choose **Open an existing data file**. A newer version upgrades the data file automatically after copying it beside itself.
-- **From a single-file workspace (0.49.0 to 0.55.0):** open the new application, choose **Open an existing data file** on the setup screen and pick your workspace. Swift brings it into a new data file beside it; every value is checked, and your old file is not changed.
+- **From 0.56.0 or later:** open the new application; if it doesn't find your data file, choose **Open an existing data file**. It copies the data file beside itself, then upgrades it.
+- **From a single-file workspace (0.49.0 to 0.55.0):** choose **Open an existing data file** on the setup screen and pick your workspace. Swift copies it into a new data file, checks every value, and leaves the old file unchanged.
 
 Never copy a new application over an existing workspace.
 
@@ -140,7 +138,7 @@ Never copy a new application over an existing workspace.
 - **Local approval and Mark signed are not official submission, signature, or Navy approval.**
 - Use one data file per command. Up to 10 people can work at once from a data file on a mapped network drive, each with their own copy of the application and their own contributor name. A OneDrive, SharePoint, Teams or other synced folder does not work for several people: each computer gets its own copy of the data file, and separate copies do not sync with each other.
 - Validation covers the checks Swift implements, not every policy. Always run NAVFIT98A validation after export.
-- Recovery checkpoints, saved versions, backups, and upgrades do different jobs. An upgrade copies an old workspace into a new one; it does not merge two populated workspaces.
+- An upgrade copies an old workspace into a new one; it does not merge two populated workspaces.
 
 ## Help and documentation
 
@@ -151,10 +149,10 @@ Never copy a new application over an existing workspace.
 - [Accessibility](docs/Swift_NAVFIT_User_Guide.md#36-accessibility) and the [screen-reader test procedure](docs/Accessibility_Screen_Reader_Test.md)
 - Found a problem? [Open an issue](https://github.com/MattMer/swift-navfit/issues/new/choose) using made-up data only. Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
-**Reviewing Swift for your command?** The [security and system description](TECHNICAL_README.md) is written for ISSMs, privacy officers and application approvers. It covers what Swift is, the registration and approval questions, every kind of personal data it holds and where, its security controls and residual risks, accessibility, testing, the release process and known limitations, and links the DoDAF, DevSecOps, SBOM and threat-model documents.
+**Reviewing Swift for your command?** The [security and system description](TECHNICAL_README.md) is for ISSMs, privacy officers and application approvers: personal data held, security controls and residual risks, testing, release process, and the DoDAF, DevSecOps, SBOM and threat-model documents.
 
 ## License
 
 Swift NAVFIT is licensed under the [Apache License 2.0](LICENSE): you may use, copy, change and share it, including inside an organization, provided you keep the license and [NOTICE](NOTICE). It comes with no warranty.
 
-Swift NAVFIT is a personal project, built on its author's own time and equipment. It is not an official U.S. Navy or Department of Defense system, and neither endorses it. Using it on government systems is a decision for your command and its ISSM.
+Swift NAVFIT is a personal project, built on its author's own time and equipment. Neither the U.S. Navy nor the Department of Defense endorses it. Using it on government systems is a decision for your command and its ISSM.
