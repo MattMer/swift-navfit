@@ -624,7 +624,7 @@ Each newly selected Sailor gets a new draft for that period, with the group's st
 **A new report for one member:**
 
 1. In the group, choose **New report in this group**.
-2. Choose a member, or enter a new one.
+2. Under **Existing member**, choose a member, or fill in **Add manually**.
 3. Check the dates in **14. From** and **15. To**.
 4. Choose **Create report**.
 
@@ -649,10 +649,12 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 > **Important:** A default does not just fill blanks. It replaces that block in every active report in the group, including values someone typed, and returns locally approved reports to editing. A **global** default does this in every active group.
 
 1. In the group, choose **Defaults**. (For all groups, choose **Summary groups > Edit defaults for all groups**.)
-2. Change one block.
+2. Change one block and choose **Save**.
 3. Confirm. The confirmation lists the reports that will change.
 
 **Result:** the block is saved in every listed report and in new reports created in the group. Signed and archived reports are skipped. If anything fails, nothing changes.
+
+To reset reports that no longer match a default, enter the default again.
 
 **Update reports from member / senior records** pulls current values from member profiles and the reporting-senior record into the group's drafts. Check the field list before you confirm. Locally approved reports return to In-Work.
 
