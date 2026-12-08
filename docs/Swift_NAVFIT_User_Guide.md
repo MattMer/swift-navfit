@@ -733,6 +733,8 @@ In Swift NAVFIT's PDF, text that does not fit continues on an added **additional
 
 **Block 44 (EVAL only)** lists courses, degrees, qualifications, awards and community involvement during the period. It prints in two lines; longer text goes on an added page. FITREPs and CHIEFEVALs have no block 44; put qualifications in the comments. NAVFIT98A imports and exports carry block 44. A report whose block 44 was brought back from an earlier NAVFIT98A import shows **Block 44 restored from NAVFIT98A** in its History.
 
+**Block 42 (CHIEFEVAL only)** is the member's summary ranking in the summary group: 1 for the top. Pick it in the editor, which shows each rank as *N* of the group size, or in the **Rank** column of the group's **Members** table. Picking a rank another member holds moves that member, and each one below, down one place. The PDF prints it as *N* of the group total. NAVFIT98A imports and exports carry block 42. Two members with the same rank, or a rank above the group size, show a finding. A report whose block 42 was brought back from an earlier NAVFIT98A import shows **Block 42 restored from NAVFIT98A** in its History.
+
 ## 8.4 Use writing aids
 
 **Snippets.** Click in the narrative block where the text belongs, choose **Insert narrative snippet**, select a snippet and choose **Append to open draft**. Replace any bracketed capitals, such as `[MEASURABLE RESULT]`; until you do, the report shows an Information finding.
@@ -1347,6 +1349,7 @@ Note the version, what you did, the report or group, and the full message. Use *
 | Back up | 17.2 |
 | Block 16, NOB | 8.2 |
 | Block 20, physical readiness | 8.2 |
+| Block 42, summary ranking | 8.3 |
 | Block 44 | 8.3 |
 | Comments, line meter | 8.3 |
 | Compact the data file | 17.7 |

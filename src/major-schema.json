@@ -1,5 +1,5 @@
 {
-  "SchemaVersion": 51,
+  "SchemaVersion": 52,
   "Tables": [
     "TraitDefinition",
     "SummaryGroup",

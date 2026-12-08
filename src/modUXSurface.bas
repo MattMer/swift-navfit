@@ -335,6 +335,9 @@ Public Function UXSurfaceCanonical(ByVal key As String, ByVal value As Variant) 
         UXSurfaceCanonical = UXReadinessDateEntry(value)
     ElseIf UXFieldDate(key) Then
         UXSurfaceCanonical = UXDateEntry(value)
+    ElseIf key = "SummaryRank" And InStr(Nz(value, ""), " of ") > 0 Then
+        'The block 42 drop-down shows "3 of 12"; its typed text is the rank before " of ".
+        UXSurfaceCanonical = Left$(value, InStr(value, " of ") - 1)
     Else
         UXSurfaceCanonical = value
     End If
@@ -425,6 +428,7 @@ Public Function UXSurfaceValidate(ByVal key As String) As Boolean
         digitCount = UXFieldDigits(key)
         If key = "UnitUIC" Or key = "ReportingSeniorUIC" Then digitCount = 0
         If digitCount > 0 And (Len(text) <> digitCount Or text Like "*[!0-9]*") Then message = "Enter exactly " & digitCount & " digits."
+        If key = "SummaryRank" And (text Like "*[!0-9]*" Or Not text Like "*[1-9]*") Then message = "Enter a whole number, 1 for the top."
         If UXFieldDate(key) Then
             If key = "ReadinessDate" Then
                 If Not IsValidIsoDate(text) Then message = "Enter the month and year as MM/YY."
@@ -498,7 +502,7 @@ Failed:
     On Error GoTo 0
 End Sub
 Public Function UXSurfaceRefresh() As Boolean
-    Dim f As Access.Form, c As Access.Control, key As String, value As Variant, active As String, stage As String, failure As Object
+    Dim f As Access.Form, c As Access.Control, key As String, value As Variant, active As String, stage As String, failure As Object, choices As String
     If surfaceBusy Then UXSurfaceRefresh = True: Exit Function
     If Not UXSurfaceAvailable() Then Exit Function
     On Error GoTo Failed
@@ -515,6 +519,10 @@ Public Function UXSurfaceRefresh() As Boolean
             If UXFieldFlag(key) Then
                 If IsNull(value) Or Len(Nz(value, "")) = 0 Then c.Value = False Else If key = "ObservationStatus" Then c.Value = (value = "NOB") Else c.Value = (value = "Yes")
             Else
+                If key = "SummaryRank" Then
+                    choices = UXRankChoices(Nz(Forms!frmEditor!txtReportID, 0), value)
+                    If c.RowSource <> choices Then c.RowSource = choices
+                End If
                 value = UXSurfaceShown(key, value)
                 If Not SameFieldValue(c.Value, value) Then c.Value = value
             End If
@@ -579,6 +587,17 @@ Public Function UXLayoutWidth(ByVal key As String, ByVal available As Long, Opti
 End Function
 ' Show and lay out applicable fields for one official/local section without discarding
 ' pending buffer values; report type determines labels and available blocks.
+' Block 42 choices in the editor: 1 to the size of the report's summary group, each
+' shown as "N of size". A saved rank above the size widens the list so it still shows.
+Public Function UXRankChoices(ByVal reportID As Long, ByVal current As Variant) As String
+    Dim size As Long, i As Long
+    If reportID > 0 Then size = Nz(MajorScalar("SELECT Count(*) FROM GroupMember WHERE GroupID In (SELECT TOP 1 m.GroupID FROM GroupMember AS m INNER JOIN SummaryGroup AS g ON m.GroupID=g.GroupID WHERE m.ReportID=" & reportID & " AND Not g.IsArchived ORDER BY m.GroupID DESC)"), 0)
+    If Len(Nz(current, "")) > 0 And Len(Nz(current, "")) <= 4 And Not Nz(current, "") Like "*[!0-9]*" Then
+        If CLng(current) > size Then size = CLng(current)
+    End If
+    If size < 1 Then size = 1
+    For i = 1 To size: UXRankChoices = UXRankChoices & IIf(i > 1, ";", "") & i & ";" & i & " of " & size: Next
+End Function
 Public Function UXSurfaceSection(ByVal section As Long, ByVal locked As Boolean) As Boolean
     On Error GoTo Failed
     Dim f As Access.Form, c As Access.Control, key As Variant, kind As String, row As Long, slot As Long, top As Long, x As Long, multi As Boolean, applicable As Boolean, tabOrder As Long, columns As Long, cellWidth As Long, usableWidth As Long, band As String, priorBand As String, rowHeight As Long, fieldWidth As Long, flag As Boolean

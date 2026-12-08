@@ -85,7 +85,40 @@ Public Function TestPendingCells() As String
  Check UXGridClose() And UXGridCacheFile() = "", "Cache removal retry failed"
  Check Len(Dir$(path)) = 0, "Closed cache was not removed"
  Check SwitchContributor(otherProfile), "Contributor blocked after pending edits cleared"
- TestPendingCells = "PASS: " & checks & " pending-cell preservation, partial save, retry, database failure, native close cancellation, discard and attribution assertions": Exit Function
+ CheckRankShift
+ TestPendingCells = "PASS: " & checks & " pending-cell preservation, rank shift, partial save, retry, database failure, native close cancellation, discard and attribution assertions": Exit Function
 Failed:
  TestPendingCells = "FAIL: " & Err.Number & " " & Err.Description
 End Function
+'CHIEFEVAL block 42 in the Members grid: the Rank list runs 1 to the group size, and a
+'picked rank moves the members at and below it down one place until a free rank.
+Private Sub CheckRankShift()
+ Dim groupID As Long, ids(1 To 3) As Long, i As Long, f As Access.Form
+ groupID = CreateSummaryGroup("Rank shift", "CHIEFEVAL", "E7")
+ For i = 1 To 3
+  ids(i) = CreateGroupDraft(groupID, GroupStamp(groupID), UXDefaultsStamp(groupID), 0, 0, "Synthetic rank " & i, "RANK" & i & ", SYNTHETIC", "ITC", "", Null, Null)
+ Next
+ 'The report editor offers the same ranks, shown as "N of size".
+ Check UXRankChoices(ids(1), Null) = "1;1 of 3;2;2 of 3;3;3 of 3", "Editor rank list: " & UXRankChoices(ids(1), Null)
+ Check UXRankChoices(ids(1), "5") Like "*;5;5 of 5" And UXRankChoices(0, Null) = "1;1 of 1", "Editor rank list does not hold a saved rank"
+ Check UXSurfaceCanonical("SummaryRank", "2 of 3") = "2", "Typed editor rank not read"
+ DoCmd.OpenForm "frmMajorWorkbench": Forms!frmMajorWorkbench!cboGroup = groupID
+ Check UXOpenComparison(), "Open CHIEF comparison failed"
+ Set f = Forms!frmUXComparison!uxTraitGrid.Form
+ Check f!SummaryRank.Visible And f!SummaryRank.RowSource = "1;2;3", "Rank list is not 1 to the group size: " & f!SummaryRank.RowSource
+ For i = 1 To 3
+  SelectRow ids(i): f!SummaryRank = CStr(i): Check UXGridQueue("SummaryRank"), "Queue rank " & i
+ Next
+ Check UXGridDrain(), "Save ranks"
+ SelectRow ids(3): f!SummaryRank = "1": Check UXGridQueue("SummaryRank"), "Queue moved rank"
+ Check UXGridPendingCount() = 3, "Moved rank did not queue the shifted members"
+ Check UXGridDrain(), "Save shifted ranks"
+ Check DLookup("SummaryRank", "Report", "ReportID=" & ids(3)) = "1" And DLookup("SummaryRank", "Report", "ReportID=" & ids(1)) = "2" And DLookup("SummaryRank", "Report", "ReportID=" & ids(2)) = "3", "Ranks not shifted down"
+ 'A pick onto a free rank moves no one.
+ SelectRow ids(2): f!SummaryRank = Null: Check UXGridQueue("SummaryRank"), "Queue cleared rank"
+ Check UXGridDrain(), "Save cleared rank"
+ SelectRow ids(1): f!SummaryRank = "3": Check UXGridQueue("SummaryRank"), "Queue free rank"
+ Check UXGridPendingCount() = 1, "Free rank moved other members"
+ Check UXGridDrain() And DLookup("SummaryRank", "Report", "ReportID=" & ids(3)) = "1", "Free rank save changed another member"
+ Check UXCloseComparison(), "Close CHIEF comparison failed"
+End Sub

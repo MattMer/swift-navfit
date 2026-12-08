@@ -1030,7 +1030,7 @@
     ]
   },
   "CHIEFEVAL:1": {
-    "height": 9060,
+    "height": 9990,
     "fields": [
       {
         "key": "OfficialComments",
@@ -1065,9 +1065,17 @@
         "trait": false
       },
       {
-        "key": "RetentionYes",
+        "key": "SummaryRank",
         "x": 180,
         "y": 4490,
+        "w": 3760,
+        "h": 360,
+        "trait": false
+      },
+      {
+        "key": "RetentionYes",
+        "x": 180,
+        "y": 5420,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1075,7 +1083,7 @@
       {
         "key": "RetentionNo",
         "x": 4100,
-        "y": 4490,
+        "y": 5420,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1083,7 +1091,7 @@
       {
         "key": "StatementYes",
         "x": 8020,
-        "y": 4490,
+        "y": 5420,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1091,7 +1099,7 @@
       {
         "key": "StatementNo",
         "x": 180,
-        "y": 5140,
+        "y": 6070,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1099,7 +1107,7 @@
       {
         "key": "SeniorRaterName",
         "x": 4100,
-        "y": 5140,
+        "y": 6070,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1107,7 +1115,7 @@
       {
         "key": "SeniorRaterDate",
         "x": 8020,
-        "y": 5140,
+        "y": 6070,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1115,7 +1123,7 @@
       {
         "key": "ReportingSeniorAddress1",
         "x": 180,
-        "y": 6070,
+        "y": 7000,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1123,7 +1131,7 @@
       {
         "key": "ReportingSeniorAddress2",
         "x": 4100,
-        "y": 6070,
+        "y": 7000,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1131,7 +1139,7 @@
       {
         "key": "ReportingSeniorCity",
         "x": 8020,
-        "y": 6070,
+        "y": 7000,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1139,7 +1147,7 @@
       {
         "key": "ReportingSeniorState",
         "x": 180,
-        "y": 7000,
+        "y": 7930,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1147,7 +1155,7 @@
       {
         "key": "ReportingSeniorZip",
         "x": 4100,
-        "y": 7000,
+        "y": 7930,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1155,7 +1163,7 @@
       {
         "key": "ReportingSeniorPhone",
         "x": 8020,
-        "y": 7000,
+        "y": 7930,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1163,7 +1171,7 @@
       {
         "key": "ReportingSeniorDSN",
         "x": 180,
-        "y": 7930,
+        "y": 8860,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1171,7 +1179,7 @@
       {
         "key": "AssignmentRecommendationA",
         "x": 4100,
-        "y": 7930,
+        "y": 8860,
         "w": 3760,
         "h": 360,
         "trait": false
@@ -1179,7 +1187,7 @@
       {
         "key": "AssignmentRecommendationB",
         "x": 8020,
-        "y": 7930,
+        "y": 8860,
         "w": 3760,
         "h": 360,
         "trait": false

@@ -2,7 +2,7 @@
 
 # DIV-3 Physical Data Model
 
-Microsoft Access (ACE) tables in schema 51, application 0.61.0-dev. Types are Access field types; "required" means the field may not be empty.
+Microsoft Access (ACE) tables in schema 52, application 0.61.0-dev. Types are Access field types; "required" means the field may not be empty.
 
 ## AppMetadata
 
@@ -749,6 +749,7 @@ Microsoft Access (ACE) tables in schema 51, application 0.61.0-dev. Types are Ac
 | Trait39Comment2 | Long text |  |
 | Trait39Comment3 | Long text |  |
 | Qualifications | Long text |  |
+| SummaryRank | Long text |  |
 
 ## Report
 
@@ -867,6 +868,7 @@ Microsoft Access (ACE) tables in schema 51, application 0.61.0-dev. Types are Ac
 | Trait39Comment2 | Long text |  |
 | Trait39Comment3 | Long text |  |
 | Qualifications | Long text |  |
+| SummaryRank | Text (4) |  |
 | LegacyFormKind | Text (12) |  |
 | LegacyWorkflowState | Text (40) |  |
 | LegacyWorkflowNull | Yes/No |  |

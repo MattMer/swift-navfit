@@ -23,7 +23,7 @@ Public Function UXGridPDFSnapshot(ByVal reportID As Long, ByVal fields As Object
     Dim pending As Variant, key As Variant, names As Variant, i As Long, f As Access.Form, value As Variant, active As Access.Control
     If cacheDB Is Nothing Then Exit Function
     If Not CurrentProject.AllForms("frmUXComparison").IsLoaded Then Exit Function
-    names = Array("Trait33", "Trait34", "Trait35", "Trait36", "Trait37", "Trait38", "Trait39", "PromotionRecommendation", "AssignmentRecommendationA", "AssignmentRecommendationB")
+    names = Array("Trait33", "Trait34", "Trait35", "Trait36", "Trait37", "Trait38", "Trait39", "PromotionRecommendation", "SummaryRank", "AssignmentRecommendationA", "AssignmentRecommendationB")
     If Not queuedCells Is Nothing Then
         For Each key In queuedCells.Keys
             pending = queuedCells(key)
@@ -116,7 +116,7 @@ Public Function UXGridLoad() As Boolean
     Set cacheDB = cacheWorkspace.CreateDatabase(cachePath, dbLangGeneral, dbVersion120)
     sql = "CREATE TABLE PendingTraits (ReportID LONG PRIMARY KEY, SortOrdinal LONG, RevisionID LONG, Member TEXT(120), RowStatus TEXT(120), ObservationStatus TEXT(8), ITA TEXT(12)"
     For block = 33 To 39: sql = sql & ", Trait" & block & " TEXT(3)": Next
-    sql = sql & ", PromotionRecommendation TEXT(20), AssignmentRecommendationA TEXT(255), AssignmentRecommendationB TEXT(255), PriorITA TEXT(12), PriorPromotion TEXT(30), PriorPeriod TEXT(32), PriorSource TEXT(255), NoteCount LONG)": cacheDB.Execute sql, dbFailOnError
+    sql = sql & ", PromotionRecommendation TEXT(20), SummaryRank TEXT(4), AssignmentRecommendationA TEXT(255), AssignmentRecommendationB TEXT(255), PriorITA TEXT(12), PriorPromotion TEXT(30), PriorPeriod TEXT(32), PriorSource TEXT(255), NoteCount LONG)": cacheDB.Execute sql, dbFailOnError
     Set cacheRows = cacheDB.OpenRecordset("PendingTraits", dbOpenDynaset)
     Set rowStates = CreateObject("Scripting.Dictionary")
     Set db = CurrentDb
@@ -150,7 +150,7 @@ Public Function UXGridLoad() As Boolean
         sql = "SELECT v.RevisionID,v.FieldKey,v.ValueText,v.IsNullValue FROM ComparisonMember AS c INNER JOIN RevisionValue AS v ON c.RevisionID=v.RevisionID WHERE c.SetID=" & CLng(Forms!frmUXComparison!txtMeeting)
     End If
     sql = sql & " AND v.FieldKey In ('OfficialName','MemberName'"
-    If liveGroup = 0 Then sql = sql & ",'ObservationStatus','Trait33','Trait34','Trait35','Trait36','Trait37','Trait38','Trait39','PromotionRecommendation','AssignmentRecommendationA','AssignmentRecommendationB'"
+    If liveGroup = 0 Then sql = sql & ",'ObservationStatus','Trait33','Trait34','Trait35','Trait36','Trait37','Trait38','Trait39','PromotionRecommendation','SummaryRank','AssignmentRecommendationA','AssignmentRecommendationB'"
     Set p = db.OpenRecordset(sql & ")", dbOpenSnapshot)
     Do While Not p.EOF
         If p!IsNullValue Then savedValues(p!RevisionID & ":" & p!FieldKey) = Null Else savedValues(p!RevisionID & ":" & p!FieldKey) = p!ValueText.Value
@@ -182,6 +182,7 @@ Public Function UXGridLoad() As Boolean
             cacheRows!ObservationStatus = r!ObservationStatus
             For block = 33 To 39: cacheRows.Fields("Trait" & block) = r.Fields("Trait" & block): Next
             cacheRows!PromotionRecommendation = r!PromotionRecommendation
+            cacheRows!SummaryRank = r!SummaryRank
             cacheRows!AssignmentRecommendationA = r!AssignmentRecommendationA
             cacheRows!AssignmentRecommendationB = r!AssignmentRecommendationB
         Else
@@ -191,6 +192,7 @@ Public Function UXGridLoad() As Boolean
                 cacheRows.Fields("Trait" & block) = savedValue
             Next
             savedValue = UXGridSavedValue(savedValues, r!RevisionID, "PromotionRecommendation"): cacheRows!PromotionRecommendation = savedValue
+            savedValue = UXGridSavedValue(savedValues, r!RevisionID, "SummaryRank"): cacheRows!SummaryRank = savedValue
             savedValue = UXGridSavedValue(savedValues, r!RevisionID, "AssignmentRecommendationA"): cacheRows!AssignmentRecommendationA = savedValue
             savedValue = UXGridSavedValue(savedValues, r!RevisionID, "AssignmentRecommendationB"): cacheRows!AssignmentRecommendationB = savedValue
         End If
@@ -233,6 +235,10 @@ Public Function UXGridLoad() As Boolean
         UXGridHeading f.Controls("heading" & block), UXFieldCaption("Trait" & block, kind)
         f.Controls("Trait" & block).ControlTipText = UXFieldCaption("Trait" & block, kind)
     Next
+    'Block 42 is on the CHIEFEVAL only.
+    f!headingSummaryRank.Visible = (kind = "CHIEFEVAL"): f!SummaryRank.Visible = (kind = "CHIEFEVAL")
+    f!headingSummaryRank.ControlTipText = UXFieldCaption("SummaryRank", "CHIEFEVAL") & ". Click to sort."
+    f!SummaryRank.RowSource = UXGridRankChoices(cacheRows.RecordCount)
     UXGridHeading f!headingAssignmentRecommendationA, UXFieldCaption("AssignmentRecommendationA", kind)
     UXGridHeading f!headingAssignmentRecommendationB, UXFieldCaption("AssignmentRecommendationB", kind)
     UXGridRowFlags f!Member
@@ -258,6 +264,8 @@ Private Function UXGridSavedValue(ByVal values As Object, ByVal revision As Long
     Dim token As String
     token = revision & ":" & key
     If values.exists(token) Then UXGridSavedValue = values(token): Exit Function
+    'Full snapshots predate schema 50, and block 42 arrived at catalogue version 4.
+    If key = "SummaryRank" Then UXGridSavedValue = Null: Exit Function
     If Not gridSparse Is Nothing Then
         If gridSparse.exists(CStr(revision)) Then UXGridSavedValue = Null: Exit Function
     End If
@@ -306,6 +314,7 @@ Public Function UXGridCurrent(Optional ByVal authoritative As Boolean = False) A
     reason = UXGridLockReason(f!ReportID, f!RevisionID, authoritative)
     For block = 33 To 39: f.Controls("Trait" & block).Locked = (Len(reason) > 0): Next
     f!PromotionRecommendation.Locked = (Len(reason) > 0)
+    f!SummaryRank.Locked = (Len(reason) > 0)
     f!AssignmentRecommendationA.Locked = (Len(reason) > 0)
     f!AssignmentRecommendationB.Locked = (Len(reason) > 0)
     If UXGridPendingCount() = 0 Then Forms!frmUXComparison!lblStatus.Caption = IIf(Len(reason) > 0, reason, "Edit cells directly. Valid changes save automatically as report revisions.")
@@ -321,6 +330,7 @@ Public Function UXGridQueue(ByVal key As String) As Boolean
     If queuedCells Is Nothing Then Set queuedCells = CreateObject("Scripting.Dictionary")
     identity = CStr(f!ReportID) & ":" & key
     queuedCells(identity) = Array(CLng(f!ReportID), key, f.Controls(key).Value, MajorAuthor())
+    If key = "SummaryRank" Then UXGridShiftRanks f
     Forms!frmUXComparison.TimerInterval = 150
     Forms!frmUXComparison!lblStatus.Caption = "Not saved yet: " & UXGridPendingCount() & " pending cells; saving automatically..."
     UXGridPendingActions
@@ -329,6 +339,42 @@ Public Function UXGridQueue(ByVal key As String) As Boolean
 Failed:
     Forms!frmUXComparison!lblStatus.Caption = "Queue cell save: " & Err.Number & " " & Err.Description
 End Function
+' Ranks 1 to the group size for the Rank drop-down.
+Private Function UXGridRankChoices(ByVal size As Long) As String
+    Dim i As Long
+    If size < 1 Then size = 1
+    For i = 1 To size: UXGridRankChoices = UXGridRankChoices & IIf(i > 1, ";", "") & i: Next
+End Function
+' A rank picked for one member moves each member below it down one place until a free
+' rank: 1, 2, 3 with the third set to 1 becomes 2, 3, 1. A rank pushed past the group
+' size is cleared. Each moved member is queued as its own cell save.
+Private Sub UXGridShiftRanks(ByVal f As Access.Form)
+    Dim r As DAO.Recordset, taken As Object, moves As Object, id As Long, rank As Long, size As Long, item As Variant, author As Long
+    If Nz(f!SummaryRank, "") Like "*[!0-9]*" Or Len(Nz(f!SummaryRank, "")) = 0 Then Exit Sub
+    rank = CLng(f!SummaryRank): id = f!ReportID: author = MajorAuthor()
+    If f.Dirty Then f.Dirty = False
+    Set taken = CreateObject("Scripting.Dictionary"): Set moves = CreateObject("Scripting.Dictionary")
+    Set r = f.RecordsetClone
+    If Not r.EOF Then r.MoveLast: size = r.RecordCount: r.MoveFirst
+    Do While Not r.EOF
+        If r!ReportID <> id And Len(Nz(r!SummaryRank, "")) > 0 And Not Nz(r!SummaryRank, "") Like "*[!0-9]*" Then
+            If Not taken.Exists(CStr(CLng(r!SummaryRank))) Then taken.Add CStr(CLng(r!SummaryRank)), CLng(r!ReportID)
+        End If
+        r.MoveNext
+    Loop
+    Do While taken.Exists(CStr(rank))
+        moves.Add CStr(taken(CStr(rank))), IIf(rank + 1 > size, Null, CStr(rank + 1))
+        rank = rank + 1
+    Loop
+    For Each item In moves.Keys
+        r.FindFirst "ReportID=" & item
+        If Not r.NoMatch Then
+            r.Edit: r!SummaryRank = moves(item): r.Update
+            queuedCells(item & ":SummaryRank") = Array(CLng(item), "SummaryRank", moves(item), author)
+        End If
+    Next
+    r.Close
+End Sub
 ' Save queued cells in order and remove each only after success. Stop at the first
 ' failure, retaining that cell and later values; already committed revisions remain saved.
 Public Function UXGridDrain() As Boolean
@@ -417,7 +463,10 @@ Public Function UXGridEdit(ByVal key As String, Optional ByVal reopenDecision As
     On Error GoTo Failed
     stage = "Read edited cell"
     Set f = Forms!frmUXComparison!uxTraitGrid.Form: value = f.Controls(key).Value
-    If Not IsTraitKey(key) And key <> "PromotionRecommendation" And key <> "AssignmentRecommendationA" And key <> "AssignmentRecommendationB" Then Err.Raise vbObjectError + 4812, "modUXTraitGrid.UXGridEdit", "Only traits, promotion and career recommendations can be edited here."
+    If Not IsTraitKey(key) And key <> "PromotionRecommendation" And key <> "SummaryRank" And key <> "AssignmentRecommendationA" And key <> "AssignmentRecommendationB" Then Err.Raise vbObjectError + 4812, "modUXTraitGrid.UXGridEdit", "Only traits, promotion, summary ranking and career recommendations can be edited here."
+    If key = "SummaryRank" And Len(Nz(value, "")) > 0 Then
+        If Nz(value, "") Like "*[!0-9]*" Or Val(Nz(value, "")) = 0 Then Err.Raise vbObjectError + 4811, "modUXTraitGrid.UXGridEdit", "Enter the summary ranking as a whole number, 1 for the top."
+    End If
     If key = "AssignmentRecommendationA" Or key = "AssignmentRecommendationB" Then
         If Len(Nz(value, "")) > 20 Then Err.Raise vbObjectError + 4811, "modUXTraitGrid.UXGridEdit", "Career recommendations allow up to 20 characters."
     End If
@@ -433,7 +482,13 @@ Public Function UXGridEdit(ByVal key As String, Optional ByVal reopenDecision As
     End If
     stage = "Read saved baseline"
     expectedRevision = CLng(f!RevisionID)
-    before = MajorRevisionValue(expectedRevision, key): baselineRead = True
+    'A revision saved before block 42 existed does not hold it: read as blank.
+    If key = "SummaryRank" Then
+        If Not RevisionStoredValue(expectedRevision, key, before) Then before = Null
+    Else
+        before = MajorRevisionValue(expectedRevision, key)
+    End If
+    baselineRead = True
     If SameFieldValue(before, value) Then UXGridEdit = True: Exit Function
     Dim reportID As Long, groupID As Long, snapshot As Long, newSet As Long, revision As Long, changes As Object
     reportID = f!ReportID
@@ -633,7 +688,7 @@ Failed:
 End Function
 
 Public Function UXSortGrid(ByVal key As String) As Boolean
- Dim f As Access.Form, field As DAO.Field, allowed As Boolean, id As Long, rows As DAO.Recordset
+ Dim f As Access.Form, field As DAO.Field, allowed As Boolean, id As Long, rows As DAO.Recordset, orderBy As String
  On Error GoTo Failed
  If Not UXGridDrain() Then Exit Function
  Set f = Forms!frmUXComparison!uxTraitGrid.Form
@@ -647,7 +702,9 @@ Public Function UXSortGrid(ByVal key As String) As Boolean
  If f.Dirty Then f.Dirty = False
  If gridSortKey = key Then gridSortDescending = Not gridSortDescending Else gridSortDescending = False
  gridSortKey = key
- Set rows = cacheDB.OpenRecordset("SELECT * FROM PendingTraits ORDER BY [" & key & "] " & IIf(gridSortDescending, "DESC", "ASC") & ", SortOrdinal", dbOpenDynaset)
+ orderBy = "[" & key & "]"
+ If key = "SummaryRank" Then orderBy = "IIf([SummaryRank] Is Null,99999,Val([SummaryRank]))"
+ Set rows = cacheDB.OpenRecordset("SELECT * FROM PendingTraits ORDER BY " & orderBy & " " & IIf(gridSortDescending, "DESC", "ASC") & ", SortOrdinal", dbOpenDynaset)
  Set f.Recordset = rows
  If id > 0 Then rows.FindFirst "ReportID=" & id
  UXSortGrid = True: Exit Function

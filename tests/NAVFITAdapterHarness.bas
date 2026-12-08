@@ -7,17 +7,20 @@ Private Sub Check(ByVal condition As Boolean, ByVal message As String)
     If Not condition Then Err.Raise vbObjectError + 5200, , message
 End Sub
 Public Function TestNAVFITAdapter(ByVal sourcePath As String, ByVal outputPath As String) As String
-    Dim blockSeen As Boolean, stage As String
+    Dim blockSeen As Boolean, rankSeen As Boolean, stage As String
     Dim source As DAO.Database, target As DAO.Database, r As DAO.Recordset, t As DAO.Recordset, values As Object, row As Variant, parts As Variant, k As Variant, n As Long, id As Long, incoming As Object, saved As Object, key As Variant
     On Error GoTo Failed
     checks = 0
     For Each k In Array("EVAL", "CHIEFEVAL", "FITREP")
-        Check NAVFITMapRows(CStr(k)).Count = IIf(k = "CHIEFEVAL", 96, IIf(k = "EVAL", 76, 75)), "Incomplete saved-field coverage"
+        Check NAVFITMapRows(CStr(k)).Count = IIf(k = "CHIEFEVAL", 97, IIf(k = "EVAL", 76, 75)), "Incomplete saved-field coverage"
         For n = 0 To 5
             Check NAVFITEncode(NAVFITDecode(n, "trait"), "trait") = n, "Trait code round trip"
             Check NAVFITEncode(NAVFITDecode(n, "promotion"), "promotion") = n, "Promotion code round trip"
         Next
     Next
+    'CHIEFEVAL block 42: NAVFIT98A stores a Long, 0 when blank.
+    Check IsNull(NAVFITDecode(0, "rank")) And NAVFITDecode(12, "rank") = "12", "Rank decode"
+    Check NAVFITEncode(Null, "rank") = 0 And NAVFITEncode("", "rank") = 0 And NAVFITEncode("7", "rank") = 7, "Rank encode"
     Check NAVFITDecode("26SEP30", "counseling", 2000) = "2026-09-30", "Counseling decode"
     Check NAVFITEncode("2026-09-30", "counseling") = "26SEP30", "Counseling encode"
     For Each k In Array("NOT REQ", "NOT PERF")
@@ -61,9 +64,16 @@ Public Function TestNAVFITAdapter(ByVal sourcePath As String, ByVal outputPath A
         Else
             Check IsNull(saved("Qualifications")), saved("FormKind") & " imported block 44"
         End If
+        'Block 42 (SummaryRank) is CHIEFEVAL-only.
+        If saved("FormKind") = "CHIEFEVAL" Then
+            Check saved("SummaryRank") = "3", "CHIEFEVAL block 42 not imported": rankSeen = True
+        Else
+            Check IsNull(saved("SummaryRank")), saved("FormKind") & " imported block 42"
+        End If
     Next
     Call CloseReviewFile
     Check blockSeen, "No EVAL import checked block 44"
+    Check rankSeen, "No CHIEFEVAL import checked block 42"
     'Block 8 as NAVFIT98A stores it: any case and spacing is accepted; a value Swift does
     'not list comes in blank instead of stopping the import, and the receipt keeps it.
     stage = "block8 unit"

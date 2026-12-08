@@ -46,6 +46,7 @@ Public Function EvalmanTitleForField(ByVal key As String) As String
         Case "CounselorName", "CounselorLastName", "CounselorFirstInitial", "CounselorMiddleInitial": t = "Block 31:"
         Case "AssignmentRecommendationA", "AssignmentRecommendationB": t = "EVAL Block 41:"
         Case "RaterName", "RaterDate": t = "EVAL Block 42:"
+        Case "SummaryRank": t = "CHIEFEVAL Block 42:"
         Case "OfficialComments": t = "EVAL Block 43:"
         Case "Qualifications": t = "EVAL Block 44:"
         Case "PromotionRecommendation": t = "EVAL Block 45:"

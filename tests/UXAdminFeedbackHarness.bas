@@ -96,7 +96,8 @@ Public Function TestUXAdminFeedback() As String
     DoCmd.Close acForm, "frmUXSeniorEditor", acSaveNo
     CheckLegacyBlock28
     CheckBlock44Backfill
-    TestUXAdminFeedback = "PASS: " & checks & " admin, Block 28, Block 44 backfill, comparison and snippet assertions": Exit Function
+    CheckBlock42Backfill
+    TestUXAdminFeedback = "PASS: " & checks & " admin, Block 28, Block 42 and 44 backfill, comparison and snippet assertions": Exit Function
 Failed:
     TestUXAdminFeedback = "FAIL after " & checks & ": " & Err.Number & " " & Err.Description
 End Function
@@ -220,6 +221,66 @@ Private Sub CheckBlock44Backfill()
     Call CommitSavedFields(id, CurrentRevision(id), values, "Routine save after restore")
     Check RevisionFields(CurrentRevision(id))("Qualifications") = text And Nz(DLookup("Qualifications", "Report", "ReportID=" & id), "") = text, "Routine save changed restored block 44"
     AssertReportCache id
+End Sub
+'Schema 52 restores CHIEFEVAL block 42 from the retained NAVFIT98A SummaryRank (Long, 0 when blank).
+Private Sub AddSyntheticRank(ByVal receipt As Long, ByVal rank As String)
+    Dim r As DAO.Recordset
+    Set r = CurrentDb.OpenRecordset("ImportRawValue", dbOpenDynaset)
+    r.AddNew: r!ImportReceiptID = receipt: r!SourceTable = "Reports": r!SourceRow = 0
+    r!FieldOrdinal = 2: r!FieldKey = "SummaryRank": r!DAOType = 4: r!RawValue = "9": r!IsNullValue = False: r.Update
+    r.AddNew: r!ImportReceiptID = receipt: r!SourceTable = "Reports": r!SourceRow = 1
+    r!FieldOrdinal = 2: r!FieldKey = "SummaryRank": r!DAOType = 4: r!RawValue = rank: r!IsNullValue = False: r.Update
+    r.Close
+End Sub
+Private Sub MakePreBlock42(ByVal id As Long)
+    'Schema 51: sealed sparse revisions at catalogue 3, no block 42 row, empty cache.
+    Dim r As DAO.Recordset
+    CurrentDb.Execute "DELETE FROM RevisionValue WHERE FieldKey='SummaryRank' AND RevisionID In (SELECT RevisionID FROM ReportRevision WHERE ReportID=" & id & ")", dbFailOnError
+    CurrentDb.Execute "UPDATE ReportRevision SET FieldDefinitionVersion=3 WHERE ReportID=" & id, dbFailOnError
+    Set r = CurrentDb.OpenRecordset("SELECT RevisionID FROM ReportRevision WHERE ReportID=" & id & " AND ValueHash Is Not Null", dbOpenSnapshot)
+    Do While Not r.EOF: SealRevision CurrentDb, CLng(r!RevisionID): r.MoveNext: Loop
+    r.Close
+    CurrentDb.Execute "UPDATE Report SET SummaryRank=Null WHERE ReportID=" & id, dbFailOnError
+End Sub
+Private Sub CheckBlock42Backfill()
+    Dim id As Long, before As Long, applied As Long, blankRank As Long, evalReport As Long, values As Object, receipt As Long, restoredCount As Long
+    id = CommitDraft(0, "CHIEFEVAL", "Block 42 source", "Synthetic chief member", Null, Null, "")
+    before = CurrentRevision(id)
+    Set values = CreateObject("Scripting.Dictionary"): values.Add "Title", "Block 42 imported"
+    Call CommitSavedFields(id, before, values, "Synthetic NAVFIT import")
+    applied = CurrentRevision(id)
+    receipt = SyntheticNavfitReceipt(id, 52, applied, "")
+    AddSyntheticRank receipt, "3"
+    Set values = CreateObject("Scripting.Dictionary"): values.Add "DraftNotes", "Later local edit"
+    Call CommitSavedFields(id, applied, values, "Later edit")
+    MakePreBlock42 id
+    Check DCount("*", "ReportRevision", "ReportID=" & id & " AND ValueHash Is Not Null") > 0, "Block 42 fixture has no sealed revision"
+    'A native 0 is blank, and an EVAL has no block 42.
+    blankRank = CommitDraft(0, "CHIEFEVAL", "Block 42 blank", "Synthetic blank chief", Null, Null, "")
+    receipt = SyntheticNavfitReceipt(blankRank, 53, CurrentRevision(blankRank), "")
+    AddSyntheticRank receipt, "0"
+    MakePreBlock42 blankRank
+    evalReport = CommitDraft(0, "EVAL", "Block 42 EVAL", "Synthetic EVAL member", Null, Null, "")
+    receipt = SyntheticNavfitReceipt(evalReport, 54, CurrentRevision(evalReport), "")
+    AddSyntheticRank receipt, "2"
+    MakePreBlock42 evalReport
+    DBEngine.Workspaces(0).BeginTrans
+    restoredCount = MigrateSummaryRank(CurrentDb)
+    DBEngine.Workspaces(0).CommitTrans
+    Check restoredCount >= 1, "Block 42 restored nothing"
+    Check Nz(DLookup("SummaryRank", "Report", "ReportID=" & id), "") = "3", "Block 42 cache not restored"
+    AssertReportCache id
+    Check SavedFields(id)("SummaryRank") = "3", "Saved values omit restored block 42"
+    'Restored sealed revisions are resealed, so they still pass the checksum.
+    AssertRevisionSeal applied, RevisionValueRows(CurrentDb, applied)
+    AssertRevisionSeal CurrentRevision(id), RevisionValueRows(CurrentDb, CurrentRevision(id))
+    Check DCount("*", "RevisionValue", "FieldKey='SummaryRank' AND RevisionID=" & before) = 0, "Revision before the import gained block 42"
+    Check DCount("*", "ReportEvent", "ReportID=" & id & " AND EventKind='Block 42 restored from NAVFIT98A'") = 1, "Block 42 restore event missing"
+    Check IsNull(DLookup("SummaryRank", "Report", "ReportID=" & blankRank)) And DCount("*", "ReportEvent", "ReportID=" & blankRank & " AND EventKind Like 'Block 42*'") = 0, "Native 0 restored as a rank"
+    Check IsNull(DLookup("SummaryRank", "Report", "ReportID=" & evalReport)) And DCount("*", "ReportEvent", "ReportID=" & evalReport & " AND EventKind Like 'Block 42*'") = 0, "EVAL gained block 42"
+    AssertReportCache blankRank: AssertReportCache evalReport
+    Call MigrateSummaryRank(CurrentDb)
+    Check DCount("*", "ReportEvent", "ReportID=" & id & " AND EventKind Like 'Block 42*'") = 1, "Second block 42 restore repeated the event"
 End Sub
 
 

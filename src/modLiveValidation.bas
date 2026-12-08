@@ -37,6 +37,7 @@ Public Function ValidationPolicyReference(ByVal code As String) As String
         Case "UIC-FORMAT": page = "1-2": pdfPage = 31: locator = "paragraph 1-2, Unit ID Code, block 6": excerpt = "The first four characters of a UIC must be numbers."
         Case "COUNSELING": page = "1-13": pdfPage = 42: locator = "paragraph 1-2, DATE COUNSELED, block 30": excerpt = "If counseling was not performed for any other reason, enter ""NOT PERF."""
         Case "COUNSELOR": page = "1-13": pdfPage = 42: locator = "paragraph 1-2, COUNSELOR, block 31": excerpt = "If the entry in block 30 is NOT PERF, enter a brief explanation in block 31"
+        Case "GROUP-RANK": page = "1-15": pdfPage = 44: locator = "paragraph 1-2, SUMMARY RANKING, CHIEFEVAL block 42": excerpt = "Every member's ranking (hard breakout) within their competitive group must be displayed here."
         Case "CAREER-PRESENT": page = "1-15": pdfPage = 44: locator = "paragraph 1-2, CAREER RECOMMENDATIONS": excerpt = "If no recommendation is appropriate, enter ""NA"" or ""NONE"" in the first block."
         Case "PARTIAL-NOB-LIMIT", "PARTIAL-NOB-MARKS": page = "6-1": pdfPage = 91: locator = "paragraph 6-3": excerpt = "Grade up to three traits and mark all other traits and the promotion recommendation as ""NOB."""
         Case "PARTIAL-NOB-ADVERSE": page = "6-1": pdfPage = 91: locator = "paragraph 6-3": excerpt = "An Observed report with an ""NOB"" promotion recommendation cannot be submitted if the member receives a 1.0 in any trait"
@@ -139,6 +140,7 @@ Public Function ValidateLiveFields(ByVal f As Object, Optional ByVal reportID As
                 If UXFieldDigits(CStr(key)) > 0 And key <> "UnitUIC" And key <> "ReportingSeniorUIC" Then
                     If Len(text) <> UXFieldDigits(CStr(key)) Or text Like "*[!0-9]*" Then VAdd findings, f, reportID, CStr(key), "Invalid entry", "APP-DIGITS", "Enter exactly " & UXFieldDigits(CStr(key)) & " digits (stored without punctuation)."
                 End If
+                If key = "SummaryRank" And (text Like "*[!0-9]*" Or Not text Like "*[1-9]*") Then VAdd findings, f, reportID, CStr(key), "Invalid entry", "APP-RANK", "Enter the member's ranking as a whole number, 1 for the top."
                 If UXFieldDate(CStr(key)) And Not IsDate(text) And Not (key = "CounselingDate" And IsCounselingStatus(text)) Then VAdd findings, f, reportID, CStr(key), "Invalid entry", "APP-DATE", "Enter a valid date."
                 options = UXFieldOptions(CStr(key)): allowed = False
                 If Len(options) > 0 Then
@@ -466,8 +468,18 @@ Public Function ValidateLiveGroup(ByVal groupID As Long, Optional ByVal override
             Next
         End If
     Next
+    'CHIEFEVAL block 42: each observed member holds a different rank within the group.
+    Set seen = CreateObject("Scripting.Dictionary")
+    For Each row In rows
+        Set f = row("Fields"): value = VText(f, "SummaryRank")
+        If VText(f, "FormKind") = "CHIEFEVAL" And Val(value) > 0 And Not value Like "*[!0-9]*" Then
+            If Val(value) > observed Then VAdd findings, f, CLng(row("ID")), "SummaryRank", "Needs review", "GROUP-RANK", "Summary ranking " & value & " is past the " & observed & " observed members of this group."
+            If seen.Exists(CStr(Val(value))) Then VAdd findings, f, CLng(row("ID")), "SummaryRank", "Policy issue", "GROUP-RANK", "Another member of this group also has summary ranking " & value & "."
+            seen(CStr(Val(value))) = True
+        End If
+    Next
     If rows.count > 0 Then
-        Set row = rows(1): Set f = row("Fields"): grade = Nz(DLookup("Paygrade", "SummaryGroup", "GroupID=" & groupID), "")
+        Set row = rows(1): Set f = row("Fields"): grade =Nz(DLookup("Paygrade", "SummaryGroup", "GroupID=" & groupID), "")
         If VText(f, "FormKind") = "FITREP" Then code = "GROUP-OFFICER" Else code = "GROUP-ENLISTED"
         VAdd findings, f, CLng(row("ID")), "RankRate", "Needs review", code, GroupReviewLabel(groupID)
         If observed > 0 And Not keysUnresolved And Not keysMixed And Not ((grade = "O1" Or grade = "O2") And (unknownLDO Or (ldo And nonLDO))) Then

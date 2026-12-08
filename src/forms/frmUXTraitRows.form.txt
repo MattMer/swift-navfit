@@ -372,19 +372,19 @@ Begin Form
                     TextFontFamily =34
                     Left =11150
                     Top =20
-                    Width =1350
+                    Width =650
                     Height =900
                     FontSize =8
                     ForeColor =4205854
-                    Name ="headingAssignmentRecommendationA"
-                    Caption ="Career recommendation 1"
+                    Name ="headingSummaryRank"
+                    Caption ="Rank"
                     FontName ="Segoe UI"
-                    OnClick ="=UXSortGrid(\"AssignmentRecommendationA\")"
-                    Tag ="11150:1350"
+                    OnClick ="=UXSortGrid(\"SummaryRank\")"
+                    Tag ="11150:650"
                     ControlTipText ="Click to sort; click again to reverse"
                     LayoutCachedLeft =11150
                     LayoutCachedTop =20
-                    LayoutCachedWidth =12500
+                    LayoutCachedWidth =11800
                     LayoutCachedHeight =920
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
@@ -392,9 +392,31 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =12550
+                    Left =11850
                     Top =20
-                    Width =1350
+                    Width =1250
+                    Height =900
+                    FontSize =8
+                    ForeColor =4205854
+                    Name ="headingAssignmentRecommendationA"
+                    Caption ="Career recommendation 1"
+                    FontName ="Segoe UI"
+                    OnClick ="=UXSortGrid(\"AssignmentRecommendationA\")"
+                    Tag ="11850:1250"
+                    ControlTipText ="Click to sort; click again to reverse"
+                    LayoutCachedLeft =11850
+                    LayoutCachedTop =20
+                    LayoutCachedWidth =13100
+                    LayoutCachedHeight =920
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =13150
+                    Top =20
+                    Width =1250
                     Height =900
                     FontSize =8
                     ForeColor =4205854
@@ -402,11 +424,11 @@ Begin Form
                     Caption ="Career recommendation 2"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"AssignmentRecommendationB\")"
-                    Tag ="12550:1350"
+                    Tag ="13150:1250"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =12550
+                    LayoutCachedLeft =13150
                     LayoutCachedTop =20
-                    LayoutCachedWidth =13900
+                    LayoutCachedWidth =14400
                     LayoutCachedHeight =920
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
@@ -414,9 +436,9 @@ Begin Form
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =13950
+                    Left =14450
                     Top =20
-                    Width =1000
+                    Width =900
                     Height =900
                     FontSize =8
                     ForeColor =4205854
@@ -424,11 +446,11 @@ Begin Form
                     Caption ="Prior ITA"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"PriorITA\")"
-                    Tag ="13950:1000"
+                    Tag ="14450:900"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =13950
+                    LayoutCachedLeft =14450
                     LayoutCachedTop =20
-                    LayoutCachedWidth =14950
+                    LayoutCachedWidth =15350
                     LayoutCachedHeight =920
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
@@ -436,9 +458,9 @@ Begin Form
                 Begin Label
                     OverlapFlags =87
                     TextFontFamily =34
-                    Left =14950
+                    Left =15400
                     Top =20
-                    Width =2100
+                    Width =1650
                     Height =900
                     FontSize =8
                     ForeColor =4205854
@@ -446,9 +468,9 @@ Begin Form
                     Caption ="Prior promotion"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"PriorPromotion\")"
-                    Tag ="14950:2100"
+                    Tag ="15400:1650"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =14950
+                    LayoutCachedLeft =15400
                     LayoutCachedTop =20
                     LayoutCachedWidth =17050
                     LayoutCachedHeight =920
@@ -1079,27 +1101,32 @@ Begin Form
                         End
                     End
                 End
-                Begin TextBox
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    RowSourceTypeInt =1
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =11150
                     Top =40
-                    Width =1350
+                    Width =650
                     Height =360
                     FontSize =10
                     TabIndex =14
                     BorderColor =13285543
                     ForeColor =4205854
-                    Name ="AssignmentRecommendationA"
-                    ControlSource ="AssignmentRecommendationA"
-                    AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationA\")"
+                    AllowValueListEdits =0
+                    Name ="SummaryRank"
+                    ControlSource ="SummaryRank"
+                    RowSourceType ="Value List"
+                    RowSource ="1"
+                    AfterUpdate ="=UXGridQueue(\"SummaryRank\")"
                     FontName ="Segoe UI"
-                    Tag ="11150:1350"
+                    Tag ="11150:650"
 
                     LayoutCachedLeft =11150
                     LayoutCachedTop =40
-                    LayoutCachedWidth =12500
+                    LayoutCachedWidth =11800
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1113,10 +1140,10 @@ Begin Form
                             Width =15
                             Height =15
                             FontSize =1
-                            Name ="anAssignmentRecommendationA"
+                            Name ="anSummaryRank"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
-                            Caption ="Career recommendation 1"
+                            Caption ="Summary ranking"
                             LayoutCachedLeft =11150
                             LayoutCachedTop =40
                             LayoutCachedWidth =11165
@@ -1128,23 +1155,23 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =12550
+                    Left =11850
                     Top =40
-                    Width =1350
+                    Width =1250
                     Height =360
                     FontSize =10
                     TabIndex =15
                     BorderColor =13285543
                     ForeColor =4205854
-                    Name ="AssignmentRecommendationB"
-                    ControlSource ="AssignmentRecommendationB"
-                    AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationB\")"
+                    Name ="AssignmentRecommendationA"
+                    ControlSource ="AssignmentRecommendationA"
+                    AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationA\")"
                     FontName ="Segoe UI"
-                    Tag ="12550:1350"
+                    Tag ="11850:1250"
 
-                    LayoutCachedLeft =12550
+                    LayoutCachedLeft =11850
                     LayoutCachedTop =40
-                    LayoutCachedWidth =13900
+                    LayoutCachedWidth =13100
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1153,7 +1180,52 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =12550
+                            Left =11850
+                            Top =40
+                            Width =15
+                            Height =15
+                            FontSize =1
+                            Name ="anAssignmentRecommendationA"
+                            FontName ="Segoe UI"
+                            ThemeFontIndex =-1
+                            Caption ="Career recommendation 1"
+                            LayoutCachedLeft =11850
+                            LayoutCachedTop =40
+                            LayoutCachedWidth =11865
+                            LayoutCachedHeight =55
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =13150
+                    Top =40
+                    Width =1250
+                    Height =360
+                    FontSize =10
+                    TabIndex =16
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    Name ="AssignmentRecommendationB"
+                    ControlSource ="AssignmentRecommendationB"
+                    AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationB\")"
+                    FontName ="Segoe UI"
+                    Tag ="13150:1250"
+
+                    LayoutCachedLeft =13150
+                    LayoutCachedTop =40
+                    LayoutCachedWidth =14400
+                    LayoutCachedHeight =400
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =13150
                             Top =40
                             Width =15
                             Height =15
@@ -1162,9 +1234,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Career recommendation 2"
-                            LayoutCachedLeft =12550
+                            LayoutCachedLeft =13150
                             LayoutCachedTop =40
-                            LayoutCachedWidth =12565
+                            LayoutCachedWidth =13165
                             LayoutCachedHeight =55
                         End
                     End
@@ -1176,23 +1248,23 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =13950
+                    Left =14450
                     Top =40
-                    Width =1000
+                    Width =900
                     Height =360
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =17
                     BackColor =15985893
                     BorderColor =13285543
                     ForeColor =8746084
                     Name ="PriorITA"
                     ControlSource ="PriorITA"
                     FontName ="Segoe UI"
-                    Tag ="13950:1000"
+                    Tag ="14450:900"
 
-                    LayoutCachedLeft =13950
+                    LayoutCachedLeft =14450
                     LayoutCachedTop =40
-                    LayoutCachedWidth =14950
+                    LayoutCachedWidth =15350
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1201,7 +1273,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =13950
+                            Left =14450
                             Top =40
                             Width =15
                             Height =15
@@ -1210,9 +1282,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Prior ITA"
-                            LayoutCachedLeft =13950
+                            LayoutCachedLeft =14450
                             LayoutCachedTop =40
-                            LayoutCachedWidth =13965
+                            LayoutCachedWidth =14465
                             LayoutCachedHeight =55
                         End
                     End
@@ -1224,21 +1296,21 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =14950
+                    Left =15400
                     Top =40
-                    Width =2100
+                    Width =1650
                     Height =360
                     FontSize =10
-                    TabIndex =17
+                    TabIndex =18
                     BackColor =15985893
                     BorderColor =13285543
                     ForeColor =8746084
                     Name ="PriorPromotion"
                     ControlSource ="PriorPromotion"
                     FontName ="Segoe UI"
-                    Tag ="14950:2100"
+                    Tag ="15400:1650"
 
-                    LayoutCachedLeft =14950
+                    LayoutCachedLeft =15400
                     LayoutCachedTop =40
                     LayoutCachedWidth =17050
                     LayoutCachedHeight =400
@@ -1249,7 +1321,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =95
-                            Left =14950
+                            Left =15400
                             Top =40
                             Width =15
                             Height =15
@@ -1258,9 +1330,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Prior promotion recommendation"
-                            LayoutCachedLeft =14950
+                            LayoutCachedLeft =15400
                             LayoutCachedTop =40
-                            LayoutCachedWidth =14965
+                            LayoutCachedWidth =15415
                             LayoutCachedHeight =55
                         End
                     End
@@ -1278,7 +1350,7 @@ Begin Form
                     Width =620
                     Height =360
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =19
                     BackColor =15985893
                     BorderColor =13285543
                     ForeColor =8746084

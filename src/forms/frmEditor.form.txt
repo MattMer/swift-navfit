@@ -3813,6 +3813,34 @@ Begin Form
                 End
                 Begin TextBox
                     Visible = NotDefault
+                    OverlapFlags =255
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =4999
+                    Top =5050
+                    Width =3871
+                    Height =360
+                    FontSize =10
+                    TabIndex =167
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    Name ="txtSummaryRank"
+                    AfterUpdate ="=UXRefreshEditor()"
+                    FontName ="Segoe UI"
+                    OnChange ="=UXLiveTyped()"
+                    Tag ="BUFFER"
+
+                    LayoutCachedLeft =4999
+                    LayoutCachedTop =5050
+                    LayoutCachedWidth =8870
+                    LayoutCachedHeight =5410
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin TextBox
+                    Visible = NotDefault
                     ScrollBars =2
                     OverlapFlags =255
                     TextFontFamily =34

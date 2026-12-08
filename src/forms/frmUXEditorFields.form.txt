@@ -6926,6 +6926,80 @@ Begin Form
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =255
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =200
+                    Top =200
+                    Width =3600
+                    Height =450
+                    FontSize =10
+                    TabIndex =107
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    AllowValueListEdits =0
+                    Name ="txtSummaryRank"
+                    RowSourceType ="Value List"
+                    RowSource ="1;1 of 1"
+                    ColumnWidths ="0;1440"
+                    AfterUpdate ="=UXSurfaceEdited(\"SummaryRank\")"
+                    FontName ="Segoe UI"
+                    OnChange ="=UXLiveTyped()"
+                    Tag ="SURF:SummaryRank"
+                    OnGotFocus ="=UXBlockGuideFollow(\"SummaryRank\")"
+
+                    LayoutCachedLeft =200
+                    LayoutCachedTop =200
+                    LayoutCachedWidth =3800
+                    LayoutCachedHeight =650
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            OverlapFlags =255
+                            TextFontFamily =34
+                            Left =200
+                            Top =100
+                            Width =3600
+                            Height =450
+                            FontSize =10
+                            ForeColor =4205854
+                            Name ="labelSummaryRank"
+                            Caption ="Summary Ranking"
+                            FontName ="Segoe UI"
+                            LayoutCachedLeft =200
+                            LayoutCachedTop =100
+                            LayoutCachedWidth =3800
+                            LayoutCachedHeight =550
+                            ThemeFontIndex =-1
+                            ForeThemeColorIndex =-1
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =200
+                    Top =900
+                    Width =3600
+                    Height =250
+                    FontSize =9
+                    ForeColor =4205854
+                    Name ="errSummaryRank"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =200
+                    LayoutCachedTop =900
+                    LayoutCachedWidth =3800
+                    LayoutCachedHeight =1150
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
                 Begin TextBox
                     Locked = NotDefault
                     ScrollBars =2

@@ -8,7 +8,7 @@ Public Function MigrateWorkspace(ByVal sourcePath As String, Optional ByVal show
     Dim tables As Variant, n As Variant, i As Long, ver As Long, sql As String
     Dim names As String, vals As String, trans As Boolean, message As String, stage As String, sourceSQL As String, temporaryQuery As String
     Dim fieldName As String, deferred As Variant, relationPair As Variant, copyStarted As Single, verifyStarted As Single
-    Dim table As DAO.TableDef, known As Boolean, targetVersion As Long, copiedRows As Long, checkedRows As Long, committed As Boolean, restored As Long
+    Dim table As DAO.TableDef, known As Boolean, targetVersion As Long, copiedRows As Long, checkedRows As Long, committed As Boolean, restored As Long, rankRestored As Long
     On Error GoTo Failed
     Set reader = DBEngine.CreateWorkspace("SwiftRead", "admin", "", dbUseJet)
     Set s = reader.OpenDatabase(sourcePath, False, True)
@@ -18,7 +18,7 @@ Public Function MigrateWorkspace(ByVal sourcePath As String, Optional ByVal show
     'Release 0.55.0 still imports schemas 1-48 and bridges older workspaces. The source
     'is at least 35 and never newer than the target, so no older-schema branches remain.
     If ver >= 1 And ver < 35 Then Err.Raise vbObjectError + 301, "modMigration.MigrateWorkspace", "Unsupported source schema " & ver & ". This version imports workspaces from release 0.49.0 (schema 35) onward. Import the file into a Swift NAVFIT 0.55.0 Blank first, then import that workspace here."
-    If ver < 35 Or ver > 51 Then Err.Raise vbObjectError + 301, "modMigration.MigrateWorkspace", "Unsupported source schema."
+    If ver < 35 Or ver > 52 Then Err.Raise vbObjectError + 301, "modMigration.MigrateWorkspace", "Unsupported source schema."
     targetVersion = DLookup("SchemaVersion", "AppMetadata")
     'The target is always this version's own workspace, so its bound follows SCHEMA_VERSION.
     If targetVersion < 35 Or targetVersion > SCHEMA_VERSION Then Err.Raise vbObjectError + 302, "modMigration.MigrateWorkspace", "Target schema must be 35 through " & SCHEMA_VERSION & "."
@@ -159,6 +159,11 @@ NextCheck:
         If showProgress Then Application.Run "WorkspaceImportProgress", "Restoring EVAL block 44 from NAVFIT98A imports..."
         restored = MigrateQualifications()
     End If
+    'Schema 52 adds CHIEFEVAL block 42 (summary ranking).
+    If targetVersion >= 52 And ver < 52 Then
+        stage = "Restore block 42"
+        rankRestored = MigrateSummaryRank(CurrentDb)
+    End If
     MigrateAuditHistory
     If Len(expectedHash) > 0 Then
         If showProgress Then Application.Run "WorkspaceImportProgress", "All copied fields verified. Checking source is unchanged..."
@@ -171,6 +176,7 @@ NextCheck:
     UXLoadContext
     MigrateWorkspace = "PASS: all original rows and fields verified; schema " & ver & " to " & targetVersion
     If restored > 0 Then MigrateWorkspace = MigrateWorkspace & "; block 44 restored on " & restored & IIf(restored = 1, " report", " reports") & " from NAVFIT98A imports"
+    If rankRestored > 0 Then MigrateWorkspace = MigrateWorkspace & "; block 42 restored on " & rankRestored & IIf(rankRestored = 1, " report", " reports") & " from NAVFIT98A imports"
     Exit Function
 Failed:
     Dim swiftPrimary As Object
@@ -285,44 +291,63 @@ Private Function MigrationDifference(ByVal field As DAO.Field) As String
     MigrationDifference = "((" & a & " Is Null)<>(" & b & " Is Null) OR " & compare & ")"
 End Function
 
-'Schema 46 adds EVAL block 44 (Qualifications). Each NAVFIT98A full import kept the
-'native Qualifications column in ImportRawValue (read with NativeReportMemo). For an EVAL whose latest active full
-'import carried text, add that text to the import's revision and each later one that
-'does not record the field, then to the report cache when its head is among them.
-'Disposed revisions, earlier revisions and recorded values are left alone. A report
-'event records the restore. Returns the number of reports restored.
 Public Function MigrateQualifications() As Long
-    Dim db As DAO.Database, reports As DAO.Recordset, raw As DAO.Recordset, revisions As DAO.Recordset, values As DAO.Recordset, e As DAO.Recordset
-    Dim receipt As Variant, text As String, head As Long, headRestored As Boolean, author As Long, applied As Long
-    Set db = CurrentDb
-    Set reports = db.OpenRecordset("SELECT ReportID FROM Report WHERE FormKind='EVAL' ORDER BY ReportID", dbOpenSnapshot)
+    MigrateQualifications = RestoreNativeField(CurrentDb, "EVAL", "Qualifications", dbMemo, 3, "Block 44 restored from NAVFIT98A")
+End Function
+
+'Schema 52 adds CHIEFEVAL block 42 (SummaryRank, NAVFIT98A Long, 0 when blank).
+Public Function MigrateSummaryRank(ByVal db As DAO.Database) As Long
+    MigrateSummaryRank = RestoreNativeField(db, "CHIEFEVAL", "SummaryRank", dbLong, 4, "Block 42 restored from NAVFIT98A")
+End Function
+
+'A field added to the catalogue (fieldVersion) that NAVFIT98A imports kept only as a
+'native value in ImportRawValue. For a report of kind, each active full import that
+'carried a value (text, or a Long above 0) gives it to its own revision and each later
+'one up to the next import, where the revision does not record the field. Those are
+'resealed with a checksum, and the report cache is updated when its head is among them.
+'Disposed and earlier revisions and recorded values are left alone. A report event
+'records the restore. db is the workspace or a data file being upgraded. Returns the
+'number of reports restored.
+Private Function RestoreNativeField(ByVal db As DAO.Database, ByVal kind As String, ByVal key As String, ByVal daoType As Long, ByVal fieldVersion As Long, ByVal eventKind As String) As Long
+    Dim reports As DAO.Recordset, receipts As DAO.Recordset, raw As DAO.Recordset, revisions As DAO.Recordset, values As DAO.Recordset, e As DAO.Recordset
+    Dim text As String, head As Long, author As Long, applied As Long, upper As Long, restored As Boolean
+    Set reports = db.OpenRecordset("SELECT ReportID FROM Report WHERE FormKind=" & QuoteSQL(kind) & " ORDER BY ReportID", dbOpenSnapshot)
     Do While Not reports.EOF
-        receipt = MajorScalar("SELECT Max(ImportReceiptID) FROM ImportReceipt WHERE ReportID=" & reports!ReportID & " AND IsUndone=False AND AdapterVersion='navfit-full-v1/local-CStr'")
-        If Not IsNull(receipt) Then
-            text = "": applied = 0
-            text = Nz(NativeReportMemo(CLng(receipt), "Qualifications"), "")
-            Set raw = db.OpenRecordset("SELECT AppliedRevisionID,AuthorProfileID FROM ImportReceipt WHERE ImportReceiptID=" & CLng(receipt), dbOpenSnapshot)
-            applied = Nz(raw!AppliedRevisionID, 0): author = raw!AuthorProfileID
-            raw.Close
-            If Len(Trim$(text)) > 0 And applied > 0 Then
-                head = ReportHeadRevision(reports!ReportID): headRestored = False
-                Set revisions = db.OpenRecordset("SELECT RevisionID FROM ReportRevision WHERE ReportID=" & reports!ReportID & " AND RevisionID>=" & applied & " AND Not Nz(ValuesDisposed,False) AND (Nz(ValueEncoding,0)=0 Or Nz(FieldDefinitionVersion,0)<3) AND RevisionID Not In (SELECT RevisionID FROM RevisionValue WHERE FieldKey='Qualifications') ORDER BY RevisionID", dbOpenSnapshot)
+        Set raw = db.OpenRecordset("SELECT RevisionID FROM ReportHead WHERE ReportID=" & reports!ReportID, dbOpenSnapshot)
+        head = 0: If Not raw.EOF Then head = Nz(raw!RevisionID, 0)
+        raw.Close
+        restored = False: upper = 0: author = 0
+        Set receipts = db.OpenRecordset("SELECT ImportReceiptID,AppliedRevisionID,AuthorProfileID FROM ImportReceipt WHERE ReportID=" & reports!ReportID & " AND IsUndone=False AND AdapterVersion='navfit-full-v1/local-CStr' AND Nz(AppliedRevisionID,0)>0 ORDER BY AppliedRevisionID DESC, ImportReceiptID DESC", dbOpenSnapshot)
+        Do While Not receipts.EOF
+            applied = receipts!AppliedRevisionID
+            text = Nz(NativeReportMemo(CLng(receipts!ImportReceiptID), key, daoType, db), "")
+            If daoType = dbLong Then
+                If Val(text) <= 0 Then text = "" Else text = CStr(CLng(text))
+            End If
+            If Len(Trim$(text)) > 0 Then
+                Set revisions = db.OpenRecordset("SELECT RevisionID,ValueHash FROM ReportRevision WHERE ReportID=" & reports!ReportID & " AND RevisionID>=" & applied & IIf(upper > 0, " AND RevisionID<" & upper, "") & " AND Not Nz(ValuesDisposed,False) AND (Nz(ValueEncoding,0)=0 Or Nz(FieldDefinitionVersion,0)<" & fieldVersion & ") AND RevisionID Not In (SELECT RevisionID FROM RevisionValue WHERE FieldKey=" & QuoteSQL(key) & ") ORDER BY RevisionID", dbOpenSnapshot)
                 If Not revisions.EOF Then
                     Set values = db.OpenRecordset("RevisionValue", dbOpenDynaset, dbAppendOnly)
                     Do While Not revisions.EOF
-                        values.AddNew: values!RevisionID = revisions!RevisionID: values!FieldKey = "Qualifications": values!ValueText = text: values!IsNullValue = False: values.Update
-                        If Not IsNull(MajorScalar("SELECT ValueHash FROM ReportRevision WHERE RevisionID=" & revisions!RevisionID)) Then SealRevision db, CLng(revisions!RevisionID)
-                        If revisions!RevisionID = head Then headRestored = True
+                        values.AddNew: values!RevisionID = revisions!RevisionID: values!FieldKey = key: values!ValueText = text: values!IsNullValue = False: values.Update
+                        If Not IsNull(revisions!ValueHash) Then SealRevision db, CLng(revisions!RevisionID)
+                        If revisions!RevisionID = head Then db.Execute "UPDATE Report SET [" & key & "]=" & QuoteSQL(text) & " WHERE ReportID=" & reports!ReportID, dbFailOnError
                         revisions.MoveNext
                     Loop
                     values.Close
-                    If headRestored Then db.Execute "UPDATE Report SET Qualifications=" & QuoteSQL(text) & " WHERE ReportID=" & reports!ReportID, dbFailOnError
-                    Set e = db.OpenRecordset("ReportEvent", dbOpenDynaset)
-                    e.AddNew: e!ReportID = reports!ReportID: e!AuthorProfileID = author: e!EventAt = Now(): e!EventKind = "Block 44 restored from NAVFIT98A": e.Update: e.Close
-                    MigrateQualifications = MigrateQualifications + 1
+                    If Not restored Then author = receipts!AuthorProfileID
+                    restored = True
                 End If
                 revisions.Close
             End If
+            upper = applied
+            receipts.MoveNext
+        Loop
+        receipts.Close
+        If restored Then
+            Set e = db.OpenRecordset("ReportEvent", dbOpenDynaset)
+            e.AddNew: e!ReportID = reports!ReportID: e!AuthorProfileID = author: e!EventAt = Now(): e!EventKind = eventKind: e.Update: e.Close
+            RestoreNativeField = RestoreNativeField + 1
         End If
         reports.MoveNext
     Loop

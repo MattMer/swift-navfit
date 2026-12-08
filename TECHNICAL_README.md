@@ -41,11 +41,11 @@ Development source (*generated*):
 | Fact | Value |
 | --- | --- |
 | Application version | 0.61.0-dev (`APP_VERSION` in `src/modSwift.bas`) |
-| Schema version | 51 |
-| Imports accepted | Workspaces of schema 35 to 51, into a target of schema 35 to 51 |
+| Schema version | 52 |
+| Imports accepted | Workspaces of schema 35 to 52, into a target of schema 35 to 52 |
 | Tables / enforced relationships | 85 / 169 |
 | VBA modules / forms | 133 / 73 |
-| Report fields in the catalogue | 101 |
+| Report fields in the catalogue | 102 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
 | Test cases / VBA test harnesses | 124 / 124 |
 <!-- end generated:readme-facts -->
@@ -653,6 +653,7 @@ document history below for each substantive change.
 
 | Date | Change |
 | --- | --- |
+| 7 Dec 2026 | Development only, not in a release: schema 52, field catalogue 4. CHIEFEVAL block 42 summary ranking (`SummaryRank`, TEXT(4)) in the editor (drop-down shown as "N of size" for the report's summary group, `UXRankChoices`), the summary group Members table (**Rank** drop-down of 1 to the group size, CHIEFEVAL groups only; a picked rank moves the members at and below it down one place until a free rank, each queued as its own cell save, and one pushed past the group size is cleared), NAVFIT98A import/export (`Reports.SummaryRank`, Long, 0 for blank; conversion `rank`) and PDF output (`Rankingposition`, with `Rankingtotal` as the group's promotion-recommendation total). Import of an earlier workspace and the data-file upgrade restore block 42 from the retained NAVFIT98A value (`MigrateSummaryRank`, shared with block 44 through `RestoreNativeField`), reseal sparse revisions and record a report event. Validation: APP-RANK for a rank that is not a whole number from 1; GROUP-RANK for a rank above the group size or shared by two members. |
 | 5 Dec 2026 | Development only, not in a release: Swift NAVFIT application icon. The `resource-app-icon` build stage embeds src/swift-navfit.ico (16-48 px, about 4 KB) as `modAppIcon`; `SwiftApplyAppIcon`, first in `SwiftAppStartup`, writes it once per computer under `%ProgramData%\Swift NAVFIT` and sets `AppIcon` and `UseAppIconForFrmRpt`. A larger icon (18 KB, up to 256 px) made the built application fail to load `modAppIcon` when reopened. test-contributor-startup checks the property, the file and its hash. |
 | 3 Dec 2026 | Release 0.60.0, schema 51: the Block guide, PERS-32 return-reason checks, up to 10 people on one data file on a mapped network drive, one set of button names and colors with unreachable windows removed, group notes beside the Members table, cross-assigned members left out of reports due and a departure date on the profile, profile drop-down lists, **Reporting senior...** defaulting to the latest RSCA baseline with a zero-trait baseline for a first group at a paygrade (`RSGroupFirstBaseline`), members chosen from the command directory with drafts created in one transaction, and drafts plus a summary group from Reports due (`frmUXDueGroup`, `CreateDueGroup`). |
 | 22 Nov 2026 | Development only, not in a release: NAVFIT98A import reads block 8 through ImportedPromotionStatus (modPromotionStatus), in NAVFITReadFields and the folder defaults. Case and surrounding spaces are ignored; an empty value stays empty; any other value comes in blank instead of failing ValidatePromotionStatus and rolling back the whole group import. ImportRawValue keeps the original. NAVFITAdapterHarness imports a file with `regular `, `APPROVED` and `Frocked`; NAVFITExchangeHarness leaves those reports out of its unchanged-export check. |

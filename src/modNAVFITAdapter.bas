@@ -35,6 +35,8 @@ Public Function NAVFITDecode(ByVal value As Variant, ByVal conversion As String,
     If IsNull(value) Then NAVFITDecode = Null: Exit Function
     Select Case conversion
         Case "text": NAVFITDecode = CStr(value)
+        'CHIEFEVAL block 42: a native Long, 0 when blank.
+        Case "rank": If CLng(value) > 0 Then NAVFITDecode = CStr(CLng(value)) Else NAVFITDecode = Null
         Case "date"
             If VarType(value) <> vbDate Then Err.Raise vbObjectError + 5101, "modNAVFITAdapter.NAVFITDecode", "Native date is not a typed date."
             'NAVFIT Date/Time fields may carry incidental clock values. Import
@@ -80,11 +82,16 @@ Public Function NAVFITEncode(ByVal value As Variant, ByVal conversion As String)
     Dim i As Long, choices As Variant, d As Date, s As String, months As Variant
     If IsNull(value) Then
         If conversion = "flag" Or conversion = "observation" Then Err.Raise vbObjectError + 5107, "modNAVFITAdapter.NAVFITEncode", "Choose a checkbox value before export; native checkboxes cannot preserve an unknown value."
+        If conversion = "rank" Then NAVFITEncode = CLng(0): Exit Function
         NAVFITEncode = Null: Exit Function
     End If
     s = CStr(value)
     Select Case conversion
         Case "text": NAVFITEncode = s
+        Case "rank"
+            If s = "" Then NAVFITEncode = CLng(0): Exit Function
+            If Len(s) > 4 Or s Like "*[!0-9]*" Then Err.Raise vbObjectError + 5112, "modNAVFITAdapter.NAVFITEncode", "Summary ranking (block 42) must be a whole number from 1 to 9999."
+            NAVFITEncode = CLng(s)
         Case "date", "counseling"
             If conversion = "counseling" And IsCounselingStatus(s) Then NAVFITEncode = s: Exit Function
             If s = "" Then

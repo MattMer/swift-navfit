@@ -861,6 +861,11 @@
       "target": "Trait39Comment3",
       "source": "MILDN3",
       "conversion": "text"
+    },
+    {
+      "target": "SummaryRank",
+      "conversion": "rank",
+      "source": "SummaryRank"
     }
   ],
   "FITREP": [

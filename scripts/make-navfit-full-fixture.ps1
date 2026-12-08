@@ -19,6 +19,7 @@ try{
     'observation'{$false}
     'trait'{[int](3+([int]$row.target.Substring(5)%3))}
     'promotion'{4}
+    'rank'{3}
     'text'{('SYNTHETIC '+$row.source).Substring(0,[Math]::Min($f.Size,('SYNTHETIC '+$row.source).Length))}
    }
    if($f.Type -eq 12){$value='SYNTHETIC '+$kind+' '+$row.source+"`r`nSecond line; apostrophe ' and & retained."}

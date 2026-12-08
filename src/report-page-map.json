@@ -726,6 +726,11 @@
       "page": 1,
       "block": 39,
       "basis": "NAVPERS 1616/27 performance comment area 3"
+    },
+    "SummaryRank": {
+      "page": 1,
+      "block": 42,
+      "basis": "Current NAVPERS XFA page subform"
     }
   },
   "FITREP": {

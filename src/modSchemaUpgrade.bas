@@ -30,6 +30,9 @@ Private Function SchemaStepSQL(ByVal toVersion As Long) As Variant
         Case 51
             'Pairs of directory members someone decided are not the same Sailor.
             SchemaStepSQL = Array("CREATE TABLE MemberDuplicateDismissal (DismissalID COUNTER CONSTRAINT PK_MemberDuplicateDismissal PRIMARY KEY, LowMemberID LONG NOT NULL, HighMemberID LONG NOT NULL, Reason TEXT(255) NOT NULL, DismissedBy LONG NOT NULL, DismissedAt DATETIME NOT NULL, UndoneBy LONG, UndoneAt DATETIME)", "CREATE INDEX IX_MemberDuplicateDismissal_Pair ON MemberDuplicateDismissal (LowMemberID,HighMemberID)")
+        Case 52
+            'CHIEFEVAL block 42, the summary ranking (catalogue field SummaryRank).
+            SchemaStepSQL = Array("ALTER TABLE Report ADD COLUMN SummaryRank TEXT(4)", "ALTER TABLE RecoveryDraft ADD COLUMN SummaryRank LONGTEXT")
         Case Else
             Err.Raise vbObjectError + 9820, "modSchemaUpgrade.SchemaStepSQL", "No schema step leads to schema " & toVersion & "."
     End Select
@@ -167,6 +170,8 @@ Public Function UpgradeDataFile(ByVal filePath As String) As String
                 Next
             End If
         Next
+        'Ranks imported from NAVFIT98A before schema 52 were kept only as native values.
+        If target = 52 Then MigrateSummaryRank db
         db.Execute "UPDATE AppMetadata SET SchemaVersion=" & target & ", AppVersion='" & Replace(APP_VERSION, "'", "''") & "'", dbFailOnError
     Next
     db.Close: Set db = Nothing

@@ -795,6 +795,13 @@ Private Function FieldValue(ByVal row As Object, ByVal key As String, ByVal rule
         Case "@ITA": FieldValue = TraitAverage(fields): Exit Function
         Case "@GroupAverage": If job("StatisticsGroupID") > 0 Then FieldValue = GroupAverage(job("StatisticsRows"))
             Exit Function
+        'Block 42 "of" total: the observed members counted in block 48, as the form sums them.
+        Case "@RankTotal"
+            If job("StatisticsGroupID") > 0 Then
+                For index = 0 To 4: found = found + RecommendationCount(job("StatisticsRows"), index): Next
+                FieldValue = CStr(found)
+            End If
+            Exit Function
         Case "@SeniorCity": FieldValue = SeniorCity(fields): Exit Function
         Case "@SeniorAddress"
             For Each line In Array(PDFOutputText(fields, "ReportingSeniorAddress1"), PDFOutputText(fields, "ReportingSeniorAddress2"), SeniorCity(fields), PDFOutputText(fields, "ReportingSeniorDSN"))
@@ -886,6 +893,7 @@ Private Function PrintFieldLabel(ByVal key As String) As String
         Case "@SeniorCity", "@SeniorAddress": PrintFieldLabel = "Reporting senior address and contact details"
         Case "@ITA": PrintFieldLabel = "Individual trait average"
         Case "@GroupAverage": PrintFieldLabel = "Summary group average"
+        Case "@RankTotal": PrintFieldLabel = "Summary ranking group total"
         Case Else: PrintFieldLabel = UXFieldLabel(key)
     End Select
 End Function
@@ -925,7 +933,7 @@ Private Sub PlanReport(ByVal row As Object, ByVal rows As Collection)
             End Select
             box = Array(Val(parts(3)), Val(parts(4)), Val(parts(5)), Val(parts(6)))
             align = 1
-            If CStr(parts(0)) = "@ITA" Or CStr(parts(0)) = "@GroupAverage" Or Left$(parts(0), 6) = "@Count" Then
+            If CStr(parts(0)) = "@ITA" Or CStr(parts(0)) = "@GroupAverage" Or Left$(parts(0), 6) = "@Count" Or CStr(parts(0)) = "@RankTotal" Or CStr(parts(0)) = "SummaryRank" Then
                 align = 2: lineHeight = Int(Val(parts(8)) + 0.5) * 1.2
                 If CDbl(box(3)) > lineHeight Then
                     box(1) = CDbl(box(1)) + (CDbl(box(3)) - lineHeight) / 2: box(3) = lineHeight

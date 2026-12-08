@@ -29,9 +29,9 @@ connection. Data enters and leaves only through files the user chooses.
 | Fact | Value |
 | --- | --- |
 | Application version | 0.61.0-dev |
-| Schema version | 51 |
+| Schema version | 52 |
 | Tables / enforced relationships | 85 / 169 |
-| Report fields in the catalogue | 101 |
+| Report fields in the catalogue | 102 |
 | VBA modules / forms | 133 / 73 |
 | Validation rule packs / pack rules / expanded rules | 2 / 6 / 10 |
 <!-- end generated:facts -->

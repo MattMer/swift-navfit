@@ -4437,6 +4437,36 @@
               "check": false
             },
             {
+              "source": "Rankingposition",
+              "target": "SummaryRank",
+              "rule": "text",
+              "selector": "",
+              "box": [
+                108.0,
+                554.756,
+                36.0,
+                18.0
+              ],
+              "font": "Times New Roman",
+              "size": 10,
+              "check": false
+            },
+            {
+              "source": "Rankingtotal",
+              "target": "@RankTotal",
+              "rule": "text",
+              "selector": "",
+              "box": [
+                162.0,
+                554.756,
+                36.0,
+                18.0
+              ],
+              "font": "Times New Roman",
+              "size": 10,
+              "check": false
+            },
+            {
               "source": "MemberTraitAverage",
               "target": "@ITA",
               "rule": "text",
@@ -4711,7 +4741,7 @@
     "MemberDoDID": "Identifier fallback when MemberSSN is blank",
     "structuredNames": "Represented by their formatted public name fields; raw components are not repeated",
     "signatureFields": "No graphic signatures or inferred signature dates are created",
-    "unrecordedOfficialFields": "Blank: CHIEF ranking position/total and block 44 RSCA (no report-scoped saved value; computed PSG RSCA is not substituted), submission timeliness/acceptance, ISIC details and signature-only name/date fields."
+    "unrecordedOfficialFields": "Blank: block 44 RSCA (no report-scoped saved value; computed PSG RSCA is not substituted), submission timeliness/acceptance, ISIC details and signature-only name/date fields."
   },
   "staticTextPolicy": "PDF.js XFA print layer at 300 dpi. EVAL/FITREP static draws top-aligned to prevent tall single-line containers overlapping subsequent draws. CHIEFEVAL retains its original vertical alignment and explicit 10-point checkbox squares centered in the XFA check-button layout. Widget values/buttons are hidden; no user data/signatures are baked into assets."
 }
