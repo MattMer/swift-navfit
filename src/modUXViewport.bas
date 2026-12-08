@@ -1,5 +1,7 @@
 Attribute VB_Name = "modUXViewport"
 Option Explicit
+'Open windows (name and handle) whose view contract UXNavigationLayout has checked.
+Private assertedViews As String
 Private layouts As Object
 Private viewportBusy As Boolean
 Private viewportError As String
@@ -44,7 +46,13 @@ Public Function UXChooseSectionCompact() As Boolean
 End Function
 Public Sub UXNavigationLayout(ByVal f As Access.Form, ByVal compact As Boolean, ByVal width As Long)
     Dim i As Long, active As Access.Control, origin As Access.Form
-    Call UXAssertView(f.Name)
+    'The view contract (about 30 ms on the editor) is checked once per open window;
+    'controls cannot change while a form is open in Form view.
+    If InStr(assertedViews, "|" & f.Name & ":" & f.Hwnd & "|") = 0 Then
+        Call UXAssertView(f.Name)
+        If Len(assertedViews) > 2000 Then assertedViews = ""
+        assertedViews = assertedViews & "|" & f.Name & ":" & f.Hwnd & "|"
+    End If
     On Error Resume Next
     Set origin = Screen.ActiveForm
     Set active = f.ActiveControl

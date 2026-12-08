@@ -231,7 +231,9 @@ the checks you will run. Keep it brief.
   in `src/forms`) and the resource scripts listed in the manifest. Forms are
   source: edit their text, or change them in Access on a disposable build and
   re-export with `scripts/export-form-text.ps1`. A catalogue change includes the
-  matching form edit. Change generators rather than generated output. Native Access experiments happen only on disposable copies, and useful
+  matching form edit. After a change to the editor's page layout, captions or
+  fonts, run `scripts/bake-editor-layout.ps1` on a fresh build to save the EVAL
+  Front Page in frmUXEditorFields again. Change generators rather than generated output. Native Access experiments happen only on disposable copies, and useful
   results are ported back to source.
 - Check `git status` before significant changes. Do not overwrite someone
   else's uncommitted work.

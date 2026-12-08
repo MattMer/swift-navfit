@@ -356,6 +356,10 @@ Failed:
     MsgBox SwiftErrorText(), vbExclamation, "Unable to open this workspace"
 End Function
 ' Initialize the report workspace at its first official section.
+' The editor is opening: its Resize and Activate events repaint the whole window next.
+Public Function UXEditorStarting() As Boolean
+    UXEditorStarting = editorStarting
+End Function
 Public Function UXEditorStart() As Boolean
     On Error GoTo Finished
     editorStarting = True

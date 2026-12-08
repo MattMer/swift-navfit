@@ -38,6 +38,7 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  If viewportWidth > 0 Then width = viewportWidth
  viewingWidth = width - (250 + ReportLeft) - 400
  If viewingWidth < 12600 Then viewingWidth = 12600
+ 'Rewriting ScrollBars makes Access recheck the window's scroll bars and inside height.
  f.ScrollBars = 3
  If f.Width <> viewingWidth + ReportLeft + 650 Then f.Width = viewingWidth + ReportLeft + 650
  'The fixed paper canvas lives beside the application rail, never over it.
@@ -87,13 +88,19 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
   If f!cmdBlockGuide.Visible <> (sheet < 8) Then f!cmdBlockGuide.Visible = (sheet < 8)
  End If
  Place f, "uxError", 250, 3690, 11800, 350
- f!uxErrorList.Left = 250 + ReportLeft: f!uxErrorList.Top = 4060: f!uxErrorList.Width = 11800: f!uxErrorList.Height = 500
+ 'The error list keeps its own visibility; Place would show it.
+ With f!uxErrorList
+  If .Left <> 250 + ReportLeft Then .Left = 250 + ReportLeft
+  If .Top <> 4060 Then .Top = 4060
+  If .Width <> 11800 Then .Width = 11800
+  If .Height <> 500 Then .Height = 500
+ End With
  'The report page takes the height left after the rows above it and the action rows
  'below it (1370 to the end of the detail section), so the editor itself never scrolls.
  body = height - IIf(f!uxErrorList.Visible, 4620, 4060) - 1370
  If body < 1500 Then body = 1500
  Place f, "uxFieldSurface", 250, IIf(f!uxErrorList.Visible, 4620, 4060), viewingWidth, body
- f!uxFieldSurface.Visible = (sheet < 8)
+ If f!uxFieldSurface.Visible <> (sheet < 8) Then f!uxFieldSurface.Visible = (sheet < 8)
  Dim footer As Long
  footer = f!uxFieldSurface.Top + body + 120
  Place f, "lblSaved", 250, footer, 5600, 300
@@ -106,22 +113,24 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  Place f, "lblRecovery", 250, footer + 860, 11750, 300
  If UXHasControl(f, "uxToolsSurface") Then
   With f!uxToolsSurface
-   .Left = 250 + ReportLeft: .Top = 4800: .Width = viewingWidth: .Height = body - 740
-   If .Height < 2400 Then .Height = 2400
-   .Visible = (sheet = 8)
+   If .Left <> 250 + ReportLeft Then .Left = 250 + ReportLeft
+   If .Top <> 4800 Then .Top = 4800
+   If .Width <> viewingWidth Then .Width = viewingWidth
+   If .Height <> IIf(body - 740 < 2400, 2400, body - 740) Then .Height = IIf(body - 740 < 2400, 2400, body - 740)
+   If .Visible <> (sheet = 8) Then .Visible = (sheet = 8)
   End With
  End If
  If sheet = 8 Then
   names = Array("cmdComments", "cmdRoute", "cmdChecklist", "cmdCalculations")
   For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, 4150, 2850, 450: Next
-  f!uxReviewCommentGuide.Visible = False
+  If f!uxReviewCommentGuide.Visible Then f!uxReviewCommentGuide.Visible = False
  ElseIf sheet = 9 Then
   Place f, "cmdCompare", 250, 4150, 2800, 450: Place f, "cmdRestore", 3250, 4150, 2800, 450
   If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 8750, 4150, 3300, 450
   Place f, "lstRevisions", 250, 4750, 11800, body - 700
  End If
- f.Section(acDetail).Height = footer + 1250
- f!uxRail.Height = f.Section(acDetail).Height
+ If f.Section(acDetail).Height <> footer + 1250 Then f.Section(acDetail).Height = footer + 1250
+ If f!uxRail.Height <> f.Section(acDetail).Height Then f!uxRail.Height = f.Section(acDetail).Height
  arranging = False: UXFixedResize = True: Exit Function
 Failed:
  arranging = False: f!uxError.Caption = "Layout: " & Err.Description
@@ -169,11 +178,13 @@ Public Function UXFixedSelect(ByVal section As Long) As Boolean
  End If
  stage = "Show page controls"
  For Each c In f.Controls
-  If Left$(c.Tag, 6) = "LOCAL:" Then c.Visible = (CLng(Mid$(c.Tag, 7)) = sheet)
+  If Left$(c.Tag, 6) = "LOCAL:" Then
+   If c.Visible <> (CLng(Mid$(c.Tag, 7)) = sheet) Then c.Visible = (CLng(Mid$(c.Tag, 7)) = sheet)
+  End If
  Next
- UXEnable f!cmdSave, Not locked And Not signed: f!cboKind.Locked = locked Or signed
+ UXEnable f!cmdSave, Not locked And Not signed: UXVisualSet f!cboKind, "Locked", locked Or signed
  If UXHasControl(f, "cmdDisposeDrafts") Then UXEnable f!cmdDisposeDrafts, signed
- f!uxLocked.Caption = IIf(locked, "Read only. Reopen local approval or recover the report to edit.", IIf(signed, SignedReportCaption(id), ""))
+ UXVisualSet f!uxLocked, "Caption", IIf(locked, "Read only. Reopen local approval or recover the report to edit.", IIf(signed, SignedReportCaption(id), ""))
  Select Case sheet
   Case 0: f!uxSection.Caption = "Front Page"
   Case 1: f!uxSection.Caption = "Back Page"
@@ -186,7 +197,7 @@ Public Function UXFixedSelect(ByVal section As Long) As Boolean
  ElseIf sheet = 7 Then
   stage = "Render notes": UXSurfaceSection 7, locked
  End If
- f!uxFrontPage.FontBold = (sheet = 0): f!uxBackPage.FontBold = (sheet = 1)
+ UXVisualSet f!uxFrontPage, "FontBold", (sheet = 0): UXVisualSet f!uxBackPage, "FontBold", (sheet = 1)
  stage = "Arrange layout"
  If Not UXFixedResize() Then GoTo Finished
  stage = "Refresh page"
@@ -198,7 +209,7 @@ Public Function UXFixedSelect(ByVal section As Long) As Boolean
  stage = "Refresh review actions"
  If Not UXHeaderReviewState() Then GoTo Finished
  f!uxFieldSurface.Visible = (sheet < 8)
- UXPaintButtons f
+ If Not UXEditorStarting() Then UXPaintButtons f
  UXFixedSelect = True
 Finished:
  If paintHeld Then
@@ -244,7 +255,8 @@ Private Sub UXFixedGroupBoxes(ByVal f As Access.Form)
  Next
 End Sub
 Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
- Dim f As Access.Form, row As Variant, parts As Variant, key As String, kind As String, c As Access.Control, y As Long, bottom As Long, trait As Boolean, order As Long
+ Dim f As Access.Form, row As Variant, parts As Variant, key As String, kind As String, c As Access.Control, l As Access.Control, y As Long, bottom As Long, trait As Boolean, flag As Boolean, comment As Boolean, order As Long
+ Dim caption As String, x As Long, w As Long, h As Long
  Set f = Forms!frmEditor!uxFieldSurface.Form: kind = Nz(Forms!frmEditor!cboKind, "EVAL")
  f!uxFocusAnchor.SetFocus
  For Each c In f.Controls
@@ -253,6 +265,8 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
  renders = renders + 1
  'A field's geometry and fonts depend only on report type and key, so a page
  'shown again in this session only needs its fields reshown, locked and validated.
+ 'Access charges for every property write, even an unchanged value, so each control
+ 'gets its final geometry once and other properties are written only when they differ.
  If placedKeys Is Nothing Or placedKind <> kind Then Set placedKeys = CreateObject("Scripting.Dictionary"): placedKind = kind
  For Each row In ReportPageRows(kind, page)
   parts = Split(CStr(row), "|"): key = parts(0): y = CLng(parts(2))
@@ -262,50 +276,47 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
   ElseIf placedKeys.Exists(key) Then
    Set c = f.Controls(UXFieldControl(key))
    f.Controls("label" & key).Visible = True: c.Visible = True
-   c.Locked = locked Or Not UXFieldApplies(key, kind)
+   UXVisualSet c, "Locked", locked Or Not UXFieldApplies(key, kind)
    If kind = "CHIEFEVAL" And IsTraitKey(key) Then
-    With f.Controls("uxChiefGuidance" & Mid$(key, 6))
-     .Caption = CatalogueTraitDescription(kind, CLng(Mid$(key, 6)), Nz(Forms!frmEditor.Controls("cbo" & key), "")): .Visible = True
-    End With
+    Set l = f.Controls("uxChiefGuidance" & Mid$(key, 6))
+    UXVisualSet l, "Caption", CatalogueTraitDescription(kind, CLng(Mid$(key, 6)), Nz(Forms!frmEditor.Controls("cbo" & key), "")): l.Visible = True
    End If
    If key = "OfficialComments" Then f!uxNarrativeCount.Visible = True: f!cmdSnippets.Visible = True: UXEnable f!cmdSnippets, Not locked: f!cmdSpelling.Visible = True: UXEnable f!cmdSpelling, Not locked
    UXSurfaceValidate key
    bottom = y + CLng(parts(4)) + IIf(key = "OfficialComments", 1450, 650)
    If f.Section(acDetail).Height < bottom Then f.Section(acDetail).Height = bottom
   Else
-   trait = IsTraitKey(key)
+   trait = IsTraitKey(key): flag = UXFieldFlag(key): comment = (key Like "Trait##Comment#")
+   x = CLng(parts(1)): w = CLng(parts(3)): h = CLng(parts(4)): caption = UXFieldCaption(key, kind)
+   Set l = f.Controls("label" & key): Set c = f.Controls(UXFieldControl(key))
    'Compact rows like the printed form: an 8-point caption line, then the field.
-   Place f, "label" & key, CLng(parts(1)), y, CLng(parts(3)), 220
-   f.Controls("label" & key).Caption = Replace(UXFieldCaption(key, kind), "&", "&&"): f.Controls("label" & key).FontSize = 8
-   'A caption too long for one line takes two, rising into the gap above its field.
-   If CLng(parts(3)) < Len(UXFieldCaption(key, kind)) * 72 Then Place f, "label" & key, CLng(parts(1)), y - 180, CLng(parts(3)), 400
-   Place f, UXFieldControl(key), CLng(parts(1)), y + 230, CLng(parts(3)), CLng(parts(4))
-   Set c = f.Controls(UXFieldControl(key)): c.TabIndex = order: order = order + 1
-   c.Locked = locked Or Not UXFieldApplies(key, kind)
-   If c.ControlType <> acCheckBox Then c.FontName = "Segoe UI": c.FontSize = 10
-   If UXFieldFlag(key) Then
-    c.Left = CLng(parts(1)): c.Top = y + 40: c.Width = 280: c.Height = 280
-    With f.Controls("label" & key): .Left = c.Left + 350: .Top = y: .Width = CLng(parts(3)) - 350: .Height = 430: End With
-   End If
-   If trait Then
-    f.Controls("label" & key).Width = 4000
-    c.Left = 4400: c.Top = y: c.Width = 1000
-    If kind = "CHIEFEVAL" Then
-     f.Controls("label" & key).Width = 3300
-     c.Left = 3600
-     Place f, "uxChiefGuidance" & Mid$(key, 6), 180, y + 430, 4400, 1900
-     f.Controls("uxChiefGuidance" & Mid$(key, 6)).Caption = CatalogueTraitDescription(kind, CLng(Mid$(key, 6)), Nz(Forms!frmEditor.Controls("cbo" & key), ""))
-     f.Controls("uxChiefGuidance" & Mid$(key, 6)).FontName = "Times New Roman"
-     f.Controls("uxChiefGuidance" & Mid$(key, 6)).FontSize = 8
+   UXVisualSet l, "Caption", IIf(comment, "Comment " & Right$(key, 1), Replace(caption, "&", "&&")): UXVisualSet l, "FontSize", 8
+   If flag Then
+    Place f, l.Name, x + 350, y, w - 350, 430
+    Place f, c.Name, x, y + 40, 280, 280
+   Else
+    'A caption too long for one line takes two, rising into the gap above its field.
+    Place f, l.Name, x, IIf(w < Len(caption) * 72, y - 180, y), IIf(trait, IIf(kind = "CHIEFEVAL", 3300, 4000), w), IIf(comment, 190, IIf(w < Len(caption) * 72, 400, 220))
+    If trait Then
+     Place f, c.Name, IIf(kind = "CHIEFEVAL", 3600, 4400), y, 1000, h
+    Else
+     Place f, c.Name, x, y + IIf(comment, 200, 230), w, h
     End If
    End If
-   If key Like "Trait##Comment#" Then
-    f.Controls("label" & key).Caption = "Comment " & Right$(key, 1)
-    f.Controls("label" & key).Height = 190
-    c.Top = y + 200: c.FontName = "Times New Roman": c.FontSize = 12
-    c.LeftMargin = 0: c.RightMargin = 0: c.TopMargin = 0: c.BottomMargin = 0
-    c.EnterKeyBehavior = True: c.ScrollBars = 2
-    c.ControlTipText = UXFieldCaption("Trait" & Mid$(key, 6, 2), kind) & " / authored performance comment " & Right$(key, 1)
+   If c.TabIndex <> order Then c.TabIndex = order
+   order = order + 1
+   UXVisualSet c, "Locked", locked Or Not UXFieldApplies(key, kind)
+   If c.ControlType <> acCheckBox Then UXVisualSet c, "FontName", IIf(comment, "Times New Roman", "Segoe UI"): UXVisualSet c, "FontSize", IIf(comment, 12, 10)
+   If trait And kind = "CHIEFEVAL" Then
+    Set l = f.Controls("uxChiefGuidance" & Mid$(key, 6))
+    Place f, l.Name, 180, y + 430, 4400, 1900
+    UXVisualSet l, "Caption", CatalogueTraitDescription(kind, CLng(Mid$(key, 6)), Nz(Forms!frmEditor.Controls("cbo" & key), ""))
+    UXVisualSet l, "FontName", "Times New Roman": UXVisualSet l, "FontSize", 8
+   End If
+   If comment Then
+    UXVisualSet c, "LeftMargin", 0: UXVisualSet c, "RightMargin", 0: UXVisualSet c, "TopMargin", 0: UXVisualSet c, "BottomMargin", 0
+    UXVisualSet c, "EnterKeyBehavior", True: UXVisualSet c, "ScrollBars", 2
+    UXVisualSet c, "ControlTipText", UXFieldCaption("Trait" & Mid$(key, 6, 2), kind) & " / authored performance comment " & Right$(key, 1)
    End If
    'Comments and block 44 wrap as Swift's PDF prints them: its font, size, width and height.
    If key = "Qualifications" And UXFieldApplies(key, kind) Then UXNarrativeLayout c, kind, 0, key
@@ -315,32 +326,33 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
     Place f, "cmdSnippets", 180, c.Top + c.Height + 700, 3200, 400: UXEnable f!cmdSnippets, Not locked
     Place f, "cmdSpelling", 3500, c.Top + c.Height + 700, 2400, 400: UXEnable f!cmdSpelling, Not locked
    End If
-   Place f, "err" & key, CLng(parts(1)), y + IIf(trait, 390, IIf(UXFieldFlag(key), 430, CLng(parts(4)) + 240)), CLng(parts(3)), 190
-   f.Controls("err" & key).FontSize = 8
+   Place f, "err" & key, x, y + IIf(trait, 390, IIf(flag, 430, h + 240)), w, 190
+   UXVisualSet f.Controls("err" & key), "FontSize", 8
    UXSurfaceValidate key
-   bottom = y + CLng(parts(4)) + IIf(key = "OfficialComments", 1450, 650)
+   bottom = y + h + IIf(key = "OfficialComments", 1450, 650)
    If f.Section(acDetail).Height < bottom Then f.Section(acDetail).Height = bottom
    placedKeys(key) = True
   End If
  Next
- f.Width = 12200: f.ScrollBars = 3
+ If f.Width <> 12200 Then f.Width = 12200
+ f.ScrollBars = 3
+ 'Pages shown again keep their geometry: the date fields start from the caption width.
  If f!txtCounselingDate.Visible Then
-  Set c = f!txtCounselingDate: c.Width = f!labelCounselingDate.Width
-  Place f, "uxCounselingCalendar", c.Left + c.Width - 1150, c.Top, 1150, c.Height
-  c.Width = c.Width - 1250
+  Set c = f!txtCounselingDate: w = f!labelCounselingDate.Width
+  Place f, "uxCounselingCalendar", c.Left + w - 1150, c.Top, 1150, c.Height
+  If c.Width <> w - 1250 Then c.Width = w - 1250
   UXEnable f!uxCounselingCalendar, Not locked
  End If
  If f!txtReadinessDate.Visible Then
-  'Pages shown again keep their geometry: start from the caption width each time.
-  Set c = f!txtReadinessDate: c.Width = f!labelReadinessDate.Width
-  Place f, "uxReadinessCalendar", c.Left + c.Width - 800, c.Top, 800, c.Height
-  c.Width = c.Width - 860
+  Set c = f!txtReadinessDate: w = f!labelReadinessDate.Width
+  Place f, "uxReadinessCalendar", c.Left + w - 800, c.Top, 800, c.Height
+  If c.Width <> w - 860 Then c.Width = w - 860
   UXEnable f!uxReadinessCalendar, Not locked
  End If
  If f!txtCounselorName.Visible Then
   Set c = f!labelCounselorName
   Place f, "uxCounselorPicker", c.Left, c.Top - 40, c.Width, 280
-  f!uxCounselorPicker.FontSize = 8: UXEnable f!uxCounselorPicker, Not locked
+  UXVisualSet f!uxCounselorPicker, "FontSize", 8: UXEnable f!uxCounselorPicker, Not locked
   c.Visible = False
  End If
  UXFixedGroupBoxes f

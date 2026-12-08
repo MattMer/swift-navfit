@@ -121,7 +121,7 @@ Public Function UXHeaderReviewState() As Boolean
     'Forward, Send back and local approval show only while they can be used, so a
     'report without a route shows Review steps alone.
     Call UXHeaderDecisionsShown(f)
-    UXApplyVisual f
+    If Not UXEditorStarting() Then UXApplyVisual f
     UXHeaderReviewState = True: Exit Function
 Failed:
     'Report the failure instead of leaving review actions silently disabled.

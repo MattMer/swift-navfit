@@ -49,7 +49,7 @@ U01–U04 passed on screen (14 Nov), and the Reports archive filter starting on 
 
 | ID | Work |
 | --- | --- |
-| M03 | **Remaining performance (revisit later).** The editor takes about 1.1 s to open, flat with workspace size and mostly page layout. Build-time layout baking was declined for now. A 250-member group PDF packet takes about 46 s, most of it in `OutputTo`. |
+| M03 | **Remaining performance (revisit later).** Editor open, 8 Dec 2026 (Demo, hidden test desktop, medians over two alternating runs): EVAL 0.85 s, FITREP 0.84 s, CHIEFEVAL 1.06 s, down from 1.15, 1.21 and 1.43 s (see TECHNICAL_README history). What remains is mostly Access itself: loading the form (about 115 ms), painting after the last handler (about 180 ms), the per-control layout of fields the saved design does not hold (Back Page, CHIEFEVAL trait rows) and whole-window repaints on Resize and Activate. A slow fourth open (12-13 s) did not reproduce in 16 back-to-back opens on Demo. A 250-member group PDF packet takes about 46 s, most of it in `OutputTo`. |
 
 ## NAVFIT98A exchange
 

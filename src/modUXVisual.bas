@@ -221,7 +221,7 @@ End Sub
 ' its role from Open, so Open's change repaints it too.
 Public Sub UXEnable(ByVal c As Access.Control, ByVal value As Variant)
  Dim f As Access.Form
- c.Enabled = value
+ If c.Enabled <> value Then c.Enabled = value
  If c.ControlType <> acCommandButton Then Exit Sub
  On Error GoTo Finished
  Set f = UXOwningForm(c)
