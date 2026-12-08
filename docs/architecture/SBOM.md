@@ -36,7 +36,7 @@ Components Swift NAVFIT 0.61.0-dev uses at run time, from a fresh build and the 
 | ADODB.Connection | 1 | Opening the shared data file with record-level locking before the linked tables reach it |
 | ADODB.Stream | 8 | UTF-8 and binary file reading and writing (backups, PDF output, RUAD CSV, NAVFIT template) |
 | MSXML2.DOMDocument.6.0 | 14 | XML parsing and writing (PDF form data and exchange) |
-| Scripting.Dictionary | 201 | In-memory keyed collections |
+| Scripting.Dictionary | 202 | In-memory keyed collections |
 | Scripting.FileSystemObject | 13 | File and folder checks |
 
 ## Embedded data

@@ -38,12 +38,14 @@ Public Function TestGroupCorrectness() As String
     Next
     text = CapacityText(g)
     Check InStr(text, "2 observed; EP 1/1") > 0, "NOB contaminated count or ACT/TAR split"
+    Check InStr(text, "PERS-32") = 0, "Group within its limits labelled with a PERS-32 reject code"
     rev = CurrentRevision(ids(1)): operations = DCount("*", "OperationJournal")
     text = CapacityText(g)
     Check CurrentRevision(ids(1)) = rev And DCount("*", "OperationJournal") = operations, "Diagnostics mutated saved state"
     Set f = SavedFields(ids(2)): f("PromotionRecommendation") = "Early Promote"
     Call SaveFixture(ids(2), f, "Exceeded EP")
     text = CapacityText(g): Check InStr(text, "exceeds") > 0 And InStr(text, "EP 2/1") > 0, "Over-capacity observed roster not identified"
+    Check InStr(text, "PERS-32 46C (rejects the whole group): ") = 1, "Over-capacity finding lacks its PERS-32 code: " & text
     f("PromotionStatus") = "FROCKED"
     Call SaveFixture(ids(2), f, "Mixed promotion status")
     Check InStr(CapacityText(g), "Capacity not calculated") > 0, "Mixed keys produced capacity"

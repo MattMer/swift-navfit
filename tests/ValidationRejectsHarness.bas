@@ -62,7 +62,7 @@ End Function
 
 Private Sub CheckReferences()
     Dim code As Variant, section As Long, excerpt As String, reference As String
-    For Each code In Array("RJ-SUBCAT-BLANK", "RJ-SUBCAT-DUTY", "RJ-FROCK-STATUS", "RJ-FROCK-OFFICER", "RJ-ENS-SELECTED", "RJ-SPECIAL", "RJ-OPS-CDR-MEMBER", "RJ-OPS-CDR-TITLE", "RJ-ADVERSE-SIGN", "RJ-PFA-FAILURES", "RJ-PROGRESSING", "RJ-DATE-REPORTED", "RJ-FUTURE-END", "RJ-DUPLICATE")
+    For Each code In Array("RJ-SUBCAT-BLANK", "RJ-SUBCAT-DUTY", "RJ-FROCK-STATUS", "RJ-FROCK-OFFICER", "RJ-ENS-SELECTED", "RJ-SPECIAL", "RJ-OPS-CDR-MEMBER", "RJ-OPS-CDR-TITLE", "RJ-ADVERSE-SIGN", "RJ-PFA-FAILURES", "RJ-PROGRESSING", "RJ-DATE-REPORTED", "RJ-FUTURE-END", "RJ-DUPLICATE", "RJ-FROCK-REASON", "RJ-RS-GRADE", "RJ-AT-SHORT")
         section = EvalmanSectionByTitle(RejectRuleSection(CStr(code)))
         Check section >= 0, code & " names no EVALMAN section"
         Check EvalmanSectionForFinding(CStr(code), "OfficialName") = section, code & " opens a different EVALMAN section from the one it cites"
@@ -166,11 +166,80 @@ Public Function TestValidationRejects() As String
     Check Not Has(result, "RJ-OPS-CDR-MEMBER") And Not Has(result, "RJ-OPS-CDR-TITLE"), "Ops Cdr report on a CO by a commander flagged"
 
     stage = "physical readiness"
+    'PERS-32 43L/46L: Military Bearing (Professionalism) 1.0, Significant Problems and,
+    'on an EVAL, retention Not Recommended.
+    For Each kind In Array("EVAL", "FITREP", "CHIEFEVAL")
+        Set f = Example(id, CStr(kind))
+        If kind = "CHIEFEVAL" Then f("ReadinessDetail") = "FAILURE" Else f("ReadinessSummary") = "PF"
+        Check Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES", IIf(kind = "CHIEFEVAL", "ReadinessDetail", "ReadinessSummary")), kind & " PFA failure not flagged"
+        f(TraitKeyTitled(CStr(kind), IIf(kind = "CHIEFEVAL", "PROFESSIONALISM", "BEARING"))) = "1.0"
+        Check Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES"), kind & " PFA failure with only the trait 1.0 not flagged"
+        f("PromotionRecommendation") = "Significant Problems"
+        Check Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES") = (kind = "EVAL"), kind & " PFA failure with 1.0 and Significant Problems wrong"
+        If kind = "EVAL" Then
+            f("RetentionYes") = "No": f("RetentionNo") = "Yes"
+            Check Not Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES"), "EVAL PFA failure with every required mark flagged"
+        End If
+    Next
+    Set f = Example(id, "CHIEFEVAL"): f("ReadinessDetail") = "EXCELLENT"
+    Check Not Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES"), "CHIEFEVAL passing PFA flagged"
+
+    stage = "frocking reason"
+    Set f = Example(id, "EVAL"): f("OccasionDetachment") = "No": f("OccasionFrocking") = "Yes": f("PromotionStatus") = "SELECTED": f("OfficialComments") = Null
+    Set item = Finding(ValidateLiveFields(f, 0), "RJ-FROCK-REASON", "OfficialComments")
+    Check Not item Is Nothing, "Promotion/Frocking report without comments not found"
+    Check item("Severity") = "Incomplete draft", "Promotion/Frocking without comments severity " & item("Severity")
+    f("OfficialComments") = "Frocked to ITC. Synthetic comments."
+    Check Finding(ValidateLiveFields(f, 0), "RJ-FROCK-REASON")("Severity") = "Needs review", "Promotion/Frocking with comments not left to review"
+
+    stage = "reporting senior grade"
+    Set f = Example(id, "EVAL"): f("ReportingSeniorGrade") = "ITC": f("ReportingSeniorTitle") = "LCPO"
+    Check Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE", "ReportingSeniorGrade"), "E-7 reporting senior on an E-6 not found"
+    f("ReportingSeniorGrade") = "ITCM": f("ReportingSeniorTitle") = "OIC"
+    Check Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "E-9 OIC on an E-6 not found"
+    f("RankRate") = "IT3": f("ReportingSeniorGrade") = "ITC"
+    Check Not Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "E-7 reporting senior on an E-4 flagged"
+    Set f = Example(id, "EVAL"): f("ReportingSeniorGrade") = "GS-11"
+    Check Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "GS-11 on an E-6 not found"
+    For Each kind In Array("GS-13", "GG-13", "NH-03", "LTC", "CIV", "LTJG")
+        f("ReportingSeniorGrade") = kind: f("ReportingSeniorTitle") = IIf(kind = "LTJG", "OIC", "DIRECTOR")
+        Check Not Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), kind & " reporting senior on an E-6 flagged"
+    Next
+    Set f = Example(id, "FITREP"): f("ReportingSeniorGrade") = "LT": f("ReportingSeniorTitle") = "DEPT HEAD"
+    Check Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "LT department head on a FITREP not found"
+    f("ReportingSeniorTitle") = "CO": Check Not Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "LT CO on a FITREP flagged"
+    f("ReportingSeniorGrade") = "ITCS": f("ReportingSeniorTitle") = "OIC": Check Has(ValidateLiveFields(f, 0), "RJ-RS-GRADE"), "Enlisted reporting senior on a FITREP not found"
+
+    stage = "AT/ADOS under 90 days"
     For Each kind In Array("EVAL", "FITREP")
-        Set f = Example(id, CStr(kind)): f("ReadinessSummary") = "PF"
-        Check Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES", "ReadinessSummary"), kind & " PFA failure not flagged"
-        f(TraitKeyTitled(CStr(kind), "BEARING")) = "1.0"
-        Check Not Has(ValidateLiveFields(f, 0), "RJ-PFA-FAILURES"), kind & " PFA failure with Military Bearing 1.0 flagged"
+        Set f = Example(id, CStr(kind)): f("ComponentActive") = "No": f("ComponentATADSW") = "Yes": f("PeriodStart") = #6/1/2026#: f("PeriodEnd") = #7/15/2026#: f("DateReported") = "2026-06-01"
+        Check Has(ValidateLiveFields(f, 0), "RJ-AT-SHORT", "PromotionRecommendation"), kind & " graded AT/ADOS report under 90 days not found"
+        f("ObservationStatus") = "NOB": f("PromotionRecommendation") = "NOB"
+        For Each trait In TraitKeys(): f(CStr(trait)) = "NOB": Next
+        Check Not Has(ValidateLiveFields(f, 0), "RJ-AT-SHORT"), kind & " not observed AT/ADOS report flagged"
+        Set f = Example(id, CStr(kind)): f("ComponentActive") = "No": f("ComponentATADSW") = "Yes"
+        Check Not Has(ValidateLiveFields(f, 0), "RJ-AT-SHORT"), kind & " AT/ADOS report over 90 days flagged"
+        f("PeriodStart") = #6/1/2026#: f("PeriodEnd") = #7/15/2026#: f("DateReported") = "2026-06-01": f("OccasionDetachment") = "No": f("OccasionSpecial") = "Yes"
+        Check Has(ValidateLiveFields(f, 0), "RJ-AT-SHORT", "OccasionSpecial"), kind & " Special AT/ADOS report not found"
+    Next
+
+    stage = "PERS-32 codes on findings"
+    For Each kind In Array("FITREP", "EVAL", "CHIEFEVAL")
+        Set f = Example(id, CStr(kind)): f("Trait33") = "2.0": f("PromotionRecommendation") = "Must Promote"
+        Set item = Finding(ValidateLiveFields(f, 0), "TRAIT-TWO")
+        Check Not item Is Nothing, kind & " 2.0 with Must Promote not found"
+        key = IIf(kind = "FITREP", "43B", IIf(kind = "EVAL", "46B", "48B"))
+        Check item("Pers32") = key, kind & " TRAIT-TWO code " & item("Pers32")
+        Check InStr(item("Message"), "PERS-32 " & key & " (rejects the whole group): ") = 1, kind & " TRAIT-TWO message " & item("Message")
+        Check InStr(item("Reference"), "PERS-32 reject reason " & key & ".") = 1 And InStr(item("Reference"), "whole summary group") > 0, kind & " TRAIT-TWO reference " & item("Reference")
+        Set f = Example(id, CStr(kind)): f("Trait33") = "1.0": f("PromotionRecommendation") = "Significant Problems"
+        Set item = Finding(ValidateLiveFields(f, 0), "RJ-ADVERSE-SIGN")
+        key = IIf(kind = "FITREP", "46B", IIf(kind = "EVAL", "51B", "49B"))
+        Check InStr(item("Message"), "PERS-32 " & key & ": ") = 1 And InStr(item("Reference"), "whole summary group") = 0, kind & " adverse signature message " & item("Message")
+    Next
+    Set f = Example(id, "EVAL"): f("OfficialComments") = Null
+    For Each item In ValidateLiveFields(f, 0)
+        If item("Code") = "APP-NARRATIVE-FIT" Or item("Code") = "COUNSELING" Then Check item("Pers32") = "" And InStr(item("Message"), "PERS-32") = 0, item("Code") & " has a PERS-32 code"
     Next
 
     stage = "member history"

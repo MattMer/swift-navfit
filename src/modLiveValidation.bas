@@ -53,11 +53,14 @@ Public Function ValidationPolicyReference(ByVal code As String) As String
     ValidationPolicyReference = "BUPERSINST 1610.10H CH-2 (26 May 2026 compilation)" & vbCrLf & "Enclosure (2), printed page " & page & "; " & locator & " (PDF page " & pdfPage & ")." & vbCrLf & "Excerpt: " & Chr$(34) & excerpt & Chr$(34) & vbCrLf & "Source SHA-256: " & NAVY_RULE_SOURCE_HASH
 End Function
 Public Sub VAdd(ByVal findings As Collection, ByVal f As Object, ByVal id As Long, ByVal key As String, ByVal severity As String, ByVal code As String, ByVal message As String)
-    Dim item As Object, applicability As String
+    Dim item As Object, applicability As String, pers32 As String
+    pers32 = Pers32Code(code, key, VText(f, "FormKind"), severity)
     If severity = "Policy issue" Then
         applicability = ValidationApplicabilityReason(f)
         If applicability <> "" Then severity = "Needs review": message = message & " " & applicability
     End If
+    'The PERS-32 reject code this check prevents leads the message (modValidationRejects).
+    message = Pers32Prefix(pers32) & message
     Set item = CreateObject("Scripting.Dictionary")
     item.Add "ReportID", id: item.Add "Key", key: item.Add "Code", code: item.Add "Severity", severity
     item.Add "Member", UXIdentity(VText(f, "OfficialName"), VText(f, "MemberName"))
@@ -67,6 +70,9 @@ Public Sub VAdd(ByVal findings As Collection, ByVal f As Object, ByVal id As Lon
     If code = "VR-PERIODIC" Then item("Reference") = PeriodicPolicyReference(f)
     If Left$(code, 3) = "RJ-" Then item("Reference") = RejectPolicyReference(code)
     If code = "VR-APPLICABILITY" Then item("Reference") = "Policy coverage, not a report defect. " & PeriodicPolicyReference(f)
+    item.Add "Pers32", Replace(pers32, "*", "")
+    If Len(pers32) > 0 And Left$(code, 3) <> "RJ-" Then item("Reference") = "PERS-32 reject reason " & Replace(pers32, "*", "") & ". " & PERS32_REJECT_SOURCE & "." & vbCrLf & item("Reference")
+    If Right$(pers32, 1) = "*" Then item("Reference") = item("Reference") & vbCrLf & "PERS-32 returns the whole summary group for this reason."
 End Sub
 Public Function IsValidPolicyUIC(ByVal value As String) As Boolean
     If Len(value) <> 5 Then Exit Function
