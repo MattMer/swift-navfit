@@ -1030,7 +1030,7 @@ Begin Form
                     Width =4819
                     Height =420
                     FontSize =10
-                    TabIndex =34
+                    TabIndex =33
                     ForeColor =16777215
                     Name ="cmdApply"
                     Caption ="Apply selected changes"
@@ -1340,7 +1340,7 @@ Begin Form
                     Width =10450
                     Height =1100
                     FontSize =10
-                    TabIndex =35
+                    TabIndex =34
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxProposalDetail"
@@ -1384,7 +1384,7 @@ Begin Form
                     Width =100
                     Height =100
                     FontSize =10
-                    TabIndex =43
+                    TabIndex =42
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxGroupContext"
@@ -1604,7 +1604,7 @@ Begin Form
                     Width =4300
                     Height =450
                     FontSize =10
-                    TabIndex =41
+                    TabIndex =40
                     ForeColor =4205854
                     Name ="cmdRetryCells"
                     Caption ="Retry pending cells"
@@ -1646,7 +1646,7 @@ Begin Form
                     Width =5500
                     Height =450
                     FontSize =10
-                    TabIndex =42
+                    TabIndex =41
                     ForeColor =2500257
                     Name ="cmdDiscardCells"
                     Caption ="Discard pending cells"
@@ -1708,7 +1708,7 @@ Begin Form
                     Width =2550
                     Height =430
                     FontSize =10
-                    TabIndex =36
+                    TabIndex =35
                     ForeColor =4205854
                     Name ="uxCurrentSenior"
                     Caption ="Reporting senior..."
@@ -1748,7 +1748,7 @@ Begin Form
                     Width =2550
                     Height =430
                     FontSize =10
-                    TabIndex =38
+                    TabIndex =37
                     ForeColor =4205854
                     Name ="uxCurrentExport"
                     Caption ="Export to NAVFIT98A..."
@@ -1840,7 +1840,7 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
-                    ControlTipText ="Change blocks on the existing reports in this group."
+                    ControlTipText ="Grouping policy and roster review."
                     OverlapFlags =247
                     TextFontFamily =34
                     Left =5500
@@ -1850,57 +1850,15 @@ Begin Form
                     FontSize =10
                     TabIndex =31
                     ForeColor =4205854
-                    Name ="uxBulk"
-                    Caption ="Change blocks..."
-                    OnClick ="=UXMemberAction(\"Blocks\")"
-                    FontName ="Segoe UI"
-                    Tag ="GroupMemberAction"
-
-                    LayoutCachedLeft =5500
-                    LayoutCachedTop =6350
-                    LayoutCachedWidth =8050
-                    LayoutCachedHeight =6770
-                    ForeThemeColorIndex =-1
-                    Gradient =0
-                    BackColor =15985893
-                    BackThemeColorIndex =-1
-                    BorderColor =13285543
-                    BorderThemeColorIndex =-1
-                    ThemeFontIndex =-1
-                    HoverColor =15985893
-                    HoverThemeColorIndex =-1
-                    PressedColor =15985893
-                    PressedThemeColorIndex =-1
-                    HoverForeColor =4205854
-                    HoverForeThemeColorIndex =-1
-                    PressedForeColor =4205854
-                    PressedForeThemeColorIndex =-1
-                    WebImagePaddingLeft =2
-                    WebImagePaddingTop =2
-                    WebImagePaddingRight =1
-                    WebImagePaddingBottom =1
-                    Overlaps =1
-                End
-                Begin CommandButton
-                    ControlTipText ="Grouping policy and roster review."
-                    OverlapFlags =247
-                    TextFontFamily =34
-                    Left =8150
-                    Top =6350
-                    Width =2550
-                    Height =420
-                    FontSize =10
-                    TabIndex =32
-                    ForeColor =4205854
                     Name ="uxPolicyReview"
                     Caption ="Policy review"
                     OnClick ="=UXMemberAction(\"Policy\")"
                     FontName ="Segoe UI"
                     Tag ="GroupMemberAction"
 
-                    LayoutCachedLeft =8150
+                    LayoutCachedLeft =5500
                     LayoutCachedTop =6350
-                    LayoutCachedWidth =10700
+                    LayoutCachedWidth =8050
                     LayoutCachedHeight =6770
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -2011,12 +1969,12 @@ Begin Form
                     ControlTipText ="Validation issues for every report in this group."
                     OverlapFlags =247
                     TextFontFamily =34
-                    Left =10800
+                    Left =8150
                     Top =6350
-                    Width =2500
+                    Width =2550
                     Height =420
                     FontSize =10
-                    TabIndex =33
+                    TabIndex =32
                     ForeColor =4205854
                     Name ="uxValidation"
                     Caption ="Validation issues"
@@ -2024,9 +1982,9 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="GroupMemberAction"
 
-                    LayoutCachedLeft =10800
+                    LayoutCachedLeft =8150
                     LayoutCachedTop =6350
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =10700
                     LayoutCachedHeight =6770
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -2056,7 +2014,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =44
+                    TabIndex =43
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -2096,7 +2054,7 @@ Begin Form
                     Width =2550
                     Height =430
                     FontSize =10
-                    TabIndex =37
+                    TabIndex =36
                     Name ="uxCurrentPDF"
                     Caption ="Create PDFs..."
                     OnClick ="=PDFOutputOpenGroup(\"frmUXComparison\")"
@@ -2165,7 +2123,7 @@ Begin Form
                     Width =2500
                     Height =430
                     FontSize =10
-                    TabIndex =39
+                    TabIndex =38
                     ForeColor =4205854
                     Name ="uxMarkGroupSigned"
                     Caption ="Mark all signed..."
@@ -2206,7 +2164,7 @@ Begin Form
                     Width =6200
                     Height =450
                     FontSize =10
-                    TabIndex =40
+                    TabIndex =39
                     Name ="uxRefreshDirectory"
                     Caption ="Update reports from member / senior records"
                     OnClick ="=UXGroupDirectoryRefresh(\"frmUXComparison\")"

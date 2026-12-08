@@ -36,7 +36,6 @@ Public Function UXMemberAction(ByVal action As String) As Boolean
     id = UXResolvedGroupContext("frmUXComparison"): If id = 0 Then Exit Function
     If action = "Open" Then UXMemberAction = UXGridOpenReport(): Exit Function
     If action = "Validation" Then UXMemberAction = UXOpenValidation(True, id): Exit Function
-    If action = "Blocks" Then UXMemberAction = UXStartGroupBulk(False, False, id): Exit Function
     If action = "SignedGroup" Then UXMemberAction = UXSignoffOpenGroup(id, False): Exit Function
     If action = "Signed" Then
         If Forms!frmUXComparison!uxTraitGrid.Form.Recordset.EOF Then Err.Raise vbObjectError + 9633, "modUXGroupPages.UXMemberAction", "Select a member report first."

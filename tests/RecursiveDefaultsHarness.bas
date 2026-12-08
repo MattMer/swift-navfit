@@ -116,6 +116,14 @@ Public Function TestRecursiveDefaults() As String
  Check IsDate(DLookup("DateReported", "Report", "ReportID=" & a)), "Date not saved"
  Check Edit("ShipStation", Null, vbYes), "Blank change failed"
  Check IsNull(DLookup("ShipStation", "Report", "ReportID=" & a)), "Blank did not clear report"
+ stage = "Re-enter default over a drifted report": TraceStage stage
+ Dim drift As Object
+ Set drift = CreateObject("Scripting.Dictionary"): drift("ShipStation") = "DRIFT"
+ Call CommitSavedFields(a, CurrentRevision(a), drift, "Synthetic drift")
+ Check Edit("ShipStation", Null, vbYes), "Re-entered default failed"
+ Check IsNull(DLookup("ShipStation", "Report", "ReportID=" & a)), "Re-entered default left the drifted report"
+ rev = CurrentRevision(a)
+ Check Edit("ShipStation", Null, vbYes) And CurrentRevision(a) = rev, "Unchanged default wrote a revision"
  Check Not UXGroupBulkPending(), "Change left staged state"
  stage = "Report layout": TraceStage stage
  ' Defaults use the report's Front Page positions, captions and lists; the group's

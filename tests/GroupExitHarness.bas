@@ -139,7 +139,7 @@ Public Function TestUnifiedMembers() As String
  Check Not Forms!frmUXComparison!uxOpenGroupReport.Enabled, "Empty roster allows opening a nonexistent selection"
  Check InStr(Forms!frmUXComparison!lblStatus.Caption, "No reports") > 0, "Empty Members guidance missing"
  Check Not CurrentProject.AllForms("frmMajorWorkbench").IsLoaded, "New group opened alternate workbench Members"
- For Each name In Array("uxMembers", "uxBulk", "uxPolicyReview", "uxOpenGroupReport", "uxValidation", "cmdBack", "uxCurrentSenior", "uxCurrentExport")
+ For Each name In Array("uxMembers", "uxPolicyReview", "uxOpenGroupReport", "uxValidation", "cmdBack", "uxCurrentSenior", "uxCurrentExport")
   Check Forms!frmUXComparison.Controls(name).Visible, "Missing unified member action: " & name
   With Forms!frmUXComparison.Controls(name)
    'Member actions sit above the table, group actions below it; none may cover it.
@@ -200,9 +200,13 @@ Public Function TestUnifiedMembers() As String
  Check Not UXMemberAction("Members"), "Toolbar abandoned invalid pending cell"
  Check UXGridPendingCount() = 1 And CurrentRevision(id) = before, "Blocked toolbar lost pending value or saved invalid revision"
  Check UXGridDiscardPending(), "Unified pending discard failed"
- Check UXMemberAction("Blocks"), "Unified shared-block editor failed"
- Check Forms!frmUXBulk!uxGroupContext = g, "Shared-block editor targeted wrong group"
- Check UXCloseBlocks(), "Shared-block return failed"
+ Check Not UXHasControl(Forms!frmUXComparison, "uxBulk"), "Members still offers a second shared-block editor"
+ Check UXGroupNavigate("frmUXComparison", 1), "Group defaults failed"
+ Check Forms!frmUXBulk!uxGroupContext = g, "Group defaults targeted wrong group"
+ Check Forms!frmUXBulk!cmdBack.Caption = "Back to group members", "Group defaults back caption wrong"
+ Check UXBulkSave() And Forms!frmUXBulk!uxStatus.Caption = "All changes are saved.", "Group defaults Save failed"
+ Check UXBulkBack(), "Group defaults return failed"
+ Check Not CurrentProject.AllForms("frmUXBulk").IsLoaded And Forms!frmUXComparison!uxGroupContext = g, "Back did not return to the group's members"
  Check UXCurrentGroupTool("frmUXComparison", "Senior"), "Unified reporting-senior action failed"
  Check Forms!frmUXGroupRSCA!txtGroupID = g, "Reporting-senior action targeted wrong group"
  DoCmd.Close acForm, "frmUXGroupRSCA", acSaveNo

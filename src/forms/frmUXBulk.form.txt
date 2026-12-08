@@ -13,7 +13,7 @@ Begin Form
     ItemSuffix =131
     Right =19725
     Bottom =13245
-    Caption ="Defaults and shared fields"
+    Caption ="Group defaults"
     OnActivate ="=UXVisualEvent(\"frmUXBulk\",\"UXLoadContext()\")"
     OnResize ="=UXHelpResize(\"frmUXBulk\",\"UXBlockViewport()\")"
     FilterOnLoad =0
@@ -195,7 +195,7 @@ Begin Form
                     FontSize =22
                     ForeColor =4205854
                     Name ="lblHeading"
-                    Caption ="Shared report blocks"
+                    Caption ="Group defaults"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
                     LayoutCachedTop =850
@@ -1028,40 +1028,80 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2850
-                    Top =7500
+                    Top =8750
                     Width =10450
                     Height =650
                     FontSize =10
                     ForeColor =4205854
                     Name ="uxStatus"
-                    Caption ="Edit a field to confirm and apply it."
+                    Caption ="Change a field, then choose Save. Each change asks before it updates the reports."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =7500
+                    LayoutCachedTop =8750
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =8150
+                    LayoutCachedHeight =9400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2850
-                    Top =8250
+                    Left =5400
+                    Top =9500
                     Width =3300
                     Height =550
                     FontSize =10
                     TabIndex =30
                     ForeColor =4205854
                     Name ="cmdBack"
-                    Caption ="Back to summary groups"
-                    OnClick ="=UXBackToGroups()"
+                    Caption ="Back to group members"
+                    OnClick ="=UXBulkBack()"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =5400
+                    LayoutCachedTop =9500
+                    LayoutCachedWidth =8700
+                    LayoutCachedHeight =10050
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    ControlTipText ="Saves the field you are editing. Each saved field asks first, then updates the group's reports."
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =2850
+                    Top =9500
+                    Width =2400
+                    Height =550
+                    FontSize =10
+                    TabIndex =46
+                    ForeColor =4205854
+                    Name ="cmdSave"
+                    Caption ="Save"
+                    OnClick ="=UXBulkSave()"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =8250
-                    LayoutCachedWidth =6150
-                    LayoutCachedHeight =8800
+                    LayoutCachedTop =9500
+                    LayoutCachedWidth =5250
+                    LayoutCachedHeight =10050
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1199,7 +1239,7 @@ Begin Form
                     Left =2850
                     Top =3950
                     Width =10450
-                    Height =3700
+                    Height =4700
                     TabIndex =32
                     Name ="uxBlocks"
                     SourceObject ="Form.frmUXSharedFields"
@@ -1207,7 +1247,7 @@ Begin Form
                     LayoutCachedLeft =2850
                     LayoutCachedTop =3950
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =7650
+                    LayoutCachedHeight =8650
                 End
                 Begin CommandButton
                     OverlapFlags =85

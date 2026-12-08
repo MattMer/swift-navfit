@@ -2,6 +2,7 @@ Attribute VB_Name = "modUXRecursiveDefaults"
 Option Explicit
 Private confirmedValues As Object
 Private directGroup As Long, directDefaults As Boolean, directCSV As String
+Private lastConfirm As Single
 ' Capture the last committed control values so Cancel/failure restores the edit.
 Public Function UXBeginImmediateBlocks(ByVal groupID As Long, ByVal defaults As Boolean, ByVal reportsCSV As String) As Boolean
  Dim key As Variant
@@ -126,14 +127,18 @@ Public Function UXConfirmBlockChange(ByVal key As String, Optional ByVal decisio
  Dim c As Access.Control, plan As Object, value As Variant, message As String
  On Error GoTo Failed
  Set c = Forms!frmUXBulk.Controls("uxValue" & key)
- If SameFieldValue(c.Value, confirmedValues(key)) Then UXConfirmBlockChange = True: Exit Function
+ 'Defaults show the stored default, not each report's value. Entering the
+ 'default again still resets member reports that no longer match it.
+ If SameFieldValue(c.Value, confirmedValues(key)) And Not directDefaults Then UXConfirmBlockChange = True: Exit Function
  value = BlockCanonical(key, c.Value)
  Set plan = RecursiveDefaultPlan(directGroup, directDefaults, directCSV, key, value)
+ If SameFieldValue(c.Value, confirmedValues(key)) And plan("Reports").Count = 0 Then UXConfirmBlockChange = True: GoTo Finished
  If decision = 0 Then decision = MsgBox(RecursiveDefaultConfirmation(plan), vbYesNo + vbQuestion + vbDefaultButton2, "Apply field recursively?")
  If decision <> vbYes Then GoTo Restore
  DoCmd.Hourglass True
  ApplyRecursiveDefault plan, True
  confirmedValues(key) = c.Value
+ lastConfirm = Timer
  Forms!frmUXBulk!uxStatus.Caption = "Saved changes to " & plan("Reports").Count & " existing reports; " & plan("Approvals") & " local approvals reopened." & IIf(plan("SignedSkipped") > 0, " " & plan("SignedSkipped") & " signed reports skipped.", "")
  UXConfirmBlockChange = True
 Finished:
@@ -141,6 +146,7 @@ Finished:
  DoCmd.Hourglass False
  Exit Function
 Restore:
+ lastConfirm = Timer
  Forms!frmUXBulk!uxStatus.Caption = "Cancelled. Nothing changed."
  c.Value = confirmedValues(key)
  Forms!frmUXBulk!uxBlocks.Form.Controls("value" & key) = c.Value
@@ -153,8 +159,22 @@ Failed:
  c.Value = confirmedValues(key): Forms!frmUXBulk!uxBlocks.Form.Controls("value" & key) = c.Value
  If Err.Number <> 0 Then SwiftCleanupError restoreFailure, "restore pending value", Err.Number
  On Error GoTo 0
+ lastConfirm = Timer
  Forms!frmUXBulk!uxStatus.Caption = "Not saved: " & SwiftFailureText(restoreFailure)
  DoCmd.Hourglass False
+End Function
+' Save: leaving the edited field has already asked and saved it (AfterUpdate),
+' so this saves any field still unconfirmed and keeps the answer just given.
+Public Function UXBulkSave() As Boolean
+ Dim key As Variant
+ If Not CurrentProject.AllForms("frmUXBulk").IsLoaded Or confirmedValues Is Nothing Then Exit Function
+ For Each key In UXSharedKeys()
+  If Not SameFieldValue(Forms!frmUXBulk.Controls("uxValue" & key).Value, confirmedValues(key)) Then
+   If Not UXConfirmBlockChange(CStr(key)) Then Exit Function
+  End If
+ Next
+ If Abs(Timer - lastConfirm) > 2 Then Forms!frmUXBulk!uxStatus.Caption = "All changes are saved."
+ UXBulkSave = True
 End Function
 ' Apply the report-shaped layout without any reset/clear/inheritance controls.
 Public Function UXImmediateBlockMode() As Boolean

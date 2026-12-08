@@ -893,6 +893,7 @@ Public Function UXStartGroupBulk(Optional ByVal defaultsMode As Boolean = False,
     UXInvalidateBulkPreview
     f!uxKind = Nz(DLookup("FormKind", "SummaryGroup", "GroupID=" & groupContext), "EVAL")
     f!lblHeading.Caption = IIf(globalMode, "Global defaults", IIf(defaultsMode, "Group defaults", "Shared report blocks"))
+    f.Caption = f!lblHeading.Caption
 
     For Each key In UXSharedKeys()
         If UXHasControl(f, "uxValue" & key) Then
@@ -911,7 +912,8 @@ Public Function UXStartGroupBulk(Optional ByVal defaultsMode As Boolean = False,
     Next
     f!uxGroupTitle.Caption = IIf(globalMode, "All active summary groups", Nz(MajorScalar("SELECT Title FROM SummaryGroup WHERE GroupID=" & groupContext), "Summary group"))
     UXBlockRefresh
-    f!uxStatus.Caption = "Edit a field to confirm and apply it."
+    f!uxStatus.Caption = "Change a field, then choose Save. Each change asks before it updates the reports."
+    f!cmdBack.Caption = IIf(globalMode, "Back to summary groups", "Back to group members")
     Call UXBeginImmediateBlocks(groupContext, defaultsMode, bulkCSV)
     UXBlockMode "Edit"
     Call UXBulkSection(0)

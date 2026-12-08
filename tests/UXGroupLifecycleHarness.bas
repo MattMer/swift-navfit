@@ -137,7 +137,7 @@ Public Function TestUXGroupLifecycle() As String
     Check f!uxRecover.Enabled And Not f!uxRename.Enabled And Not f!uxArchive.Enabled, "Archived actions incorrect"
     Check f!lstGroups.Column(5) = "Archived" And CLng(f!lstGroups.Column(4)) = 1, "Archive status/count wrong"
     Check UXOpenGroup(True), "Archived context setup failed": UXWorkbenchMode "Members"
-    Check Not Forms!frmUXComparison!uxBulk.Enabled And Not Forms!frmUXComparison!uxMembers.Enabled, "Archived workspace editable"
+    Check Not Forms!frmUXComparison!uxPolicyReview.Enabled And Not Forms!frmUXComparison!uxMembers.Enabled, "Archived workspace editable"
     Check InStr(Forms!frmUXComparison!lblStatus.Caption, "Archived group") > 0, "Archived reason missing"
     Check Not UXStartGroupBulk(), "Archived bulk opened"
     Check RejectDefault(g), "Archived defaults writable"
@@ -150,7 +150,7 @@ Public Function TestUXGroupLifecycle() As String
     Check Not DLookup("IsArchived", "SummaryGroup", "GroupID=" & g), "Recover not stored"
     f!uxArchiveFilter = "All": UXGroupList: f!lstGroups = g: UXGroupSelection
     Check f!lstGroups.Column(5) = "Active" And f!uxArchive.Enabled, "Recovered list status wrong"
-    Check Forms!frmUXComparison!uxBulk.Enabled And Forms!frmUXComparison!uxMembers.Enabled, "Recovered workspace still locked"
+    Check Forms!frmUXComparison!uxPolicyReview.Enabled And Forms!frmUXComparison!uxMembers.Enabled, "Recovered workspace still locked"
     Check CurrentRevision(id) = rev And DCount("*", "GroupMember", "GroupID=" & g) = 1, "Recovery changed reports/members"
     Check Rejected(g, GroupStamp(g), "Recover"), "Repeated recovery accepted"
     Check DCount("*", "OperationJournal", "OperationKind IN ('Rename summary group','Archive summary group','Recover summary group')") = 3, "Lifecycle audit missing"

@@ -160,6 +160,10 @@ End Function
 Public Sub UXBlockState(ByVal key As String, ByVal caption As String)
     ' Per-field inheritance/staging explanations have been removed.
 End Sub
+' Group defaults return to that group's members; defaults for all groups to the list.
+Public Function UXBulkBack() As Boolean
+    If Nz(Forms!frmUXBulk!uxGroupContext, 0) > 0 Then UXBulkBack = UXGroupNavigate("frmUXBulk", 0) Else UXBulkBack = UXBackToGroups()
+End Function
 Public Function UXOpenGroupDefaults(Optional ByVal groupID As Long = -1) As Boolean
     UXOpenGroupDefaults = UXStartGroupBulk(True, False, groupID)
 End Function
