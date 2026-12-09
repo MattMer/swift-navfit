@@ -10,9 +10,9 @@ newer verification detail belongs in commit messages, not here.
 
 | | Version | Schema | Notes |
 | --- | --- | --- | --- |
-| Development source | 0.61.0-dev | 52 | Imports schema 35 onward; CHIEFEVAL block 42 summary ranking, restored from earlier NAVFIT98A imports (schema 52); possible duplicate Sailors listed across the directory, with pairs marked as different Sailors kept (schema 51); saved revisions store only fields with a value, with a row count and checksum (schema 50); Settings & Help > About this version and a 90-day Overview reminder, both offline. PDFs lay out on Microsoft Print to PDF whatever the Windows default printer is (0.55.0 split pages when the default was a physical printer). Field catalogue version 4 (CHIEFEVAL block 42; version 3 added EVAL block 44); restricted-content check (schema 47) with checks that can be turned off (schema 48). [modSwift.bas](src/modSwift.bas) owns `APP_VERSION`/`SCHEMA_VERSION`. |
-| Latest verified release | 0.60.0 | 51 | The application and the Demo pair on the [GitHub release](https://github.com/MattMer/swift-navfit/releases/tag/v0.60.0), 3 Dec 2026. Full release gate passed (release schemas 35–50 plus 51). Untested: screen readers, an Acrobat-free workstation, two people on a real network share, a OneDrive conflict copy; unsigned. Previous: 0.59.0 (schema 51); 0.58.0 (schema 51); 0.57.0 (schema 50); 0.56.0 (schema 49), the first release with the separate data file; 0.55.0 (schema 48), the last release that imports schemas 1–34. |
-| Latest source tag | `v0.60.0` | 51 | The release commit. Earlier: `v0.60.0-beta.2` and `v0.60.0-beta.1` (pre-releases), `v0.59.0`, `v0.58.0`, `v0.57.0`, `v0.56.0`, `v0.55.0`, `v0.54.0`, `v0.53.0`, `v0.52.0`, `v0.51.0`, `v0.50.0`, `v0.49.0`, `v0.29.0-dev` (source checkpoint only). r128 (0.27.1-dev, schema 27) is kept outside the repository. |
+| Development source | 0.61.0 | 52 | Imports schema 35 onward; CHIEFEVAL block 42 summary ranking, restored from earlier NAVFIT98A imports (schema 52); possible duplicate Sailors listed across the directory, with pairs marked as different Sailors kept (schema 51); saved revisions store only fields with a value, with a row count and checksum (schema 50); Settings & Help > About this version and a 90-day Overview reminder, both offline. PDFs lay out on Microsoft Print to PDF whatever the Windows default printer is (0.55.0 split pages when the default was a physical printer). Field catalogue version 4 (CHIEFEVAL block 42; version 3 added EVAL block 44); restricted-content check (schema 47) with checks that can be turned off (schema 48). [modSwift.bas](src/modSwift.bas) owns `APP_VERSION`/`SCHEMA_VERSION`. |
+| Latest verified release | 0.61.0 | 52 | The application and the Demo pair on the [GitHub release](https://github.com/MattMer/swift-navfit/releases/tag/v0.61.0), 8 Dec 2026. Full release gate passed (release schemas 35–51 plus 52). Untested: screen readers, an Acrobat-free workstation, two people on a real network share, a OneDrive conflict copy; unsigned. Previous: 0.60.0 (schema 51); 0.59.0 (schema 51); 0.58.0 (schema 51); 0.57.0 (schema 50); 0.56.0 (schema 49), the first release with the separate data file; 0.55.0 (schema 48), the last release that imports schemas 1–34. |
+| Latest source tag | `v0.61.0` | 52 | The release commit. Earlier: `v0.60.0`, `v0.60.0-beta.2` and `v0.60.0-beta.1` (pre-releases), `v0.59.0`, `v0.58.0`, `v0.57.0`, `v0.56.0`, `v0.55.0`, `v0.54.0`, `v0.53.0`, `v0.52.0`, `v0.51.0`, `v0.50.0`, `v0.49.0`, `v0.29.0-dev` (source checkpoint only). r128 (0.27.1-dev, schema 27) is kept outside the repository. |
 
 ## Purpose and boundaries
 
@@ -151,6 +151,15 @@ import and print-ready PDF output.
     Settings & Help import into a new blank workspace.
 
 ## Feature status
+
+Release 0.61.0 (8 December 2026, schema 52) adds CHIEFEVAL block 42, the
+summary ranking, in the report editor, the summary group Members table, NAVFIT98A
+import and export and PDF output; ranks imported from NAVFIT98A before schema 52
+are restored when a data file upgrades. Findings that match a reason PERS-32
+returns reports start with its error code, and new checks cover more of those
+reasons. Group defaults save in place, the Add report window separates an
+existing member from one added by hand, and the report editor opens about a
+quarter faster.
 
 Release 0.60.0 (3 December 2026, schema 51) adds the Block guide, a window that
 follows the report field in use, and checks drawn from the reasons PERS-32 gives

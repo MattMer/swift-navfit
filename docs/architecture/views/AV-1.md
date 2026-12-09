@@ -28,7 +28,7 @@ connection. Data enters and leaves only through files the user chooses.
 <!-- generated:facts -->
 | Fact | Value |
 | --- | --- |
-| Application version | 0.61.0-dev |
+| Application version | 0.61.0 |
 | Schema version | 52 |
 | Tables / enforced relationships | 85 / 169 |
 | Report fields in the catalogue | 102 |

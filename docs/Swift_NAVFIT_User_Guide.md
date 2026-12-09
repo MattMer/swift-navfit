@@ -1,8 +1,8 @@
 # Swift NAVFIT User Guide
 
-Version 3.3 | 5 December 2026
+Version 3.4 | 8 December 2026
 
-For Swift NAVFIT 0.60.0 | schema 51
+For Swift NAVFIT 0.61.0 | schema 52
 
 ## Draft, review and keep Navy performance evaluations
 
@@ -1413,7 +1413,7 @@ Note the version, what you did, the report or group, and the full message. Use *
 
 ## 21.1 Scope
 
-This guide describes Swift NAVFIT 0.60.0, schema 51. Screenshots show the Demo's made-up data.
+This guide describes Swift NAVFIT 0.61.0, schema 52. Screenshots show the Demo's made-up data.
 
 This guide is not a Navy instruction. Use BUPERSINST 1610.10H and your command's procedures for who gets a report, what it must say, signatures and submission.
 
@@ -1427,7 +1427,7 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | NAVADMIN 132/26 | E-9 and CWO5 periodic reports. |
 | eNavFit User Guide, Version 1.0, 10 December 2021 | A model for a training manual's parts. Its online roles and submission are not Swift NAVFIT features. |
 | U.S. Consumer Product Safety Commission, *Manufacturer's Guide to Developing Consumer Product Instructions*, October 2003 | Plain language, numbered steps, notices, layout and structure. |
-| Swift NAVFIT 0.60.0 source | Button captions, messages and behavior. |
+| Swift NAVFIT 0.61.0 source | Button captions, messages and behavior. |
 | [Architecture description](architecture/Swift_NAVFIT_Architecture_Description.md) | Interfaces, data and limits. |
 
 ## 21.3 Document history
@@ -1444,5 +1444,6 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | 3.1 | 19 November 2026 | 0.59.0 | EVALMAN reader and F1 block instructions, member-history continuity, Current RSCA and the RSCA history workbook, the Ending year filter, the data file notice. |
 | 3.2 | 3 December 2026 | 0.60.0 | Block guide, several people on one data file, new button names, group notes, departures and cross-assigned members, profile drop-down lists, Reporting senior and a first group at a paygrade, Choose group members from the directory, drafts and a group from Reports due. |
 | 3.3 | 5 December 2026 | 0.60.0 | Cut repeated caveats, steps that state the obvious, and descriptions of what is already on screen. |
+| 3.4 | 8 December 2026 | 0.61.0 | CHIEFEVAL block 42 summary ranking, Group defaults with Save, the two-column Add report window, PERS-32 codes on findings. |
 
 The PDF is built from this file by `scripts/build_user_guide.py`. When controls or behavior change, update the procedure, rebuild the PDF and look at it.

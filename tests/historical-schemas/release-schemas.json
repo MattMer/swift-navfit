@@ -10,6 +10,9 @@
     { "version": "0.54.0", "schema": 45 },
     { "version": "0.55.0", "schema": 48 },
     { "version": "0.56.0", "schema": 49 },
-    { "version": "0.57.0", "schema": 50 }
+    { "version": "0.57.0", "schema": 50 },
+    { "version": "0.58.0", "schema": 51 },
+    { "version": "0.59.0", "schema": 51 },
+    { "version": "0.60.0", "schema": 51 }
   ]
 }

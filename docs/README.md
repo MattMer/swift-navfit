@@ -1,6 +1,6 @@
 # Swift NAVFIT user documentation
 
-- [User guide (PDF)](Swift_NAVFIT_User_Guide.pdf): version 3.3, for Swift NAVFIT 0.60.0, schema 51.
+- [User guide (PDF)](Swift_NAVFIT_User_Guide.pdf): version 3.4, for Swift NAVFIT 0.61.0, schema 52.
 - [User guide source](Swift_NAVFIT_User_Guide.md): the Markdown the PDF is built from.
 - [Architecture description](architecture/Swift_NAVFIT_Architecture_Description.md): DoDAF 2.02 fit-for-purpose views in the ISO/IEC/IEEE 42010 structure.
 - [Screen-reader test](Accessibility_Screen_Reader_Test.md): the attended NVDA/JAWS procedure.
