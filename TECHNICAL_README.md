@@ -40,7 +40,7 @@ Development source (*generated*):
 <!-- generated:readme-facts -->
 | Fact | Value |
 | --- | --- |
-| Application version | 0.61.0 (`APP_VERSION` in `src/modSwift.bas`) |
+| Application version | 0.62.0-dev (`APP_VERSION` in `src/modSwift.bas`) |
 | Schema version | 52 |
 | Imports accepted | Workspaces of schema 35 to 52, into a target of schema 35 to 52 |
 | Tables / enforced relationships | 85 / 169 |
