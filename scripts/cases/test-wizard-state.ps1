@@ -73,7 +73,11 @@ try {
  if(-not $SkipUnhandledFailure){
  $app.Visible=$true
  $accessHandle=[int64]$app.hWndAccessApp()
- $ownedProcess=@(Get-Process MSACCESS|Where-Object {$_.MainWindowHandle.ToInt64() -eq $accessHandle})
+ # Ask Windows which process owns the window: Process.MainWindowHandle can be empty
+ # for a window on another desktop or while Access is still painting.
+ if(-not ('SwiftTest.OwnerLookup' -as [type])){Add-Type -Namespace SwiftTest -Name OwnerLookup -MemberDefinition '[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint pid);'}
+ $ownerPID=[uint32]0;[void][SwiftTest.OwnerLookup]::GetWindowThreadProcessId([IntPtr]$accessHandle,[ref]$ownerPID)
+ $ownedProcess=@(Get-Process -Id $ownerPID -ErrorAction SilentlyContinue|Where-Object {$_.ProcessName -eq 'MSACCESS'})
  if($ownedProcess.Count -ne 1){throw 'Cannot identify owned Access process for the synthetic error test'}
  # The classic VBE error dialog has no UI Automation Invoke pattern. Supervise
  # this one literal synthetic error using a bounded, PID/start-time checked job;
