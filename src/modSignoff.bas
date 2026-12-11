@@ -371,9 +371,17 @@ Public Function UXSignoffOpenGroup(ByVal groupID As Long, ByVal completing As Bo
     If Not completing And GroupSignableCount(groupID) = 0 Then Err.Raise vbObjectError + 9642, "modSignoff.UXSignoffOpenGroup", "Every report in this group is already signed or archived."
     signoffReport = 0: signoffRevision = 0: signoffGroup = groupID: signoffCompleting = completing: signoffStamp = stamp
     DoCmd.OpenForm "frmUXSignoff": Set f = Forms!frmUXSignoff
-    f!lblReport.Caption = Nz(DLookup("Title", "SummaryGroup", "GroupID=" & groupID), "Summary group") & " | " & GroupSignableCount(groupID) & " reports to mark signed"
+    Dim signable As Long
+    signable = GroupSignableCount(groupID)
+    f!lblReport.Caption = Nz(DLookup("Title", "SummaryGroup", "GroupID=" & groupID), "Summary group") & " | " & IIf(signable = 0, "every report already signed", signable & IIf(signable = 1, " report", " reports") & " to mark signed")
     f!txtSignedOn = Date: f!chkDispose = False
-    f!lblStatus.Caption = IIf(completing, "Completing this group marks all of its draft and approved reports signed on this date. Reopening the group later reopens them.", "Marks all of this group's draft and approved reports signed on this date. Already signed reports are unchanged.")
+    If completing And signable = 0 Then
+        f!lblStatus.Caption = "Completing this group records its RSCA accounting. Its signed reports are unchanged."
+    ElseIf completing Then
+        f!lblStatus.Caption = "Completing this group marks all of its draft and approved reports signed on this date. Reopening the group later reopens them."
+    Else
+        f!lblStatus.Caption = "Marks all of this group's draft and approved reports signed on this date. Already signed reports are unchanged. The group's status stays " & GroupWorkflow(groupID) & "; set it to Completed in Summary groups to record its RSCA accounting."
+    End If
     Dim reviewing As Long
     reviewing = Nz(MajorScalar("SELECT Count(*) FROM GroupMember AS m INNER JOIN Report AS r ON m.ReportID=r.ReportID WHERE m.GroupID=" & groupID & " AND r.IsArchived=False AND r.WorkflowState In ('Draft','Approved') AND (r.ReportID In (SELECT ReportID FROM RouteRun WHERE RunState In ('Pending','Accepted')) OR r.ReportID In (SELECT ReportID FROM ReviewTask WHERE TaskState='Pending'))"), 0)
     If reviewing > 0 Then f!lblStatus.Caption = f!lblStatus.Caption & " " & reviewing & " of them " & IIf(reviewing = 1, "is", "are") & " under review; signing ends those reviews."

@@ -69,12 +69,14 @@ Public Sub RSPostGroupCompletion(ByVal groupID As Long, ByVal policy As Object)
  If latest <> CLng(p("BaselineID")) Then Err.Raise vbObjectError + 4855, "modRSCompletion.RSPostGroupCompletion", "Select the latest matching paygrade baseline before completing this group. Earlier observations remain in history."
  Set r = CurrentDb.OpenRecordset("SELECT r.* FROM Report AS r INNER JOIN GroupMember AS m ON r.ReportID=m.ReportID WHERE m.GroupID=" & groupID & " ORDER BY r.ReportID", dbOpenSnapshot): ids = "|"
  Do While Not r.EOF
+  'Block 16 left blank is an observed report (its NOB box is unticked), as in the
+  'PSG RSCA and the printed form; only an unrecognized value stops completion.
   If Nz(r!ObservationStatus, "") <> "NOB" Then
-   If Nz(r!ObservationStatus, "") <> "Observed" Then Err.Raise vbObjectError + 4856, "modRSCompletion.RSPostGroupCompletion", "Choose Observed or whole-report NOB for every member."
+   If Len(Nz(r!ObservationStatus, "")) > 0 And Nz(r!ObservationStatus, "") <> "Observed" Then Err.Raise vbObjectError + 4856, "modRSCompletion.RSPostGroupCompletion", "Block 16 of " & Nz(r!Title, "report " & r!ReportID) & " holds """ & r!ObservationStatus & """. Tick or clear its NOB box and save, then complete the group."
    For Each key In TraitKeys()
     Select Case Nz(r.Fields(CStr(key)).Value, "")
      Case "1.0", "2.0", "3.0", "4.0", "5.0", "NOB"
-     Case Else: Err.Raise vbObjectError + 4856, "modRSCompletion.RSPostGroupCompletion", "Finish all observed member traits before completing this group. Explicit NOB traits are excluded."
+     Case Else: Err.Raise vbObjectError + 4856, "modRSCompletion.RSPostGroupCompletion", "Finish every trait of " & Nz(r!Title, "report " & r!ReportID) & ", or mark it NOB, before completing this group."
     End Select
    Next
    ids = ids & r!ReportID & "|"

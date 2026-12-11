@@ -197,6 +197,37 @@ Public Function TestSignoff() As String
     If Not UXSignoffSave(True) Then Check False, "Group dialog save failed: " & Forms!frmUXSignoff!lblStatus.Caption
     Check ReportIsSigned(r1) And ReportIsSigned(r2) And GroupWorkflow(g) = "In-Work", "Group dialog did not sign reports, or changed the group status"
 
+    stage = "complete a signed group with block 16 left blank"
+    'Block 16 never touched stores no value and shows an unticked NOB box (Observed).
+    'Signing every member first, then completing with nothing left to sign, posts the
+    'group's accounting with those reports counted and a whole-report NOB left out.
+    Dim blankSenior As Object, blankSid As Long, b1 As Long, b2 As Long, bNob As Long, bg As Long, bBaselines As Long, nobFields As Object
+    Set blankSenior = CreateObject("Scripting.Dictionary")
+    For Each key In RSSeniorKeys(): blankSenior.Add CStr(key), Null: Next
+    blankSenior("ReportingSeniorSSN") = "000000002": blankSenior("ReportingSeniorName") = "SYNTHETIC BLANK"
+    blankSid = RSSaveSenior(0, "Synthetic blank senior", blankSenior)
+    b1 = AccountedReport(blankSenior, "Blank block 16 one", "", False): b2 = AccountedReport(blankSenior, "Blank block 16 two", "", False)
+    bNob = AccountedReport(blankSenior, "Whole NOB", "", False)
+    Set nobFields = CreateObject("Scripting.Dictionary"): nobFields.Add "ObservationStatus", "NOB"
+    CommitSavedFields bNob, CurrentRevision(bNob), nobFields, "Whole NOB"
+    Check IsNull(DLookup("ObservationStatus", "Report", "ReportID=" & b1)) And IsNull(SavedFields(b2)("ObservationStatus")), "Fixture block 16 is not blank"
+    bg = CreateSummaryGroup("Blank block 16", "EVAL", "E5"): AddGroupMember bg, b1, "E5": AddGroupMember bg, b2, "E5": AddGroupMember bg, bNob, "E5"
+    RSSetGroupBaseline bg, blankSid, RSAddBaseline(blankSid, "E5", #12/31/2025#, 4.2, 100, 420, "Synthetic baseline"), True
+    Check UXSignoffOpenGroup(bg, False), "Group sign dialog did not open"
+    Check InStr(Forms!frmUXSignoff!lblStatus.Caption, "set it to Completed") > 0, "Group sign dialog does not say the group status is separate: " & Forms!frmUXSignoff!lblStatus.Caption
+    Forms!frmUXSignoff!txtSignedOn = #10/12/2026#
+    If Not UXSignoffSave(True) Then Check False, "Group sign failed: " & Forms!frmUXSignoff!lblStatus.Caption
+    Check GroupSignableCount(bg) = 0 And GroupWorkflow(bg) = "Initialized", "Group sign left a report unsigned or changed the group status"
+    Check UXSignoffOpenGroup(bg, True, GroupStamp(bg)), "Completion dialog did not open"
+    Check InStr(Forms!frmUXSignoff!lblReport.Caption, "every report already signed") > 0 And InStr(Forms!frmUXSignoff!lblStatus.Caption, "records its RSCA accounting") > 0, "Completion dialog wording: " & Forms!frmUXSignoff!lblReport.Caption & " / " & Forms!frmUXSignoff!lblStatus.Caption
+    If Not UXSignoffSave(True) Then Check False, "Completing a signed group with blank block 16 failed: " & Forms!frmUXSignoff!lblStatus.Caption
+    Check Not CurrentProject.AllForms("frmUXSignoff").IsLoaded And GroupWorkflow(bg) = "Completed", "Group did not complete"
+    Check GroupPolicyValue(bg, "RSCAGroupCount") = "14" And GroupPolicyValue(bg, "RSCAReportIDs") = "|" & b1 & "|" & b2 & "|", "Blank block 16 reports not counted, or the NOB report counted: " & GroupPolicyValue(bg, "RSCAGroupCount") & " " & GroupPolicyValue(bg, "RSCAReportIDs")
+    Check ReportIsSigned(b1) And ReportIsSigned(b2) And ReportIsSigned(bNob) And DLookup("SignedOn", "ReportSignoff", "SignoffID=" & ReportCurrentSignoff(b1)) = #10/12/2026#, "Completion changed the earlier signatures"
+    bBaselines = DCount("*", "RSCABaseline", "SeniorID=" & blankSid)
+    SetGroupWorkflow bg, GroupStamp(bg), "Completed"
+    Check DCount("*", "RSCABaseline", "SeniorID=" & blankSid) = bBaselines, "Completing again posted the group twice"
+
     stage = "disposal failure after signing"
     ' Signing commits first; a failed optional disposal is reported on its own and
     ' can be retried through Dispose of drafts.
@@ -271,12 +302,12 @@ Public Function TestSignoff() As String
 Failed:
     TestSignoff = "FAIL at " & stage & " after " & checks & ": " & Err.Number & " " & Err.Description
 End Function
-Private Function AccountedReport(ByVal senior As Object, ByVal title As String, ByVal rank As String) As Long
+Private Function AccountedReport(ByVal senior As Object, ByVal title As String, ByVal rank As String, Optional ByVal observed As Boolean = True) As Long
     Dim f As Object, key As Variant
     AccountedReport = CommitDraft(0, "EVAL", title, title, #9/16/2025#, #9/15/2026#, "", "Test")
     Set f = CreateObject("Scripting.Dictionary")
     For Each key In senior.Keys: f.Add CStr(key), senior(key): Next
-    f.Add "ObservationStatus", "Observed"
+    If observed Then f.Add "ObservationStatus", "Observed"
     For Each key In TraitKeys(): f.Add CStr(key), "4.0": Next
     If rank <> "" Then f.Add "RankRate", rank
     CommitSavedFields AccountedReport, CurrentRevision(AccountedReport), f, "Synthetic accounting fixture"
