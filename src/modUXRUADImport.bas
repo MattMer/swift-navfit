@@ -1,40 +1,63 @@
 Attribute VB_Name = "modUXRUADImport"
 Option Explicit
-Private loading As Boolean
+Private loading As Boolean, listNote As String
 Public Function UXRUADImportOpen() As Boolean
     DoCmd.OpenForm "frmUXRUADImport"
     UXRUADImportOpen = True
 End Function
 Public Function UXRUADImportChoose() As Boolean
-    Dim dialog As Object, f As Access.Form, count As Long
+    Dim dialog As Object
     On Error GoTo Failed
-    Set f = Forms!frmUXRUADImport: UXEnable f!cmdApply, False
+    UXEnable Forms!frmUXRUADImport!cmdApply, False
     Set dialog = Application.FileDialog(3)
     dialog.Title = "Choose the command roster (NRRM RUAD CSV or MNA workbook)": dialog.AllowMultiSelect = False
     dialog.Filters.Clear: dialog.Filters.Add "NRRM RUAD CSV or MNA workbook", "*.csv;*.xlsx"
     If dialog.Show <> -1 Then Exit Function
-    f!lstRows.RowSource = "": f!txtDetails = Null
-    count = RUADLoad(CStr(dialog.SelectedItems(1)))
-    f!txtPath = CStr(dialog.SelectedItems(1))
+    UXRUADImportChoose = UXRUADImportLoad(CStr(dialog.SelectedItems(1))): Exit Function
+Failed:
+    Forms!frmUXRUADImport!lblStatus.Caption = SwiftErrorText()
+End Function
+'Read a roster file and match its rows at once.
+Public Function UXRUADImportLoad(ByVal path As String) As Boolean
+    Dim f As Access.Form
+    On Error GoTo Failed
+    Set f = Forms!frmUXRUADImport: UXEnable f!cmdApply, False
+    f!lstRows.RowSource = "": f!txtDetails = Null: f!txtPath = Null
+    Call RUADLoad(path)
+    f!txtPath = path
     f!chkCompleteRoster = False: RUADSetComplete False
-    f!lblStatus.Caption = Trim$(RUADSourceSummary() & " Choose actions for " & count & " rows, or Match roster rows to members. Vacant billets are skipped.")
-    Call UXRUADImportRows: UXRUADImportChoose = True: Exit Function
+    UXRUADImportLoad = UXRUADImportNew(): Exit Function
 Failed:
     f!lblStatus.Caption = SwiftErrorText()
 End Function
-Public Function UXRUADImportRows() As Boolean
-    Dim f As Access.Form, i As Long, row As Object, data As Object, label As String, db As DAO.Database, r As DAO.Recordset
+'List the rows; with the filter ticked, only those that need attention, plus keep.
+Public Function UXRUADImportRows(Optional ByVal keep As Long = 0) As Boolean
+    Dim f As Access.Form, i As Long, row As Object, label As String, text As String, item As String, only As Boolean, wanted As Long, shown As Long
     Set f = Forms!frmUXRUADImport: loading = True
-    f!lstRows.RowSource = ""
+    only = Nz(f!chkAttention, False)
+    If only And RUADResultCount("attention") = 0 Then f!chkAttention = False: only = False
     For i = 1 To RUADCount()
-        Set row = RUADRow(i): Set data = row("Data")
-        label = IIf(row("Vacant"), "Vacant billet", CStr(data("NAME")))
-        f!lstRows.AddItem CStr(i) & ";" & RUADListText(label) & ";" & RUADListText(CStr(data("DESG"))) & ";" & RUADListText(CStr(data("RUIC"))) & ";" & RUADListText(CStr(row("Action")))
+        Set row = RUADRow(i)
+        If Not only Or i = keep Or RUADNeedsAttention(row) Then
+            label = IIf(row("Vacant"), "Vacant billet", CStr(row("Data")("NAME")))
+            item = i & ";" & RUADListText(label) & ";" & RUADListText(RUADRosterRank(row("Data"))) & ";" & RUADListText(CStr(row("Result"))) & ";" & RUADListText(CStr(row("MatchedName"))) & ";" & RUADListText(CStr(row("Changes")))
+            wanted = wanted + 1
+            'A value list holds about 32,000 characters; leave room for sorting, which quotes every cell.
+            If Len(text) + Len(item) < 30000 Then text = text & IIf(Len(text) > 0, ";", "") & item: shown = shown + 1
+        End If
     Next
+    f!lstRows.RowSource = text
+    listNote = IIf(shown < wanted, " The list shows " & shown & " of " & wanted & " rows; tick Show only rows that need attention to narrow it.", "")
+    If keep > 0 Then f!lstRows = keep
     loading = False: UXRUADImportRows = True
 End Function
 Private Function RUADListText(ByVal value As String) As String
     RUADListText = """" & Replace(Replace(Replace(value, """", """"""), vbCr, " "), vbLf, " ") & """"
+End Function
+Public Function UXRUADImportFilter() As Boolean
+    Dim keep As Long
+    If Not IsNull(Forms!frmUXRUADImport!lstRows) Then keep = CLng(Forms!frmUXRUADImport!lstRows)
+    UXRUADImportFilter = UXRUADImportRows(keep)
 End Function
 Public Function UXRUADImportSelect() As Boolean
     Dim f As Access.Form, row As Object, data As Object
@@ -42,67 +65,92 @@ Public Function UXRUADImportSelect() As Boolean
     Set f = Forms!frmUXRUADImport
     If IsNull(f!lstRows) Then Exit Function
     loading = True: Set row = RUADRow(CLng(f!lstRows)): Set data = row("Data")
-    f!cboAction = row("Action"): f!cboMatch = IIf(row("MemberID") = 0, Null, row("MemberID")): f!chkReplaceManual = row("ReplaceManual")
+    'A row waiting for a choice shows no action, so choosing Skip counts as a choice.
+    f!cboAction = IIf(row("Ambiguous"), Null, row("Action")): f!cboMatch = IIf(row("MemberID") = 0, Null, row("MemberID")): f!chkReplaceManual = row("ReplaceManual")
     f!chkUpdateRank = row("UpdateRank"): UXEnable f!chkUpdateRank, (row("Action") = "Refresh existing")
     f!cboMatch.RowSource = "SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY IIf(FullName=" & QuoteSQL(CStr(data("NAME"))) & ",0,1),FullName,MemberID"
     f!cboMatch.Requery
     f!txtDetails = row("Detail"): UXEnable f!cboAction, Not row("Vacant"): UXEnable f!cboMatch, Not row("Vacant"): UXEnable f!chkReplaceManual, Not row("Vacant")
     loading = False: UXRUADImportSelect = True
 End Function
-Public Function UXRUADImportSelection() As Boolean
-    Dim f As Access.Form, selected As Long
+'A control for the selected row changed. changed is "match" when a member was picked.
+Public Function UXRUADImportSelection(Optional ByVal changed As String = "") As Boolean
+    Dim f As Access.Form, selected As Long, action As String
     If loading Then Exit Function
     On Error GoTo Failed
     Set f = Forms!frmUXRUADImport: UXEnable f!cmdApply, False
     If IsNull(f!lstRows) Then Exit Function
     selected = CLng(f!lstRows)
-    If Nz(f!cboAction, "Skip") = "Refresh existing" And Nz(f!cboMatch, 0) = 0 Then
+    If changed = "match" And Nz(f!cboMatch, 0) > 0 Then f!cboAction = "Refresh existing"
+    If IsNull(f!cboAction) Then f!lblStatus.Caption = "Choose an action for this row.": Exit Function
+    action = f!cboAction
+    If action = "Refresh existing" And Nz(f!cboMatch, 0) = 0 Then
         f!lblStatus.Caption = "Choose the existing member to match this row before previewing.": Exit Function
     End If
-    If Nz(f!cboAction, "Skip") = "Skip" And Nz(f!cboMatch, 0) > 0 Then f!cboAction = "Refresh existing"
+    If action <> "Refresh existing" Then f!cboMatch = Null
     'A row that becomes a refresh starts with both roster updates ticked.
-    If Nz(f!cboAction, "Skip") = "Refresh existing" And RUADRow(selected)("Action") <> "Refresh existing" Then f!chkReplaceManual = True: f!chkUpdateRank = True
-    RUADChoose selected, Nz(f!cboAction, "Skip"), Nz(f!cboMatch, 0), Nz(f!chkReplaceManual, False), Nz(f!chkUpdateRank, False)
-    Call UXRUADImportRows: f!lstRows = selected: UXRUADImportSelect
-    f!lblStatus.Caption = "Selection changed. Preview again before Apply.": UXRUADImportSelection = True: Exit Function
+    If action = "Refresh existing" And RUADRow(selected)("Action") <> "Refresh existing" Then f!chkReplaceManual = True: f!chkUpdateRank = True
+    RUADChoose selected, action, Nz(f!cboMatch, 0), Nz(f!chkReplaceManual, False), Nz(f!chkUpdateRank, False)
+    RUADPlanChanged selected
+    Call UXRUADImportRows(selected): UXRUADImportSelect
+    f!lblStatus.Caption = "Changed. Preview again before Apply." & UXRUADImportBlocked() & listNote
+    UXRUADImportSelection = True: Exit Function
 Failed:
     f!lblStatus.Caption = SwiftErrorText()
 End Function
+Private Function UXRUADImportCounts() As String
+    Dim pair As Variant, n As Long
+    For Each pair In Array("Update|to update", "No change|unchanged", "New Sailor|new Sailors", "Check name|to check by name", "Needs your choice|need your choice", "Skipped|skipped", "Vacant billet|vacant billets")
+        n = RUADResultCount(Split(pair, "|")(0))
+        If n > 0 Then UXRUADImportCounts = UXRUADImportCounts & IIf(Len(UXRUADImportCounts) > 0, ",", "") & " " & n & " " & Split(pair, "|")(1)
+    Next
+End Function
+Private Function UXRUADImportBlocked() As String
+    Dim n As Long
+    n = RUADResultCount("Needs your choice")
+    If n > 0 Then UXRUADImportBlocked = " Apply stays off while " & RUADPlural(n, "row needs", "rows need") & " your choice; Show only rows that need attention lists them."
+End Function
 ' Match every undecided row: refresh the one existing member it names, create a
-' profile when no member has that name, and leave a name shared by several members
+' profile when no member has that name, and leave a name some member already has
 ' for an explicit choice. A refresh takes the roster's fields and rank/rate unless
 ' the row's boxes are cleared.
 Public Function UXRUADImportNew() As Boolean
-    Dim i As Long, row As Object, data As Object, count As Long, matched As Long, undecided As Long
+    Dim i As Long, row As Object, f As Access.Form
     On Error GoTo Failed
-    UXEnable Forms!frmUXRUADImport!cmdApply, False
+    Set f = Forms!frmUXRUADImport: UXEnable f!cmdApply, False
     Call RUADSuggest
     For i = 1 To RUADCount()
-        Set row = RUADRow(i): Set data = row("Data")
-        If Not row("Vacant") And row("Action") = "Skip" Then
+        Set row = RUADRow(i)
+        If Not row("Vacant") And row("Action") = "Skip" And Not row("Decided") Then
             If row("Suggested") > 0 Then
-                RUADChoose i, "Refresh existing", CLng(row("Suggested")), True, True: matched = matched + 1
-            ElseIf DCount("*", "CommandMember", "FullName=" & QuoteSQL(CStr(data("NAME")))) = 0 Then
-                RUADChoose i, "Create new", 0: count = count + 1
-            Else
-                undecided = undecided + 1
+                RUADChoose i, "Refresh existing", CLng(row("Suggested")), True, True
+            ElseIf Not row("Ambiguous") Then
+                RUADChoose i, "Create new", 0
             End If
         End If
     Next
-    UXRUADImportRows
-    Forms!frmUXRUADImport!lblStatus.Caption = matched & " rows matched to existing members, " & count & " new profiles selected" & IIf(undecided > 0, ", " & undecided & " rows share a name with several members and need a choice", "") & ". Matched profiles take the roster's fields and rank/rate; clear a row's boxes to keep its profile values. Check the matches, then Preview before Apply."
+    RUADPlanAll
+    f!chkAttention = (RUADResultCount("attention") > 0)
+    Call UXRUADImportRows: f!txtDetails = Null
+    f!lblStatus.Caption = Trim$(RUADSourceSummary() & " " & RUADPlural(RUADCount(), "row", "rows") & ":" & UXRUADImportCounts() & ". Check the rows, then Preview." & listNote)
     UXRUADImportNew = True: Exit Function
 Failed:
     Forms!frmUXRUADImport!lblStatus.Caption = SwiftErrorText()
 End Function
 Public Function UXRUADImportPreview() As Boolean
+    Dim f As Access.Form, keep As Long, summary As String
     On Error GoTo Failed
-    UXEnable Forms!frmUXRUADImport!cmdApply, False
-    Forms!frmUXRUADImport!lblStatus.Caption = RUADPreview()
-    If Not IsNull(Forms!frmUXRUADImport!lstRows) Then UXRUADImportSelect
-    UXEnable Forms!frmUXRUADImport!cmdApply, True: UXRUADImportPreview = True: Exit Function
+    Set f = Forms!frmUXRUADImport: UXEnable f!cmdApply, False
+    summary = RUADPreview()
+    If Not IsNull(f!lstRows) Then keep = CLng(f!lstRows)
+    If RUADResultCount("Needs your choice") > 0 Then f!chkAttention = True
+    Call UXRUADImportRows(keep)
+    If keep > 0 Then UXRUADImportSelect
+    f!lblStatus.Caption = summary & UXRUADImportBlocked() & listNote
+    If RUADResultCount("Needs your choice") = 0 Then UXEnable f!cmdApply, True: UXRUADImportPreview = True
+    Exit Function
 Failed:
-    Forms!frmUXRUADImport!lblStatus.Caption = SwiftErrorText()
+    f!lblStatus.Caption = SwiftErrorText()
 End Function
 Public Function UXRUADImportScope() As Boolean
     UXEnable Forms!frmUXRUADImport!cmdApply, False

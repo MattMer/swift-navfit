@@ -406,19 +406,33 @@ Saving a changed profile updates the name, rank/rate, SSN, UIC, designator and d
 Swift NAVFIT reads two roster formats: an NRRM RUAD export (CSV) and an MNA roster workbook (.xlsx).
 
 1. Choose **Resources > Command member directory > Import / refresh roster...**.
-2. Choose the file. For an MNA workbook, check the date, UIC and point of contact shown.
-3. Tick **This is the complete roster for its UICs** only if the file is the full roster (see below).
-4. Choose **Match roster rows to members**.
-5. Check each row. Rows for one existing member are matched to that member. Rows for new people get a new profile. A name shared by several members waits for you to pick one.
-6. Choose **Preview** and check the changes.
-7. Choose **Apply**.
+2. Choose **Choose roster file** and pick the file. Its rows are matched to members at once. For an MNA workbook, check the date, UIC and point of contact in the status line.
+3. Tick **Complete roster: flag missing members as departing** only if the file is the full roster (see below).
+4. Check the rows. **Show only rows that need attention** is ticked when any row does.
+5. Choose **Preview roster changes**.
+6. Choose **Apply roster changes**.
 
 **Result:** profiles are added or updated, and the import is kept as a dated snapshot.
 
+Each row's **Result**:
+
+| Result | Meaning |
+|---|---|
+| Update | The matched member's profile changes. **Changes** lists the fields. |
+| No change | The matched member's profile already has the roster's values. |
+| New Sailor | No member has this name; a new profile is created. |
+| Needs your choice | Several members could be this Sailor, the name is already used, or two rows update one member. Pick a member under **Matched member**, or choose an action. Apply stays off until no row needs a choice. |
+| Check name | The roster name differs from the matched profile's names and the match was not by DoD ID. It may be a name change or the wrong member. |
+| Skipped | The row changes nothing. A skipped row for a known member still counts them as on the roster. |
+| Vacant billet | No one is created. |
+
+Select a row to see what happens to it: how it was matched, each field that changes, and below that all of the row's roster fields. To pick a different member, choose one under **Matched member**.
+
+- **Your edits.** A value you changed on a profile is replaced by the roster's value while **Replace my edits with roster values** is ticked; clear it to keep yours. The details say which. Clear **Update rank/rate from the roster** to keep the profile's rank/rate. The display name, report name and SSN never change. A blank roster cell never clears a value.
 - **Complete roster.** When ticked, anyone missing since the last complete roster for the same UICs is flagged as departing. Leave it clear for a partial or filtered export. A roster dated before the last complete roster cannot be marked complete.
 - **PRD.** A member whose PRD (projected rotation date) is within 90 days is also flagged as departing.
-- **Changed values.** A matched member's profile takes the roster's values. To keep a profile's own values for one row, select the row and clear **Use incoming RUAD values for manually changed roster fields** or **Update the profile rank/rate from this roster**. The display name, report name and SSN never change. A blank roster cell never clears a value; the preview marks it **kept; the roster has no value**.
 - **MNA rows** carry the DoD ID, so a member whose name changed is still matched. MNA does not list officer ranks; an officer's rank comes from their latest report, or enter it on the profile.
+- **Match again** matches rows you have not chosen an action for, for example after adding a member.
 
 Swift NAVFIT never deletes or archives anyone because of a roster.
 

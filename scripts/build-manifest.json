@@ -53,6 +53,7 @@
     "src/modRSDirectoryUI.bas",
     "src/modRSHistoryExport.bas",
     "src/modRUADImport.bas",
+    "src/modRUADPlan.bas",
     "src/modRUADProfiles.bas",
     "src/modRecovery.bas",
     "src/modReportContext.bas",

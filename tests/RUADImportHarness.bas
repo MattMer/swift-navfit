@@ -29,6 +29,54 @@ Private Function ApplyFailure() As String
 Rejected:
     ApplyFailure = Err.Number & " " & Err.Description
 End Function
+'Part 1 display: match on load, Result values, change summary, attention filter, Apply gate.
+Private Sub DisplayChecks(ByVal f As Access.Form, ByVal sample As String, ByVal text As String, ByVal path As String)
+    Dim i As Long, row As Object, vacant As Long, twins As String, first As Long, bulk As String, lines As Variant
+    ' Loading a file matches its rows at once.
+    Check UXRUADImportLoad(sample), "Load and match"
+    Check RUADRow(2)("Action") = "Refresh existing" And RUADRow(2)("Result") = "No change" And RUADRow(2)("Changes") = "" And RUADRow(2)("MatchedName") = "SYNTHETIC MEMBER 02", "Unchanged row on load: " & RUADRow(2)("Result")
+    Check RUADRow(2)("Basis") = "roster name" And InStr(RUADRow(2)("Detail"), "No change for SYNTHETIC MEMBER 02, matched by the name from the last roster.") = 1, "Match basis shown: " & Left$(RUADRow(2)("Detail"), 80)
+    For i = 1 To RUADCount()
+        If RUADRow(i)("Result") = "Vacant billet" Then vacant = vacant + 1
+    Next
+    Check vacant = 6 And InStr(f!lblStatus.Caption, "6 vacant billets") > 0, "Vacant billets on load: " & f!lblStatus.Caption
+    ' A rate change is listed in Changes and the detail.
+    RUADRow(7)("Data")("DESG") = "IT1": RUADPlanChanged 7
+    Check RUADRow(7)("Result") = "Update" And RUADRow(7)("Changes") = "Rate IT2 -> IT1, DESG" And InStr(RUADRow(7)("Detail"), "Rate/rank: IT2 -> IT1") > 0 And InStr(RUADRow(7)("Detail"), "DESG: IT2 -> IT1") > 0, "Change summary: " & RUADRow(7)("Changes")
+    ' Skip on a matched row sticks, also through Match again.
+    f!chkAttention = False: Call UXRUADImportRows
+    f!lstRows = 1: UXRUADImportSelect: f!cboAction = "Skip"
+    Check UXRUADImportSelection() And RUADRow(1)("Action") = "Skip" And RUADRow(1)("Result") = "Skipped" And Left$(f!txtDetails, 8) = "Skipped:", "Skip a matched row"
+    Check UXRUADImportNew() And RUADRow(1)("Action") = "Skip", "Match again kept a chosen Skip"
+    ' A member picked by hand whose name differs: Check name.
+    first = RUADRow(1)("Suggested")
+    f!chkAttention = False: Call UXRUADImportRows
+    f!lstRows = 3: UXRUADImportSelect: f!cboMatch = first
+    Check UXRUADImportSelection("match") And RUADRow(3)("Action") = "Refresh existing" And RUADRow(3)("Result") = "Check name", "Check name: " & RUADRow(3)("Result")
+    Check InStr(f!txtDetails, "Roster: SYNTHETIC MEMBER 03. Profile: Manual report name. Name change or wrong match?") > 0 And InStr(f!txtDetails, "matched by you") > 0, "Check name detail refreshed: " & Left$(f!txtDetails, 120)
+    ' A name several members share needs a choice and keeps Apply off.
+    SaveDirectoryMember 0, 0, "Synthetic twin", "TWIN, SYNTHETIC", "IT2", ""
+    SaveDirectoryMember 0, 0, "Synthetic twin", "TWIN, SYNTHETIC A", "IT2", ""
+    twins = Environ$("TEMP") & "\Swift-RUAD-twins-" & NewIdentity() & ".csv"
+    WriteCSV twins, Replace(text, "SYNTHETIC MEMBER 05", "Synthetic twin")
+    Check UXRUADImportLoad(twins), "Load with a shared name"
+    Kill twins
+    Check RUADRow(5)("Result") = "Needs your choice" And RUADRow(5)("Action") = "Skip" And f!chkAttention, "Shared name needs a choice"
+    Check f!lstRows.ListCount = RUADResultCount("attention") And f!lstRows.ListCount < 10, "Filter lists rows that need attention: " & f!lstRows.ListCount
+    Check Not UXRUADImportPreview() And Not f!cmdApply.Enabled And InStr(f!lblStatus.Caption, "1 row needs your choice") > 0, "Apply off while a row needs a choice: " & f!lblStatus.Caption
+    Check InStr(f!lblStatus.Caption, ", 1 needs your choice,") > 0, "Preview summary counts the row"
+    f!lstRows = 5: UXRUADImportSelect
+    Check IsNull(f!cboAction), "Undecided row shows no action"
+    f!cboAction = "Skip"
+    Check UXRUADImportSelection() And RUADRow(5)("Result") = "Skipped" And Left$(f!txtDetails, 8) = "Skipped:", "Choosing Skip settles the row"
+    Check UXRUADImportPreview() And f!cmdApply.Enabled, "Apply on once every row is settled"
+    ' A long roster lists what fits and says so.
+    lines = Split(text, vbCrLf): bulk = lines(0)
+    For i = 1 To 1000: bulk = bulk & vbCrLf & Replace(lines(1), "SYNTHETIC MEMBER 01", "SYNTHETIC BULK " & Format$(i, "0000")): Next
+    WriteCSV path, bulk & vbCrLf
+    Check UXRUADImportLoad(path) And RUADCount() = 1000 And f!lstRows.ListCount > 300 And f!lstRows.ListCount < 1000, "Long roster listed: " & f!lstRows.ListCount & " " & f!lblStatus.Caption
+    Check InStr(f!lblStatus.Caption, "The list shows " & f!lstRows.ListCount & " of 1000 rows") > 0, "Long roster note: " & f!lblStatus.Caption
+End Sub
 Public Function TestRUADImport(ByVal sample As String) As String
     Dim i As Long, vacant As Long, selected As Long, count As Long, id As Long, initial As Long, version As Long, second As Long
     Dim row As Object, data As Object, values As Object, doc As Object, db As DAO.Database, r As DAO.Recordset, key As Variant, text As String, summary As String, path As String, failure As String, testSSN As String, stamp As String, f As Access.Form
@@ -44,8 +92,8 @@ Public Function TestRUADImport(ByVal sample As String) As String
         If row("Vacant") Then vacant = vacant + 1 Else RUADChoose i, "Create new", 0: selected = selected + 1
     Next
     Check vacant = 6 And selected = 60, "Vacancies and people"
-    summary = RUADPreview(): Check InStr(summary, "60 selected") > 0, "Preview totals"
-    Set row = RUADRow(1): Check InStr(row("Detail"), "Before:") > 0 And InStr(row("Detail"), "After:") > 0, "Full preview"
+    summary = RUADPreview(): Check InStr(summary, "0 updates, 60 new Sailors, 0 unchanged.") = 1, "Preview totals: " & summary
+    Set row = RUADRow(1): Check row("Result") = "New Sailor" And Left$(row("Detail"), 12) = "New Sailor: " And InStr(row("Detail"), "All roster fields") > 0, "Full preview"
     Check RUADApply() = 60, "Atomic initial import"
     Check DCount("*", "CommandMember") = initial + 60, "New people count"
     Set data = row("Data"): id = CLng(DLookup("MemberID", "CommandMember", "FullName=" & QuoteSQL(CStr(data("NAME")))))
@@ -64,7 +112,8 @@ Public Function TestRUADImport(ByVal sample As String) As String
     Check RUADLoad(path) = 66, "Refresh file"
     Set row = RUADRow(1): Set data = row("Data"): data("UIC") = "00001"
     RUADChoose 1, "Refresh existing", id
-    summary = RUADPreview(): Check InStr(row("Detail"), "Manual contact [preserved]") > 0, "Manual conflict preview"
+    summary = RUADPreview(): Check InStr(row("Detail"), "PHONE: you entered Manual contact; the roster says Incoming contact; kept.") > 0, "Manual conflict preview"
+    Check row("Result") = "Update" And row("Changes") = "UIC, ADDRESS, NROWS Email" And row("Hand") = 0 And Left$(row("Detail"), 7) = "Update ", "Changed fields only: " & row("Changes")
     Check RUADApply() = 1, "Refresh"
     Set r = db.OpenRecordset("SELECT * FROM CommandMember WHERE MemberID=" & id, dbOpenSnapshot): Set values = RUADDecode(r!RUADData)
     Check values("PHONE") = "Manual contact", "Manual contact preserved"
@@ -73,6 +122,7 @@ Public Function TestRUADImport(ByVal sample As String) As String
     Check DCount("*", "CommandMember") = initial + 60, "No duplicate refresh"
     version = r!VersionCounter: r.Close
     RUADChoose 1, "Refresh existing", id, True: summary = RUADPreview()
+    Check InStr(summary, "1 update, 0 new Sailors, 0 unchanged, 1 of your edits would be replaced.") = 1 And InStr(row("Detail"), "; will be replaced.") > 0, "Replaced edit counted: " & summary
     Check RUADApply() = 1, "Explicit conflict override"
     Set values = RUADDecode(DLookup("RUADData", "CommandMember", "MemberID=" & id))
     Check values("PHONE") = "Incoming contact", "Override applied"
@@ -80,7 +130,7 @@ Public Function TestRUADImport(ByVal sample As String) As String
     prd = Nz(values("PRD"), ""): If Len(prd) = 0 Then prd = "2027-06": values("PRD") = prd: Check SaveDirectoryMember(id, DLookup("VersionCounter", "CommandMember", "MemberID=" & id), CStr(data("NAME")), "Manual report name", "IT2", testSSN, "Manual", values) = id, "Profile PRD for blank check"
     data("PHONE") = "": data("PRD") = ""
     RUADChoose 1, "Refresh existing", id, True, True: summary = RUADPreview()
-    Check InStr(row("Detail"), "Incoming contact [kept; the roster has no value]") > 0, "Blank roster value preview"
+    Check InStr(row("Detail"), "PHONE: Incoming contact") = 0 And InStr(row("Detail"), "PHONE: you entered") = 0, "Blank roster value is not a change"
     Check RUADApply() = 1, "Refresh with blank roster values"
     Check RUADDecode(DLookup("RUADData", "CommandMember", "MemberID=" & id))("PHONE") = "Incoming contact", "Blank roster value kept the profile value"
     Check RUADDecode(DLookup("RUADData", "CommandMember", "MemberID=" & id))("PRD") = prd, "Blank roster PRD kept the profile PRD"
@@ -97,8 +147,13 @@ Public Function TestRUADImport(ByVal sample As String) As String
     SaveDirectoryMember id, version, CStr(data("NAME")), "Manual report name", "IT2", testSSN, "Manual", values
     Check RUADDirectoryStamp() <> stamp, "Directory stamp changed"
     Check Not TryApply(), "Stale preview rejected"
-    RUADChoose 2, "Refresh existing", id: Check Not TryPreview(), "Repeated match rejected"
-    RUADChoose 2, "Skip", 0: RUADChoose 1, "Create new", 0: Check Not TryPreview(), "Duplicate name rejected"
+    ' Row problems mark the rows and Preview goes on; Apply stays off.
+    RUADChoose 2, "Refresh existing", id: Check TryPreview(), "Repeated match previewed"
+    Check RUADRow(1)("Result") = "Needs your choice" And RUADRow(2)("Result") = "Needs your choice" And InStr(RUADRow(2)("Detail"), "Another roster row also updates this member") > 0, "Both rows on one member marked"
+    Check InStr(ApplyFailure(), "need your choice") > 0, "Repeated match rejected"
+    RUADChoose 2, "Skip", 0: RUADChoose 1, "Create new", 0: Check TryPreview(), "Duplicate name previewed"
+    Check RUADRow(1)("Result") = "Needs your choice" And InStr(RUADRow(1)("Detail"), "already exists") > 0 And RUADRow(2)("Result") = "Skipped", "Duplicate name marked"
+    Check Not TryApply(), "Duplicate name rejected"
     RUADChoose 1, "Refresh existing", id
     Set row = RUADRow(2): Set data = row("Data"): data("NAME") = "Synthetic late invalid"
     RUADChoose 2, "Create new", 0
@@ -124,7 +179,7 @@ Public Function TestRUADImport(ByVal sample As String) As String
     Check UXRUADImportSelection(), "Explicit match accepted"
     Check f!chkReplaceManual And f!chkUpdateRank And RUADRow(1)("ReplaceManual") And RUADRow(1)("UpdateRank"), "A row made a refresh starts with roster fields and rank/rate ticked"
     Check UXRUADImportPreview() And f!cmdApply.Enabled, "Reviewed preview enables apply"
-    Check InStr(f!txtDetails, "Before:") > 0 And InStr(f!txtDetails, "After:") > 0, "UI displays full values"
+    Check InStr(f!txtDetails, "matched by you") > 0 And InStr(f!txtDetails, "All roster fields") > 0, "UI shows what happens and the roster fields"
     f!chkReplaceManual = True: UXRUADImportSelection
     Check Not f!cmdApply.Enabled, "Changed selection invalidates UI preview"
     ' Match roster rows to members ticks both roster updates; a cleared box stays cleared.
@@ -140,6 +195,7 @@ Public Function TestRUADImport(ByVal sample As String) As String
         End If
     Next
     Check count > 0, "Rows matched to existing members"
+    f!chkAttention = False: Call UXRUADImportRows
     f!lstRows = second: UXRUADImportSelect
     Check f!chkReplaceManual And f!chkUpdateRank And f!chkUpdateRank.Enabled, "Matched row shows both boxes ticked"
     f!chkUpdateRank = False: Check UXRUADImportSelection(), "Clear rank/rate update"
@@ -154,12 +210,15 @@ Public Function TestRUADImport(ByVal sample As String) As String
             Exit For
         End If
     Next
+    Call DisplayChecks(f, sample, text, path)
     DoCmd.Close acForm, "frmUXRUADImport", acSaveNo
     Kill path
     TestRUADImport = "PASS: " & checks & " RUAD mapping, identity, refresh, conflict, stale and atomic rollback assertions": Exit Function
 Failed:
     failure = "FAIL after " & checks & ": " & Err.Number & " " & Err.Description
     On Error Resume Next
+    'An open import window holds CommandMember; close it before the table is changed.
+    DoCmd.Close acForm, "frmUXRUADImport", acSaveNo
     db.TableDefs("CommandMember").Fields("FullName").ValidationRule = ""
     If Len(path) > 0 Then Kill path
     TestRUADImport = failure

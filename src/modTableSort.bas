@@ -192,7 +192,7 @@ Private Function Heading(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
   Case "uxReportsDue": labels = Array("ID", "Member", "Rank/rate", "Report", "Due", "Status")
   Case "lstDepartures": labels = Array("ID", "Member", "Rank/rate", "Basis", "Expected", "State", "Flagged")
   Case "lstCatalog": labels = Array("ID", "Rate", "Type", "Example")
-  Case "lstRows": labels = Array("ID", "Member", "Designator", "RUIC", "Action")
+  Case "lstRows": labels = Array("ID", "Roster name", "Rate", "Result", "Matched to", "Changes")
   Case "lstGroups"
    If f.Name = "frmUXNativeGroups" Then labels = Array("ID", "Folder / group", "Report type", "Paygrade", "Reports")
   Case "lstOperations": labels = Array("ID", "Operation", "State", "Started")

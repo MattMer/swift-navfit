@@ -44,7 +44,7 @@ Development source (*generated*):
 | Schema version | 52 |
 | Imports accepted | Workspaces of schema 35 to 52, into a target of schema 35 to 52 |
 | Tables / enforced relationships | 85 / 169 |
-| VBA modules / forms | 133 / 73 |
+| VBA modules / forms | 134 / 73 |
 | Report fields in the catalogue | 102 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
 | Test cases / VBA test harnesses | 125 / 124 |
