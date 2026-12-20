@@ -4,9 +4,9 @@ Option Explicit
 'what Apply saves (Version, Name, Rank, ReportName, SSN, SourceKind, Values) and what the
 'window shows (Result, Changes, Hand, MatchedName, Detail).
 
-'Row problems that stop Apply: a name Create new cannot use, two rows on one member, a
-'missing or long name, or a name some member already has with no member chosen. Returns
-'the rows whose problem changed.
+'Row problems Apply skips: a name Create new cannot use, two rows on one member, a missing
+'or long name, a name some member already has with no member chosen, or a possible name
+'change. Returns the rows whose problem changed.
 Public Function RUADCheckRows() As Collection
     Dim taken As Object, creates As Object, refreshes As Object, r As DAO.Recordset, i As Long, row As Object, name As String, problem As String
     Set RUADCheckRows = New Collection
@@ -24,7 +24,11 @@ Public Function RUADCheckRows() As Collection
     For i = 1 To RUADCount()
         Set row = RUADRow(i): name = CStr(row("Data")("NAME")): problem = ""
         If row("Action") = "Skip" Then
-            If row("Ambiguous") Then problem = "More than one member could be this Sailor, or an archived member has this name. Choose the member, or choose Skip."
+            If row("Ambiguous") And Len(row("NameMatch")) > 0 Then
+                problem = "New Sailor, or the same Sailor as " & RUADMemberLabels(row("NameMatch")) & "? If the same, choose them under Matched member; if not, choose Create new."
+            ElseIf row("Ambiguous") Then
+                problem = "More than one member could be this Sailor, or an archived member has this name. Choose the member, or choose Skip."
+            End If
         ElseIf Len(name) = 0 Or Len(name) > 120 Then
             problem = "The roster name is blank or longer than 120 characters. Choose Skip."
         ElseIf row("Action") = "Create new" Then
@@ -53,6 +57,25 @@ Public Sub RUADPlanChanged(ByVal index As Long)
     Next
     RUADPlanRow index
 End Sub
+'A row Apply skips because it needs a choice.
+Public Function RUADHeld(ByVal row As Object) As Boolean
+    RUADHeld = (row("Result") = "Needs your choice")
+End Function
+'"DOE, JANE A (ET2)" for each member in an "|id|" list, joined by "or".
+Public Function RUADMemberLabels(ByVal ids As String) As String
+    Dim id As Variant, r As DAO.Recordset, label As String
+    For Each id In Split(ids, "|")
+        If Len(id) > 0 Then
+            Set r = CurrentDb.OpenRecordset("SELECT FullName,ReportName,RankRate FROM CommandMember WHERE MemberID=" & CLng(id), dbOpenSnapshot)
+            If Not r.EOF Then
+                label = Nz(r!ReportName.Value, ""): If Len(label) = 0 Then label = Nz(r!FullName.Value, "")
+                If Len(Nz(r!RankRate.Value, "")) > 0 Then label = label & " (" & r!RankRate & ")"
+                RUADMemberLabels = RUADMemberLabels & IIf(Len(RUADMemberLabels) > 0, " or ", "") & label
+            End If
+            r.Close
+        End If
+    Next
+End Function
 Public Function RUADNeedsAttention(ByVal row As Object) As Boolean
     RUADNeedsAttention = (row("Result") = "Needs your choice" Or row("Result") = "Check name" Or row("Hand") > 0)
 End Function
@@ -77,6 +100,7 @@ Public Sub RUADPlanRow(ByVal index As Long)
     If row("Vacant") Then
         RUADFinish row, "Vacant billet", "Vacant billet: no one is created.": Exit Sub
     ElseIf Len(row("Problem")) > 0 Then
+        If row("Ambiguous") And Len(row("NameMatch")) > 0 Then row("MatchedName") = "Same as " & RUADMemberLabels(row("NameMatch")) & "?"
         RUADFinish row, "Needs your choice", "Needs your choice: " & row("Problem"): Exit Sub
     ElseIf row("Action") = "Skip" Then
         head = "Skipped: nothing changes for this row."

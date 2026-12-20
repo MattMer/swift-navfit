@@ -90,6 +90,7 @@ Private Function RUADNewRow(ByVal data As Object, ByVal dodid As String) As Obje
     'Display state, kept current by modRUADPlan. Basis: how Suggested was found. Decided: an
     'action was chosen for the row, so Match again leaves it alone.
     row.Add "Basis", "": row.Add "Decided", False: row.Add "Ambiguous", False: row.Add "Problem", ""
+    row.Add "NameMatch", "": row.Add "Candidates", ""
     row.Add "Result", "Skipped": row.Add "Changes", "": row.Add "Hand", 0&: row.Add "MatchedName", ""
     row.Add "Detail", "Choose Create new or match an existing member, then preview."
     Set RUADNewRow = row
@@ -223,40 +224,34 @@ End Function
 'Suggest the existing member for each row: one active member with the row's DoD ID
 '(MNA), or else whose stored roster name, or else whose display name, equals the
 'row's name, or else whose name in report format (LAST, FIRST MI) equals the row's.
-'Basis records which. A row with no suggestion whose name some member already has
-'(several members, or an archived one) is Ambiguous until an action is chosen.
+'Basis records which. A row with no suggestion is Ambiguous until an action is chosen
+'when some member already has its name (several members, or an archived one), or when
+'an active member no other row matched has its surname and first initial (NameMatch:
+'a possible name change). Candidates lists the active members such a row could be.
 'Returns how many rows have a suggestion. A suggestion is not identity; the
 'coordinator confirms it.
 Public Function RUADSuggest() As Long
-    Dim byRoster As Object, byName As Object, byDoDID As Object, byReport As Object, taken As Object, r As DAO.Recordset, row As Object, name As String, values As Object, key As String, field As Variant, hit As Long, basis As String
-    Set byDoDID = CreateObject("Scripting.Dictionary"): Set byReport = CreateObject("Scripting.Dictionary")
+    Dim byRoster As Object, byName As Object, byDoDID As Object, byReport As Object, bySurname As Object, taken As Object, claimed As Object
+    Dim r As DAO.Recordset, row As Object, name As String, values As Object, key As String, field As Variant, hit As Long, basis As String, ids As String, id As Variant
+    Set byDoDID = CreateObject("Scripting.Dictionary"): Set byReport = CreateObject("Scripting.Dictionary"): Set bySurname = CreateObject("Scripting.Dictionary")
     Set byRoster = CreateObject("Scripting.Dictionary"): byRoster.CompareMode = vbTextCompare
     Set byName = CreateObject("Scripting.Dictionary"): byName.CompareMode = vbTextCompare
     Set taken = CreateObject("Scripting.Dictionary"): taken.CompareMode = vbTextCompare
+    Set claimed = CreateObject("Scripting.Dictionary")
+    'Each map holds "|id|id|" lists; one id is a match, more is ambiguous.
     Set r = CurrentDb.OpenRecordset("SELECT MemberID,FullName,ReportName,RUADData,IsArchived FROM CommandMember", dbOpenSnapshot)
     Do While Not r.EOF
         taken(CStr(Nz(r!FullName.Value, ""))) = True
         If Not r!IsArchived Then
-            key = Trim$(r!FullName): If byName.Exists(key) Then byName(key) = -1 Else byName.Add key, CLng(r!MemberID)
+            RUADListAdd byName, Trim$(Nz(r!FullName.Value, "")), r!MemberID
             For Each field In Array(r!ReportName, r!FullName)
-                key = NavyNameFormat(Nz(field, ""))
-                If Len(key) > 0 Then
-                    If Not byReport.Exists(key) Then
-                        byReport.Add key, CLng(r!MemberID)
-                    ElseIf byReport(key) <> r!MemberID Then
-                        byReport(key) = -1
-                    End If
-                End If
+                RUADListAdd byReport, NavyNameFormat(Nz(field, "")), r!MemberID
             Next
+            RUADListAdd bySurname, RUADMemberSurnameKey(r!FullName, r!ReportName), r!MemberID
             If Not IsNull(r!RUADData) Then
-                Set values = RUADDecode(r!RUADData): key = Trim$(Nz(values("NAME"), ""))
-                If Len(key) > 0 Then
-                    If byRoster.Exists(key) Then byRoster(key) = -1 Else byRoster.Add key, CLng(r!MemberID)
-                End If
-                key = RUADSourceDoDID(r!RUADData)
-                If Len(key) > 0 Then
-                    If byDoDID.Exists(key) Then byDoDID(key) = -1 Else byDoDID.Add key, CLng(r!MemberID)
-                End If
+                Set values = RUADDecode(r!RUADData)
+                RUADListAdd byRoster, Trim$(Nz(values("NAME"), "")), r!MemberID
+                RUADListAdd byDoDID, RUADSourceDoDID(r!RUADData), r!MemberID
             End If
         End If
         r.MoveNext
@@ -264,23 +259,74 @@ Public Function RUADSuggest() As Long
     r.Close
     For Each row In rows
         row("Suggested") = 0&: row("Basis") = "": hit = 0
-        If Not row("Decided") Then row("Ambiguous") = False
+        If Not row("Decided") Then row("Ambiguous") = False: row("NameMatch") = "": row("Candidates") = ""
         If Not row("Vacant") Then
             name = Trim$(CStr(row("Data")("NAME")))
             If byDoDID.Exists(CStr(row("DoDID"))) Then
-                hit = byDoDID(CStr(row("DoDID"))): basis = "DoD ID"
+                hit = RUADListOne(byDoDID(CStr(row("DoDID")))): basis = "DoD ID"
             ElseIf byRoster.Exists(name) Then
-                hit = byRoster(name): basis = "roster name"
+                hit = RUADListOne(byRoster(name)): basis = "roster name"
             ElseIf byName.Exists(name) Then
-                hit = byName(name): basis = "display name"
+                hit = RUADListOne(byName(name)): basis = "display name"
             Else
                 key = RUADReportKey(name): basis = "report-format name"
-                If byReport.Exists(key) Then hit = byReport(key)
+                If byReport.Exists(key) Then hit = RUADListOne(byReport(key))
             End If
-            If hit > 0 Then row("Suggested") = hit: row("Basis") = basis: RUADSuggest = RUADSuggest + 1
-            If hit <= 0 And Not row("Decided") Then row("Ambiguous") = taken.Exists(CStr(row("Data")("NAME")))
+            If hit > 0 Then row("Suggested") = hit: row("Basis") = basis: RUADSuggest = RUADSuggest + 1: claimed(CStr(hit)) = True
+            If hit <= 0 And Not row("Decided") And taken.Exists(CStr(row("Data")("NAME"))) Then
+                row("Ambiguous") = True
+                ids = RUADListGet(byName, name) & RUADListGet(byRoster, name) & RUADListGet(byReport, RUADReportKey(name))
+                row("Candidates") = ids
+            End If
+        End If
+        If row("Decided") And row("Action") = "Refresh existing" Then claimed(CStr(row("MemberID"))) = True
+    Next
+    'A possible name change: only members no other row matched.
+    For Each row In rows
+        If Not row("Vacant") And Not row("Decided") And row("Suggested") = 0 And Not row("Ambiguous") Then
+            ids = ""
+            For Each id In Split(RUADListGet(bySurname, RUADRosterSurnameKey(CStr(row("Data")("NAME")))), "|")
+                If Len(id) > 0 Then
+                    If Not claimed.Exists(CStr(id)) Then ids = ids & "|" & id & "|"
+                End If
+            Next
+            If Len(ids) > 0 Then row("Ambiguous") = True: row("NameMatch") = ids: row("Candidates") = ids
         End If
     Next
+End Function
+Private Sub RUADListAdd(ByVal map As Object, ByVal key As String, ByVal id As Long)
+    If Len(key) = 0 Then Exit Sub
+    If Not map.Exists(key) Then
+        map.Add key, "|" & id & "|"
+    ElseIf InStr(map(key), "|" & id & "|") = 0 Then
+        map(key) = map(key) & "|" & id & "|"
+    End If
+End Sub
+Private Function RUADListGet(ByVal map As Object, ByVal key As String) As String
+    If map.Exists(key) Then RUADListGet = map(key)
+End Function
+'The one id in a list, or -1 when it holds several.
+Private Function RUADListOne(ByVal ids As String) As Long
+    RUADListOne = -1
+    If UBound(Split(ids, "||")) = 0 Then RUADListOne = CLng(Replace(ids, "|", ""))
+End Function
+'SURNAME, I for a member (report name first, as Duplicate Sailor review does) and for a
+'roster name; "" when either part is missing.
+Public Function RUADMemberSurnameKey(ByVal fullName As Variant, ByVal reportName As Variant) As String
+    Dim name As String
+    name = NavyNameFormat(Nz(reportName, ""))
+    If InStr(name, ",") = 0 Then name = NavyNameFormat(Nz(fullName, ""))
+    If InStr(name, ",") > 0 Then RUADMemberSurnameKey = RUADSurnameJoin(DirectorySurname(fullName, reportName), name)
+End Function
+Public Function RUADRosterSurnameKey(ByVal rosterName As String) As String
+    Dim name As String
+    name = RUADReportKey(rosterName)
+    If InStr(name, ",") > 0 Then RUADRosterSurnameKey = RUADSurnameJoin(DirectorySurname("", Left$(name, InStr(name, ",") - 1) & ","), name)
+End Function
+Private Function RUADSurnameJoin(ByVal surname As String, ByVal name As String) As String
+    Dim initial As String
+    initial = Left$(Trim$(Mid$(name, InStr(name, ",") + 1)), 1)
+    If Len(surname) > 0 And Len(initial) > 0 Then RUADSurnameJoin = surname & ", " & initial
 End Function
 'A roster name as LAST, FIRST MI. MNA writes LAST FIRST MIDDLE without the comma.
 Public Function RUADReportKey(ByVal name As String) As String
@@ -332,8 +378,7 @@ Private Function RUADSourceXML(ByVal data As Object, ByVal dodid As String) As S
     Next
     doc.documentElement.appendChild node: RUADSourceXML = doc.xml
 End Function
-'Plan every row. Rows with a problem are marked Needs your choice and Preview goes on;
-'Apply stays off until none is left.
+'Plan every row. Rows with a problem are marked Needs your choice; Apply skips them.
 Public Function RUADPreview() As String
     Dim row As Object, i As Long, updates As Long, creates As Long, unchanged As Long, blocked As Long, replaced As Long, skipped As Long, vacant As Long, summary As String
     prepared = False
@@ -350,7 +395,7 @@ Public Function RUADPreview() As String
                 If Len(row("Changes")) > 0 Then updates = updates + 1 Else unchanged = unchanged + 1
         End Select
         replaced = replaced + row("Hand")
-        If row("Result") <> "Needs your choice" And row("Action") <> "Skip" Then row("SourceXML") = RUADSourceXML(row("Data"), CStr(row("DoDID")))
+        If Not RUADHeld(row) And row("Action") <> "Skip" Then row("SourceXML") = RUADSourceXML(row("Data"), CStr(row("DoDID")))
     Next
     If updates + creates + unchanged + blocked = 0 Then Err.Raise vbObjectError + 7070, "modRUADImport.RUADPreview", "Choose at least one member to create or refresh."
     summary = RUADPlural(updates, "update", "updates") & ", " & RUADPlural(creates, "new Sailor", "new Sailors") & ", " & unchanged & " unchanged"
@@ -358,16 +403,28 @@ Public Function RUADPreview() As String
     If replaced > 0 Then summary = summary & ", " & replaced & " of your edits would be replaced"
     summary = summary & "."
     If vacant + skipped > 0 Then summary = summary & " Left out: " & IIf(vacant > 0, RUADPlural(vacant, "vacant billet", "vacant billets"), "") & IIf(vacant > 0 And skipped > 0, ", ", "") & IIf(skipped > 0, skipped & " skipped", "") & "."
-    If blocked = 0 Then previewStamp = RUADDirectoryStamp(): previewOwner = ActiveContributorID(): prepared = True
+    previewStamp = RUADDirectoryStamp(): previewOwner = ActiveContributorID(): prepared = True
     If rosterComplete Then summary = summary & " Complete roster: members on the last complete roster for its UICs who are missing now will be flagged as departing."
     RUADPreview = summary
 End Function
+'Active members a row that needs a choice could be: those it may name, the member it is
+'matched to, or members with the name it would create.
+Private Function RUADHeldCandidates(ByVal row As Object) As Collection
+    Dim ids As String, r As DAO.Recordset, where As String
+    Set RUADHeldCandidates = New Collection
+    If row("Ambiguous") Then ids = row("Candidates")
+    If row("Action") = "Refresh existing" Then ids = ids & "|" & CLng(row("MemberID")) & "|"
+    If Len(ids) > 2 Then ids = Replace(Replace(Mid$(ids, 2, Len(ids) - 2), "||", ","), "|", "") Else ids = ""
+    If Len(ids) > 0 Then where = "MemberID In (" & ids & ")"
+    If row("Action") = "Create new" And Len(CStr(row("Data")("NAME"))) > 0 Then where = where & IIf(Len(where) > 0, " OR ", "") & "FullName=" & QuoteSQL(CStr(row("Data")("NAME")))
+    If Len(where) = 0 Then Exit Function
+    Set r = CurrentDb.OpenRecordset("SELECT MemberID FROM CommandMember WHERE IsArchived=False AND (" & where & ")", dbOpenSnapshot)
+    Do While Not r.EOF: RUADHeldCandidates.Add CLng(r!MemberID): r.MoveNext: Loop
+    r.Close
+End Function
 Public Function RUADApply() As Long
     Dim w As DAO.Workspace, row As Object, id As Long, op As Long, failure As Long, message As String, started As Boolean
-    If Not prepared Then
-        If RUADResultCount("Needs your choice") > 0 Then Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "Settle the rows that need your choice, then Preview."
-        Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "Preview the current selections before Apply."
-    End If
+    If Not prepared Then Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "Preview the current selections before Apply."
     If RUADSourceStamp() <> sourceText Then prepared = False: Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "The roster file changed. Choose it again."
     If RUADDirectoryStamp() <> previewStamp Then prepared = False: Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "The directory changed. Preview again."
     If previewOwner <> ActiveContributorID() Then prepared = False: Err.Raise vbObjectError + 7070, "modRUADImport.RUADApply", "Preview the roster changes as the current contributor before Apply."
@@ -379,7 +436,9 @@ Public Function RUADApply() As Long
     Set present = CreateObject("Scripting.Dictionary"): scope = "|"
     For Each row In rows
         Set data = row("Data"): member = 0
-        If row("Action") <> "Skip" Then
+        If RUADHeld(row) Then
+            'Skipped for a choice; its possible members are counted below.
+        ElseIf row("Action") <> "Skip" Then
             id = SaveDirectoryMember(CLng(row("MemberID")), CLng(row("Version")), CStr(row("Name")), CStr(row("ReportName")), CStr(row("Rank")), CStr(row("SSN")), CStr(row("SourceKind")), row("Values"), CStr(row("SourceXML")))
             RUADApply = RUADApply + 1: member = id
             'No rank on the roster (MNA officers): use the latest report, else it is entered by hand.
@@ -390,6 +449,16 @@ Public Function RUADApply() As Long
         End If
         If Len(Trim$(CStr(data("UIC")))) > 0 And InStr(scope, "|" & Trim$(CStr(data("UIC"))) & "|") = 0 Then scope = scope & Trim$(CStr(data("UIC"))) & "|"
         If member > 0 And Not present.Exists(CStr(member)) Then present.Add CStr(member), Array(Trim$(CStr(data("UIC"))), Trim$(CStr(data("PRD"))), RUADRosterRank(data))
+    Next
+    'A member a skipped row could be is not flagged as missing. No PRD or rank is recorded
+    'for them: the row may be someone else.
+    Dim candidate As Variant
+    For Each row In rows
+        If RUADHeld(row) Then
+            For Each candidate In RUADHeldCandidates(row)
+                If Not present.Exists(CStr(candidate)) Then present.Add CStr(candidate), Array(Trim$(CStr(row("Data")("UIC"))), "", "")
+            Next
+        End If
     Next
     Call RecordRosterImport(CurrentDb, sourceFormat, Mid$(sourcePath, InStrRev(sourcePath, "\") + 1), SourceFileHash(sourcePath), scope, rosterComplete, rows.Count, present, rosterAsOf)
     FinishOperation op, "Completed", RUADApply & " reviewed roster profiles applied atomically; reports and prior history unchanged." & IIf(sourceFormat = "MNA", " " & RUADSourceSummary(), "")

@@ -68,7 +68,8 @@ Public Function UXRUADImportSelect() As Boolean
     'A row waiting for a choice shows no action, so choosing Skip counts as a choice.
     f!cboAction = IIf(row("Ambiguous"), Null, row("Action")): f!cboMatch = IIf(row("MemberID") = 0, Null, row("MemberID")): f!chkReplaceManual = row("ReplaceManual")
     f!chkUpdateRank = row("UpdateRank"): UXEnable f!chkUpdateRank, (row("Action") = "Refresh existing")
-    f!cboMatch.RowSource = "SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY IIf(FullName=" & QuoteSQL(CStr(data("NAME"))) & ",0,1),FullName,MemberID"
+    'A possible name change lists its members first, then members with the row's name.
+    f!cboMatch.RowSource = "SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY IIf(InStr(" & QuoteSQL(CStr(row("NameMatch"))) & ",'|' & MemberID & '|')>0,0,IIf(FullName=" & QuoteSQL(CStr(data("NAME"))) & ",1,2)),FullName,MemberID"
     f!cboMatch.Requery
     f!txtDetails = row("Detail"): UXEnable f!cboAction, Not row("Vacant"): UXEnable f!cboMatch, Not row("Vacant"): UXEnable f!chkReplaceManual, Not row("Vacant")
     loading = False: UXRUADImportSelect = True
@@ -108,7 +109,7 @@ End Function
 Private Function UXRUADImportBlocked() As String
     Dim n As Long
     n = RUADResultCount("Needs your choice")
-    If n > 0 Then UXRUADImportBlocked = " Apply is off while " & RUADPlural(n, "row needs", "rows need") & " your choice (listed by Show only rows that need attention)."
+    If n > 0 Then UXRUADImportBlocked = " " & RUADPlural(n, "row needs", "rows need") & " your choice and will be skipped (Show only rows that need attention lists them)."
 End Function
 ' Match every undecided row: refresh the one existing member it names, create a
 ' profile when no member has that name, and leave a name some member already has
@@ -147,7 +148,7 @@ Public Function UXRUADImportPreview() As Boolean
     Call UXRUADImportRows(keep)
     If keep > 0 Then UXRUADImportSelect
     f!lblStatus.Caption = Trim$(UXRUADImportBlocked() & " " & summary & listNote)
-    If RUADResultCount("Needs your choice") = 0 Then UXEnable f!cmdApply, True: UXRUADImportPreview = True
+    UXEnable f!cmdApply, True: UXRUADImportPreview = True
     Exit Function
 Failed:
     f!lblStatus.Caption = SwiftErrorText()
@@ -159,11 +160,11 @@ Public Function UXRUADImportScope() As Boolean
     UXRUADImportScope = True
 End Function
 Public Function UXRUADImportApply() As Boolean
-    Dim count As Long
+    Dim count As Long, held As Long
     On Error GoTo Failed
     UXEnable Forms!frmUXRUADImport!cmdApply, False
-    count = RUADApply()
-    Forms!frmUXRUADImport!lblStatus.Caption = "Results: " & count & " profiles applied. " & PendingDepartureCount() & " departures are waiting to be confirmed in My Work > Departures."
+    count = RUADApply(): held = RUADResultCount("Needs your choice")
+    Forms!frmUXRUADImport!lblStatus.Caption = "Results: " & RUADPlural(count, "profile", "profiles") & " applied" & IIf(held > 0, "; " & RUADPlural(held, "row that needs your choice was", "rows that need your choice were") & " skipped", "") & ". " & PendingDepartureCount() & " departures are waiting to be confirmed in My Work > Departures."
     If CurrentProject.AllForms("frmUXDirectory").IsLoaded Then UXDirectoryLoad
     UXRUADImportApply = True: Exit Function
 Failed:

@@ -30,7 +30,8 @@ Private Function WriteRoster(ByVal people As Variant) As String
     Set stream = CreateObject("ADODB.Stream"): stream.Type = 2: stream.Charset = "utf-8": stream.Open
     stream.WriteText text: stream.SaveToFile WriteRoster, 2: stream.Close
 End Function
-'Load, match every row (refresh the named member or create one), preview, apply.
+'Load, match every row (refresh the named member or create one), preview, apply. As in
+'the import window, a row that needs a choice is left for Apply to skip.
 Private Function ImportRoster(ByVal people As Variant, ByVal complete As Boolean, Optional ByVal rankFor As String = "") As Long
     Dim path As String
     path = WriteRoster(people)
@@ -45,7 +46,7 @@ Private Function ImportPath(ByVal path As String, ByVal complete As Boolean, Opt
         If row("Vacant") Then
         ElseIf row("Suggested") > 0 Then
             RUADChoose i, "Refresh existing", CLng(row("Suggested")), False, (CStr(row("Data")("NAME")) = rankFor)
-        Else
+        ElseIf Not row("Ambiguous") Then
             RUADChoose i, "Create new", 0
         End If
     Next
@@ -132,6 +133,14 @@ Public Function TestRoster() As String
         Check Not (item(0) = charlie And item(3) = "Periodic" And item(5) > DateAdd("d", -1, Date)), "Periodic report due after detachment"
     Next
 
+    ' A skipped possible name change keeps its member off the missing list, with no PRD.
+    Dim latest As Long
+    Call ImportRoster(Array("DELTA FOUR|IT2|22222|" & later, "ECHO FIVE|IT2|22222|" & later), True)
+    latest = ImportRoster(Array("FOUR, DEB|IT2|22222|" & soon), True)
+    Check DCount("*", "CommandMember", "FullName='FOUR, DEB'") = 0, "Possible name change created a profile"
+    Check Departures("ECHO FIVE", "Pending", "Absent from roster") = 1 And Departures("DELTA FOUR", "Pending") = 0, "Possible name change flagged its member"
+    Check DCount("*", "RosterPresence", "RosterImportID=" & latest & " AND MemberID=" & DLookup("MemberID", "CommandMember", "FullName='DELTA FOUR'") & " AND Len(Nz(PRD,''))=0") = 1, "Skipped row's possible member not present, or given its PRD"
+
     ' A member entered by hand matches a roster row written in report format.
     Dim quinn As Long, path As String
     quinn = SaveDirectoryMember(0, 0, "Quinn Synthname", "SYNTHNAME, QUINN", "IT2", "")
@@ -193,6 +202,16 @@ Public Function TestMNARoster(ByVal folder As String) As String
 
     ' An older roster cannot be recorded as complete.
     Check ImportRefused(folder & "\mna-3.xlsx") And DCount("*", "RosterImport") = imports + 2, "Older complete roster accepted"
+    ' Possible name change: same surname and first initial, for a member no other row matched.
+    Dim bravo As Long
+    bravo = DLookup("MemberID", "CommandMember", "FullName='SYNBRAVO MARK ALLEN JR'")
+    Call RUADLoad(folder & "\mna-2.xlsx"): RUADRow(1)("DoDID") = ""
+    RUADRow(1)("Data")("NAME") = "SYNBRAVO MICHAEL": Call RUADSuggest
+    Check RUADRow(1)("Ambiguous") And RUADRow(1)("NameMatch") = "|" & bravo & "|" And RUADRosterSurnameKey("SYNBRAVO MICHAEL") = "SYNBRAVO, M", "MNA possible name change not found: " & RUADRow(1)("NameMatch")
+    RUADRow(1)("Data")("NAME") = "SYNBRAVO PETER": Call RUADSuggest
+    Check Not RUADRow(1)("Ambiguous") And RUADRow(1)("NameMatch") = "", "A different first initial offered a member"
+    RUADRow(1)("Data")("NAME") = "SYNDELTA ALICE": Call RUADSuggest
+    Check Not RUADRow(1)("Ambiguous") And RUADRow(4)("Suggested") = DLookup("MemberID", "CommandMember", "FullName='SYNDELTA ANNE MARIE'"), "A member matched by another row offered"
     TestMNARoster = "PASS: " & checks & " MNA roster read, snapshot, DoD ID matching and departure assertions": Exit Function
 Failed:
     TestMNARoster = "FAIL after " & checks & ": " & Err.Number & " " & Err.Description

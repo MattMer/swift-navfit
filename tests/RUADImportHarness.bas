@@ -31,7 +31,7 @@ Rejected:
 End Function
 'Part 1 display: match on load, Result values, change summary, attention filter, Apply gate.
 Private Sub DisplayChecks(ByVal f As Access.Form, ByVal sample As String, ByVal text As String, ByVal path As String)
-    Dim i As Long, row As Object, vacant As Long, twins As String, first As Long, bulk As String, lines As Variant
+    Dim i As Long, row As Object, vacant As Long, twins As String, first As Long, bulk As String, lines As Variant, doe As Long, renamed As String
     ' Loading a file matches its rows at once.
     Check UXRUADImportLoad(sample), "Load and match"
     Check RUADRow(2)("Action") = "Refresh existing" And RUADRow(2)("Result") = "No change" And RUADRow(2)("Changes") = "" And RUADRow(2)("MatchedName") = "SYNTHETIC MEMBER 02", "Unchanged row on load: " & RUADRow(2)("Result")
@@ -54,23 +54,45 @@ Private Sub DisplayChecks(ByVal f As Access.Form, ByVal sample As String, ByVal 
     f!lstRows = 3: UXRUADImportSelect: f!cboMatch = first
     Check UXRUADImportSelection("match") And RUADRow(3)("Action") = "Refresh existing" And RUADRow(3)("Result") = "Check name", "Check name: " & RUADRow(3)("Result")
     Check InStr(f!txtDetails, "Roster: SYNTHETIC MEMBER 03. Profile: Manual report name. Name change or wrong match?") > 0 And InStr(f!txtDetails, "matched by you") > 0, "Check name detail refreshed: " & Left$(f!txtDetails, 120)
-    ' A name several members share needs a choice and keeps Apply off.
+    ' A name several members share needs a choice; Apply skips the row.
     SaveDirectoryMember 0, 0, "Synthetic twin", "TWIN, SYNTHETIC", "IT2", ""
     SaveDirectoryMember 0, 0, "Synthetic twin", "TWIN, SYNTHETIC A", "IT2", ""
     twins = Environ$("TEMP") & "\Swift-RUAD-twins-" & NewIdentity() & ".csv"
     WriteCSV twins, Replace(text, "SYNTHETIC MEMBER 05", "Synthetic twin")
     Check UXRUADImportLoad(twins), "Load with a shared name"
-    Kill twins
     Check RUADRow(5)("Result") = "Needs your choice" And RUADRow(5)("Action") = "Skip" And f!chkAttention, "Shared name needs a choice"
     Check f!lstRows.ListCount = RUADResultCount("attention") And f!lstRows.ListCount < 10, "Filter lists rows that need attention: " & f!lstRows.ListCount
-    Check Not UXRUADImportPreview() And Not f!cmdApply.Enabled And InStr(f!lblStatus.Caption, "1 row needs your choice") > 0, "Apply off while a row needs a choice: " & f!lblStatus.Caption
+    Check UXRUADImportPreview() And f!cmdApply.Enabled And InStr(f!lblStatus.Caption, "1 row needs your choice and will be skipped") > 0, "Apply on with a row that needs a choice: " & f!lblStatus.Caption
     Check InStr(f!lblStatus.Caption, ", 1 needs your choice,") > 0, "Preview summary counts the row"
+    Check UXRUADImportApply() And InStr(f!lblStatus.Caption, "1 row that needs your choice was skipped") > 0, "Apply reports the skipped row: " & f!lblStatus.Caption
+    Check DCount("*", "CommandMember", "FullName='Synthetic twin'") = 2 And RUADRow(5)("Result") = "Needs your choice", "Skipped row saved nothing"
+    Kill twins
     f!lstRows = 5: UXRUADImportSelect
     Check IsNull(f!cboAction), "Undecided row shows no action"
     f!cboAction = "Skip"
     Check UXRUADImportSelection() And RUADRow(5)("Result") = "Skipped" And Left$(f!txtDetails, 8) = "Skipped:", "Choosing Skip settles the row"
     Check UXRUADImportPreview() And f!cmdApply.Enabled, "Apply on once every row is settled"
     ' A long roster lists what fits and says so.
+    ' A new name with a missing member's surname and first initial: same Sailor?
+    doe = SaveDirectoryMember(0, 0, "Synthetic Syndoe", "SYNDOE, JANE A", "ET2", "")
+    renamed = Environ$("TEMP") & "\Swift-RUAD-renamed-" & NewIdentity() & ".csv"
+    WriteCSV renamed, Replace(Replace(text, "SYNTHETIC MEMBER 05", """SYNDOE, JANET B"""), "SYNTHETIC MEMBER 07", """SYNDOE, MARY""")
+    Check UXRUADImportLoad(renamed), "Load with a possible name change: " & f!lblStatus.Caption
+    Check RUADRow(5)("Result") = "Needs your choice" And RUADRow(5)("Action") = "Skip" And RUADRow(5)("MatchedName") = "Same as SYNDOE, JANE A (ET2)?", "Possible name change held: " & RUADRow(5)("Result") & " " & RUADRow(5)("MatchedName")
+    Check InStr(RUADRow(5)("Detail"), "New Sailor, or the same Sailor as SYNDOE, JANE A (ET2)? If the same, choose them under Matched member; if not, choose Create new.") > 0, "Name change question: " & Left$(RUADRow(5)("Detail"), 160)
+    Check RUADRow(7)("Result") = "New Sailor", "A different first initial is a new Sailor: " & RUADRow(7)("Result")
+    f!chkAttention = False: Call UXRUADImportRows
+    f!lstRows = 5: UXRUADImportSelect
+    Check IsNull(f!cboAction) And CLng(f!cboMatch.ItemData(0)) = doe, "Possible member listed first"
+    f!cboAction = "Create new"
+    Check UXRUADImportSelection() And RUADRow(5)("Result") = "New Sailor", "Create new settles a possible name change"
+    f!cboMatch = doe
+    Check UXRUADImportSelection("match") And RUADRow(5)("Action") = "Refresh existing" And RUADRow(5)("MemberID") = doe And RUADRow(5)("Result") = "Check name", "Matching the possible member: " & RUADRow(5)("Result")
+    ' A member another row matched is not offered.
+    WriteCSV renamed, Replace(Replace(text, "SYNTHETIC MEMBER 05", """SYNDOE, JANET B"""), "SYNTHETIC MEMBER 06", """SYNDOE, JANE A""")
+    Check UXRUADImportLoad(renamed), "Load with the member on another row"
+    Kill renamed
+    Check RUADRow(6)("Suggested") = doe And RUADRow(5)("Result") = "New Sailor" And Not RUADRow(5)("Ambiguous"), "Member matched by another row offered: " & RUADRow(5)("Result")
     lines = Split(text, vbCrLf): bulk = lines(0)
     For i = 1 To 1000: bulk = bulk & vbCrLf & Replace(lines(1), "SYNTHETIC MEMBER 01", "SYNTHETIC BULK " & Format$(i, "0000")): Next
     WriteCSV path, bulk & vbCrLf
@@ -150,10 +172,12 @@ Public Function TestRUADImport(ByVal sample As String) As String
     ' Row problems mark the rows and Preview goes on; Apply stays off.
     RUADChoose 2, "Refresh existing", id: Check TryPreview(), "Repeated match previewed"
     Check RUADRow(1)("Result") = "Needs your choice" And RUADRow(2)("Result") = "Needs your choice" And InStr(RUADRow(2)("Detail"), "Another roster row also updates this member") > 0, "Both rows on one member marked"
-    Check InStr(ApplyFailure(), "need your choice") > 0, "Repeated match rejected"
+    version = DLookup("VersionCounter", "CommandMember", "MemberID=" & id)
+    Check RUADApply() = 0 And DLookup("VersionCounter", "CommandMember", "MemberID=" & id) = version, "Rows on one member skipped"
     RUADChoose 2, "Skip", 0: RUADChoose 1, "Create new", 0: Check TryPreview(), "Duplicate name previewed"
     Check RUADRow(1)("Result") = "Needs your choice" And InStr(RUADRow(1)("Detail"), "already exists") > 0 And RUADRow(2)("Result") = "Skipped", "Duplicate name marked"
-    Check Not TryApply(), "Duplicate name rejected"
+    count = DCount("*", "CommandMember")
+    Check RUADApply() = 0 And DCount("*", "CommandMember") = count, "Duplicate name skipped"
     RUADChoose 1, "Refresh existing", id
     Set row = RUADRow(2): Set data = row("Data"): data("NAME") = "Synthetic late invalid"
     RUADChoose 2, "Create new", 0
