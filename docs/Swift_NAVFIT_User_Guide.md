@@ -436,7 +436,7 @@ Select a row to see what happens to it: how it was matched, each field that chan
 
 Swift NAVFIT never deletes or archives anyone because of a roster.
 
-![An MNA roster loaded for import: its date, UIC and POC under the rows, each row's action, and the complete-roster box.](images/roster-import.png)
+![A roster just loaded: each row's result, the member it matched and what changes, with the selected row's details beside its action.](images/roster-import.png)
 
 ## 5.3 Handle departures
 

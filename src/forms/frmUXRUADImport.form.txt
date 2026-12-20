@@ -652,18 +652,18 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =400
-                    Top =8400
+                    Top =8350
                     Width =12600
-                    Height =800
+                    Height =900
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
                     Caption ="Choose a roster file. Nothing changes until you apply, and no one is deleted."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =400
-                    LayoutCachedTop =8400
+                    LayoutCachedTop =8350
                     LayoutCachedWidth =13000
-                    LayoutCachedHeight =9200
+                    LayoutCachedHeight =9250
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End

@@ -6,7 +6,7 @@ source under `src/`, and the screens are forms under `src/forms/`.
 | Function | Main modules | Main screens |
 | --- | --- | --- |
 | F1 Workspace and contributors | `modSwift`, `modWorkspace`, `modContributorStartup`, `modAdministration` | Setup, contributor start, Settings & Help |
-| F2 Command directory | `modCommandDirectory`, `modUXDirectory`, `modDirectoryBatch`, `modDirectoryMerge`, `modRUADImport`, `modRUADProfiles` | Command member directory, batch creation, duplicate review, RUAD import |
+| F2 Command directory | `modCommandDirectory`, `modUXDirectory`, `modDirectoryBatch`, `modDirectoryMerge`, `modRUADImport`, `modRUADPlan`, `modRUADProfiles` | Command member directory, batch creation, duplicate review, roster import |
 | F3 Counseling | `modCounseling` | Member history, counseling editor, My Work → Counseling |
 | F4 Reports and groups | `modSummaryGroups`, `modUXGroupOrganization`, `modUXGroupPages`, `modGroupPolicy`, `modBulkFolders`, `modLibraryViews` | Reports, Summary groups, bulk defaults |
 | F5 Report editor | `modUXSurface`, `modReportPages`, `modReportPageMap`, `modTraits`, `modRecovery`, `modReportState` | Report editor (fixed NAVPERS pages) |

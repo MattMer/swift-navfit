@@ -100,15 +100,15 @@ Failed:
 End Function
 Private Function UXRUADImportCounts() As String
     Dim pair As Variant, n As Long
-    For Each pair In Array("Update|to update", "No change|unchanged", "New Sailor|new Sailors", "Check name|to check by name", "Needs your choice|need your choice", "Skipped|skipped", "Vacant billet|vacant billets")
+    For Each pair In Array("Update|to update|to update", "No change|unchanged|unchanged", "New Sailor|new Sailor|new Sailors", "Check name|to check by name|to check by name", "Needs your choice|needs your choice|need your choice", "Skipped|skipped|skipped", "Vacant billet|vacant billet|vacant billets")
         n = RUADResultCount(Split(pair, "|")(0))
-        If n > 0 Then UXRUADImportCounts = UXRUADImportCounts & IIf(Len(UXRUADImportCounts) > 0, ",", "") & " " & n & " " & Split(pair, "|")(1)
+        If n > 0 Then UXRUADImportCounts = UXRUADImportCounts & IIf(Len(UXRUADImportCounts) > 0, ",", "") & " " & RUADPlural(n, Split(pair, "|")(1), Split(pair, "|")(2))
     Next
 End Function
 Private Function UXRUADImportBlocked() As String
     Dim n As Long
     n = RUADResultCount("Needs your choice")
-    If n > 0 Then UXRUADImportBlocked = " Apply stays off while " & RUADPlural(n, "row needs", "rows need") & " your choice; Show only rows that need attention lists them."
+    If n > 0 Then UXRUADImportBlocked = " Apply is off while " & RUADPlural(n, "row needs", "rows need") & " your choice (listed by Show only rows that need attention)."
 End Function
 ' Match every undecided row: refresh the one existing member it names, create a
 ' profile when no member has that name, and leave a name some member already has
@@ -146,7 +146,7 @@ Public Function UXRUADImportPreview() As Boolean
     If RUADResultCount("Needs your choice") > 0 Then f!chkAttention = True
     Call UXRUADImportRows(keep)
     If keep > 0 Then UXRUADImportSelect
-    f!lblStatus.Caption = summary & UXRUADImportBlocked() & listNote
+    f!lblStatus.Caption = Trim$(UXRUADImportBlocked() & " " & summary & listNote)
     If RUADResultCount("Needs your choice") = 0 Then UXEnable f!cmdApply, True: UXRUADImportPreview = True
     Exit Function
 Failed:

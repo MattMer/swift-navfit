@@ -359,8 +359,8 @@ Public Function RUADPreview() As String
     summary = summary & "."
     If vacant + skipped > 0 Then summary = summary & " Left out: " & IIf(vacant > 0, RUADPlural(vacant, "vacant billet", "vacant billets"), "") & IIf(vacant > 0 And skipped > 0, ", ", "") & IIf(skipped > 0, skipped & " skipped", "") & "."
     If blocked = 0 Then previewStamp = RUADDirectoryStamp(): previewOwner = ActiveContributorID(): prepared = True
-    If rosterComplete Then summary = summary & " Complete roster: active members on the last complete roster for its UICs who are missing now will be flagged as departing." Else summary = summary & " Not marked as a complete roster, so no one is flagged as missing."
-    RUADPreview = summary & " No one is archived and no report changes."
+    If rosterComplete Then summary = summary & " Complete roster: members on the last complete roster for its UICs who are missing now will be flagged as departing."
+    RUADPreview = summary
 End Function
 Public Function RUADApply() As Long
     Dim w As DAO.Workspace, row As Object, id As Long, op As Long, failure As Long, message As String, started As Boolean
