@@ -241,6 +241,7 @@ the checks you will run. Keep it brief.
   `UXColor("<role>")`, never `RGB()` or numbers. A color new to a form (for example
   one Access exported) must become a role first. Two roles share a color only
   when one lists the `Uses` contexts it owns, or the sync cannot tell them apart.
+  To merge role A into B: give A B's `Rgb` and `"Uses": []`, sync, delete A, sync.
 - Check `git status` before significant changes. Do not overwrite someone
   else's uncommitted work.
 - Use whatever tool fits the job best. Don't add permanent scripts for one-off

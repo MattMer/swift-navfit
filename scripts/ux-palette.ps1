@@ -31,9 +31,11 @@ function GetSwiftPalette([string]$Root){
 }
 
 # The role of a form color line: a role whose Uses names the context wins, then the
-# role with no Uses. $null when the color is not in the palette.
-function ResolveSwiftPaletteRole($Palette,[string]$Type,[string]$Property,[long]$Value){
+# role with no Uses. $null when the color is not in the palette. With -Stamped, a
+# color only one role has is that role's whatever its Uses (a role being merged).
+function ResolveSwiftPaletteRole($Palette,[string]$Type,[string]$Property,[long]$Value,[switch]$Stamped){
     $context=$Type+'.'+$Property;$fallback=$null
+    if($Stamped){$only=@($Palette|Where-Object{$_.Value -eq $Value});if($only.Count -eq 1){return $only[0]}}
     foreach($r in $Palette){
         if($r.Value -ne $Value){continue}
         if($null -eq $r.Uses){$fallback=$r}elseif($r.Uses -contains $context){return $r}

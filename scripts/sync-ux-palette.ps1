@@ -8,13 +8,14 @@ if(-not $Root){$Root=Split-Path $PSScriptRoot -Parent}
 . (Join-Path $PSScriptRoot 'ux-palette.ps1')
 $palette=GetSwiftPalette $Root
 $vbaPath=Join-Path $Root 'src/modUXVisual.bas';$vba=ReadSwiftPaletteText $vbaPath
-$stamped=GetSwiftStampedPalette $vba $palette
 $byName=@{};foreach($r in $palette){$byName[$r.Name]=$r}
+# A role deleted from the palette is no longer stamped: its lines match a current role.
+$stamped=@(GetSwiftStampedPalette $vba $palette|Where-Object{$byName.ContainsKey($_.Name)})
 $plan=New-Object Collections.Generic.List[object];$problems=New-Object Collections.Generic.List[string]
 foreach($file in Get-ChildItem (Join-Path $Root 'src/forms') -Filter '*.form.txt'){
     $text=ReadSwiftPaletteText $file.FullName;$lines=$text.Split("`n");$changed=0
     foreach($c in GetSwiftFormColorLines $text){
-        $old=ResolveSwiftPaletteRole $stamped $c.Type $c.Property $c.Value
+        $old=ResolveSwiftPaletteRole $stamped $c.Type $c.Property $c.Value -Stamped
         if($null -eq $old){$old=ResolveSwiftPaletteRole $palette $c.Type $c.Property $c.Value}
         if($null -eq $old){$problems.Add($file.Name+' line '+($c.Line+1)+': '+$c.Type+' '+$c.Name+' '+$c.Property+' '+$c.Value+' is not a palette color');continue}
         if(-not $byName.ContainsKey($old.Name)){$problems.Add($file.Name+' line '+($c.Line+1)+': role '+$old.Name+' is no longer in the palette');continue}

@@ -77,6 +77,22 @@ try{
     [void](& $sync -Root $work)
     Check ((Fingerprint $work) -ceq $original) 'Restoring the palette did not restore every file'
 
+    # Merge then retire a role: give it the other role's color with empty Uses, sync,
+    # delete it, sync. Its lines end as the other role and the contract holds.
+    $disabled=RoleLines $work (GetSwiftPalette $work) 'DisabledInk'
+    $muted=RoleLines $work (GetSwiftPalette $work) 'Muted'
+    Check ($disabled -gt 0) 'No form uses DisabledInk, so the merge test proves nothing'
+    $path=Join-Path $work 'src/ux-palette.json';$json=ReadSwiftPaletteText $path
+    $line=[regex]::Match($json,'(?m)^\s*\{"Name": "DisabledInk".*\r?\n').Value
+    WriteSwiftPaletteText $path $json.Replace($line,'    {"Name": "DisabledInk", "Rgb": [86, 100, 116], "Contrast": "WindowText", "Uses": []},'+"`n")
+    [void](& $sync -Root $work)
+    WriteSwiftPaletteText $path $json.Replace($line,'')
+    [void](& $sync -Root $work)
+    Check ((RoleLines $work (GetSwiftPalette $work) 'Muted') -eq $muted+$disabled) 'Merging DisabledInk into Muted lost colors'
+    $merged=@(GetSwiftPaletteFailures $work)
+    Check ($merged.Count -eq 0) ('Contract fails after a merge: '+($merged -join ' | '))
+    WriteSwiftPaletteText $path $json
+
     # Strays are caught.
     $form=Join-Path $work 'src/forms/frmLibrary.form.txt';$keep=ReadSwiftPaletteText $form
     WriteSwiftPaletteText $form ([regex]::Replace($keep,'(?m)^(\s*ForeColor\s*=\s*)4205854(\s*)$','${1}4205855${2}',[Text.RegularExpressions.RegexOptions]::None,[TimeSpan]::FromSeconds(5)))

@@ -1,5 +1,5 @@
 {
-  "About": "The one palette for every window. Edit a role here, then run scripts/sync-ux-palette.ps1: it restamps the form colors and regenerates UXColor in modUXVisual. Contrast is the Windows system color a role takes under a high-contrast theme (None keeps the color). Uses limits a role to Type.Property contexts in form text when two roles share a color; a role with no Uses is the default for its color, an empty Uses keeps it out of forms. Review marks colors kept as they are that could merge into a nearby role.",
+  "About": "The one palette for every window. Edit a role here, then run scripts/sync-ux-palette.ps1: it restamps the form colors and regenerates UXColor in modUXVisual. Contrast is the Windows system color a role takes under a high-contrast theme (None keeps the color). To merge role A into B: give A B's Rgb and empty Uses, sync, delete A, sync. Uses limits a role to Type.Property contexts in form text when two roles share a color; a role with no Uses is the default for its color, an empty Uses keeps it out of forms. Review marks colors kept as they are that could merge into a nearby role.",
   "Roles": [
     {"Name": "Canvas", "Rgb": [244, 247, 251], "Contrast": "Window"},
     {"Name": "Ink", "Rgb": [30, 45, 64], "Contrast": "WindowText"},
@@ -21,10 +21,10 @@
     {"Name": "White", "Rgb": [255, 255, 255], "Contrast": "HighlightText"},
     {"Name": "Field", "Rgb": [255, 255, 255], "Contrast": "Window", "Uses": ["TextBox.BackColor", "ComboBox.BackColor", "ListBox.BackColor"]},
     {"Name": "WhiteInput", "Rgb": [255, 255, 255], "Contrast": "Window", "Uses": []},
-    {"Name": "SortInk", "Rgb": [0, 67, 94], "Contrast": "WindowText", "Review": "Sort-header labels. Painted windows show Ink; frmPDFOutput, frmReportTools, frmUXISICs and frmUXSeniorPicker show this."},
-    {"Name": "DisabledInk", "Rgb": [100, 116, 133], "Contrast": "WindowText", "Review": "Stored text of buttons saved while unavailable; near Muted (86, 100, 116), which the painter applies."},
-    {"Name": "FilterInk", "Rgb": [22, 21, 41], "Contrast": "WindowText", "Review": "frmLibrary period and saved-filter controls, one frmUXMemberHistory label; near Ink (30, 45, 64)."},
-    {"Name": "MergeButton", "Rgb": [204, 194, 90], "Contrast": "Window", "Review": "Stored back color of the two merge buttons; the painter replaces it."},
+    {"Name": "SortInk", "Rgb": [0, 67, 94], "Contrast": "WindowText", "Review": "Sort-header labels. Painted windows and frmUXSeniorPicker, frmUXISICs show Ink; frmPDFOutput shows this (frmReportTools not checked)."},
+    {"Name": "DisabledInk", "Rgb": [100, 116, 133], "Contrast": "WindowText", "Review": "Stored text of buttons saved while unavailable; the painter shows Muted (86, 100, 116) instead."},
+    {"Name": "FilterInk", "Rgb": [22, 21, 41], "Contrast": "WindowText", "Review": "Stored on frmLibrary period and saved-filter controls and one frmUXMemberHistory label; never shown: labels and buttons paint Ink, and the text and combo boxes show Access's own (64, 64, 64) and (7, 20, 32)."},
+    {"Name": "MergeButton", "Rgb": [204, 194, 90], "Contrast": "Window", "Review": "Stored back color of the two merge buttons; never shown, the painter makes them Neutral."},
     {"Name": "GroupBoxBorder", "Rgb": [160, 160, 160], "Contrast": "WindowText", "Review": "frmUXEditorFields group boxes; near LineGray (166, 166, 166)."},
     {"Name": "LineGray", "Rgb": [166, 166, 166], "Contrast": "WindowText", "Review": "frmUXGroupReport column line; Access's default gray."},
     {"Name": "AltRow", "Rgb": [242, 242, 242], "Contrast": "Window", "Review": "frmUXTraitRows footer and datasheet alternate rows; Access's default."},
