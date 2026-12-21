@@ -109,7 +109,8 @@ Public Function UXApplyVisual(ByVal f As Access.Form) As Boolean
     If f.Name = "frmUXTraitRows" And (key = "priorita" Or key = "priorpromotion") Then
      UXVisualSet c, "BackColor", UXColor("Neutral"): UXVisualSet c, "ForeColor", UXColor("Muted"): UXVisualSet c, "BorderColor", UXColor("Border")
     ElseIf f.CurrentView = 0 Or c.ControlType = acListBox Or contrastOn Then
-     UXVisualSet c, "BackColor", UXColor("Field"): UXVisualSet c, "ForeColor", UXColor("Ink"): UXVisualSet c, "BorderColor", UXColor("Border")
+     'A locked report field reads as text on the page color (UXFixedReadOnly).
+     UXVisualSet c, "BackColor", UXColor(IIf(f.Name = "frmUXEditorFields" And c.Locked, "Canvas", "Field")): UXVisualSet c, "ForeColor", UXColor("Ink"): UXVisualSet c, "BorderColor", UXColor("Border")
     End If
    Case acCheckBox, acOptionGroup, acLine
     If contrastOn Then UXVisualSet c, "BorderColor", UXColor("Border")
@@ -160,12 +161,12 @@ Private Sub UXButtonRole(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
   If Val(Right$(key, 1)) = active Then role = "Active"
  ElseIf key = "cmdwindowhelp" Or InStr(key, "help") > 0 Or key = "cmdworkspaceguide" Then
   role = "Help": tone = "HelpInk"
- ElseIf c.FontBold And (InStr(key, "tab") > 0 Or InStr(key, "page") > 0 Or key Like "uxsection#") Then
+ ElseIf c.FontBold And (InStr(key, "tab") > 0 Or InStr(key, "page") > 0 Or key Like "uxsection#" Or InStr("|cmdcomments|cmdroute|cmdchecklist|cmdcalculations|", "|" & key & "|") > 0) Then
   role = "Active": tone = "White"
  ElseIf UXDangerButton(f, key) And c.Caption <> "Unarchive" Then
   'Red marks loss or a large effect, named explicitly, never by a word in the name.
   role = "Error": tone = "ErrorInk"
- ElseIf (c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0) And Not (f.Name = "frmSnippets" And key = "cmdsave") Then
+ ElseIf (c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0) And Not (key = "cmdsave" And (f.Name = "frmSnippets" Or (f.Name = "frmEditor" And Not c.FontBold))) Then
   role = "Primary": tone = "White"
  ElseIf key = "cmdnew" Then
   'One main action per screen: New leads only where there is no available Open, or no Save.

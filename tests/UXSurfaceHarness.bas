@@ -42,7 +42,7 @@ Public Function TestUXSurface() As String
     Check f!uxFieldSurface.HorizontalAnchor = acHorizontalAnchorLeft And f!uxFieldSurface.VerticalAnchor = acVerticalAnchorTop, "Field panel uses moving anchors"
     Check f!cmdSave.VerticalAnchor = acVerticalAnchorTop And f!cmdClose.VerticalAnchor = acVerticalAnchorTop, "Action buttons use stretching anchors"
     Check InStr(f!uxContext.Caption, "Surface tester") > 0, "Workspace context missing contributor"
-    Check f!cmdSave.Top = f!uxFieldSurface.Top + f!uxFieldSurface.Height + 490, "Footer did not follow the viewport"
+    Check f!cmdSave.Top = f!uxFieldSurface.Top + f!uxFieldSurface.Height + 670, "Footer did not follow the viewport"
     Check f!uxGroup.Width = 2850, "Summary group selector lost its fixed width"
     Check Not s!txtMemberMiddleInitial.Visible And Not s!txtMemberFirstName.Visible, "Redundant structured names visible"
     DoCmd.Restore
@@ -51,7 +51,7 @@ Public Function TestUXSurface() As String
     Check s!txtOfficialName.Visible And Not f!txtOfficialName.Visible, "Editor did not use native section surface"
     Check Not UXHasControl(f, "uxNext") And Not UXHasControl(f, "uxPrevious"), "Legacy field pagination still present"
     Check UXResizeEditor(25000, 13500), "Wide viewport layout failed"
-    Check f!uxFieldSurface.Width = 21750 And f.Section(acDetail).Height = 13500 And f!cmdSave.Top = f!uxFieldSurface.Top + f!uxFieldSurface.Height + 490, "Wide viewport not filled exactly: detail " & f.Section(acDetail).Height
+    Check f!uxFieldSurface.Width = 21750 And f.Section(acDetail).Height = 13500 And f!cmdSave.Top = f!uxFieldSurface.Top + f!uxFieldSurface.Height + 670, "Wide viewport not filled exactly: detail " & f.Section(acDetail).Height
     Check FieldGeometry(s) = geometry, "Wide viewport changed the field layout"
     Check Not s!txtMemberFirstName.Visible, "Wide layout exposed redundant names"
     Check UXResizeEditor(13800, 8650), "Laptop viewport layout failed"

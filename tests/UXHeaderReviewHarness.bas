@@ -15,6 +15,7 @@ Public Function TestUXHeaderReview() As String
     DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
     Check Forms!frmEditor!uxReviewAccept.Enabled And Not Forms!frmEditor!uxReviewApproval.Enabled, "Initial review availability"
     Check Forms!frmEditor!uxReviewAccept.FontBold, "Assigned accept is not primary"
+    Reachable "holder"
     Check UXHeaderReview("Accept", "Step checked"), "Header accept failed: " & Forms!frmEditor!uxError.Caption
     Check DLookup("RunState", "RouteRun", "RunID=" & run) = "Accepted", "Accept not recorded"
     ' The retired review window is gone; header actions run through the report's embedded review panel.
@@ -22,11 +23,20 @@ Public Function TestUXHeaderReview() As String
     Check CurrentProject.AllForms("frmEditor").IsLoaded, "Report disappeared"
     Check Forms!frmEditor!uxReviewApproval.Enabled, "Accepted route approval not enabled"
     Check Forms!frmEditor!uxReviewApproval.FontBold, "Final approval is not primary"
+    Reachable "final reviewer"
     Check UXHeaderReview("Approval", "Approved locally"), "Header local approval failed"
     Check DLookup("WorkflowState", "Report", "ReportID=" & id) = "Approved", "Approval not recorded"
     Check Forms!frmEditor!uxReviewApproval.Enabled And Forms!frmEditor!uxReviewApproval.Caption = "Reopen approval", "Reopen action missing"
+    Reachable "approved"
+    Check Forms!frmEditor!uxReviewApproval.Visible, "Reopen approval is not in the header"
+    'Locked fields read as text on the page color, unlike empty white boxes.
+    Check UXSelectSection(0), "Front Page did not open when approved"
+    With Forms!frmEditor!uxFieldSurface.Form!txtOfficialName
+        Check .Locked And .Enabled And .BackColor = UXColor("Canvas") And .ForeColor = UXColor("Ink"), "Locked field does not look read-only"
+    End With
     Check UXHeaderReview("Approval", "Reopened for correction"), "Header reopen failed"
     Check DLookup("WorkflowState", "Report", "ReportID=" & id) = "Draft", "Reopen not recorded"
+    Reachable "reopened"
     ' F01: Send back from step 1 returns the report to the requester; the route stays open.
     run = StartRoute(id, template)
     Check UXHeaderReview("Return", "Correct this report"), "Header send back failed"
@@ -37,6 +47,7 @@ Public Function TestUXHeaderReview() As String
     Check Forms!frmEditor!uxReviewAccept.Enabled And Not Forms!frmEditor!uxReviewReturn.Enabled, "Requester cannot forward after editing"
     Check UXHeaderReview("Accept", "Resubmitted"), "Header forward failed"
     Check DLookup("RunState", "RouteRun", "RunID=" & run) = "Pending" And DLookup("CurrentStep", "RouteRun", "RunID=" & run) = 1, "Forward did not reach step 1"
+    Reachable "forwarded"
     Check UXResizeEditor(9000, 7000), "Compact layout failed"
     For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
         Set c = Forms!frmEditor.Controls(name)
@@ -57,7 +68,39 @@ Public Function TestUXHeaderReview() As String
         Check InStr(i + 1, keys, Mid$(keys, i, 1)) = 0, "Tools menu repeats an access key: " & keys
     Next
     bar.Delete
+    'A report with no route: Mark signed is the one main action until there are edits.
+    other = CommitDraft(0, "EVAL", "No route", "Synthetic member", #1/1/2026#, #9/30/2026#, "", "Test", "")
+    DoCmd.Close acForm, "frmEditor", acSaveNo
+    DoCmd.OpenForm "frmEditor", , , , , , CStr(other)
+    Call UXHeaderReviewState
+    Reachable "no route"
+    Check Forms!frmEditor!uxMarkSigned.Visible And Forms!frmEditor!uxMarkSigned.TabStop And Forms!frmEditor!uxMarkSigned.BackColor = UXColor("Primary") And Forms!frmEditor!cmdSave.BackColor <> UXColor("Primary"), "Mark signed is not the one main action"
+    Call UXEditorChanged
+    Reachable "unsaved edits"
+    Check Forms!frmEditor!cmdSave.BackColor = UXColor("Primary") And Forms!frmEditor!uxMarkSigned.BackColor <> UXColor("Primary"), "Save draft is not the main action with unsaved edits"
+    Call MarkReportSigned(other, CurrentRevision(other), #10/1/2026#)
+    Call UXHeaderReviewState
+    Reachable "signed"
+    DoCmd.Close acForm, "frmEditor", acSaveNo
     TestUXHeaderReview = "PASS: " & n & " header review assertions": Exit Function
 Failed:
     TestUXHeaderReview = "FAIL after " & n & ": " & Err.Number & " " & Err.Description
 End Function
+' Every available report command is on the header or in Tools, and at most one
+' visible button is the main (Primary) action.
+Private Sub Reachable(ByVal stage As String)
+    Dim f As Access.Form, name As Variant, item As Variant, listed As String, c As Access.Control, blue As Long, blues As String
+    Set f = Forms!frmEditor
+    For Each item In UXEditorToolItems(): listed = listed & "|" & Split(item, "|")(0): Next
+    For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval", "uxMarkSigned", "uxPrintPreview", "uxCreatePDF", "uxPageReview", "uxPageHistory", "cmdBlockGuide", "cmdEvalman")
+        Set c = f.Controls(name)
+        If c.Enabled Then Check c.Visible Or InStr(listed & "|", "|" & name & "|") > 0, stage & ": " & name & " is neither shown nor in Tools"
+        If c.Visible Then Check InStr(listed & "|", "|" & name & "|") = 0, stage & ": " & name & " is shown and in Tools"
+    Next
+    For Each c In f.Controls
+        If c.ControlType = acCommandButton Then
+            If c.Visible And c.Enabled And c.BackColor = UXColor("Primary") Then blue = blue + 1: blues = blues & " " & c.Name
+        End If
+    Next
+    Check blue <= 1, stage & ": " & blue & " main actions shown:" & blues
+End Sub

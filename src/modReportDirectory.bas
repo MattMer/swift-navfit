@@ -239,11 +239,17 @@ Public Sub UXDirectorySourceStyle()
             If sourceValues.Exists(key) Then
                 If Len(Nz(sourceValues(key), "")) > 0 Then linked = SameFieldValue(Forms!frmEditor.Controls(c.Name).Value, sourceValues(key))
             End If
-            If linked Then
+            'A locked field keeps the read-only page color (UXFixedReadOnly).
+            If c.Locked Then
+                c.BackColor = UXColor("Canvas")
+            ElseIf linked Then
                 c.BackColor = UXColor("Inherited")
-                c.ControlTipText = "Matches linked " & IIf(Left$(key, 15) = "ReportingSenior", "reporting senior", "member") & " record. Edit here to override."
             Else
                 c.BackColor = UXColor("WhiteInput")
+            End If
+            If linked Then
+                c.ControlTipText = "Matches linked " & IIf(Left$(key, 15) = "ReportingSenior", "reporting senior", "member") & " record. Edit here to override."
+            Else
                 If Left$(Nz(c.ControlTipText, ""), 14) = "Matches linked" Then c.ControlTipText = UXFieldCaption(key, Nz(Forms!frmEditor!cboKind, ""))
             End If
         End If

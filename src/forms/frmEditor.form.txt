@@ -480,7 +480,7 @@ Begin Form
                     Width =2500
                     Height =500
                     FontSize =10
-                    TabIndex =155
+                    TabIndex =157
                     ForeColor =16777215
                     Name ="cmdSave"
                     Caption ="Save draft"
@@ -7033,7 +7033,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =148
+                    TabIndex =150
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxRecoverySession"
@@ -7053,7 +7053,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =149
+                    TabIndex =151
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxRecoveryRevision"
@@ -7073,7 +7073,7 @@ Begin Form
                     IMESentenceMode =3
                     Width =100
                     Height =100
-                    TabIndex =150
+                    TabIndex =152
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxReturnGroup"
@@ -7094,7 +7094,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =151
+                    TabIndex =153
                     ForeColor =4205854
                     Name ="uxFrontPage"
                     Caption ="Front Page"
@@ -7134,7 +7134,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =152
+                    TabIndex =154
                     ForeColor =4205854
                     Name ="uxBackPage"
                     Caption ="Back Page"
@@ -7174,7 +7174,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =153
+                    TabIndex =155
                     ForeColor =4205854
                     Name ="uxPageReview"
                     Caption ="Report tools"
@@ -7214,7 +7214,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =154
+                    TabIndex =156
                     ForeColor =4205854
                     Name ="uxPageHistory"
                     Caption ="History"
@@ -7375,7 +7375,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =156
+                    TabIndex =158
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -7434,7 +7434,7 @@ Begin Form
                     Top =4800
                     Width =12600
                     Height =7000
-                    TabIndex =157
+                    TabIndex =159
                     Name ="uxToolsSurface"
                     SourceObject ="Form.frmReportTools"
 
@@ -7451,7 +7451,7 @@ Begin Form
                     Width =1200
                     Height =400
                     FontSize =10
-                    TabIndex =158
+                    TabIndex =160
                     Name ="uxCreatePDF"
                     Caption ="Create PDF"
                     OnClick ="=PDFOutputOpenReport()"
@@ -7502,7 +7502,7 @@ Begin Form
                     Width =1550
                     Height =400
                     FontSize =10
-                    TabIndex =160
+                    TabIndex =149
                     Name ="cmdTools"
                     ControlTipText ="Report commands: preview, PDF, review steps, signing, history, block guide and EVALMAN."
                     Caption ="&Tools"
@@ -7521,7 +7521,6 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
-                    TabStop = NotDefault
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =12100
@@ -7529,7 +7528,7 @@ Begin Form
                     Width =1500
                     Height =400
                     FontSize =10
-                    TabIndex =159
+                    TabIndex =148
                     Name ="uxMarkSigned"
                     Caption ="Mark signed..."
                     ControlTipText ="Record that the saved report was signed outside Swift and lock it."

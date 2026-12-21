@@ -306,8 +306,8 @@ The **?** at the top right of each window opens help for that window.
 
 | Area | What is there |
 | --- | --- |
-| Header | Member, report form, period, ITA, group average and review status. One button for the report's next step, such as **Mark signed...** or **Forward**, and **Tools**. |
-| Tools | **Preview**, **Create PDF**, **Mark signed...**, **Review steps...**, **Report tools**, **History**, **Block guide** (Shift+F1) and **EVALMAN** (F1). Alt+T opens it. |
+| Header | Member, report form, period, ITA, group average and review status. The button for the report's next step, such as **Mark signed...** or **Forward** (with **Send back**), and **Tools**. |
+| Tools | **Preview**, **Create PDF**, **Report tools**, **History**, **Block guide** (Shift+F1) and **EVALMAN** (F1), plus **Mark signed...** and **Review steps...** when they are not the header button. Alt+T opens it. |
 | Page buttons | **Front Page** and **Back Page**. The Back Page is in sections that follow the printed blocks. |
 | Report tools | **Notes and replies**, **Review steps**, **Validation checks** and **Trait calculations**. |
 | Action area | One status line (save, recovery checkpoint, pending changes and issues), then **Discard unsaved changes...** (at the left, asks first), **Validation issues**, **Back to reports** and **Save draft**. |

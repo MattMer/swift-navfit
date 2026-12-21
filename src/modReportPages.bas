@@ -98,22 +98,24 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
   If .Height <> 500 Then .Height = 500
  End With
  'The report page takes the height left after the rows above it and the action rows
- 'below it (1030 to the end of the detail section), so the editor itself never scrolls.
- body = height - IIf(f!uxErrorList.Visible, 4170, 3610) - 1030
+ 'below it (1210 to the end of the detail section), so the editor itself never scrolls.
+ body = height - IIf(f!uxErrorList.Visible, 4170, 3610) - 1210
  If body < 1500 Then body = 1500
  Place f, "uxFieldSurface", 250, IIf(f!uxErrorList.Visible, 4170, 3610), viewingWidth, body
  If f!uxFieldSurface.Visible <> (sheet < 8) Then f!uxFieldSurface.Visible = (sheet < 8)
  Dim footer As Long
  footer = f!uxFieldSurface.Top + body + 120
  'One status bar: save state, recovery checkpoint, then pending edits and issues.
- Place f, "lblSaved", 250, footer, 4400, 300
- Place f, "lblRecovery", 4750, footer, 3900, 300
- Place f, "uxDirty", 8750, footer, 3300, 300
+ 'Each part has room for a second line of 9-point text (a failure or a checkpoint time).
+ Place f, "lblSaved", 250, footer, 4400, 480
+ Place f, "lblRecovery", 4750, footer, 3900, 480
+ Place f, "uxDirty", 8750, footer, 3300, 480
+ UXVisualSet f!lblSaved, "FontSize", 9: UXVisualSet f!lblRecovery, "FontSize", 9: UXVisualSet f!uxDirty, "FontSize", 9
  'Discard sits alone at the far left, away from Back and Save; Save draft ends the row.
- Place f, "uxUndoPending", 250, footer + 370, 3300, 450
- Place f, "uxPageValidation", 5200, footer + 370, 2700, 450
- Place f, "cmdClose", 8000, footer + 370, 1950, 450
- Place f, "cmdSave", 10050, footer + 370, 2000, 450
+ Place f, "uxUndoPending", 250, footer + 550, 3300, 450
+ Place f, "uxPageValidation", 5200, footer + 550, 2700, 450
+ Place f, "cmdClose", 8000, footer + 550, 1950, 450
+ Place f, "cmdSave", 10050, footer + 550, 2000, 450
  If UXHasControl(f, "uxToolsSurface") Then
   With f!uxToolsSurface
    If .Left <> 250 + ReportLeft Then .Left = 250 + ReportLeft
@@ -132,7 +134,7 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
   If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 8750, 3700, 3300, 450
   Place f, "lstRevisions", 250, 4300, 11800, body - 700
  End If
- If f.Section(acDetail).Height <> footer + 910 Then f.Section(acDetail).Height = footer + 910
+ If f.Section(acDetail).Height <> footer + 1090 Then f.Section(acDetail).Height = footer + 1090
  If f!uxRail.Height <> f.Section(acDetail).Height Then f!uxRail.Height = f.Section(acDetail).Height
  arranging = False: UXFixedResize = True: Exit Function
 Failed:
@@ -261,7 +263,13 @@ End Sub
 'Its value stays in normal ink and can still be selected and read aloud.
 Private Sub UXFixedReadOnly(ByVal c As Access.Control, ByVal readOnly As Boolean)
  UXVisualSet c, "Locked", readOnly
- If c.ControlType <> acCheckBox Then UXVisualSet c, "BackColor", UXColor(IIf(readOnly, "Canvas", "Field"))
+ If c.ControlType = acCheckBox Then Exit Sub
+ 'An editable field keeps its linked-record color; only the read-only color is undone.
+ If readOnly Then
+  UXVisualSet c, "BackColor", UXColor("Canvas")
+ ElseIf c.BackColor = UXColor("Canvas") Then
+  UXVisualSet c, "BackColor", UXColor("WhiteInput")
+ End If
 End Sub
 Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
  Dim f As Access.Form, row As Variant, parts As Variant, key As String, kind As String, c As Access.Control, l As Access.Control, y As Long, bottom As Long, trait As Boolean, flag As Boolean, comment As Boolean, order As Long

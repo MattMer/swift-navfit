@@ -36,7 +36,7 @@ Public Function UXToolsRefresh() As Boolean
  For Each name In Array("cmdComments", "cmdRoute", "cmdChecklist", "cmdCalculations")
   With Forms!frmEditor.Controls(name)
    active = (CStr(name) = "cmdComments" And selectedView = "Notes") Or (CStr(name) = "cmdRoute" And selectedView = "Review") Or (CStr(name) = "cmdChecklist" And selectedView = "Validation") Or (CStr(name) = "cmdCalculations" And selectedView = "Calculations")
-   .FontBold = active: .BackColor = IIf(active, UXColor("Primary"), UXColor("Neutral"))
+   .FontBold = active: .BackColor = IIf(active, UXColor("Active"), UXColor("Neutral"))
    .ForeColor = IIf(active, UXColor("White"), UXColor("Ink"))
   End With
  Next

@@ -156,16 +156,18 @@ Public Function UXHeaderActions(ByVal f As Access.Form) As Collection
     Next
     Set UXHeaderActions = result
 End Function
-'Only the next step shows: Forward with Send back, local approval, Review steps or
-'Mark signed. Save draft as the step, or a signed or archived report, shows none.
+'The next step's button shows (Review steps or Mark signed), and Forward, Send back
+'or local approval whenever usable; the rest are in Tools.
 Public Sub UXHeaderActionsShown(ByVal f As Access.Form)
     Dim c As Variant, shown As Boolean, active As String, name As Variant
     On Error Resume Next
     active = Screen.ActiveControl.Name
     For Each c In UXHeaderActions(f)
-        shown = c.Enabled And (c.Name = headerPrimary Or (c.Name = "uxReviewReturn" And headerPrimary = "uxReviewAccept"))
+        'Forward, Send back and local approval are never in Tools, so they show whenever usable.
+        shown = c.Enabled And (c.Name = headerPrimary Or c.Name = "uxReviewAccept" Or c.Name = "uxReviewReturn" Or c.Name = "uxReviewApproval")
         If Not shown And active = c.Name Then f!cmdClose.SetFocus
         If c.Visible <> shown Then c.Visible = shown
+        If c.TabStop <> shown Then c.TabStop = shown
     Next
     For Each name In Array("uxPrintPreview", "uxCreatePDF", "uxPageReview", "uxPageHistory", "cmdBlockGuide", "cmdEvalman")
         If UXHasControl(f, CStr(name)) Then
