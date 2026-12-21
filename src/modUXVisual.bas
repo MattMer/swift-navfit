@@ -26,13 +26,14 @@ Public Function UXHighContrastTestMode(Optional ByVal value As Variant) As Boole
  UXHighContrastTestMode = contrastOn
 End Function
 Public Function UXColor(ByVal role As String) As Long
+ ' Generated from src/ux-palette.json by scripts/sync-ux-palette.ps1: edit the palette, not this function.
  If Not contrastKnown Then contrastOn = UXHighContrast(): contrastKnown = True
  If contrastOn Then
   Select Case role
    Case "Rail", "Primary", "Active": UXColor = &H8000000D  ' Highlight
-   Case "White": UXColor = &H8000000E                      ' HighlightText
-   Case "Ink", "Muted", "Border", "WarningInk", "ErrorInk", "SuccessInk", "HelpInk": UXColor = &H80000008  ' WindowText
-   Case Else: UXColor = &H80000005                         ' Window
+   Case "White": UXColor = &H8000000E  ' HighlightText
+   Case "Ink", "Border", "WarningInk", "ErrorInk", "SuccessInk", "HelpInk", "Muted", "SortInk", "DisabledInk", "FilterInk", "GroupBoxBorder", "LineGray", "DatasheetGrid": UXColor = &H80000008  ' WindowText
+   Case Else: UXColor = &H80000005  ' Window
   End Select
   Exit Function
  End If
@@ -54,6 +55,17 @@ Public Function UXColor(ByVal role As String) As Long
   Case "Help": UXColor = RGB(238, 232, 250)
   Case "HelpInk": UXColor = RGB(99, 61, 136)
   Case "Muted": UXColor = RGB(86, 100, 116)
+  Case "White": UXColor = RGB(255, 255, 255)
+  Case "Field": UXColor = RGB(255, 255, 255)
+  Case "WhiteInput": UXColor = RGB(255, 255, 255)
+  Case "SortInk": UXColor = RGB(0, 67, 94)
+  Case "DisabledInk": UXColor = RGB(100, 116, 133)
+  Case "FilterInk": UXColor = RGB(22, 21, 41)
+  Case "MergeButton": UXColor = RGB(204, 194, 90)
+  Case "GroupBoxBorder": UXColor = RGB(160, 160, 160)
+  Case "LineGray": UXColor = RGB(166, 166, 166)
+  Case "AltRow": UXColor = RGB(242, 242, 242)
+  Case "DatasheetGrid": UXColor = RGB(232, 232, 232)
   Case Else: UXColor = RGB(255, 255, 255)
  End Select
 End Function

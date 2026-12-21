@@ -1,0 +1,33 @@
+{
+  "About": "The one palette for every window. Edit a role here, then run scripts/sync-ux-palette.ps1: it restamps the form colors and regenerates UXColor in modUXVisual. Contrast is the Windows system color a role takes under a high-contrast theme (None keeps the color). Uses limits a role to Type.Property contexts in form text when two roles share a color; a role with no Uses is the default for its color, an empty Uses keeps it out of forms. Review marks colors kept as they are that could merge into a nearby role.",
+  "Roles": [
+    {"Name": "Canvas", "Rgb": [244, 247, 251], "Contrast": "Window"},
+    {"Name": "Ink", "Rgb": [30, 45, 64], "Contrast": "WindowText"},
+    {"Name": "Rail", "Rgb": [20, 45, 78], "Contrast": "Highlight"},
+    {"Name": "Primary", "Rgb": [36, 91, 143], "Contrast": "Highlight"},
+    {"Name": "Active", "Rgb": [14, 112, 107], "Contrast": "Highlight"},
+    {"Name": "Neutral", "Rgb": [229, 236, 243], "Contrast": "Window"},
+    {"Name": "Inherited", "Rgb": [232, 232, 232], "Contrast": "Window"},
+    {"Name": "Border", "Rgb": [167, 184, 202], "Contrast": "WindowText"},
+    {"Name": "Warning", "Rgb": [255, 240, 207], "Contrast": "Window"},
+    {"Name": "WarningInk", "Rgb": [122, 71, 0], "Contrast": "WindowText"},
+    {"Name": "Error", "Rgb": [252, 232, 232], "Contrast": "Window"},
+    {"Name": "ErrorInk", "Rgb": [161, 38, 38], "Contrast": "WindowText"},
+    {"Name": "Success", "Rgb": [226, 242, 233], "Contrast": "Window"},
+    {"Name": "SuccessInk", "Rgb": [31, 101, 68], "Contrast": "WindowText"},
+    {"Name": "Help", "Rgb": [238, 232, 250], "Contrast": "Window"},
+    {"Name": "HelpInk", "Rgb": [99, 61, 136], "Contrast": "WindowText"},
+    {"Name": "Muted", "Rgb": [86, 100, 116], "Contrast": "WindowText"},
+    {"Name": "White", "Rgb": [255, 255, 255], "Contrast": "HighlightText"},
+    {"Name": "Field", "Rgb": [255, 255, 255], "Contrast": "Window", "Uses": ["TextBox.BackColor", "ComboBox.BackColor", "ListBox.BackColor"]},
+    {"Name": "WhiteInput", "Rgb": [255, 255, 255], "Contrast": "Window", "Uses": []},
+    {"Name": "SortInk", "Rgb": [0, 67, 94], "Contrast": "WindowText", "Review": "Sort-header labels. Painted windows show Ink; frmPDFOutput, frmReportTools, frmUXISICs and frmUXSeniorPicker show this."},
+    {"Name": "DisabledInk", "Rgb": [100, 116, 133], "Contrast": "WindowText", "Review": "Stored text of buttons saved while unavailable; near Muted (86, 100, 116), which the painter applies."},
+    {"Name": "FilterInk", "Rgb": [22, 21, 41], "Contrast": "WindowText", "Review": "frmLibrary period and saved-filter controls, one frmUXMemberHistory label; near Ink (30, 45, 64)."},
+    {"Name": "MergeButton", "Rgb": [204, 194, 90], "Contrast": "Window", "Review": "Stored back color of the two merge buttons; the painter replaces it."},
+    {"Name": "GroupBoxBorder", "Rgb": [160, 160, 160], "Contrast": "WindowText", "Review": "frmUXEditorFields group boxes; near LineGray (166, 166, 166)."},
+    {"Name": "LineGray", "Rgb": [166, 166, 166], "Contrast": "WindowText", "Review": "frmUXGroupReport column line; Access's default gray."},
+    {"Name": "AltRow", "Rgb": [242, 242, 242], "Contrast": "Window", "Review": "frmUXTraitRows footer and datasheet alternate rows; Access's default."},
+    {"Name": "DatasheetGrid", "Rgb": [232, 232, 232], "Contrast": "WindowText", "Uses": ["Form.DatasheetGridlinesColor"], "Review": "Datasheet gridlines; same color as Inherited."}
+  ]
+}

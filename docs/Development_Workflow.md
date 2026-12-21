@@ -466,6 +466,12 @@ It fails with the module and line of every literal reference whose form or contr
 is missing. A field that code reads from a run-time record source with no control
 of its own goes in its `$recordFields` list.
 
+Colors are checked the same way by `scripts/cases/test-ux-palette.ps1`: `UXColor`
+matches `src/ux-palette.json`, every color stored in a form is a palette role, and no
+module uses `RGB()`, numeric colors or `vb` color constants (the PDF print surface's
+`vbWhite` is allowed). It also changes a role on a copy and checks that
+`scripts/sync-ux-palette.ps1` moves only that role's lines and restores every byte.
+
 Directory-batch preview/failure checks use the existing
 `scripts/test-directory-management.ps1 -Tier extended -BuildPath <blank>` and its
 `-AdversarialPreviews` mode. The latter isolates each case in a new owned Access

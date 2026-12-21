@@ -35,6 +35,7 @@ All scripts below live in [scripts/](scripts/). Native tests generally take
 | Audit/conversation consolidation and routes | [test-report-review-history.ps1](scripts/test-report-review-history.ps1) -Tier extended: identity/correlation, outcome actor, undo/history, canonical adapters, private ownership, ancestry rejection, rollback, routes and full native form/macro binding inventory |
 | My Work/help | test-work-review.ps1 -Tier extended; test-report-navigation.ps1 |
 | Form controls, labels or the visual palette | test-workspace-presentation.ps1: 4.5:1 text contrast, a linked label on each input control, a name on each button. Every new input needs an accessible name: link its visible label (LabelName). Where there is none, such as a grid cell or a list under a heading, attach a 15x15-twip label named `an<Control>` whose caption is the spoken name. tests/accessibility-gaps.json is empty; adding to it needs a stated reason |
+| Window colors | Edit the role in `src/ux-palette.json`, run `scripts/sync-ux-palette.ps1` (restamps `src/forms`, regenerates `UXColor`), then test-source-contracts.ps1 (test-ux-palette): every form color is a palette role, code uses only `UXColor("<role>")` |
 | Schema, field catalogue, validation rule packs or states, runner inventory | test-source-contracts.ps1 -BuildPath: the generated DoDAF views in docs/architecture/views and the generated facts in TECHNICAL_README.md must match the build, and every table must be classified in TECHNICAL_README.md section 5.2. After an intended change, run generate-architecture-views.ps1 -BuildPath <fresh build> and commit the views |
 | Data held, imported or exported; security behaviour (access, attribution, audit, integrity, input handling, encryption, signing, dependencies); platform, interfaces, testing, release or known limitations | Update [TECHNICAL_README.md](TECHNICAL_README.md), the security and system description, in the same commit and add a line to its document history (section 17 lists what each section covers) |
 | File importers (PDF, RUAD CSV, NAVFIT98A) | test-external-import.ps1: malformed and control inputs must be rejected cleanly or load, with no rows written, the source unchanged, state cleared and no temporary files. Add a case for any new parser limit or file format |
@@ -235,6 +236,11 @@ the checks you will run. Keep it brief.
   fonts, run `scripts/bake-editor-layout.ps1` on a fresh build to save the EVAL
   Front Page in frmUXEditorFields again. Change generators rather than generated output. Native Access experiments happen only on disposable copies, and useful
   results are ported back to source.
+- Colors have one source, `src/ux-palette.json`. To change one, edit its role and
+  run `scripts/sync-ux-palette.ps1`. Code takes colors only through
+  `UXColor("<role>")`, never `RGB()` or numbers. A color new to a form (for example
+  one Access exported) must become a role first. Two roles share a color only
+  when one lists the `Uses` contexts it owns, or the sync cannot tell them apart.
 - Check `git status` before significant changes. Do not overwrite someone
   else's uncommitted work.
 - Use whatever tool fits the job best. Don't add permanent scripts for one-off

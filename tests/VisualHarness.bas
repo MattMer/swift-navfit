@@ -15,7 +15,7 @@ Public Function TestVisual() As String
   Check UXApplyVisual(f), "Palette failed: " & name
   For i = 0 To 5
    Check f.Controls("uxNav" & i).BackColor = UXColor(IIf(i = nPrimary(CStr(name)), "Active", "Rail")), "Wrong navigation emphasis: " & name
-   Check f.Controls("uxNav" & i).ForeColor = RGB(255, 255, 255), "Navigation contrast missing"
+   Check f.Controls("uxNav" & i).ForeColor = UXColor("White"), "Navigation contrast missing"
   Next
   Check f!cmdWindowHelp.BackColor = UXColor("Help"), "Help palette missing"
   Check UXResizeWorkspace(CStr(name), 9000, 7000), "Compact resize failed"
@@ -40,8 +40,8 @@ Public Function TestVisual() As String
  Check UXColor("ErrorInk") = &H80000008 And UXColor("Warning") = &H80000005, "Status colors not mapped"
  Check Not UXHighContrastTestMode(False), "High contrast not forced off"
  Check UXApplyVisual(f), "Palette restore failed"
- Check f.Section(acDetail).BackColor = UXColor("Canvas") And UXColor("Canvas") = RGB(244, 247, 251), "Palette not restored"
- Check f!txtSearch.BackColor = RGB(255, 255, 255) Or f!txtSearch.BackColor = &H80000005, "Input lost its color"
+ Check f.Section(acDetail).BackColor = UXColor("Canvas") And UXColor("Canvas") >= 0, "Palette not restored"
+ Check f!txtSearch.BackColor = UXColor("Field") Or f!txtSearch.BackColor = &H80000005, "Input lost its color"
  DoCmd.Close acForm, "frmLibrary", acSaveNo
  id = CommitDraft(0, "EVAL", "Visual", "SYNTHETIC, MEMBER", Null, Null, "")
  DoCmd.OpenForm "frmLibrary"

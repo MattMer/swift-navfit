@@ -165,6 +165,7 @@
     "src/service-reference.json",
     "src/trait-catalogue.json",
     "src/ux-help-topics.json",
+    "src/ux-palette.json",
     "prototype/fields.mjs",
     "src/AutoExec.txt",
     "scripts/write-trait-catalogue.ps1",
