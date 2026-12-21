@@ -10,7 +10,7 @@ Begin Form
     DividingLines = NotDefault
     AllowAdditions = NotDefault
     ScrollBars =2
-    Width =17050
+    Width =15750
     ItemSuffix =51
     Right =19725
     Bottom =13245
@@ -116,7 +116,7 @@ Begin Form
             GridlineShade =65.0
         End
         Begin FormHeader
-            Height =950
+            Height =620
             BackColor =15783096
             Name ="FormHeader"
             AutoHeight =1
@@ -130,350 +130,350 @@ Begin Form
                     TextFontFamily =34
                     Left =30
                     Top =20
-                    Width =2150
-                    Height =900
+                    Width =2100
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingMember"
                     Caption ="Member"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Member\")"
-                    Tag ="30:2150"
+                    Tag ="30:2100"
                     ControlTipText ="Click to sort; click again to reverse. Click a name to open its report."
                     LayoutCachedLeft =30
                     LayoutCachedTop =20
-                    LayoutCachedWidth =2180
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =2130
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2230
+                    Left =2180
                     Top =20
-                    Width =620
-                    Height =900
+                    Width =560
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingNotes"
                     Caption ="Notes"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"NoteCount\")"
-                    Tag ="2230:620"
+                    Tag ="2180:560"
                     ControlTipText ="Report notes on each member. Click to sort; the Notes button shows them."
-                    LayoutCachedLeft =2230
+                    LayoutCachedLeft =2180
                     LayoutCachedTop =20
-                    LayoutCachedWidth =2850
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =2740
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2900
+                    Left =2790
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading33"
                     Caption ="Trait 33"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait33\")"
-                    Tag ="2900:760"
+                    Tag ="2790:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =2900
+                    LayoutCachedLeft =2790
                     LayoutCachedTop =20
-                    LayoutCachedWidth =3660
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =3430
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =3720
+                    Left =3480
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading34"
                     Caption ="Trait 34"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait34\")"
-                    Tag ="3720:760"
+                    Tag ="3480:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =3720
+                    LayoutCachedLeft =3480
                     LayoutCachedTop =20
-                    LayoutCachedWidth =4480
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =4120
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =4540
+                    Left =4170
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading35"
                     Caption ="Trait 35"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait35\")"
-                    Tag ="4540:760"
+                    Tag ="4170:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =4540
+                    LayoutCachedLeft =4170
                     LayoutCachedTop =20
-                    LayoutCachedWidth =5300
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =4810
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =5360
+                    Left =4860
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading36"
                     Caption ="Trait 36"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait36\")"
-                    Tag ="5360:760"
+                    Tag ="4860:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =5360
+                    LayoutCachedLeft =4860
                     LayoutCachedTop =20
-                    LayoutCachedWidth =6120
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =5500
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6180
+                    Left =5550
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading37"
                     Caption ="Trait 37"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait37\")"
-                    Tag ="6180:760"
+                    Tag ="5550:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =6180
+                    LayoutCachedLeft =5550
                     LayoutCachedTop =20
-                    LayoutCachedWidth =6940
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =6190
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =7000
+                    Left =6240
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading38"
                     Caption ="Trait 38"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait38\")"
-                    Tag ="7000:760"
+                    Tag ="6240:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =7000
+                    LayoutCachedLeft =6240
                     LayoutCachedTop =20
-                    LayoutCachedWidth =7760
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =6880
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =7820
+                    Left =6930
                     Top =20
-                    Width =760
-                    Height =900
+                    Width =640
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="heading39"
                     Caption ="Trait 39"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"Trait39\")"
-                    Tag ="7820:760"
+                    Tag ="6930:640"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =7820
+                    LayoutCachedLeft =6930
                     LayoutCachedTop =20
-                    LayoutCachedWidth =8580
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =7570
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =8800
+                    Left =7630
                     Top =20
-                    Width =700
-                    Height =900
+                    Width =620
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingITA"
                     Caption ="ITA"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"ITA\")"
-                    Tag ="8800:700"
+                    Tag ="7630:620"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =8800
+                    LayoutCachedLeft =7630
                     LayoutCachedTop =20
-                    LayoutCachedWidth =9500
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =8250
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =9700
+                    Left =8300
                     Top =20
-                    Width =1350
-                    Height =900
+                    Width =1450
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingPromotion"
                     Caption ="Promotion rec."
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"PromotionRecommendation\")"
-                    Tag ="9700:1350"
+                    Tag ="8300:1450"
                     ControlTipText ="Promotion recommendation"
-                    LayoutCachedLeft =9700
+                    LayoutCachedLeft =8300
                     LayoutCachedTop =20
-                    LayoutCachedWidth =11050
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =9750
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11150
+                    Left =9800
                     Top =20
                     Width =650
-                    Height =900
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingSummaryRank"
                     Caption ="Rank"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"SummaryRank\")"
-                    Tag ="11150:650"
+                    Tag ="9800:650"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =11150
+                    LayoutCachedLeft =9800
                     LayoutCachedTop =20
-                    LayoutCachedWidth =11800
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =10450
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11850
+                    Left =10500
                     Top =20
                     Width =1250
-                    Height =900
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingAssignmentRecommendationA"
                     Caption ="Career recommendation 1"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"AssignmentRecommendationA\")"
-                    Tag ="11850:1250"
+                    Tag ="10500:1250"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =11850
+                    LayoutCachedLeft =10500
                     LayoutCachedTop =20
-                    LayoutCachedWidth =13100
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =11750
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =13150
+                    Left =11800
                     Top =20
                     Width =1250
-                    Height =900
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingAssignmentRecommendationB"
                     Caption ="Career recommendation 2"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"AssignmentRecommendationB\")"
-                    Tag ="13150:1250"
+                    Tag ="11800:1250"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =13150
+                    LayoutCachedLeft =11800
                     LayoutCachedTop =20
-                    LayoutCachedWidth =14400
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =13050
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =14450
+                    Left =13100
                     Top =20
-                    Width =900
-                    Height =900
+                    Width =1100
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingPriorITA"
                     Caption ="Prior ITA"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"PriorITA\")"
-                    Tag ="14450:900"
+                    Tag ="13100:1100"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =14450
+                    LayoutCachedLeft =13100
                     LayoutCachedTop =20
-                    LayoutCachedWidth =15350
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =14200
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin Label
                     OverlapFlags =87
                     TextFontFamily =34
-                    Left =15400
+                    Left =14250
                     Top =20
-                    Width =1650
-                    Height =900
+                    Width =1450
+                    Height =560
                     FontSize =8
                     ForeColor =4205854
                     Name ="headingPriorPromotion"
                     Caption ="Prior promotion"
                     FontName ="Segoe UI"
                     OnClick ="=UXSortGrid(\"PriorPromotion\")"
-                    Tag ="15400:1650"
+                    Tag ="14250:1450"
                     ControlTipText ="Click to sort; click again to reverse"
-                    LayoutCachedLeft =15400
+                    LayoutCachedLeft =14250
                     LayoutCachedTop =20
-                    LayoutCachedWidth =17050
-                    LayoutCachedHeight =920
+                    LayoutCachedWidth =15700
+                    LayoutCachedHeight =580
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -493,7 +493,7 @@ Begin Form
                     IMESentenceMode =3
                     Left =30
                     Top =40
-                    Width =2150
+                    Width =2100
                     Height =360
                     FontSize =10
                     BorderColor =13285543
@@ -503,11 +503,11 @@ Begin Form
                     ControlSource ="Member"
                     OnClick ="=UXGridOpenReport()"
                     FontName ="Segoe UI"
-                    Tag ="30:2150"
+                    Tag ="30:2100"
 
                     LayoutCachedLeft =30
                     LayoutCachedTop =40
-                    LayoutCachedWidth =2180
+                    LayoutCachedWidth =2130
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -527,7 +527,7 @@ Begin Form
                             Caption ="Member"
                             LayoutCachedLeft =30
                             LayoutCachedTop =30
-                            LayoutCachedWidth =765
+                            LayoutCachedWidth =45
                             LayoutCachedHeight =45
                         End
                     End
@@ -539,9 +539,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =750
+                    Left =650
                     Top =40
-                    Width =2000
+                    Width =1500
                     Height =280
                     FontSize =8
                     TabIndex =1
@@ -550,11 +550,11 @@ Begin Form
                     Name ="RowStatus"
                     ControlSource ="RowStatus"
                     FontName ="Segoe UI"
-                    Tag ="750:2000"
+                    Tag ="650:1500"
 
-                    LayoutCachedLeft =750
+                    LayoutCachedLeft =650
                     LayoutCachedTop =40
-                    LayoutCachedWidth =2750
+                    LayoutCachedWidth =2150
                     LayoutCachedHeight =320
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -564,7 +564,7 @@ Begin Form
                         Begin Label
                             Visible = NotDefault
                             OverlapFlags =93
-                            Left =750
+                            Left =650
                             Top =40
                             Width =15
                             Height =15
@@ -573,9 +573,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Row status"
-                            LayoutCachedLeft =750
+                            LayoutCachedLeft =650
                             LayoutCachedTop =40
-                            LayoutCachedWidth =765
+                            LayoutCachedWidth =665
                             LayoutCachedHeight =355
                         End
                     End
@@ -654,9 +654,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2900
+                    Left =2790
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =5
@@ -668,11 +668,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait33\")"
                     FontName ="Segoe UI"
-                    Tag ="2900:760"
+                    Tag ="2790:640"
 
-                    LayoutCachedLeft =2900
+                    LayoutCachedLeft =2790
                     LayoutCachedTop =40
-                    LayoutCachedWidth =3660
+                    LayoutCachedWidth =3430
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -681,7 +681,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =2900
+                            Left =2790
                             Top =40
                             Width =15
                             Height =15
@@ -690,9 +690,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 33"
-                            LayoutCachedLeft =2900
+                            LayoutCachedLeft =2790
                             LayoutCachedTop =40
-                            LayoutCachedWidth =2915
+                            LayoutCachedWidth =2805
                             LayoutCachedHeight =55
                         End
                     End
@@ -702,9 +702,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =3720
+                    Left =3480
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =6
@@ -716,11 +716,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait34\")"
                     FontName ="Segoe UI"
-                    Tag ="3720:760"
+                    Tag ="3480:640"
 
-                    LayoutCachedLeft =3720
+                    LayoutCachedLeft =3480
                     LayoutCachedTop =40
-                    LayoutCachedWidth =4480
+                    LayoutCachedWidth =4120
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -729,7 +729,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =3720
+                            Left =3480
                             Top =40
                             Width =15
                             Height =15
@@ -738,9 +738,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 34"
-                            LayoutCachedLeft =3720
+                            LayoutCachedLeft =3480
                             LayoutCachedTop =40
-                            LayoutCachedWidth =3735
+                            LayoutCachedWidth =3495
                             LayoutCachedHeight =55
                         End
                     End
@@ -750,9 +750,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =4540
+                    Left =4170
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =7
@@ -764,11 +764,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait35\")"
                     FontName ="Segoe UI"
-                    Tag ="4540:760"
+                    Tag ="4170:640"
 
-                    LayoutCachedLeft =4540
+                    LayoutCachedLeft =4170
                     LayoutCachedTop =40
-                    LayoutCachedWidth =5300
+                    LayoutCachedWidth =4810
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -777,7 +777,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =4540
+                            Left =4170
                             Top =40
                             Width =15
                             Height =15
@@ -786,9 +786,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 35"
-                            LayoutCachedLeft =4540
+                            LayoutCachedLeft =4170
                             LayoutCachedTop =40
-                            LayoutCachedWidth =4555
+                            LayoutCachedWidth =4185
                             LayoutCachedHeight =55
                         End
                     End
@@ -798,9 +798,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =5360
+                    Left =4860
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =8
@@ -812,11 +812,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait36\")"
                     FontName ="Segoe UI"
-                    Tag ="5360:760"
+                    Tag ="4860:640"
 
-                    LayoutCachedLeft =5360
+                    LayoutCachedLeft =4860
                     LayoutCachedTop =40
-                    LayoutCachedWidth =6120
+                    LayoutCachedWidth =5500
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -825,7 +825,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =5360
+                            Left =4860
                             Top =40
                             Width =15
                             Height =15
@@ -834,9 +834,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 36"
-                            LayoutCachedLeft =5360
+                            LayoutCachedLeft =4860
                             LayoutCachedTop =40
-                            LayoutCachedWidth =5375
+                            LayoutCachedWidth =4875
                             LayoutCachedHeight =55
                         End
                     End
@@ -846,9 +846,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =6180
+                    Left =5550
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =9
@@ -860,11 +860,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait37\")"
                     FontName ="Segoe UI"
-                    Tag ="6180:760"
+                    Tag ="5550:640"
 
-                    LayoutCachedLeft =6180
+                    LayoutCachedLeft =5550
                     LayoutCachedTop =40
-                    LayoutCachedWidth =6940
+                    LayoutCachedWidth =6190
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -873,7 +873,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =6180
+                            Left =5550
                             Top =40
                             Width =15
                             Height =15
@@ -882,9 +882,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 37"
-                            LayoutCachedLeft =6180
+                            LayoutCachedLeft =5550
                             LayoutCachedTop =40
-                            LayoutCachedWidth =6195
+                            LayoutCachedWidth =5565
                             LayoutCachedHeight =55
                         End
                     End
@@ -894,9 +894,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =7000
+                    Left =6240
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =10
@@ -908,11 +908,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait38\")"
                     FontName ="Segoe UI"
-                    Tag ="7000:760"
+                    Tag ="6240:640"
 
-                    LayoutCachedLeft =7000
+                    LayoutCachedLeft =6240
                     LayoutCachedTop =40
-                    LayoutCachedWidth =7760
+                    LayoutCachedWidth =6880
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -921,7 +921,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =7000
+                            Left =6240
                             Top =40
                             Width =15
                             Height =15
@@ -930,9 +930,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 38"
-                            LayoutCachedLeft =7000
+                            LayoutCachedLeft =6240
                             LayoutCachedTop =40
-                            LayoutCachedWidth =7015
+                            LayoutCachedWidth =6255
                             LayoutCachedHeight =55
                         End
                     End
@@ -942,9 +942,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =7820
+                    Left =6930
                     Top =40
-                    Width =760
+                    Width =640
                     Height =360
                     FontSize =10
                     TabIndex =11
@@ -956,11 +956,11 @@ Begin Form
                     RowSource ="NOB;1.0;2.0;3.0;4.0;5.0"
                     AfterUpdate ="=UXGridQueue(\"Trait39\")"
                     FontName ="Segoe UI"
-                    Tag ="7820:760"
+                    Tag ="6930:640"
 
-                    LayoutCachedLeft =7820
+                    LayoutCachedLeft =6930
                     LayoutCachedTop =40
-                    LayoutCachedWidth =8580
+                    LayoutCachedWidth =7570
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -969,7 +969,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =7820
+                            Left =6930
                             Top =40
                             Width =15
                             Height =15
@@ -978,9 +978,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Trait 39"
-                            LayoutCachedLeft =7820
+                            LayoutCachedLeft =6930
                             LayoutCachedTop =40
-                            LayoutCachedWidth =7835
+                            LayoutCachedWidth =6945
                             LayoutCachedHeight =55
                         End
                     End
@@ -991,9 +991,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =8800
+                    Left =7630
                     Top =40
-                    Width =700
+                    Width =620
                     Height =360
                     FontSize =10
                     TabIndex =12
@@ -1002,7 +1002,7 @@ Begin Form
                     Name ="ITA"
                     ControlSource ="ITA"
                     FontName ="Segoe UI"
-                    Tag ="8800:700"
+                    Tag ="7630:620"
                     ControlTipText ="Compared with this sailor's prior ITA: green = higher; yellow = lower. Equal or "
                         "no prior ITA keeps the normal appearance."
                     ConditionalFormat = Begin
@@ -1016,9 +1016,9 @@ Begin Form
                         0x2d003100000000000000
                     End
 
-                    LayoutCachedLeft =8800
+                    LayoutCachedLeft =7630
                     LayoutCachedTop =40
-                    LayoutCachedWidth =9500
+                    LayoutCachedWidth =8250
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1036,7 +1036,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =8800
+                            Left =7630
                             Top =40
                             Width =15
                             Height =15
@@ -1045,9 +1045,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="ITA"
-                            LayoutCachedLeft =8800
+                            LayoutCachedLeft =7630
                             LayoutCachedTop =40
-                            LayoutCachedWidth =8815
+                            LayoutCachedWidth =7645
                             LayoutCachedHeight =55
                         End
                     End
@@ -1058,9 +1058,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =9700
+                    Left =8300
                     Top =40
-                    Width =1350
+                    Width =1450
                     Height =360
                     FontSize =10
                     TabIndex =13
@@ -1072,11 +1072,11 @@ Begin Form
                     RowSource =";NOB;Significant Problems;Progressing;Promotable;Must Promote;Early Promote"
                     AfterUpdate ="=UXGridQueue(\"PromotionRecommendation\")"
                     FontName ="Segoe UI"
-                    Tag ="9700:1350"
+                    Tag ="8300:1450"
 
-                    LayoutCachedLeft =9700
+                    LayoutCachedLeft =8300
                     LayoutCachedTop =40
-                    LayoutCachedWidth =11050
+                    LayoutCachedWidth =9750
                     LayoutCachedHeight =400
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -1085,7 +1085,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =9700
+                            Left =8300
                             Top =40
                             Width =15
                             Height =15
@@ -1094,9 +1094,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Promotion recommendation"
-                            LayoutCachedLeft =9700
+                            LayoutCachedLeft =8300
                             LayoutCachedTop =40
-                            LayoutCachedWidth =9715
+                            LayoutCachedWidth =8315
                             LayoutCachedHeight =55
                         End
                     End
@@ -1107,7 +1107,7 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =11150
+                    Left =9800
                     Top =40
                     Width =650
                     Height =360
@@ -1122,11 +1122,11 @@ Begin Form
                     RowSource ="1"
                     AfterUpdate ="=UXGridQueue(\"SummaryRank\")"
                     FontName ="Segoe UI"
-                    Tag ="11150:650"
+                    Tag ="9800:650"
 
-                    LayoutCachedLeft =11150
+                    LayoutCachedLeft =9800
                     LayoutCachedTop =40
-                    LayoutCachedWidth =11800
+                    LayoutCachedWidth =10450
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1135,7 +1135,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =11150
+                            Left =9800
                             Top =40
                             Width =15
                             Height =15
@@ -1144,9 +1144,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Summary ranking"
-                            LayoutCachedLeft =11150
+                            LayoutCachedLeft =9800
                             LayoutCachedTop =40
-                            LayoutCachedWidth =11165
+                            LayoutCachedWidth =9815
                             LayoutCachedHeight =55
                         End
                     End
@@ -1155,7 +1155,7 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =11850
+                    Left =10500
                     Top =40
                     Width =1250
                     Height =360
@@ -1167,11 +1167,11 @@ Begin Form
                     ControlSource ="AssignmentRecommendationA"
                     AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationA\")"
                     FontName ="Segoe UI"
-                    Tag ="11850:1250"
+                    Tag ="10500:1250"
 
-                    LayoutCachedLeft =11850
+                    LayoutCachedLeft =10500
                     LayoutCachedTop =40
-                    LayoutCachedWidth =13100
+                    LayoutCachedWidth =11750
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1180,7 +1180,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =11850
+                            Left =10500
                             Top =40
                             Width =15
                             Height =15
@@ -1189,9 +1189,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Career recommendation 1"
-                            LayoutCachedLeft =11850
+                            LayoutCachedLeft =10500
                             LayoutCachedTop =40
-                            LayoutCachedWidth =11865
+                            LayoutCachedWidth =10515
                             LayoutCachedHeight =55
                         End
                     End
@@ -1200,7 +1200,7 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =13150
+                    Left =11800
                     Top =40
                     Width =1250
                     Height =360
@@ -1212,11 +1212,11 @@ Begin Form
                     ControlSource ="AssignmentRecommendationB"
                     AfterUpdate ="=UXGridQueue(\"AssignmentRecommendationB\")"
                     FontName ="Segoe UI"
-                    Tag ="13150:1250"
+                    Tag ="11800:1250"
 
-                    LayoutCachedLeft =13150
+                    LayoutCachedLeft =11800
                     LayoutCachedTop =40
-                    LayoutCachedWidth =14400
+                    LayoutCachedWidth =13050
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1225,7 +1225,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =13150
+                            Left =11800
                             Top =40
                             Width =15
                             Height =15
@@ -1234,9 +1234,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Career recommendation 2"
-                            LayoutCachedLeft =13150
+                            LayoutCachedLeft =11800
                             LayoutCachedTop =40
-                            LayoutCachedWidth =13165
+                            LayoutCachedWidth =11815
                             LayoutCachedHeight =55
                         End
                     End
@@ -1248,9 +1248,9 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =14450
+                    Left =13100
                     Top =40
-                    Width =900
+                    Width =1100
                     Height =360
                     FontSize =10
                     TabIndex =17
@@ -1260,11 +1260,11 @@ Begin Form
                     Name ="PriorITA"
                     ControlSource ="PriorITA"
                     FontName ="Segoe UI"
-                    Tag ="14450:900"
+                    Tag ="13100:1100"
 
-                    LayoutCachedLeft =14450
+                    LayoutCachedLeft =13100
                     LayoutCachedTop =40
-                    LayoutCachedWidth =15350
+                    LayoutCachedWidth =14200
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1273,7 +1273,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =14450
+                            Left =13100
                             Top =40
                             Width =15
                             Height =15
@@ -1282,9 +1282,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Prior ITA"
-                            LayoutCachedLeft =14450
+                            LayoutCachedLeft =13100
                             LayoutCachedTop =40
-                            LayoutCachedWidth =14465
+                            LayoutCachedWidth =13115
                             LayoutCachedHeight =55
                         End
                     End
@@ -1296,9 +1296,9 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =15400
+                    Left =14250
                     Top =40
-                    Width =1650
+                    Width =1450
                     Height =360
                     FontSize =10
                     TabIndex =18
@@ -1308,11 +1308,11 @@ Begin Form
                     Name ="PriorPromotion"
                     ControlSource ="PriorPromotion"
                     FontName ="Segoe UI"
-                    Tag ="15400:1650"
+                    Tag ="14250:1450"
 
-                    LayoutCachedLeft =15400
+                    LayoutCachedLeft =14250
                     LayoutCachedTop =40
-                    LayoutCachedWidth =17050
+                    LayoutCachedWidth =15700
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1321,7 +1321,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =95
-                            Left =15400
+                            Left =14250
                             Top =40
                             Width =15
                             Height =15
@@ -1330,9 +1330,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Prior promotion recommendation"
-                            LayoutCachedLeft =15400
+                            LayoutCachedLeft =14250
                             LayoutCachedTop =40
-                            LayoutCachedWidth =15415
+                            LayoutCachedWidth =14265
                             LayoutCachedHeight =55
                         End
                     End
@@ -1345,9 +1345,9 @@ Begin Form
                     TextAlign =2
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2230
+                    Left =2180
                     Top =40
-                    Width =620
+                    Width =560
                     Height =360
                     FontSize =10
                     TabIndex =19
@@ -1357,11 +1357,11 @@ Begin Form
                     Name ="NoteCount"
                     ControlSource ="NoteCount"
                     FontName ="Segoe UI"
-                    Tag ="2230:620"
+                    Tag ="2180:560"
 
-                    LayoutCachedLeft =2230
+                    LayoutCachedLeft =2180
                     LayoutCachedTop =40
-                    LayoutCachedWidth =2850
+                    LayoutCachedWidth =2740
                     LayoutCachedHeight =400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1370,7 +1370,7 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =2230
+                            Left =2180
                             Top =40
                             Width =15
                             Height =15
@@ -1379,9 +1379,9 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Report notes"
-                            LayoutCachedLeft =2230
+                            LayoutCachedLeft =2180
                             LayoutCachedTop =40
-                            LayoutCachedWidth =2245
+                            LayoutCachedWidth =2195
                             LayoutCachedHeight =55
                         End
                     End

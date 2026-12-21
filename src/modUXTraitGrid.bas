@@ -633,21 +633,74 @@ End Sub
 
 ' Fit the native grid columns to the viewport and retain the live or historical group context.
 Public Function UXGridViewport() As Boolean
-    Dim f As Access.Form, c As Access.Control, v As Variant, usable As Long, ratio As Double
     If Not CurrentProject.AllForms("frmUXComparison").IsLoaded Then Exit Function
     UXResizeWorkspace "frmUXComparison"
-    Set f = Forms!frmUXComparison!uxTraitGrid.Form
-    'Shrink columns to fit a narrow window; wider windows leave the designed widths.
-    usable = Forms!frmUXComparison!uxTraitGrid.Width - 350: ratio = usable / 17050: If ratio > 1 Then ratio = 1
-    For Each c In f.Controls
-        If InStr(c.Tag, ":") > 0 Then
-            v = Split(c.Tag, ":"): c.Left = CLng(v(0) * ratio): c.Width = CLng(v(1) * ratio)
-        End If
-    Next
-    f.Width = usable: f.Section(acHeader).Height = IIf(usable < 9000, 1500, 950)
+    UXGridColumns Forms!frmUXComparison!uxTraitGrid.Form, Forms!frmUXComparison!uxTraitGrid.Width - 350
     If liveGroup = 0 Then Forms!frmUXComparison!uxGroupContext = Nz(MajorScalar("SELECT g.GroupID FROM GroupSnapshot AS g INNER JOIN ComparisonSet AS c ON g.SnapshotID=c.GroupSnapshotID WHERE c.SetID=" & Nz(Forms!frmUXComparison!txtMeeting, 0)), 0)
     UXGridViewport = True
 End Function
+'Columns come from the headings' design Tags ("left:width"). Hidden columns take no
+'room. When the grid is narrower than the design, the name, career and prior promotion
+'columns give up width first, down to their minimums; only then does every column shrink.
+Private Sub UXGridColumns(ByVal f As Access.Form, ByVal usable As Long)
+    Dim c As Access.Control, n As Long, i As Long, j As Long, v As Variant, x As Double, total As Double, flex As Double, take As Double, ratio As Double
+    Dim oldL() As Long, oldW() As Long, minW() As Long, newL() As Double, newW() As Double, shown() As Boolean, t As Long, tb As Boolean
+    For Each c In f.Controls
+        If c.Name Like "heading*" And InStr(c.Tag, ":") > 0 Then n = n + 1
+    Next
+    If n = 0 Then Exit Sub
+    ReDim oldL(1 To n): ReDim oldW(1 To n): ReDim minW(1 To n): ReDim newL(1 To n): ReDim newW(1 To n): ReDim shown(1 To n)
+    For Each c In f.Controls
+        If c.Name Like "heading*" And InStr(c.Tag, ":") > 0 Then
+            i = i + 1: v = Split(c.Tag, ":"): oldL(i) = CLng(v(0)): oldW(i) = CLng(v(1)): shown(i) = c.Visible: minW(i) = oldW(i)
+            Select Case c.Name
+                Case "headingMember": minW(i) = 1400
+                Case "headingAssignmentRecommendationA", "headingAssignmentRecommendationB": minW(i) = 900
+                Case "headingPriorPromotion": minW(i) = 1100
+            End Select
+        End If
+    Next
+    For i = 2 To n
+        For j = i To 2 Step -1
+            If oldL(j - 1) <= oldL(j) Then Exit For
+            t = oldL(j): oldL(j) = oldL(j - 1): oldL(j - 1) = t
+            t = oldW(j): oldW(j) = oldW(j - 1): oldW(j - 1) = t
+            t = minW(j): minW(j) = minW(j - 1): minW(j - 1) = t
+            tb = shown(j): shown(j) = shown(j - 1): shown(j - 1) = tb
+        Next
+    Next
+    total = oldL(1)
+    For i = 1 To n
+        newW(i) = oldW(i)
+        If shown(i) Then total = total + oldW(i) + 50: flex = flex + oldW(i) - minW(i)
+    Next
+    If total > usable And flex > 0 Then
+        take = total - usable: If take > flex Then take = flex
+        For i = 1 To n
+            If shown(i) Then newW(i) = oldW(i) - (oldW(i) - minW(i)) * take / flex
+        Next
+        total = total - take
+    End If
+    ratio = 1: If total > usable And usable > 0 Then ratio = usable / total
+    x = oldL(1) * ratio
+    For i = 1 To n
+        newW(i) = newW(i) * ratio: newL(i) = x
+        If shown(i) Then x = x + newW(i) + 50 * ratio
+    Next
+    For Each c In f.Controls
+        If InStr(c.Tag, ":") > 0 Then
+            v = Split(c.Tag, ":"): j = 1
+            For i = 1 To n
+                If oldL(i) <= CLng(v(0)) Then j = i
+            Next
+            UXVisualSet c, "Left", CLng(newL(j) + (CLng(v(0)) - oldL(j)) * newW(j) / oldW(j))
+            UXVisualSet c, "Width", CLng(CLng(v(1)) * newW(j) / oldW(j))
+        End If
+    Next
+    If f.Width <> usable Then f.Width = usable
+    t = IIf(ratio < 0.85, 950, 620)
+    If f.Section(acHeader).Height <> t Then f.Section(acHeader).Height = t
+End Sub
 
 ' Drain pending edits before detaching the cache; False tells Form_Unload to cancel the close.
 Public Function UXGridUnload(ByVal f As Access.Form) As Boolean
@@ -720,46 +773,32 @@ Public Function UXITAChange(ByVal current As Variant, ByVal prior As Variant) As
  If CDbl(current) > CDbl(prior) Then UXITAChange = 1
  If CDbl(current) < CDbl(prior) Then UXITAChange = -1
 End Function
-'Grid columns are too narrow for the official captions; show a short heading and
-'keep the official caption as the tooltip. The editor pages keep official captions.
+'Grid columns are too narrow for the official captions: the heading shows the block
+'number over a short name, and the tooltip keeps the official caption and the sort hint.
 Private Sub UXGridHeading(ByVal heading As Access.Control, ByVal caption As String)
-    Dim words As Variant, i As Long, shown As String, word As String
-    heading.ControlTipText = caption
-    caption = Replace(Replace(caption, "  ", " "), "/", "/ ")
-    caption = Replace(caption, "Career Recommendations (first)", "Career rec. 1")
-    caption = Replace(caption, "Career Recommendations (second)", "Career rec. 2")
-    words = Split(caption, " ")
-    For i = 0 To UBound(words)
-        word = words(i)
-        If i = 0 Then
-            word = Replace(word, ".", "")
-        Else
-            Select Case UCase$(Replace(word, "/", ""))
-                Case "PROFESSIONAL": word = "Prof."
-                Case "KNOWLEDGE": word = "knowl."
-                Case "EXPERTISE": word = "expert."
-                Case "TECHNICAL": word = "Tech."
-                Case "COMMAND": word = "Cmd."
-                Case "ORGANIZATIONAL": word = "org."
-                Case "INSTITUTIONAL": word = "Instit."
-                Case "MILITARY": word = "Mil."
-                Case "CHARACTER": word = "char."
-                Case "PERSONAL": word = "Pers."
-                Case "ACCOMPLISHMENT": word = "accomp."
-                Case "INITIATIVE": word = "init."
-                Case "PERFORMANCE": word = "perf."
-                Case "EFFECTIVENESS": word = "effect."
-                Case "AND": word = "&&"
-                Case "PROFESSIONALISM": word = "Profes-" & vbCrLf & "sional-" & vbCrLf & "ism"
-                Case "ACCOUNTABILITY": word = "Account-" & vbCrLf & "ability"
-                Case "TEAMWORK": word = "Team-" & vbCrLf & "work"
-                Case "LEADERSHIP": word = "Leader-" & vbCrLf & "ship"
-                Case "DECKPLATE": word = "Deck-" & vbCrLf & "plate"
-                Case Else: word = IIf(i = 1, UCase$(Left$(word, 1)) & LCase$(Mid$(word, 2)), LCase$(word))
-            End Select
-            If Right$(words(i), 1) = "/" And Right$(word, 1) <> "/" Then word = word & "/"
-        End If
-        shown = shown & IIf(i = 0, "", IIf(Right$(shown, 1) = vbLf, "", " ")) & word
-    Next
-    heading.Caption = shown
+    Dim block As String, rest As String, brief As String
+    heading.ControlTipText = caption & ". Click to sort; click again to reverse."
+    block = Split(caption & " ", " ")(0): rest = UCase$(Mid$(caption, Len(block) + 2))
+    If Val(block) = 0 Then rest = UCase$(caption): block = ""
+    Select Case True
+        Case InStr(rest, "TECHNICAL") > 0: brief = "Tech"
+        Case InStr(rest, "INSTITUTIONAL") > 0: brief = "Instit"
+        Case InStr(rest, "PROFESSIONALISM") > 0: brief = "Prof"
+        Case InStr(rest, "INTEGRITY") > 0: brief = "Integ"
+        Case InStr(rest, "ACCOUNTABILITY") > 0: brief = "Accnt"
+        Case InStr(rest, "DECKPLATE") > 0: brief = "Deck"
+        Case InStr(rest, "TEAM") > 0: brief = "Team"
+        Case InStr(rest, "KNOWLEDGE") > 0: brief = "Knowl"
+        Case InStr(rest, "EXPERTISE") > 0: brief = "Expert"
+        Case InStr(rest, "QUALITY") > 0: brief = "Quality"
+        Case InStr(rest, "CLIMATE") > 0: brief = "Climate"
+        Case InStr(rest, "BEARING") > 0: brief = "Bearing"
+        Case InStr(rest, "JOB") > 0: brief = "Accomp"
+        Case InStr(rest, "MISSION") > 0: brief = "Mission"
+        Case InStr(rest, "LEADERSHIP") > 0: brief = "Leader"
+        Case InStr(rest, "TACTICAL") > 0: brief = "Tactical"
+        Case InStr(rest, "CAREER") > 0: brief = "rec. " & IIf(InStr(rest, "SECOND") > 0, "2", "1"): If Len(block) = 0 Then block = "Career"
+        Case Else: brief = StrConv(Left$(Split(rest & " ", " ")(0), 7), vbProperCase)
+    End Select
+    heading.Caption = Replace(block, ".", "") & vbCrLf & brief
 End Sub
