@@ -599,7 +599,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -621,7 +621,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -643,7 +643,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -665,7 +665,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -687,7 +687,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_4"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -709,7 +709,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_5"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -731,7 +731,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstFields_6"
                     Caption ="Sort"
                     FontName ="Segoe UI"

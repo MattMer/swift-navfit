@@ -328,7 +328,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstDrafts_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -350,7 +350,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstDrafts_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -372,7 +372,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstDrafts_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"

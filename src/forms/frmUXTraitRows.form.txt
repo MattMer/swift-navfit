@@ -1256,7 +1256,7 @@ Begin Form
                     TabIndex =17
                     BackColor =15985893
                     BorderColor =13285543
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="PriorITA"
                     ControlSource ="PriorITA"
                     FontName ="Segoe UI"
@@ -1304,7 +1304,7 @@ Begin Form
                     TabIndex =18
                     BackColor =15985893
                     BorderColor =13285543
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="PriorPromotion"
                     ControlSource ="PriorPromotion"
                     FontName ="Segoe UI"
@@ -1353,7 +1353,7 @@ Begin Form
                     TabIndex =19
                     BackColor =15985893
                     BorderColor =13285543
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="NoteCount"
                     ControlSource ="NoteCount"
                     FontName ="Segoe UI"

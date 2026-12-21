@@ -424,7 +424,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -446,7 +446,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -468,7 +468,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -490,7 +490,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -512,7 +512,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_4"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -534,7 +534,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstHistory_5"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -797,7 +797,7 @@ Begin Form
                             Width =2500
                             Height =300
                             FontSize =9
-                            ForeColor =2692374
+                            ForeColor =4205854
                             Name ="lblchkArchivedCounseling"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1

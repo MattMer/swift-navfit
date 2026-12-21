@@ -528,7 +528,7 @@ Begin Form
                     LayoutCachedHeight =8685
                     ForeThemeColorIndex =-1
                     Gradient =0
-                    BackColor =5948108
+                    BackColor =15985893
                     BackThemeColorIndex =-1
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2

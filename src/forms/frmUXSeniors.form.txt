@@ -438,7 +438,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -460,7 +460,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -482,7 +482,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -504,7 +504,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -526,7 +526,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_4"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -548,7 +548,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_5"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -570,7 +570,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSeniors_6"
                     Caption ="Sort"
                     FontName ="Segoe UI"

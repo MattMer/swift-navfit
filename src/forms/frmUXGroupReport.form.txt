@@ -227,7 +227,7 @@ Begin Form
                     Top =1650
                     Width =0
                     Height =3970
-                    BorderColor =10921638
+                    BorderColor =10526880
                     Name ="lnColumns"
                     LayoutCachedLeft =6600
                     LayoutCachedTop =1650

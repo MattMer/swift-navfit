@@ -1222,7 +1222,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSnippets_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -1244,7 +1244,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSnippets_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -1266,7 +1266,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSnippets_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -1288,7 +1288,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstSnippets_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"

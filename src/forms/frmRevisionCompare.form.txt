@@ -477,7 +477,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstCompareFields_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -499,7 +499,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstCompareFields_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -521,7 +521,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstCompareFields_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"

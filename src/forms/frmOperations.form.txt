@@ -500,7 +500,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstOperations_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -522,7 +522,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstOperations_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -544,7 +544,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstOperations_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -566,7 +566,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstOperations_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -588,7 +588,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstReceipts_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -610,7 +610,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstReceipts_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -632,7 +632,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstReceipts_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -654,7 +654,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstReceipts_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -676,7 +676,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstReceipts_4"
                     Caption ="Sort"
                     FontName ="Segoe UI"

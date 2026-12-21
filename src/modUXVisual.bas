@@ -32,7 +32,7 @@ Public Function UXColor(ByVal role As String) As Long
   Select Case role
    Case "Rail", "Primary", "Active": UXColor = &H8000000D  ' Highlight
    Case "White": UXColor = &H8000000E  ' HighlightText
-   Case "Ink", "Border", "WarningInk", "ErrorInk", "SuccessInk", "HelpInk", "Muted", "SortInk", "DisabledInk", "FilterInk", "GroupBoxBorder", "LineGray", "DatasheetGrid": UXColor = &H80000008  ' WindowText
+   Case "Ink", "Border", "WarningInk", "ErrorInk", "SuccessInk", "HelpInk", "Muted", "GroupBoxBorder": UXColor = &H80000008  ' WindowText
    Case Else: UXColor = &H80000005  ' Window
   End Select
   Exit Function
@@ -58,14 +58,8 @@ Public Function UXColor(ByVal role As String) As Long
   Case "White": UXColor = RGB(255, 255, 255)
   Case "Field": UXColor = RGB(255, 255, 255)
   Case "WhiteInput": UXColor = RGB(255, 255, 255)
-  Case "SortInk": UXColor = RGB(0, 67, 94)
-  Case "DisabledInk": UXColor = RGB(100, 116, 133)
-  Case "FilterInk": UXColor = RGB(22, 21, 41)
-  Case "MergeButton": UXColor = RGB(204, 194, 90)
   Case "GroupBoxBorder": UXColor = RGB(160, 160, 160)
-  Case "LineGray": UXColor = RGB(166, 166, 166)
   Case "AltRow": UXColor = RGB(242, 242, 242)
-  Case "DatasheetGrid": UXColor = RGB(232, 232, 232)
   Case Else: UXColor = RGB(255, 255, 255)
  End Select
 End Function

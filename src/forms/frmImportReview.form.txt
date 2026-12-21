@@ -457,7 +457,7 @@ Begin Form
                     Height =550
                     FontSize =10
                     TabIndex =5
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="cmdImport"
                     ControlTipText ="Each imported report becomes a new draft."
                     Caption ="Apply import"
@@ -479,9 +479,9 @@ Begin Form
                     HoverThemeColorIndex =-1
                     PressedColor =15985893
                     PressedThemeColorIndex =-1
-                    HoverForeColor =8746084
+                    HoverForeColor =7627862
                     HoverForeThemeColorIndex =-1
-                    PressedForeColor =8746084
+                    PressedForeColor =7627862
                     PressedForeThemeColorIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -746,7 +746,7 @@ Begin Form
                     Height =550
                     FontSize =10
                     TabIndex =6
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="cmdOpenResult"
                     Caption ="Open imported report"
                     OnClick ="=UXOpenFullNAVFITResult()"
@@ -767,9 +767,9 @@ Begin Form
                     HoverThemeColorIndex =-1
                     PressedColor =15985893
                     PressedThemeColorIndex =-1
-                    HoverForeColor =8746084
+                    HoverForeColor =7627862
                     HoverForeThemeColorIndex =-1
-                    PressedForeColor =8746084
+                    PressedForeColor =7627862
                     PressedForeThemeColorIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -843,7 +843,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportReports_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -865,7 +865,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportReports_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -887,7 +887,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportReports_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -909,7 +909,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportReports_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -931,7 +931,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportFields_0"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -953,7 +953,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportFields_1"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -975,7 +975,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportFields_2"
                     Caption ="Sort"
                     FontName ="Segoe UI"
@@ -997,7 +997,7 @@ Begin Form
                     Width =800
                     Height =300
                     FontSize =9
-                    ForeColor =6177536
+                    ForeColor =4205854
                     Name ="sort_lstImportFields_3"
                     Caption ="Sort"
                     FontName ="Segoe UI"

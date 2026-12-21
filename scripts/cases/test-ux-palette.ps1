@@ -79,16 +79,16 @@ try{
 
     # Merge then retire a role: give it the other role's color with empty Uses, sync,
     # delete it, sync. Its lines end as the other role and the contract holds.
-    $disabled=RoleLines $work (GetSwiftPalette $work) 'DisabledInk'
-    $muted=RoleLines $work (GetSwiftPalette $work) 'Muted'
-    Check ($disabled -gt 0) 'No form uses DisabledInk, so the merge test proves nothing'
+    $disabled=RoleLines $work (GetSwiftPalette $work) 'GroupBoxBorder'
+    $muted=RoleLines $work (GetSwiftPalette $work) 'Border'
+    Check ($disabled -gt 0) 'No form uses GroupBoxBorder, so the merge test proves nothing'
     $path=Join-Path $work 'src/ux-palette.json';$json=ReadSwiftPaletteText $path
-    $line=[regex]::Match($json,'(?m)^\s*\{"Name": "DisabledInk".*\r?\n').Value
-    WriteSwiftPaletteText $path $json.Replace($line,'    {"Name": "DisabledInk", "Rgb": [86, 100, 116], "Contrast": "WindowText", "Uses": []},'+"`n")
+    $line=[regex]::Match($json,'(?m)^\s*\{"Name": "GroupBoxBorder".*\r?\n').Value
+    WriteSwiftPaletteText $path $json.Replace($line,'    {"Name": "GroupBoxBorder", "Rgb": [167, 184, 202], "Contrast": "WindowText", "Uses": []},'+"`n")
     [void](& $sync -Root $work)
     WriteSwiftPaletteText $path $json.Replace($line,'')
     [void](& $sync -Root $work)
-    Check ((RoleLines $work (GetSwiftPalette $work) 'Muted') -eq $muted+$disabled) 'Merging DisabledInk into Muted lost colors'
+    Check ((RoleLines $work (GetSwiftPalette $work) 'Border') -eq $muted+$disabled) 'Merging GroupBoxBorder into Border lost colors'
     $merged=@(GetSwiftPaletteFailures $work)
     Check ($merged.Count -eq 0) ('Contract fails after a merge: '+($merged -join ' | '))
     WriteSwiftPaletteText $path $json
@@ -105,7 +105,7 @@ try{
     $stray=@(GetSwiftPaletteFailures $work) -join '|'
     Check ($stray -like '*RGB literal*' -and $stray -like '*numeric color*' -and $stray -like '*vbRed*' -and $stray -like '*NoSuchRole*') ('Module strays not all reported: '+$stray)
     WriteSwiftPaletteText $module $keep
-    SetRole $work 'MergeButton' @(255,255,255)
+    SetRole $work 'AltRow' @(255,255,255)
     $refused=$false;try{[void](GetSwiftPalette $work)}catch{$refused=$_.Exception.Message -like '*share a color*'}
     Check $refused 'Two roles sharing a color without Uses were accepted'
 }finally{

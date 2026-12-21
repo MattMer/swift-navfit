@@ -540,7 +540,7 @@ Begin Form
                     Height =550
                     FontSize =10
                     TabIndex =8
-                    ForeColor =8746084
+                    ForeColor =7627862
                     Name ="cmdExportGroup"
                     Caption ="Export to NAVFIT98A"
                     OnClick ="=UXExportNAVFITGroup()"
@@ -561,9 +561,9 @@ Begin Form
                     HoverThemeColorIndex =-1
                     PressedColor =15985893
                     PressedThemeColorIndex =-1
-                    HoverForeColor =8746084
+                    HoverForeColor =7627862
                     HoverForeThemeColorIndex =-1
-                    PressedForeColor =8746084
+                    PressedForeColor =7627862
                     PressedForeThemeColorIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
