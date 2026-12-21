@@ -76,7 +76,7 @@ Public Function UXEditorChanged() As Boolean
         If Forms!frmEditor!cmdSave.Enabled Then
             Forms!frmEditor!uxLocked.Caption = "Next: Save draft; review uses saved values."
             Dim action As Variant
-            For Each action In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
+            For Each action In Array("uxMarkSigned", "uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
                 If UXHasControl(Forms!frmEditor, CStr(action)) Then
                     Forms!frmEditor.Controls(action).FontBold = False: Forms!frmEditor.Controls(action).BackColor = UXColor("Neutral")
                 End If

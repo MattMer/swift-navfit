@@ -94,8 +94,8 @@ Public Function TestUXSurface() As String
     Check UXEditorEvalman(True) And UXEvalmanShown() = EvalmanSectionForField("OfficialName"), "F1 did not open the field's block"
     DoCmd.Close acForm, "frmUXEvalman", acSaveNo
     Check f!cmdEvalman.Caption = "EVALMAN" And f!cmdEvalman.ControlTipText = "F1 opens EVALMAN.", "EVALMAN button missing"
-    f!cmdEvalman.SetFocus
-    Check UXEditorEvalman() And UXEvalmanShown() = EvalmanSectionForField("OfficialName"), "Button did not use the last field"
+    f!cmdTools.SetFocus
+    Check UXEditorTool("cmdEvalman") And UXEvalmanShown() = EvalmanSectionForField("OfficialName"), "Button did not use the last field"
     DoCmd.Close acForm, "frmUXEvalman", acSaveNo
     Check InStr(s!labelReadinessDate.Caption, ChrW(226)) = 0, "Readiness caption contains corrupted punctuation"
     Call UXSelectSection(4)

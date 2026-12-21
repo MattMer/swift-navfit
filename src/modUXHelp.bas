@@ -90,8 +90,9 @@ Public Function UXWindowHelpLayout(ByVal formName As String, Optional ByVal view
     UXVisualSet f!cmdWindowHelp, "Left", width - 800: UXVisualSet f!cmdWindowHelp, "Top", 150
     UXVisualSet f!cmdWindowHelp, "Width", 500: UXVisualSet f!cmdWindowHelp, "Height", 400
     If UXHasControl(f, "uxContext") Then
-        'The editor's output actions share the context line's row.
-        If UXHasControl(f, "uxPrintPreview") Then
+        'The editor lays out its own context line beside the header action and Tools.
+        If UXHasControl(f, "cmdTools") Then
+        ElseIf UXHasControl(f, "uxPrintPreview") Then
             UXVisualSet f!uxContext, "Width", f!uxPrintPreview.Left - f!uxContext.Left - 150
         ElseIf UXHasControl(f, "uxCreatePDF") Then
             UXVisualSet f!uxContext, "Width", f!uxCreatePDF.Left - f!uxContext.Left - 150

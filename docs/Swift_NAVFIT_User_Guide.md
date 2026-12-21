@@ -306,10 +306,11 @@ The **?** at the top right of each window opens help for that window.
 
 | Area | What is there |
 | --- | --- |
-| Header | Member, report form, period, ITA, group average and review status. |
-| Page buttons | **Front Page**, **Back Page**, **Report tools** and **History**. |
+| Header | Member, report form, period, ITA, group average and review status. One button for the report's next step, such as **Mark signed...** or **Forward**, and **Tools**. |
+| Tools | **Preview**, **Create PDF**, **Mark signed...**, **Review steps...**, **Report tools**, **History**, **Block guide** (Shift+F1) and **EVALMAN** (F1). Alt+T opens it. |
+| Page buttons | **Front Page** and **Back Page**. The Back Page is in sections that follow the printed blocks. |
 | Report tools | **Notes and replies**, **Review steps**, **Validation checks** and **Trait calculations**. |
-| Action area | **Discard unsaved changes...** (at the left, asks first), **Validation issues**, **Back to reports**, **Save draft** and the save status. |
+| Action area | One status line (save, recovery checkpoint, pending changes and issues), then **Discard unsaved changes...** (at the left, asks first), **Validation issues**, **Back to reports** and **Save draft**. |
 
 ## 3.4 Find reports and save filter sets
 
@@ -367,8 +368,8 @@ The Demo is a separate application with made-up members, reports, groups and rev
 4. Look at the members, their ITAs, their prior ITAs and the PSG RSCA.
 5. Click a member's name to open their report.
 6. Look at **Front Page** and **Back Page**.
-7. Choose **Report tools > Validation checks**. Then choose **Validation issues** and move the window beside the report.
-8. Choose **Report tools > Notes and replies**, type a message and choose **Post message**.
+7. Choose **Tools > Report tools > Validation checks**. Then choose **Validation issues** and move the window beside the report.
+8. Choose **Tools > Report tools > Notes and replies**, type a message and choose **Post message**.
 9. Choose **Back to reports**, then **Summary groups**, and open **DEMO - Practice corrections (3 report issues)**.
 10. Open a report with findings. Choose a finding, choose **Go to affected report block**, fix the value and choose **Save draft**.
 11. Choose **History** and look at the saved revision.
@@ -762,7 +763,7 @@ In Swift NAVFIT's PDF, text that does not fit continues on an added **additional
 
 In a report, press **F1** in a field, or choose **EVALMAN** beside the page heading, to open the instructions for that block. In **Validation issues**, select a finding and choose **EVALMAN** to open the paragraph it cites.
 
-**Block guide.** Choose **Block guide** beside **EVALMAN**, or press **Shift+F1** in a field, to open a small window you can leave open beside the report. As you click or tab into a field, it shows:
+**Block guide.** Choose **Tools > Block guide**, or press **Shift+F1** in a field, to open a small window you can leave open beside the report. As you click or tab into a field, it shows:
 
 - the block's name and number on this report type, such as block 41 for FITREP comments
 - the field's current findings, as they change
@@ -808,7 +809,7 @@ In a report, press **F1** in a field, or choose **EVALMAN** beside the page head
 
 Swift NAVFIT checks the report against BUPERSINST 1610.10H as you type, including unsaved values.
 
-1. Choose **Report tools > Validation checks**.
+1. Choose **Tools > Report tools > Validation checks**.
 2. Select a finding. It shows the message, the block and the rule it cites.
 3. Choose **Go to affected report block** and fix the value.
 4. Choose **Refresh checks**, then **Save draft**.
@@ -851,7 +852,7 @@ Dismissing or allowing never changes the report, and both are logged. Turning ch
 
 ## 9.4 See how the ITA was worked out
 
-Choose **Report tools > Trait calculations**. It shows unsaved values, saved values and the summary group's figures side by side. NOB and blank traits are left out of the average, not counted as zero.
+Choose **Tools > Report tools > Trait calculations**. It shows unsaved values, saved values and the summary group's figures side by side. NOB and blank traits are left out of the average, not counted as zero.
 
 ---
 
@@ -922,7 +923,7 @@ If membership or a report changes in between, preview again.
 
 Each report has one message log that everyone in the workspace can read and add to. Messages stay with the report for good. Posting a message never changes the report or its status, and messages are never part of the official report.
 
-1. Open the report and choose **Report tools > Notes and replies**. The log is oldest first.
+1. Open the report and choose **Tools > Report tools > Notes and replies**. The log is oldest first.
 2. Type in the message box. Its caption shows who you are posting as.
 3. Choose **Post message**.
 
@@ -957,7 +958,7 @@ A route is optional. A report can be signed without one. For a single reviewer, 
 ## 12.2 Start a route
 
 1. Save the report and fix the findings your command expects fixed first.
-2. Choose **Review steps...** (or **Report tools > Review steps**). Forward, Send back and the other decisions are at the top of the Review steps page; starting a route is below them.
+2. Choose **Tools > Review steps...** (or **Tools > Report tools > Review steps**). Forward, Send back and the other decisions are at the top of the Review steps page; starting a route is below them.
 3. Choose a route template (5.9).
 4. Choose **Start review of current saved revision**.
 
@@ -1029,11 +1030,11 @@ Final processing happens outside Swift NAVFIT. You can give the reporting senior
 
 ## 14.1 Preview one report
 
-Choose **Preview** at the top of a report. It shows the printed pages, unsaved changes included, and creates no file. The first time, it asks for a PDF output folder.
+In a report, choose **Tools > Preview**. It shows the printed pages, unsaved changes included, and creates no file. The first time, it asks for a PDF output folder.
 
 ## 14.2 Create PDFs and the summary letter
 
-1. In a report, choose **Create PDF**. For a whole group, choose **Create PDFs...**.
+1. In a report, choose **Tools > Create PDF**. For a whole group, choose **Create PDFs...**.
 2. For a group, leave **Summary letter first** ticked to put the summary letter (NAVPERS 1610/1) at the front.
 3. Choose the **ISIC (summary letter)** and whether the reports were **Submitted on time**.
 4. Choose **Choose folder** and pick where the PDFs go.
@@ -1078,7 +1079,7 @@ When the report has been signed on paper or in the official system, record it so
 > **Important:** Marking a report signed ends any review: an open route or assignment is cancelled, with a history entry. Reopening the report later does not restart it.
 
 1. Save any changes. Mark signed records the saved version.
-2. Choose **Mark signed...** in the report header. In a group's **Members** page, choose **Mark signed...** beside the grid for the selected member, or **Mark all signed...** for the group.
+2. Choose **Mark signed...** in the report header (or **Tools > Mark signed...**). In a group's **Members** page, choose **Mark signed...** beside the grid for the selected member, or **Mark all signed...** for the group.
 3. Enter the date it was signed.
 4. Choose **Mark signed**.
 

@@ -134,7 +134,7 @@
                            "supplier":  {
                                             "name":  "Microsoft"
                                         },
-                           "description":  "Windows API: GetDpiForWindow, GetFocus, GetScrollInfo, GetScrollPos, SendMessageA, SystemParametersInfoW"
+                           "description":  "Windows API: ClientToScreen, GetDC, GetDpiForWindow, GetFocus, GetScrollInfo, GetScrollPos, ReleaseDC, SendMessageA, SystemParametersInfoW"
                        },
                        {
                            "type":  "library",

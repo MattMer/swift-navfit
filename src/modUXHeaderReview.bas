@@ -1,6 +1,18 @@
 Attribute VB_Name = "modUXHeaderReview"
 Option Compare Binary
 Option Explicit
+Private Type ToolsPoint
+ x As Long
+ y As Long
+End Type
+Private Declare PtrSafe Function ToolsClientToScreen Lib "user32" Alias "ClientToScreen" (ByVal hwnd As LongPtr, ByRef point As ToolsPoint) As Long
+Private Declare PtrSafe Function ToolsGetDC Lib "user32" Alias "GetDC" (ByVal hwnd As LongPtr) As LongPtr
+Private Declare PtrSafe Function ToolsReleaseDC Lib "user32" Alias "ReleaseDC" (ByVal hwnd As LongPtr, ByVal dc As LongPtr) As Long
+Private Declare PtrSafe Function ToolsDeviceCaps Lib "gdi32" Alias "GetDeviceCaps" (ByVal dc As LongPtr, ByVal index As Long) As Long
+'The header button that is the report's next step ("" when Save draft is, or none).
+Private headerPrimary As String
+'Report commands in the editor's Tools menu, in menu order.
+Private Const TOOL_NAMES As String = "uxPrintPreview|uxCreatePDF|uxMarkSigned|uxReviewSetup|uxPageReview|uxPageHistory|cmdBlockGuide|cmdEvalman"
 Public Function UXHeaderReview(ByVal action As String, Optional ByVal decisionNote As Variant) As Boolean
  Dim f As Access.Form, choice As String, id As Long
  On Error GoTo Failed
@@ -100,8 +112,8 @@ Public Function UXHeaderReviewState() As Boolean
         primary = "uxReviewSetup": nextAction = "Waiting for the final reviewer to record local approval."
     Else
         'Review routes are optional: a report with no route points at signing instead.
-        'Mark signed stays a normal button: Save draft is the editor's one main action.
-        nextAction = "Next: Mark signed once the report is signed. A review route is optional (Review steps)."
+        If f!uxMarkSigned.Enabled Then primary = "uxMarkSigned"
+        nextAction = "Next: Mark signed once the report is signed. A review route is optional (Tools, Review steps)."
     End If
     f!uxLocked.Caption = nextAction: f!uxLocked.ControlTipText = reason
     For Each action In Array("cmdSave", "uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval", "uxMarkSigned")
@@ -118,9 +130,10 @@ Public Function UXHeaderReviewState() As Boolean
         f!uxReviewAccept.ControlTipText = Left$("Unavailable: only the contributor holding the report can forward it or send it back. " & reason, 255)
         f!uxReviewReturn.ControlTipText = f!uxReviewAccept.ControlTipText
     End If
-    'Forward, Send back and local approval show only while they can be used, so a
-    'report without a route shows Review steps alone.
-    Call UXHeaderDecisionsShown(f)
+    'The header shows the next step's button alone (Send back beside Forward); the
+    'other commands are in Tools.
+    headerPrimary = primary
+    UXHeaderActionsShown f
     If Not UXEditorStarting() Then UXApplyVisual f
     UXHeaderReviewState = True: Exit Function
 Failed:
@@ -133,11 +146,101 @@ Failed:
     f!uxError.ControlTipText = Left$(SwiftFailureText(failure), 255)
 End Function
 Public Sub UXHeaderDecisionsShown(ByVal f As Access.Form)
-    Dim name As Variant, active As String
+    UXHeaderActionsShown f
+End Sub
+'The header buttons that can be the report's next step; they share one place.
+Public Function UXHeaderActions(ByVal f As Access.Form) As Collection
+    Dim name As Variant, result As New Collection
+    For Each name In Array("uxMarkSigned", "uxReviewSetup", "uxReviewAccept", "uxReviewApproval", "uxReviewReturn")
+        If UXHasControl(f, CStr(name)) Then result.Add f.Controls(name)
+    Next
+    Set UXHeaderActions = result
+End Function
+'Only the next step shows: Forward with Send back, local approval, Review steps or
+'Mark signed. Save draft as the step, or a signed or archived report, shows none.
+Public Sub UXHeaderActionsShown(ByVal f As Access.Form)
+    Dim c As Variant, shown As Boolean, active As String, name As Variant
     On Error Resume Next
     active = Screen.ActiveControl.Name
-    For Each name In Array("uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
-        If Not f.Controls(name).Enabled And active = name Then f!cmdClose.SetFocus
-        f.Controls(name).Visible = f.Controls(name).Enabled
+    For Each c In UXHeaderActions(f)
+        shown = c.Enabled And (c.Name = headerPrimary Or (c.Name = "uxReviewReturn" And headerPrimary = "uxReviewAccept"))
+        If Not shown And active = c.Name Then f!cmdClose.SetFocus
+        If c.Visible <> shown Then c.Visible = shown
+    Next
+    For Each name In Array("uxPrintPreview", "uxCreatePDF", "uxPageReview", "uxPageHistory", "cmdBlockGuide", "cmdEvalman")
+        If UXHasControl(f, CStr(name)) Then
+            If active = name Then f!cmdClose.SetFocus
+            If f.Controls(name).Visible Then f.Controls(name).Visible = False
+        End If
     Next
 End Sub
+'The Tools menu's commands as "name|caption|shortcut|enabled": the report commands that
+'are not the header's main action. Tests read this; UXEditorTools shows it.
+Public Function UXEditorToolItems() As Collection
+    Dim f As Access.Form, name As Variant, c As Access.Control, result As New Collection, keys As String
+    Set f = Forms!frmEditor
+    For Each name In Split(TOOL_NAMES, "|")
+        If UXHasControl(f, CStr(name)) Then
+            Set c = f.Controls(name)
+            If Not c.Visible Then
+                keys = ""
+                If c.Name = "cmdBlockGuide" Then keys = "Shift+F1"
+                If c.Name = "cmdEvalman" Then keys = "F1"
+                result.Add c.Name & "|" & c.Caption & "|" & keys & "|" & IIf(c.Enabled, "1", "0")
+            End If
+        End If
+    Next
+    Set UXEditorToolItems = result
+End Function
+'Run a Tools command as its own button would.
+Public Function UXEditorTool(ByVal name As String) As Boolean
+    Dim c As Access.Control
+    Set c = Forms!frmEditor.Controls(name)
+    If Not c.Enabled Then Exit Function
+    If Left$(c.OnClick, 1) = "=" Then Eval Mid$(c.OnClick, 2)
+    UXEditorTool = True
+End Function
+'The Tools button opens a native pop-up menu below itself: keyboard, screen readers
+'and high contrast work as in any Windows menu.
+Public Function UXEditorTools() As Boolean
+    Dim bar As Object, f As Access.Form, point As ToolsPoint, dc As LongPtr, dpi As Long
+    On Error GoTo Failed
+    Set f = Forms!frmEditor
+    Set bar = UXEditorToolsBar()
+    dc = ToolsGetDC(0): dpi = ToolsDeviceCaps(dc, 88): ToolsReleaseDC 0, dc
+    If dpi <= 0 Then dpi = 96
+    point.x = f!cmdTools.Left * dpi \ 1440: point.y = (f!cmdTools.Top + f!cmdTools.Height) * dpi \ 1440
+    ToolsClientToScreen f.hwnd, point
+    bar.ShowPopup point.x, point.y
+    UXEditorTools = True
+    Exit Function
+Failed:
+    f!uxError.Caption = "Tools menu: " & Err.Description
+End Function
+'The Tools pop-up menu for the editor's current state, built fresh each time.
+Public Function UXEditorToolsBar() As Object
+    Dim bar As Object, item As Variant, parts As Variant, entry As Object, caption As String
+    On Error Resume Next
+    Application.CommandBars("SwiftEditorTools").Delete
+    On Error GoTo 0
+    Set bar = Application.CommandBars.Add("SwiftEditorTools", 5, False, True)
+    For Each item In UXEditorToolItems()
+        parts = Split(item, "|")
+        caption = Replace(parts(1), "&&", "&")
+        Set entry = bar.Controls.Add(1)
+        entry.Caption = UXToolsAccess(parts(0), caption)
+        entry.OnAction = "=UXEditorTool(""" & parts(0) & """)"
+        entry.ShortcutText = parts(2)
+        CallByName entry, "Enabled", VbLet, (parts(3) = "1") 'a menu item, not a form button
+        entry.BeginGroup = (parts(0) = "uxPageReview" Or parts(0) = "cmdBlockGuide")
+    Next
+    Set UXEditorToolsBar = bar
+End Function
+'Each Tools command's access key: the first letter of its name, or T in Report tools.
+Private Function UXToolsAccess(ByVal name As String, ByVal caption As String) As String
+    Dim at As Long
+    at = 1
+    If name = "uxPageReview" Then at = InStr(caption, "tools")
+    If at < 1 Then at = 1
+    UXToolsAccess = Left$(caption, at - 1) & "&" & Mid$(caption, at)
+End Function

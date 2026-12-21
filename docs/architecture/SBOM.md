@@ -27,7 +27,7 @@ Components Swift NAVFIT 0.62.0-dev uses at run time, from a fresh build and the 
 | gdi32.dll | CreateDCW, CreateFontW, DeleteDC, DeleteObject, GetDeviceCaps, GetTextExtentPoint32W, GetTextFaceW, GetTextMetricsW, SelectObject |
 | gdiplus.dll | GdipCreateFont, GdipCreateFontFamilyFromName, GdipCreateFromHDC, GdipDeleteFont, GdipDeleteFontFamily, GdipDeleteGraphics, GdiplusStartup, GdipMeasureString, GdipSetPageUnit |
 | ole32.dll | CoCreateGuid, StringFromGUID2 |
-| user32.dll | GetDpiForWindow, GetFocus, GetScrollInfo, GetScrollPos, SendMessageA, SystemParametersInfoW |
+| user32.dll | ClientToScreen, GetDC, GetDpiForWindow, GetFocus, GetScrollInfo, GetScrollPos, ReleaseDC, SendMessageA, SystemParametersInfoW |
 
 ## Late-bound COM classes (CreateObject)
 

@@ -62,8 +62,8 @@ Run each step with NVDA, then repeat with JAWS. Under **Heard**, write what was 
 | 7 | Front Page: Tab from block 1 to block 20 | Each official block caption, such as "1. Name (Last, First MI Suffix)" and "2. Grade/Rate", in NAVPERS order | | | | |
 | 8 | Front Page: Tab through the traits | "33. Professional Knowledge" through "39", each a combo box, with the selected mark | | | | |
 | 9 | Change one trait and press **Save draft** | The status text changes to a saved message (Insert+B reads it) | | | | |
-| 10 | Report tools > Validation checks | "Validation findings", list; then "Finding details" | | | | |
-| 11 | Report tools > Notes: type a message, then Tab to **Post** | "Write a new report note", edit; then "Post", button. The log shows the message | | | | |
+| 10 | Tools > Report tools > Validation checks | "Validation findings", list; then "Finding details" | | | | |
+| 11 | Tools > Report tools > Notes: type a message, then Tab to **Post** | "Write a new report note", edit; then "Post", button. The log shows the message | | | | |
 | 12 | Back Page: Tab through blocks 40 to 47 | Each block caption, in order | | | | |
 | 13 | **Mark signed**: open it and Tab through the dialog | Each field's caption, and the buttons by caption | | | | |
 | 14 | On the signed report, type into a field | A prompt asking whether to reopen the report, read in full | | | | |

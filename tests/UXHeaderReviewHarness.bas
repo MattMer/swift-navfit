@@ -6,7 +6,7 @@ Private Sub Check(ByVal ok As Boolean, ByVal message As String)
     n = n + 1
 End Sub
 Public Function TestUXHeaderReview() As String
-    Dim id As Long, template As Long, run As Long, other As Long, c As Access.Control, name As Variant
+    Dim id As Long, template As Long, run As Long, other As Long, c As Access.Control, name As Variant, bar As Object, keys As String, i As Long
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC HEADER REVIEW", "Reviewer"
     id = CommitDraft(0, "EVAL", "Header review", "Synthetic member", #1/1/2026#, #9/30/2026#, "", "Test", "")
@@ -40,10 +40,23 @@ Public Function TestUXHeaderReview() As String
     Check UXResizeEditor(9000, 7000), "Compact layout failed"
     For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
         Set c = Forms!frmEditor.Controls(name)
-        'Decisions show only while they can be used; Review steps always shows.
-        Check c.Visible = (c.Enabled Or name = "uxReviewSetup"), "Header visibility does not follow availability: " & c.Name
+        'Only the next step's action shows (Send back beside Forward); the rest are in Tools.
+        Check Not c.Visible Or c.Enabled, "Header shows an unavailable action: " & c.Name
         If c.Visible Then Check c.Left + c.Width < IIf(UXFixedEnabled(), Forms!frmEditor.Width, 9000), "Header clipped: " & c.Name
     Next
+    Check Forms!frmEditor!uxReviewAccept.Visible And Forms!frmEditor!uxReviewReturn.Visible = Forms!frmEditor!uxReviewReturn.Enabled And Not Forms!frmEditor!uxReviewSetup.Visible And Not Forms!frmEditor!uxMarkSigned.Visible, "Forward is not the header's one action"
+    Check Forms!frmEditor!cmdTools.Visible And Forms!frmEditor!cmdTools.Left > Forms!frmEditor!uxReviewAccept.Left, "Tools does not follow the header action"
+    'The menu lists every report command not in the header, each with its own access key.
+    Set bar = UXEditorToolsBar()
+    For i = 1 To bar.Controls.Count
+        keys = keys & LCase$(Mid$(bar.Controls(i).Caption, InStr(bar.Controls(i).Caption, "&") + 1, 1))
+        Check InStr(bar.Controls(i).OnAction, "=UXEditorTool(") = 1, "Tools item does not run its command: " & bar.Controls(i).Caption
+    Next
+    Check bar.Controls.Count = UXEditorToolItems().Count And bar.Controls.Count >= 7 And bar.Controls(1).Caption = "&Preview", "Tools menu does not match its commands"
+    For i = 1 To Len(keys)
+        Check InStr(i + 1, keys, Mid$(keys, i, 1)) = 0, "Tools menu repeats an access key: " & keys
+    Next
+    bar.Delete
     TestUXHeaderReview = "PASS: " & n & " header review assertions": Exit Function
 Failed:
     TestUXHeaderReview = "FAIL after " & n & ": " & Err.Number & " " & Err.Description

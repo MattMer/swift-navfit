@@ -128,7 +128,7 @@ Public Function TestBlockGuide() As String
     DoCmd.OpenForm "frmEditor", , , , , , CStr(id)
     Set f = Forms!frmEditor: Set sf = f!uxFieldSurface.Form
     Check f!cmdBlockGuide.Caption = "Block guide" And f!cmdBlockGuide.OnClick = "=UXOpenBlockGuide()", "Block guide button missing"
-    Check f!cmdBlockGuide.Visible And f!cmdBlockGuide.Left + f!cmdBlockGuide.Width <= f!cmdEvalman.Left, "Block guide button is not before EVALMAN"
+    Check ToolBefore("cmdBlockGuide", "cmdEvalman"), "Tools menu does not list Block guide (Shift+F1) before EVALMAN (F1)"
 
     'Every report field calls the guide with its own key when it gets focus.
     For Each c In sf.Controls
@@ -242,4 +242,14 @@ Failed:
     DoCmd.Close acForm, "frmUXEvalman", acSaveNo
     DoCmd.Close acForm, "frmUXBlockGuide", acSaveNo
     Call UXLeaveEditor("Discard")
+End Function
+' The Tools menu lists both guides with their keys, Block guide first.
+Private Function ToolBefore(ByVal first As String, ByVal second As String) As Boolean
+    Dim item As Variant, i As Long, firstAt As Long, secondAt As Long
+    For Each item In UXEditorToolItems()
+        i = i + 1
+        If item = first & "|Block guide|Shift+F1|1" Then firstAt = i
+        If item = second & "|EVALMAN|F1|1" Then secondAt = i
+    Next
+    ToolBefore = firstAt > 0 And secondAt > firstAt
 End Function

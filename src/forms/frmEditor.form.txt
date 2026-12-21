@@ -3793,7 +3793,7 @@ Begin Form
                     Width =8058
                     Height =2200
                     FontSize =10
-                    TabIndex =163
+                    TabIndex =164
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtQualifications"
@@ -3821,7 +3821,7 @@ Begin Form
                     Width =3871
                     Height =360
                     FontSize =10
-                    TabIndex =167
+                    TabIndex =168
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtSummaryRank"
@@ -7294,7 +7294,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =165
+                    TabIndex =166
                     ForeColor =4205854
                     Name ="cmdEvalman"
                     ControlTipText ="F1 opens EVALMAN."
@@ -7335,7 +7335,7 @@ Begin Form
                     Width =2200
                     Height =400
                     FontSize =10
-                    TabIndex =166
+                    TabIndex =167
                     ForeColor =4205854
                     Name ="cmdBlockGuide"
                     ControlTipText ="Shift+F1 opens a guide that follows the field you are in."
@@ -7476,7 +7476,7 @@ Begin Form
                     Width =1000
                     Height =400
                     FontSize =10
-                    TabIndex =164
+                    TabIndex =165
                     Name ="uxPrintPreview"
                     ControlTipText ="Print preview: this report's PDF pages, including unsaved edits. No file is created."
                     Caption ="Preview"
@@ -7487,6 +7487,32 @@ Begin Form
                     LayoutCachedTop =450
                     LayoutCachedWidth =9150
                     LayoutCachedHeight =850
+                    ThemeFontIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =10500
+                    Top =100
+                    Width =1550
+                    Height =400
+                    FontSize =10
+                    TabIndex =160
+                    Name ="cmdTools"
+                    ControlTipText ="Report commands: preview, PDF, review steps, signing, history, block guide and EVALMAN."
+                    Caption ="&Tools"
+                    OnClick ="=UXEditorTools()"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =10500
+                    LayoutCachedTop =100
+                    LayoutCachedWidth =12050
+                    LayoutCachedHeight =500
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -7528,7 +7554,7 @@ Begin Form
                     Top =4150
                     Width =3300
                     Height =450
-                    TabIndex =160
+                    TabIndex =161
                     ForeColor =16777215
                     Name ="cmdDisposeDrafts"
                     Caption ="Dispose of drafts..."
@@ -7596,7 +7622,7 @@ Begin Form
                     Width =1400
                     Height =400
                     FontSize =10
-                    TabIndex =161
+                    TabIndex =162
                     Name ="uxPreviousReport"
                     Caption ="Previous report"
                     OnClick ="=UXEditorSiblingMove(-1)"
@@ -7621,7 +7647,7 @@ Begin Form
                     Width =1400
                     Height =400
                     FontSize =10
-                    TabIndex =162
+                    TabIndex =163
                     Name ="uxNextReport"
                     Caption ="Next report"
                     OnClick ="=UXEditorSiblingMove(1)"
