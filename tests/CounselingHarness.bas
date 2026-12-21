@@ -45,7 +45,7 @@ Private Function HasFinding(ByVal reportID As Long) As Boolean
 End Function
 Public Function TestCounseling() As String
     Dim e5 As Long, blank As Long, chief As Long, id As Long, other As Long, report As Long, second As Long, concurrent As Long
-    Dim restored As Long, stale As Long, rejectedRestore As Boolean
+    Dim captain As Long, roster As Object, restored As Long, stale As Long, rejectedRestore As Boolean
     Dim s As Object, changes As Object, f As Access.Form, i As Long, found As Boolean, before As Long, stamp As String, merge As Long, source As Long, target As Long, ops As Long, stage As String
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC COUNSELING", "Counseling tester"
@@ -76,6 +76,13 @@ Public Function TestCounseling() As String
     Check CounselingMemberStatus(chief, #10/5/2026#)("Status") = "Not scheduled" And InStr(CounselingMemberStatus(chief, #10/5/2026#)("Note"), "No Regular periodic report") = 1, "E-9 still shown as due after NAVADMIN 132/26"
     Check CounselingMemberStatus(chief, #2/10/2026#)("Status") <> "Not scheduled", "E-9 exempted before 3 Jun 2026"
     Check CounselingMemberStatus(Member("Synthetic CWO5", "CWO5"), #10/5/2026#)("Status") = "Not scheduled", "CWO5 still shown as due"
+
+    captain = Member("Synthetic LDO Captain", "CAPT")
+    Check CounselingMemberStatus(captain, #10/5/2026#)("Status") <> "Not scheduled", "Captain with no designator exempted"
+    Set roster = RUADDecode(Null): roster("DESG") = "6410"
+    CurrentDb.Execute "UPDATE CommandMember SET RUADData='" & Replace(RUADEncode(roster, "Synthetic LDO Captain"), "'", "''") & "' WHERE MemberID=" & captain, dbFailOnError
+    Check CounselingMemberStatus(captain, #10/5/2026#)("Status") = "Not scheduled", "LDO captain still shown as due"
+    Check CounselingMemberStatus(captain, #2/10/2026#)("Status") <> "Not scheduled", "LDO captain exempted before 3 Jun 2026"
 
     stage = "save rules"
     Check Rejected(e5, #9/20/2026#, "Done", "EXAMPLE, C", ""), "Unknown outcome accepted"

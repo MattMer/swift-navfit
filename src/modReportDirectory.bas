@@ -22,6 +22,15 @@ Public Function MemberReportValues(ByVal memberID As Long) As Object
     Set MemberReportValues = values
 End Function
 
+'A member's four-digit officer designator: the roster's, else the one on their latest
+'confirmed FITREP that has one. "" when neither is known.
+Public Function MemberDesignator(ByVal memberID As Long) As String
+    Dim value As String
+    value = Trim$(Nz(RUADDecode(MajorScalar("SELECT RUADData FROM CommandMember WHERE MemberID=" & memberID))("DESG"), ""))
+    If Not value Like "####*" Then value = Trim$(Nz(MajorScalar("SELECT TOP 1 r.Designator FROM Report AS r INNER JOIN MemberReport AS m ON r.ReportID=m.ReportID WHERE m.MemberID=" & memberID & " AND m.MatchState='Confirmed' AND r.IsArchived=False AND r.FormKind='FITREP' AND Len(r.Designator & '')>0 ORDER BY r.PeriodEnd DESC,r.ReportID DESC"), ""))
+    If value Like "####*" Then MemberDesignator = Left$(value, 4)
+End Function
+
 'A saved member profile supplies its open reports: confirmed links and drafts only.
 'Signed, locally approved, under-review reports, a report open in the editor and a
 'rank/rate that would leave a summary group's paygrade are skipped and named.

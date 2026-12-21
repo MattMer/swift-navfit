@@ -153,12 +153,18 @@ Private Sub VRContinuity(ByVal findings As Collection, ByVal f As Object, ByVal 
   If CDate(startText) <> DateAdd("d", 1, CDate(previous)) Then VRWarn findings, f, id, "PeriodStart", "VR-CONTINUITY", "Known prior Regular report ends " & Format$(previous, "yyyy-mm-dd") & "; verify a possible gap/overlap. Local history may be incomplete or include alternative drafts."
  End If
 End Sub
+' No Regular periodic report since NAVADMIN 132/26 (3 Jun 2026; EVALMAN 3-5b): E-9, CWO5
+' and LDO captains. Detachment reports are still owed. An unknown designator is not exempt.
+Public Function PeriodicExempt(ByVal worn As String, ByVal designator As String, ByVal onDate As Date) As Boolean
+ If onDate < #6/3/2026# Then Exit Function
+ PeriodicExempt = worn = "E9" Or worn = "W5" Or (worn = "O6" And designator Like "6*")
+End Function
 Private Sub VRPeriodic(ByVal findings As Collection, ByVal f As Object, ByVal id As Long)
  Dim ending As String, worn As String, expected As Variant
  If VRText(f, "OccasionPeriodic") <> "Yes" Then Exit Sub
  ending = VRText(f, "PeriodEnd"): If Not IsDate(ending) Then Exit Sub
  worn = ValidationWornPaygrade(VRText(f, "RankRate"))
- If CDate(ending) >= #6/3/2026# And VRText(f, "ReportRegular") = "Yes" And (worn = "E9" Or worn = "W5" Or (worn = "O6" And Left$(VRText(f, "Designator"), 1) = "6")) Then
+ If VRText(f, "ReportRegular") = "Yes" And PeriodicExempt(worn, VRText(f, "Designator"), CDate(ending)) Then
   VRWarn findings, f, id, "OccasionPeriodic", "VR-PERIODIC", "NAVADMIN 132/26 removes Regular periodic reporting from 3 June 2026 for E9, CWO5 and permanent LDO O6. Confirm eligibility/permanent grade; detachment requirements remain separate. No report or history is deleted."
   Exit Sub
  End If

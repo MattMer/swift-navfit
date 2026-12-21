@@ -64,6 +64,7 @@ Public Function TestGroupCorrectness() As String
     f("Designator") = "6315": Check VCategory(f, "Reserve") = "Reserve LDO line", "Reserve LDO combined line missing"
     f("Designator") = "6515": Check VCategory(f, "Reserve") = "Reserve LDO staff", "Reserve staff split missing"
     f("Designator") = "7401": Check VCategory(f, "Active") = "Active CWO 72", "740x special category missing"
+    f("Designator") = "7901": Check VCategory(f, "Active") = "Active CWO 79", "Active CWO executive support category missing"
     f("Designator") = "7371": Check VCategory(f, "Active") = "Active CWO UAV", "UAV exception missing"
     Check VCategory(f, "Reserve") = "Reserve CWO", "Reserve CWO combined category missing"
     Check VCategory(f, "Unconfirmed") = "", "Unconfirmed category was inferred from duty status"

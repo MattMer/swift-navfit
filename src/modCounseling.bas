@@ -47,7 +47,7 @@ End Function
 'halfway after the previous due month to halfway before the next, so a session held
 'earlier or later than scheduled still satisfies its cycle.
 Public Function CounselingMemberStatus(ByVal memberID As Long, Optional ByVal asOf As Date = 0) As Object
-    Dim result As Object, rank As String, grade As String, due As Collection, i As Long, lastIndex As Long, nextIndex As Long
+    Dim result As Object, rank As String, grade As String, designator As String, due As Collection, i As Long, lastIndex As Long, nextIndex As Long
     Dim windowStart As Date, windowEnd As Date, monthStart As Date, recorded As Variant
     If asOf = 0 Then asOf = Date
     Set result = CreateObject("Scripting.Dictionary")
@@ -56,9 +56,9 @@ Public Function CounselingMemberStatus(ByVal memberID As Long, Optional ByVal as
     rank = Nz(MajorScalar("SELECT RankRate FROM CommandMember WHERE MemberID=" & memberID), "")
     grade = ValidationWornPaygrade(rank)
     If grade = "" Then result("Status") = "Enter rank/rate": Set CounselingMemberStatus = result: Exit Function
-    'Since NAVADMIN 132/26 (3 Jun 2026) E-9 and CWO5 have no Regular periodic report;
-    'the command does not track their midterm counseling as due.
-    If (grade = "E9" Or grade = "W5") And asOf >= #6/3/2026# Then result("Status") = "Not scheduled": result("Note") = "No Regular periodic report.": Set CounselingMemberStatus = result: Exit Function
+    'With no Regular periodic report owed, midterm counseling is not tracked as due.
+    If grade = "O6" Then designator = MemberDesignator(memberID)
+    If PeriodicExempt(grade, designator, asOf) Then result("Status") = "Not scheduled": result("Note") = "No Regular periodic report.": Set CounselingMemberStatus = result: Exit Function
     Set due = CounselingDueMonths(grade, DateAdd("yyyy", -3, asOf), DateAdd("yyyy", 2, asOf))
     If due.Count = 0 Then result("Status") = "Not scheduled": Set CounselingMemberStatus = result: Exit Function
     monthStart = DateSerial(Year(asOf), Month(asOf), 1)

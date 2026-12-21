@@ -505,7 +505,7 @@ BUPERSINST 1610.10H chapter 18 sets a counseling month for each paygrade. A new 
 - A session held earlier or later than the scheduled month still counts for that cycle.
 - To remove a record entered in error, open the member's history (**Resources > Command member directory > Written reports and prior evaluations for selected member**), select it and choose **Archive selected counseling**. To bring it back, select **Archived counseling** there, select it and choose **Restore selected counseling**.
 - The signed counseling worksheet stays on paper. After the member's Detachment of Individual report, record whether the worksheet was **Given to member** or **Destroyed**.
-- Master chiefs and CWO5s have no Regular periodic report since 3 June 2026 (NAVADMIN 132/26), so they are never shown as due.
+- Master chiefs, CWO5s and LDO captains have no Regular periodic report since 3 June 2026 (NAVADMIN 132/26), so they are never shown as due. An LDO captain is recognized by a designator starting with 6, from the roster or, without one, the latest linked FITREP.
 
 Members without a rank/rate are not scheduled. Enter it in the member directory.
 
@@ -1440,7 +1440,7 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | Reference | Used for |
 | --- | --- |
 | BUPERSINST 1610.10H, Navy Performance Evaluation System | Report rules, schedules, limits and retention. |
-| NAVADMIN 132/26 | E-9 and CWO5 periodic reports. |
+| NAVADMIN 132/26 | E-9, CWO5 and LDO captain periodic reports. |
 | eNavFit User Guide, Version 1.0, 10 December 2021 | A model for a training manual's parts. Its online roles and submission are not Swift NAVFIT features. |
 | U.S. Consumer Product Safety Commission, *Manufacturer's Guide to Developing Consumer Product Instructions*, October 2003 | Plain language, numbered steps, notices, layout and structure. |
 | Swift NAVFIT 0.61.0 source | Button captions, messages and behavior. |

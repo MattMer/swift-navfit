@@ -59,7 +59,7 @@ Private Sub SetDateReported(ByVal member As Long, ByVal value As String)
     Call SaveDirectoryMember(member, DLookup("VersionCounter", "CommandMember", "MemberID=" & member), DLookup("FullName", "CommandMember", "MemberID=" & member), Nz(DLookup("ReportName", "CommandMember", "MemberID=" & member), ""), Nz(DLookup("RankRate", "CommandMember", "MemberID=" & member), ""), "", "Manual", , , value)
 End Sub
 Public Function TestReportsDue() As String
-    Dim items As Collection, missing As Long, asOf As Date, e5 As Long, e6 As Long, o3 As Long, e9 As Long, chief As Long, key As String, id As Long, other As Long, changes As Object, dismissal As Long
+    Dim items As Collection, missing As Long, asOf As Date, e5 As Long, e6 As Long, o3 As Long, e9 As Long, chief As Long, key As String, id As Long, other As Long, changes As Object, dismissal As Long, ldo As Long, roster As Object
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC REPORTS DUE", "Coordinator"
     e5 = SaveDirectoryMember(0, 0, "EVANS FIVE", "EVANS, FIVE", "IT2", "")
@@ -81,6 +81,25 @@ Public Function TestReportsDue() As String
     Check DueKey(items, "CHIEF SEVEN", "Periodic") = "", "E-7 periodic outside the window listed"
     Check items(1)(5) <= items(items.Count)(5), "Due list not soonest first"
     Check DueKey(ReportsDueItems(#7/1/2026#), "MASTER CHIEF", "Periodic") = "", "E-9 still due after NAVADMIN 132/26"
+    'LDO captains: exempt by the roster's designator or the latest confirmed FITREP's; other and unknown captains are not.
+    ldo = SaveDirectoryMember(0, 0, "LIMA CAPTAIN", "CAPTAIN, LIMA", "CAPT", "")
+    Call SaveDirectoryMember(0, 0, "UNRESTRICTED CAPTAIN", "CAPTAIN, URL", "CAPT", "")
+    Check DueKey(ReportsDueItems(#6/2/2026#), "LIMA CAPTAIN", "Periodic") = ldo & "|Periodic|2026-07-31", "Captain with no designator not due"
+    id = CommitDraft(0, "FITREP", "Prior", "LIMA CAPTAIN", #8/1/2024#, #7/31/2025#, "")
+    Set changes = CreateObject("Scripting.Dictionary"): changes.Add "Designator", "6110"
+    Call CommitSavedFields(id, CurrentRevision(id), changes, "LDO")
+    LinkReportDirectoryMember id, ldo, CurrentRevision(id), DLookup("VersionCounter", "CommandMember", "MemberID=" & ldo), "Synthetic link"
+    Check DueKey(ReportsDueItems(#6/2/2026#), "LIMA CAPTAIN", "Periodic") <> "", "LDO captain exempted before 3 Jun 2026"
+    Check DueKey(ReportsDueItems(#7/1/2026#), "LIMA CAPTAIN", "Periodic") = "", "LDO captain still due after NAVADMIN 132/26"
+    Check DueKey(ReportsDueItems(#7/1/2026#), "UNRESTRICTED CAPTAIN", "Periodic") <> "", "Captain with no designator exempted"
+    Set roster = RUADDecode(Null): roster("DESG") = "1110"
+    CurrentDb.Execute "UPDATE CommandMember SET RUADData='" & Replace(RUADEncode(roster, "LIMA CAPTAIN"), "'", "''") & "' WHERE MemberID=" & ldo, dbFailOnError
+    Check DueKey(ReportsDueItems(#7/1/2026#), "LIMA CAPTAIN", "Periodic") <> "", "Roster designator did not come first"
+    Set roster = RUADDecode(Null): roster("DESG") = "6110H"
+    CurrentDb.Execute "UPDATE CommandMember SET RUADData='" & Replace(RUADEncode(roster, "LIMA CAPTAIN"), "'", "''") & "' WHERE MemberID=" & ldo, dbFailOnError
+    Check DueKey(ReportsDueItems(#7/1/2026#), "LIMA CAPTAIN", "Periodic") = "", "Roster LDO captain still due"
+    CurrentDb.Execute "INSERT INTO MemberDeparture (MemberID,Basis,ExpectedDate,DepartureState,CreatedBy,CreatedAt,VersionCounter) VALUES (" & ldo & ",'PRD',#2026-08-20#,'Pending'," & MajorAuthor() & ",Now(),1)", dbFailOnError
+    Check DueKey(ReportsDueItems(#7/1/2026#), "LIMA CAPTAIN", "Detachment") <> "", "LDO captain's detachment report not due"
     Check DueFormKind("E6") = "EVAL" And DueFormKind("E7") = "CHIEFEVAL" And DueFormKind("O3") = "FITREP" And DueFormKind("W2") = "FITREP", "Report form by paygrade wrong"
 
     ' Create draft clears the item and links the member.

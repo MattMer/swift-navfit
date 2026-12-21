@@ -343,7 +343,7 @@ Public Function VCategory(ByVal f As Object, Optional ByVal officerBasis As Stri
     ElseIf officerBasis = "Active" Then
         Select Case prefix
             Case "61", "62", "63", "64", "68": VCategory = "Active LDO " & prefix
-            Case "71", "72", "73", "74", "75", "78": VCategory = "Active CWO " & prefix
+            Case "71", "72", "73", "74", "75", "78", "79": VCategory = "Active CWO " & prefix
         End Select
         If Left$(designator, 3) = "651" Or Left$(designator, 3) = "653" Then VCategory = "Active LDO " & Left$(designator, 3)
         If Left$(designator, 3) = "740" Then VCategory = "Active CWO 72"

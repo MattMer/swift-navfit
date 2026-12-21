@@ -54,20 +54,20 @@ End Sub
 'billet's unit writes their reports. No periodic report is due after a
 'confirmed detachment date.
 Public Function ReportsDueItems(Optional ByVal asOf As Date = 0, Optional ByRef missingRank As Long, Optional ByRef crossOut As Long) As Collection
-    Dim items As New Collection, r As DAO.Recordset, d As DAO.Recordset, worn As String, kind As String, y As Long, due As Variant, sorted As New Collection, item As Variant, i As Long, placed As Boolean, departed As Variant
+    Dim items As New Collection, r As DAO.Recordset, d As DAO.Recordset, worn As String, kind As String, designator As String, y As Long, due As Variant, sorted As New Collection, item As Variant, i As Long, placed As Boolean, departed As Variant
     If asOf = 0 Then asOf = Date
     missingRank = 0: crossOut = 0
     'Members are listed by their official report name (PARKER, REESE), as on Recent reports.
     Set r = CurrentDb.OpenRecordset("SELECT MemberID,IIf(Nz(ReportName,'')='',FullName,ReportName) AS ListName,RankRate,RUADData FROM CommandMember WHERE IsArchived=False ORDER BY IIf(Nz(ReportName,'')='',FullName,ReportName)", dbOpenSnapshot)
     Do While Not r.EOF
         worn = ValidationWornPaygrade(Nz(r!RankRate, "")): kind = DueFormKind(worn)
+        If worn = "O6" Then designator = MemberDesignator(r!MemberID) Else designator = ""
         departed = MajorScalar("SELECT Max(ConfirmedDate) FROM MemberDeparture WHERE MemberID=" & r!MemberID & " AND DepartureState='Confirmed'")
         If RUADCrossAssignedOut(r!RUADData) Then
             crossOut = crossOut + 1: kind = ""
         ElseIf Len(worn) = 0 Or Len(kind) = 0 Then
             missingRank = missingRank + 1
-        ElseIf Not ((worn = "E9" Or worn = "W5") And asOf >= #6/3/2026#) Then
-            'Since NAVADMIN 132/26 (3 Jun 2026) E-9 and CWO5 have no Regular periodic report.
+        ElseIf Not PeriodicExempt(worn, designator, asOf) Then
             For y = Year(asOf) - 1 To Year(asOf) + 1
                 due = PeriodicExpectedDate(worn, DateSerial(y, 12, 31), Nz(r!RankRate, ""))
                 If Not IsNull(due) And Not IsNull(departed) Then
