@@ -21,6 +21,7 @@ Begin Form
     FilterOnLoad =0
     AllowLayoutView =0
     NoSaveCTIWhenDisabled =1
+    NoSaveCTIWhenDisabled =1
     Begin
         Begin Label
             BackStyle =0
@@ -50,6 +51,9 @@ Begin Form
             BorderShade =65.0
             GridlineThemeColorIndex =1
             GridlineShade =65.0
+        End
+        Begin Line
+            BorderLineStyle =0
         End
         Begin CommandButton
             TextFontFamily =0
@@ -198,6 +202,210 @@ Begin Form
                 Begin Label
                     Visible = NotDefault
                     OverlapFlags =93
+                    TextFontFamily =34
+                    Left =180
+                    Top =300
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead0"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =300
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =600
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    Left =180
+                    Top =620
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule0"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =620
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =620
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =180
+                    Top =700
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead1"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =700
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1000
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =95
+                    Left =180
+                    Top =1020
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule1"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1020
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1020
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =180
+                    Top =1100
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead2"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1100
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1400
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =95
+                    Left =180
+                    Top =1420
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule2"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1420
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1420
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =180
+                    Top =1500
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead3"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1500
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1800
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =95
+                    Left =180
+                    Top =1820
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule3"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1820
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =1820
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =180
+                    Top =1900
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead4"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1900
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =2200
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =95
+                    Left =180
+                    Top =2220
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule4"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =2220
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =2220
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    TextFontFamily =34
+                    Left =180
+                    Top =2300
+                    Width =11600
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =4205854
+                    Name ="uxSectionHead5"
+                    Caption ="Block"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =2300
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =2600
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Line
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    Left =180
+                    Top =2620
+                    Width =11600
+                    BorderColor =13285543
+                    Name ="uxSectionRule5"
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =2620
+                    LayoutCachedWidth =11780
+                    LayoutCachedHeight =2620
+                End
+                Begin Label
+                    Visible = NotDefault
+                    OverlapFlags =223
                     TextFontFamily =34
                     Left =400
                     Top =250
@@ -373,7 +581,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =6880
@@ -403,7 +611,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =6880
                             Top =1780
@@ -442,7 +650,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =9400
@@ -472,7 +680,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =9400
                             Top =1780
@@ -851,7 +1059,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4880
@@ -879,7 +1087,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =4880
                             Top =980
@@ -918,7 +1126,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =6620
@@ -946,7 +1154,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =6620
                             Top =980
@@ -1609,7 +1817,7 @@ Begin Form
                 End
                 Begin ComboBox
                     RowSourceTypeInt =1
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8660
@@ -1639,7 +1847,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =8660
                             Top =980
@@ -2901,7 +3109,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
-                    OverlapFlags =85
+                    OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =10400
@@ -2931,7 +3139,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =10400
                             Top =980
@@ -3352,7 +3560,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
-                            OverlapFlags =85
+                            OverlapFlags =215
                             TextFontFamily =34
                             Left =9900
                             Top =2600

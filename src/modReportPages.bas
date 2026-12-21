@@ -254,10 +254,18 @@ Private Sub UXFixedGroupBoxes(ByVal f As Access.Form)
   End If
  Next
 End Sub
+'A locked field reads as plain text on the page color rather than a dimmed control.
+'Its value stays in normal ink and can still be selected and read aloud.
+Private Sub UXFixedReadOnly(ByVal c As Access.Control, ByVal readOnly As Boolean)
+ UXVisualSet c, "Locked", readOnly
+ If c.ControlType <> acCheckBox Then UXVisualSet c, "BackColor", UXColor(IIf(readOnly, "Canvas", "Field"))
+End Sub
 Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
  Dim f As Access.Form, row As Variant, parts As Variant, key As String, kind As String, c As Access.Control, l As Access.Control, y As Long, bottom As Long, trait As Boolean, flag As Boolean, comment As Boolean, order As Long
- Dim caption As String, x As Long, w As Long, h As Long
+ Dim caption As String, x As Long, w As Long, h As Long, heads As Long, labelSize As Long, labelGap As Long, charWidth As Long
  Set f = Forms!frmEditor!uxFieldSurface.Form: kind = Nz(Forms!frmEditor!cboKind, "EVAL")
+ 'The Back Page reads in sections like the paper blocks, with 9-point captions.
+ labelSize = IIf(page = 1, 9, 8): labelGap = IIf(page = 1, 250, 230): charWidth = IIf(page = 1, 80, 72)
  f!uxFocusAnchor.SetFocus
  For Each c In f.Controls
   If c.Name <> "uxFocusAnchor" And c.Visible Then c.Visible = False
@@ -273,10 +281,17 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
   If key = "@guidance" Then
    If f.Section(acDetail).Height < y + CLng(parts(4)) + 200 Then f.Section(acDetail).Height = y + CLng(parts(4)) + 200
    Place f, "uxTraitGuidance", CLng(parts(1)), y, CLng(parts(3)), CLng(parts(4))
+  ElseIf key = "@section" Then
+   If UXHasControl(f, "uxSectionHead" & heads) Then
+    UXVisualSet f.Controls("uxSectionHead" & heads), "Caption", parts(5)
+    Place f, "uxSectionHead" & heads, CLng(parts(1)), y, CLng(parts(3)), CLng(parts(4))
+    Place f, "uxSectionRule" & heads, CLng(parts(1)), y + CLng(parts(4)) + 20, CLng(parts(3)), 0
+   End If
+   heads = heads + 1
   ElseIf placedKeys.Exists(key) Then
    Set c = f.Controls(UXFieldControl(key))
    f.Controls("label" & key).Visible = True: c.Visible = True
-   UXVisualSet c, "Locked", locked Or Not UXFieldApplies(key, kind)
+   UXFixedReadOnly c, locked Or Not UXFieldApplies(key, kind)
    If kind = "CHIEFEVAL" And IsTraitKey(key) Then
     Set l = f.Controls("uxChiefGuidance" & Mid$(key, 6))
     UXVisualSet l, "Caption", CatalogueTraitDescription(kind, CLng(Mid$(key, 6)), Nz(Forms!frmEditor.Controls("cbo" & key), "")): l.Visible = True
@@ -290,22 +305,22 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
    x = CLng(parts(1)): w = CLng(parts(3)): h = CLng(parts(4)): caption = UXFieldCaption(key, kind)
    Set l = f.Controls("label" & key): Set c = f.Controls(UXFieldControl(key))
    'Compact rows like the printed form: an 8-point caption line, then the field.
-   UXVisualSet l, "Caption", IIf(comment, "Comment " & Right$(key, 1), Replace(caption, "&", "&&")): UXVisualSet l, "FontSize", 8
+   UXVisualSet l, "Caption", IIf(comment, "Comment " & Right$(key, 1), Replace(caption, "&", "&&")): UXVisualSet l, "FontSize", labelSize
    If flag Then
     Place f, l.Name, x + 350, y, w - 350, 430
     Place f, c.Name, x, y + 40, 280, 280
    Else
     'A caption too long for one line takes two, rising into the gap above its field.
-    Place f, l.Name, x, IIf(w < Len(caption) * 72, y - 180, y), IIf(trait, IIf(kind = "CHIEFEVAL", 3300, 4000), w), IIf(comment, 190, IIf(w < Len(caption) * 72, 400, 220))
+    Place f, l.Name, x, IIf(w < Len(caption) * charWidth, y + labelGap - 410 - 30 * (labelSize - 8), y), IIf(trait, IIf(kind = "CHIEFEVAL", 3300, 4000), w), IIf(comment, 190, IIf(w < Len(caption) * charWidth, 400 + 40 * (labelSize - 8), labelGap - 10))
     If trait Then
      Place f, c.Name, IIf(kind = "CHIEFEVAL", 3600, 4400), y, 1000, h
     Else
-     Place f, c.Name, x, y + IIf(comment, 200, 230), w, h
+     Place f, c.Name, x, y + IIf(comment, 200, labelGap), w, h
     End If
    End If
    If c.TabIndex <> order Then c.TabIndex = order
    order = order + 1
-   UXVisualSet c, "Locked", locked Or Not UXFieldApplies(key, kind)
+   UXFixedReadOnly c, locked Or Not UXFieldApplies(key, kind)
    If c.ControlType <> acCheckBox Then UXVisualSet c, "FontName", IIf(comment, "Times New Roman", "Segoe UI"): UXVisualSet c, "FontSize", IIf(comment, 12, 10)
    If trait And kind = "CHIEFEVAL" Then
     Set l = f.Controls("uxChiefGuidance" & Mid$(key, 6))
@@ -326,7 +341,7 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
     Place f, "cmdSnippets", 180, c.Top + c.Height + 700, 3200, 400: UXEnable f!cmdSnippets, Not locked
     Place f, "cmdSpelling", 3500, c.Top + c.Height + 700, 2400, 400: UXEnable f!cmdSpelling, Not locked
    End If
-   Place f, "err" & key, x, y + IIf(trait, 390, IIf(flag, 430, h + 240)), w, 190
+   Place f, "err" & key, x, y + IIf(trait, 390, IIf(flag, 430, h + labelGap + 10)), w, 190
    UXVisualSet f.Controls("err" & key), "FontSize", 8
    UXSurfaceValidate key
    bottom = y + h + IIf(key = "OfficialComments", 1450, 650)

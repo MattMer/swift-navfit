@@ -7280,12 +7280,21 @@
       ]
     },
     "EVAL:1": {
-      "height": 14445,
+      "height": 17805,
       "fields": [
+        {
+          "key": "@section",
+          "x": 180,
+          "y": 180,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 41-42: Career recommendations and rater"
+        },
         {
           "key": "AssignmentRecommendationA",
           "x": 180,
-          "y": 180,
+          "y": 740,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7293,7 +7302,7 @@
         {
           "key": "AssignmentRecommendationB",
           "x": 4100,
-          "y": 180,
+          "y": 740,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7301,7 +7310,7 @@
         {
           "key": "RaterName",
           "x": 8020,
-          "y": 180,
+          "y": 740,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7309,31 +7318,58 @@
         {
           "key": "RaterDate",
           "x": 180,
-          "y": 1110,
+          "y": 1670,
           "w": 11600,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 2600,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 43: Comments on performance"
+        },
+        {
           "key": "OfficialComments",
           "x": 180,
-          "y": 2040,
+          "y": 3160,
           "w": 11600,
           "h": 4860,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 9570,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 44: Qualifications and achievements"
+        },
+        {
           "key": "Qualifications",
           "x": 180,
-          "y": 8450,
+          "y": 10130,
           "w": 11600,
           "h": 855,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 11555,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 45 and 47: Promotion and retention"
+        },
+        {
           "key": "PromotionRecommendation",
           "x": 180,
-          "y": 9875,
+          "y": 12115,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7341,7 +7377,7 @@
         {
           "key": "RetentionYes",
           "x": 4100,
-          "y": 9875,
+          "y": 12115,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7349,15 +7385,24 @@
         {
           "key": "RetentionNo",
           "x": 8020,
-          "y": 9875,
+          "y": 12115,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 13045,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 48-49: Reporting senior address and senior rater"
+        },
+        {
           "key": "ReportingSeniorAddress1",
           "x": 180,
-          "y": 10805,
+          "y": 13605,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7365,7 +7410,7 @@
         {
           "key": "ReportingSeniorAddress2",
           "x": 4100,
-          "y": 10805,
+          "y": 13605,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7373,7 +7418,7 @@
         {
           "key": "ReportingSeniorCity",
           "x": 8020,
-          "y": 10805,
+          "y": 13605,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7381,7 +7426,7 @@
         {
           "key": "ReportingSeniorState",
           "x": 180,
-          "y": 11735,
+          "y": 14535,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7389,7 +7434,7 @@
         {
           "key": "ReportingSeniorZip",
           "x": 4100,
-          "y": 11735,
+          "y": 14535,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7397,7 +7442,7 @@
         {
           "key": "ReportingSeniorPhone",
           "x": 8020,
-          "y": 11735,
+          "y": 14535,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7405,7 +7450,7 @@
         {
           "key": "ReportingSeniorDSN",
           "x": 180,
-          "y": 12665,
+          "y": 15465,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7413,7 +7458,7 @@
         {
           "key": "SeniorRaterName",
           "x": 4100,
-          "y": 12665,
+          "y": 15465,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7421,15 +7466,24 @@
         {
           "key": "SeniorRaterDate",
           "x": 8020,
-          "y": 12665,
+          "y": 15465,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 16395,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 51: Statement"
+        },
+        {
           "key": "StatementYes",
           "x": 180,
-          "y": 13595,
+          "y": 16955,
           "w": 5720,
           "h": 360,
           "trait": false
@@ -7437,7 +7491,7 @@
         {
           "key": "StatementNo",
           "x": 6060,
-          "y": 13595,
+          "y": 16955,
           "w": 5720,
           "h": 360,
           "trait": false
@@ -7962,20 +8016,38 @@
       ]
     },
     "CHIEFEVAL:1": {
-      "height": 9990,
+      "height": 12230,
       "fields": [
+        {
+          "key": "@section",
+          "x": 180,
+          "y": 180,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 40: Comments on performance"
+        },
         {
           "key": "OfficialComments",
           "x": 180,
-          "y": 180,
+          "y": 740,
           "w": 11600,
           "h": 1830,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 4120,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 41-42: Promotion, rater and summary ranking"
+        },
+        {
           "key": "PromotionRecommendation",
           "x": 180,
-          "y": 3560,
+          "y": 4680,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7983,7 +8055,7 @@
         {
           "key": "RaterName",
           "x": 4100,
-          "y": 3560,
+          "y": 4680,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7991,7 +8063,7 @@
         {
           "key": "RaterDate",
           "x": 8020,
-          "y": 3560,
+          "y": 4680,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -7999,15 +8071,24 @@
         {
           "key": "SummaryRank",
           "x": 180,
-          "y": 4490,
+          "y": 5610,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 6540,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 47-49: Retention, statement and senior rater"
+        },
+        {
           "key": "RetentionYes",
           "x": 180,
-          "y": 5420,
+          "y": 7100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8015,7 +8096,7 @@
         {
           "key": "RetentionNo",
           "x": 4100,
-          "y": 5420,
+          "y": 7100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8023,7 +8104,7 @@
         {
           "key": "StatementYes",
           "x": 8020,
-          "y": 5420,
+          "y": 7100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8031,7 +8112,7 @@
         {
           "key": "StatementNo",
           "x": 180,
-          "y": 6070,
+          "y": 7750,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8039,7 +8120,7 @@
         {
           "key": "SeniorRaterName",
           "x": 4100,
-          "y": 6070,
+          "y": 7750,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8047,15 +8128,24 @@
         {
           "key": "SeniorRaterDate",
           "x": 8020,
-          "y": 6070,
+          "y": 7750,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 8680,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 51: Reporting senior address; career recommendations"
+        },
+        {
           "key": "ReportingSeniorAddress1",
           "x": 180,
-          "y": 7000,
+          "y": 9240,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8063,7 +8153,7 @@
         {
           "key": "ReportingSeniorAddress2",
           "x": 4100,
-          "y": 7000,
+          "y": 9240,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8071,7 +8161,7 @@
         {
           "key": "ReportingSeniorCity",
           "x": 8020,
-          "y": 7000,
+          "y": 9240,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8079,7 +8169,7 @@
         {
           "key": "ReportingSeniorState",
           "x": 180,
-          "y": 7930,
+          "y": 10170,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8087,7 +8177,7 @@
         {
           "key": "ReportingSeniorZip",
           "x": 4100,
-          "y": 7930,
+          "y": 10170,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8095,7 +8185,7 @@
         {
           "key": "ReportingSeniorPhone",
           "x": 8020,
-          "y": 7930,
+          "y": 10170,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8103,7 +8193,7 @@
         {
           "key": "ReportingSeniorDSN",
           "x": 180,
-          "y": 8860,
+          "y": 11100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8111,7 +8201,7 @@
         {
           "key": "AssignmentRecommendationA",
           "x": 4100,
-          "y": 8860,
+          "y": 11100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8119,7 +8209,7 @@
         {
           "key": "AssignmentRecommendationB",
           "x": 8020,
-          "y": 8860,
+          "y": 11100,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8475,12 +8565,21 @@
       ]
     },
     "FITREP:1": {
-      "height": 13300,
+      "height": 16100,
       "fields": [
+        {
+          "key": "@section",
+          "x": 180,
+          "y": 180,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 40: Career recommendations"
+        },
         {
           "key": "AssignmentRecommendationA",
           "x": 180,
-          "y": 180,
+          "y": 740,
           "w": 5720,
           "h": 360,
           "trait": false
@@ -8488,23 +8587,41 @@
         {
           "key": "AssignmentRecommendationB",
           "x": 6060,
-          "y": 180,
+          "y": 740,
           "w": 5720,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 1670,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 41: Comments on performance"
+        },
+        {
           "key": "OfficialComments",
           "x": 180,
-          "y": 1110,
+          "y": 2230,
           "w": 11600,
           "h": 4860,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 8640,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Block 42: Promotion recommendation and rater"
+        },
+        {
           "key": "PromotionRecommendation",
           "x": 180,
-          "y": 7520,
+          "y": 9200,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8512,7 +8629,7 @@
         {
           "key": "RaterName",
           "x": 4100,
-          "y": 7520,
+          "y": 9200,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8520,15 +8637,24 @@
         {
           "key": "RaterDate",
           "x": 8020,
-          "y": 7520,
+          "y": 9200,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 10130,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 44-46: Reporting senior address and statement"
+        },
+        {
           "key": "ReportingSeniorAddress1",
           "x": 180,
-          "y": 8450,
+          "y": 10690,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8536,7 +8662,7 @@
         {
           "key": "ReportingSeniorAddress2",
           "x": 4100,
-          "y": 8450,
+          "y": 10690,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8544,7 +8670,7 @@
         {
           "key": "ReportingSeniorCity",
           "x": 8020,
-          "y": 8450,
+          "y": 10690,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8552,7 +8678,7 @@
         {
           "key": "ReportingSeniorState",
           "x": 180,
-          "y": 9380,
+          "y": 11620,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8560,7 +8686,7 @@
         {
           "key": "ReportingSeniorZip",
           "x": 4100,
-          "y": 9380,
+          "y": 11620,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8568,7 +8694,7 @@
         {
           "key": "ReportingSeniorPhone",
           "x": 8020,
-          "y": 9380,
+          "y": 11620,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8576,7 +8702,7 @@
         {
           "key": "ReportingSeniorDSN",
           "x": 180,
-          "y": 10310,
+          "y": 12550,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8584,7 +8710,7 @@
         {
           "key": "StatementYes",
           "x": 4100,
-          "y": 10310,
+          "y": 12550,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8592,15 +8718,24 @@
         {
           "key": "StatementNo",
           "x": 8020,
-          "y": 10310,
+          "y": 12550,
           "w": 3760,
           "h": 360,
           "trait": false
         },
         {
+          "key": "@section",
+          "x": 180,
+          "y": 13480,
+          "w": 11600,
+          "h": 300,
+          "trait": false,
+          "title": "Blocks 47-49: Retention and senior rater"
+        },
+        {
           "key": "RetentionYes",
           "x": 180,
-          "y": 11240,
+          "y": 14040,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8608,7 +8743,7 @@
         {
           "key": "RetentionNo",
           "x": 4100,
-          "y": 11240,
+          "y": 14040,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8616,7 +8751,7 @@
         {
           "key": "SeniorRaterName",
           "x": 8020,
-          "y": 11240,
+          "y": 14040,
           "w": 3760,
           "h": 360,
           "trait": false
@@ -8624,7 +8759,7 @@
         {
           "key": "SeniorRaterDate",
           "x": 180,
-          "y": 12170,
+          "y": 14970,
           "w": 11600,
           "h": 360,
           "trait": false

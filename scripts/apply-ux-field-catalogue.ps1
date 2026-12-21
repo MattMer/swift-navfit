@@ -56,7 +56,7 @@ $uxModule.Add('Public Function CataloguePageRows(ByVal kind As String, ByVal pag
 $uxModule.Add('Dim result As New Collection: Select Case kind & ":" & page')
 foreach($layout in $fieldDefinitions.fixedLayout.PSObject.Properties){
     $uxModule.Add('Case "'+$layout.Name+'"')
-    foreach($field in $layout.Value.fields){$uxModule.Add('result.Add "'+$field.key+'|'+$field.x+'|'+$field.y+'|'+$field.w+'|'+$field.h+'"')}
+    foreach($field in $layout.Value.fields){$uxModule.Add('result.Add "'+$field.key+'|'+$field.x+'|'+$field.y+'|'+$field.w+'|'+$field.h+$(if($field.title){'|'+$field.title.Replace('"','""')})+'"')}
 }
 $uxModule.Add('End Select: Set CataloguePageRows = result: End Function')
 $uxModule.Add('Public Function UXSectionName(ByVal section As Long) As String')

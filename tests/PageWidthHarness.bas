@@ -12,7 +12,7 @@ Public Function TestPageWidth() As String
    If Not UXSelectSection(IIf(page = 0, 0, 5)) Then Err.Raise 5, , "Page open failed"
    For Each row In ReportPageRows(CStr(kind), page)
     parts = Split(CStr(row), "|")
-    If parts(0) <> "@guidance" Then
+    If Left$(parts(0), 1) <> "@" Then
      Set c = s.Controls(UXFieldControl(CStr(parts(0))))
      If c.Left + c.Width > 12200 Then Err.Raise 5, , "Field exceeds paper extent: " & c.Name
      n = n + 1

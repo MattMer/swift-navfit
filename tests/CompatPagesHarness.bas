@@ -20,7 +20,7 @@ Public Function TestCompatPages() As String
    Check UXSelectSection(IIf(page = 0, 0, 5)), "Page could not open: " & f!uxError.Caption
    For Each row In ReportPageRows(CStr(kind), page)
     key = Split(CStr(row), "|")(0)
-    If key <> "@guidance" Then Check s.Controls(UXFieldControl(key)).Visible, "Field missing on correct page: " & kind & " " & key
+    If Left$(key, 1) <> "@" Then Check s.Controls(UXFieldControl(key)).Visible, "Field missing on correct page: " & kind & " " & key
    Next
   Next
   For Each row In Array("Trait33", "Trait34", "Trait35", "Trait36", "Trait37", "Trait38", "Trait39")
