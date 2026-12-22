@@ -14,7 +14,7 @@ It is meant to replace the spreadsheets, emailed copies, repeated data entry, an
 
 The 65-page user guide covers setup, drafting, notes, validation, summary groups, RSCA, review, exchange with NAVFIT98A, recovery, and upgrades.
 
-![A tour of Swift NAVFIT: the Overview, the Reports list, the report editor, validation findings with their citations, a summary group's member table, My Work, and the built-in EVALMAN](docs/images/swift-navfit-tour.gif)
+![Swift NAVFIT catching a mistake: a trait mark entered as 2.0 on a Must Promote EVAL raises a validation issue with PERS-32 code 46B, one click opens the block, and correcting the mark to 3.0 clears the issue](docs/images/swift-navfit-catch-the-mistake.gif)
 
 *Screenshots use the Demo's made-up data.*
 
