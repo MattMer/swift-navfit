@@ -44,7 +44,7 @@ The 65-page user guide covers setup, drafting, notes, validation, summary groups
 - **Rack and stack:** edit every member's trait marks, recommendations and CHIEFEVAL summary ranks (block 42) in one table, compare ITA with prior reports, see each member's report notes beside the table, and stage proposed changes for review before applying them. Choose a group's members from the command directory, at the group's paygrade, and Swift creates their drafts.
 - **Reporting seniors and RSCA:** start a senior from the member directory, see each paygrade's RSCA history with every summary group posted to it and export it to Excel, see a group's current RSCA beside its PSG RSCA, keep exact totals apart from estimates, and choose a group's baseline deliberately. A group defaults to its senior's latest RSCA for the paygrade, and a senior's first group at a paygrade starts its RSCA from that group.
 - **Midterm counseling:** track who is due, record sessions, and carry blocks 30–31 into the next report.
-- **Rosters and departures:** import the command's NRRM or MNA roster. Matched profiles take the roster's values, and a blank roster cell never clears one. Members missing from a newer complete roster, or near their PRD, are flagged as departing for you to confirm. Cross-assigned members are left out of reports due, and a departure date can be entered on the member's profile.
+- **Rosters and departures:** import the command's NRRM or MNA roster. Each row shows what importing it will change. Rows that need your choice, such as a possible name change, are skipped until you settle them. Matched profiles take the roster's values, and a blank roster cell never clears one. Members missing from a newer complete roster, or near their PRD, are flagged as departing for you to confirm. Cross-assigned members are left out of reports due, and a departure date can be entered on the member's profile.
 - **Reports due:** the home screen lists members with periodic or detachment reports coming due, and clears each one once its draft exists. Select several to create their drafts and a summary group in one step, after checking its name, type, paygrade and senior.
 - **People from the directory:** fill the rater, senior rater and counselor from the member directory, add contributors from it, and remove contributors who leave.
 
@@ -100,15 +100,15 @@ Reference links such as NavyWriter open a website only when you select them and 
 
 **You need Windows and full desktop Microsoft Access.** The free Access Runtime is not supported.
 
-### Current release: 0.61.0
+### Current release: 0.62.0
 
-Download from the [0.61.0 release page](https://github.com/MattMer/swift-navfit/releases/tag/v0.61.0), which lists each file's SHA-256 hash. Get the zip (or email it to your Navy account) and extract it to one folder on the workstation you'll use.
+Download from the [0.62.0 release page](https://github.com/MattMer/swift-navfit/releases/tag/v0.62.0), which lists each file's SHA-256 hash. Get the zip (or email it to your Navy account) and extract it to one folder on the workstation you'll use.
 
 **First run:** in the application file's **Properties**, tick **Unblock**. Open it, choose **OK** on the blocked-content message, then **Enable Content**. [More in the user guide](docs/Swift_NAVFIT_User_Guide.md#22-create-a-new-workspace).
 
-- **Swift_NAVFIT_0.61.0.zip:** everything below plus the user guide.
-- **Swift_NAVFIT_0.61.0.accdb:** the application. On first use it makes your data file, `Swift NAVFIT data.accdb`, beside it. Start real work here.
-- **Swift_NAVFIT_Demo_0.61.0.accdb** with **Swift_NAVFIT_Demo_data_0.61.0.accdb:** made-up members, reports, and groups for practice. Keep both in the same folder and never put real data in them.
+- **Swift_NAVFIT_0.62.0.zip:** everything below plus the user guide.
+- **Swift_NAVFIT_0.62.0.accdb:** the application. On first use it makes your data file, `Swift NAVFIT data.accdb`, beside it. Start real work here.
+- **Swift_NAVFIT_Demo_0.62.0.accdb** with **Swift_NAVFIT_Demo_data_0.62.0.accdb:** made-up members, reports, and groups for practice. Keep both in the same folder and never put real data in them.
 
 > **Not yet tested:**
 > 1. screen readers (NVDA and JAWS);
