@@ -267,7 +267,7 @@ Public Function UXStatusRole(ByVal caption As String, ByVal key As String) As St
   UXStatusRole = "Success"
  ElseIf key = "uxerror" Or key Like "err*" Or InStr(text, "failed") > 0 Or InStr(text, "not saved") > 0 Or InStr(text, "unavailable") > 0 Then
   UXStatusRole = "Error"
- ElseIf InStr(text, "unsaved") > 0 Or InStr(text, "pending edits") > 0 Or (InStr(text, "issues") > 0 And InStr(text, "0 issues") = 0) Or InStr(text, "scope:") > 0 Or InStr(text, "stale") > 0 Then
+ ElseIf InStr(text, "unsaved") > 0 Or InStr(text, "pending edits") > 0 Or InStr(text, " 1 issue") > 0 Or (InStr(text, "issues") > 0 And InStr(" " & text, " 0 issues") = 0) Or InStr(text, "scope:") > 0 Or InStr(text, "stale") > 0 Then
   UXStatusRole = "Warning"
  ElseIf InStr(text, "saved") > 0 Or InStr(text, "no pending") > 0 Or InStr(text, "approved") > 0 Then
   UXStatusRole = "Success"

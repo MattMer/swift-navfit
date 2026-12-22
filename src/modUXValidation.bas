@@ -180,7 +180,7 @@ Public Function UXLoadValidation() As Boolean
         If selected > 0 Then f!lstIssues = selected Else f!lstIssues = Null
         UXValidationSelection
     End If
-    f!lblCount.Caption = i & " findings. Checks are limited; zero findings does not mean Navy-ready." & IIf(RestrictedChecksOffCount() > 0, " Content checks: " & RestrictedChecksOffCount() & " of " & RestrictedCheckCount() & " turned off.", "")
+    f!lblCount.Caption = UXCountText(i, "finding", "findings") & ". Checks are limited; zero findings does not mean Navy-ready." & IIf(RestrictedChecksOffCount() > 0, " Content checks: " & RestrictedChecksOffCount() & " of " & RestrictedCheckCount() & " turned off.", "")
     UXEnable f!cmdPrevious, pageIndex > 0: UXEnable f!cmdNext, i > (pageIndex + 1) * 50
     f!cmdNext.ControlTipText = "Page " & (pageIndex + 1) & "; 50 findings per page. Full finding and citation appear below."
     UXLoadValidation = True: Exit Function
