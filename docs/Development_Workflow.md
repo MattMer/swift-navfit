@@ -434,26 +434,23 @@ runner supports named parameters through built-in CLIXML for the array-valued
 
 | Suite | Cases by tier | Optional pass-through parameters |
 | --- | --- | --- |
-| `test-directory-management` | core: test-directory-merge. extended: core plus test-directory-batch, test-directory-history, test-ux-directory, test-ux-group-directory, test-ux-group-directory-data | `-DisplayFaultOnly -AdversarialPreviews -SourcePath -CandidatePath -AllowDemoSeed`; `-Tier release -BlankPath -DemoPath [-CurrentFixturesOnly]` runs the former directory release orchestration |
-| `test-member-profiles` | extended: test-member-details, test-party-names, test-report-people, test-promotion-status, test-member-psg, test-counseling, test-ux-prior-grid | `-PersistenceOnly` (party names and report people only; registry supplies it) |
+| `test-directory-management` | core: test-directory-merge. extended: core plus test-directory-batch, test-directory-history, test-ux-directory, test-ux-group-directory | `-DisplayFaultOnly -AdversarialPreviews`; `-Tier release -BlankPath -DemoPath [-CurrentFixturesOnly]` runs the former directory release orchestration |
+| `test-member-profiles` | extended: test-member-details, test-party-names, test-report-people, test-promotion-status, test-member-psg, test-counseling | `-PersistenceOnly` (party names and report people only; registry supplies it) |
 | `test-summary-groups` | extended: test-group-correctness, test-group-exit, test-live-members, test-native-group-discovery, test-ux-group-lifecycle, test-ux-group-reads, test-ux-member-grid, test-ux-native-groups | `-TaskOrders -InstallSource -GroupListBenchmark -BaselinePath -Groups -Members -Trials -DataSourcePath -AdversarialPreviews` |
 | `test-reporting-senior-accounting` | extended: test-reporting-senior, test-rs-directory, test-rs-completion | none |
 | `test-report-field-persistence` | extended: test-administration, test-assessment, test-decision-details, test-service-details | `-PersistenceOnly` (decision details only; registry supplies it) |
 | `test-field-defaults` | extended: test-recursive-defaults | none |
 | `test-report-validation` | extended: test-rules, test-readiness, test-ux-validation, verify-validation-policy | `-InstallSource -InstructionPath` |
-| `test-work-review` | core: test-ux-workflows. extended: core plus test-major, test-major-ui, test-ux-my-work, test-ux-work-inclusion, test-ux-work-refresh, test-wizard-state | `-ChiefComments -InstallSource -PDFPath -CrossWorkflowOnly -ApplyFaultsOnly -SkipUnhandledFailure` |
+| `test-work-review` | core: test-ux-workflows. extended: core plus test-major, test-ux-my-work, test-ux-work-inclusion, test-wizard-state | `-ChiefComments -InstallSource -PDFPath -CrossWorkflowOnly -ApplyFaultsOnly -SkipUnhandledFailure` |
 
-Without the required optional inputs, suites print
-`SKIP: test-ux-group-directory-data needs -SourcePath -CandidatePath`. Policy
-excerpts are checked against `src/evalman.json`; `-InstructionPath` also checks
+Policy excerpts are checked against `src/evalman.json`; `-InstructionPath` also checks
 the fingerprint of the official PDF. Benchmark
 branches keep their original input handling.
 
-Directory release mode retains the original sequence: merge; history, batch,
-UX directory and report navigation; extended artifact verification; extended
-startup with the Demo; report review/history on the Demo; workspace upgrade
-unless current fixtures only; directory merge transfer; Swift data import with
-the same fixture restriction. The merge fixture is still read from
+Directory release mode runs only what ExtendedTest does not: merge, for its
+fixture; report review/history on the Demo; workspace upgrade unless current
+fixtures only; directory merge transfer; Swift data import with the same
+fixture restriction. The merge fixture is still read from
 `build/directory-merge-verification.json`; the orchestration still writes
 `build/directory-merge-release-verification.json` with test logs. Failed cases
 fail the suite and cannot produce a successful release receipt.
@@ -788,10 +785,10 @@ powershell.exe -NoProfile -File scripts/release-check.ps1 -BlankPath "D:\path\ne
 ```
 
 This checks both artifacts against current source, requires all Blank tables
-except AppMetadata to be empty, and runs the existing directory release gate:
-merge/history/UI, retained-schema transfers, populated schema-20/current
-transfers and rejection/rollback. It adds fixed pages, workflow/recovery, group
-exit, engine exactness and canonical message/private-draft transfer. Add
+except AppMetadata to be empty, and runs ExtendedTest once on the Blank. It then
+runs what ExtendedTest cannot: the Demo checks, the directory release gate (every
+supported schema imported, upgrade, transfer, rejection and rollback), engine
+exactness and canonical message/private-draft transfer. Add
 feature-specific suites as needed; this baseline does not replace local PDF
 fixtures, benchmarks or other applicable acceptance.
 

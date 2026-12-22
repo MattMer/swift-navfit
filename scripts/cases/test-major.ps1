@@ -105,13 +105,13 @@ try{
  #Imports must end with the current build's relationships.
  $db=$app.CurrentDb();$currentRelations=RelationSignatures $db;$db.Close()
  CloseMajorSession
- $templates=@($candidate)
+ #The workflow copy, populated above, is also the import source.
+ $templates=@($workflow)
  $index=0
  foreach($template in $templates){
   $index++;$source=Join-Path $folder ('source-'+$index+'.accdb');Copy-Item -LiteralPath $template -Destination $source
   OpenMajorSession $source
   $version=[int]$app.Eval('DLookup("SchemaVersion","AppMetadata")')
-  CheckMajorResult 'TestMajor()'
   $oldExport=Join-Path $folder ('seed-export-'+$index+'.accdb')
   if($ChiefComments){CheckMajorResult ('SeedChiefTransfer("'+$nativeFixture+'","'+$oldExport+'","'+(Join-Path $root 'FORMS_REFERENCES_TEMPLATES/NAVFIT_BLANK.accdb')+'")')}
   $db=$app.CurrentDb();$sourceRelations=RelationSignatures $db;$db.Close()

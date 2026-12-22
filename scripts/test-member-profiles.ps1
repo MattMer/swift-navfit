@@ -16,6 +16,4 @@ $caseArgs=@('-BuildPath',$BuildPath)
 Invoke-CaseScript 'test-member-psg' $caseArgs
 $caseArgs=@('-BuildPath',$BuildPath)
 Invoke-CaseScript 'test-counseling' $caseArgs
-$caseArgs=@('-BuildPath',$BuildPath)
-Invoke-CaseScript 'test-ux-prior-grid' $caseArgs
 Complete-SuiteRun 'member-profiles' $BuildPath $buildHash

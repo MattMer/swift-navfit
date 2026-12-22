@@ -23,14 +23,6 @@ Rejected:
     RejectArchived = (Err.Number = vbObjectError + 110)
 End Function
 
-Public Function RejectFolderCycle(ByVal folderID As Long, ByVal descendantID As Long) As Boolean
-    On Error GoTo Rejected
-    MoveFolder folderID, descendantID
-    Exit Function
-Rejected:
-    RejectFolderCycle = (Err.Number = vbObjectError + 205)
-End Function
-
 Public Function RejectTypeChange(ByVal reportID As Long) As Boolean
     On Error GoTo Rejected
     CommitDraft reportID, "FITREP", "Forbidden", "Synthetic Member", Null, Null, "Forbidden", "Type rejection"

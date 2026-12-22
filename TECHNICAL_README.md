@@ -47,7 +47,7 @@ Development source (*generated*):
 | VBA modules / forms | 134 / 73 |
 | Report fields in the catalogue | 102 |
 | Test suites by tier | 8 core, 19 extended, 3 helper, 2 manual, 1 release |
-| Test cases / VBA test harnesses | 126 / 124 |
+| Test cases / VBA test harnesses | 122 / 121 |
 <!-- end generated:readme-facts -->
 
 ## 2. Purpose and use

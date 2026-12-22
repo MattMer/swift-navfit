@@ -1,4 +1,4 @@
-param([string]$BuildPath,[ValidateSet('core','extended','release')][string]$Tier='core',[switch]$DisplayFaultOnly,[switch]$AdversarialPreviews,[string]$SourcePath,[string]$CandidatePath,[switch]$AllowDemoSeed,[string]$BlankPath,[string]$DemoPath,[switch]$CurrentFixturesOnly)
+param([string]$BuildPath,[ValidateSet('core','extended','release')][string]$Tier='core',[switch]$DisplayFaultOnly,[switch]$AdversarialPreviews,[string]$BlankPath,[string]$DemoPath,[switch]$CurrentFixturesOnly)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'suite-common.ps1')
 if($Tier -eq 'release'){
@@ -28,9 +28,6 @@ if($Tier -eq 'release'){
     NativeCheck 'test-directory-merge' @('-BuildPath',$BlankPath)
     if($script:suiteFailures.Count){Complete-SuiteRun 'directory-management-release' $BlankPath $blankHash}
     $fixture=(Get-Content (Join-Path $root 'build/directory-merge-verification.json') -Raw|ConvertFrom-Json).Fixture
-    foreach($script in @('test-directory-history','test-directory-batch','test-ux-directory','test-report-navigation')){NativeCheck $script @('-BuildPath',$BlankPath)}
-    NativeCheck 'verify-build-artifact' @('-BuildPath',$BlankPath,'-RequireBlank','-Tier','extended')
-    NativeCheck 'test-workspace-startup' @('-BuildPath',$BlankPath,'-Tier','extended','-DemoPath',$DemoPath)
     NativeCheck 'test-report-review-history' @('-BuildPath',$DemoPath)
     if(-not $CurrentFixturesOnly){NativeCheck 'test-workspace-migration' @('-BuildPath',$BlankPath,'-Cases','test-workspace-upgrade','-SourceWorkspacePath',$DemoPath)}
     NativeCheck 'test-workspace-migration' @('-BuildPath',$BlankPath,'-Cases','test-directory-merge-transfer','-SourcePath',$fixture)
@@ -60,12 +57,5 @@ $caseArgs=@('-BuildPath',$BuildPath)
 Invoke-CaseScript 'test-ux-directory' $caseArgs
 $caseArgs=@('-BuildPath',$BuildPath)
 Invoke-CaseScript 'test-ux-group-directory' $caseArgs
-if($SourcePath -and $CandidatePath){
-$caseArgs=@()
-if($PSBoundParameters.ContainsKey('SourcePath')){$caseArgs+=@('-SourcePath',$SourcePath)}
-if($PSBoundParameters.ContainsKey('CandidatePath')){$caseArgs+=@('-CandidatePath',$CandidatePath)}
-if($PSBoundParameters.ContainsKey('AllowDemoSeed')){if($AllowDemoSeed){$caseArgs+='-AllowDemoSeed'}}
-Invoke-CaseScript 'test-ux-group-directory-data' $caseArgs
-}else{Write-Output 'SKIP: test-ux-group-directory-data needs -SourcePath -CandidatePath'}
 }
 Complete-SuiteRun 'directory-management' $BuildPath $buildHash

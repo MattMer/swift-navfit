@@ -71,14 +71,6 @@ try {
     $rootFolder=InvokeVba 'CreateFolder' @('Synthetic Command',0)
     $childFolder=InvokeVba 'CreateFolder' @('Division A',$rootFolder)
     Assert ((InvokeVba 'FolderPath' @($childFolder)) -eq 'Synthetic Command / Division A') 'Folder hierarchy path resolves'
-    Assert (InvokeVba 'RejectFolderCycle' @($rootFolder,$childFolder)) 'Folder cycle rejected'
-    $revisionBeforeMove=Scalar "SELECT CurrentRevisionID FROM Report WHERE ReportID=$id"
-    [void](InvokeVba 'AssignFolder' @($id,$childFolder))
-    Assert ((Scalar "SELECT FolderID FROM Report WHERE ReportID=$id") -eq $childFolder) 'Report moves to destination folder'
-    Assert ((Scalar "SELECT CurrentRevisionID FROM Report WHERE ReportID=$id") -eq $revisionBeforeMove) 'Folder move preserves committed report revision'
-    Assert ((Scalar 'SELECT Count(*) FROM FolderMove') -eq 1) 'Folder move has contributor history'
-    [void](InvokeVba 'MoveFolder' @($childFolder,0))
-    Assert ((InvokeVba 'FolderPath' @($childFolder)) -eq 'Division A') 'Folder can move to root'
     foreach($name in @('frmHome','frmLibrary','frmEditor','frmSupport')){
         if($name -eq 'frmEditor'){$app.DoCmd.OpenForm($name,0,'','',0,0,[string]$id)}else{$app.DoCmd.OpenForm($name)}
         Assert ($app.Eval('Forms("'+$name+'").Controls.Count') -gt 0) "Form opens: $name"

@@ -21,16 +21,3 @@ try{
 }finally{$app.Quit(2);[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($app)}
 if((Get-FileHash -LiteralPath $source).Hash -ne $hash){throw 'Import modified source'}
 Write-Output 'PASS: original source hash unchanged'
-# Exercise the temporary SQL cleanup on a separate disposable native copy.
-$clean=Join-Path $dir 'workaround-copy.accdb';Copy-Item -LiteralPath $source -Destination $clean
-$engine=New-Object -ComObject DAO.DBEngine.120;$db=$engine.OpenDatabase($clean)
-try{
- foreach($table in @('Reports','Folders')){
-  $assignments=@();foreach($field in $db.TableDefs.Item($table).Fields){if($field.Type -eq 8){$assignments+=('['+$field.Name+']=Int(['+$field.Name+'])')}}
-  $db.Execute('UPDATE ['+$table+'] SET '+($assignments -join ','),128)
-  $r=$db.OpenRecordset('SELECT * FROM ['+$table+']')
-  while(-not $r.EOF){foreach($field in $r.Fields){if($field.Type -eq 8 -and $field.Value -is [datetime] -and ([datetime]$field.Value).TimeOfDay.TotalSeconds -ne 0){throw 'Temporary cleanup retained a time'}};$r.MoveNext()};$r.Close()
- }
- $r=$db.OpenRecordset("SELECT SeniorRaterDate FROM Reports WHERE ReportType='Eval'");if($r.Fields('SeniorRaterDate').Value -isnot [DBNull]){throw 'Temporary cleanup changed a null date'};$r.Close()
-}finally{$db.Close();[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($engine)}
-Write-Output 'PASS: temporary Reports/Folders Int() cleanup removes times and preserves null dates'

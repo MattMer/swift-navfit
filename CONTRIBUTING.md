@@ -88,7 +88,7 @@ to a file and read it to see where a long run is.
 The trait suite was restored and modernized: it preserves current service,
 rollback and recovery checks without retired checklist UI or a duplicated
 catalogue loop. Current report-tools/narrative/cleanup harnesses cover long
-messages, snippet pending/save behavior, failed folder batches and journal state.
+messages, snippet pending/save behavior, folder batch undo and journal state.
 The standalone review-comment suite, historical foundations runner and old tools
 bundle were retired; git history keeps them. Their retired UI, resolve/reopen and
 source-fixture assumptions are not current acceptance gates. Current adapter/engine suites retain
@@ -311,9 +311,10 @@ folder in the repository.
    date (yyyy-mm-dd) in `src/modSwift.bas`; after the release, return to the next
    `-dev` version with an empty `APP_RELEASE_DATE`. Then build a new Blank and a
    separate synthetic Demo.
-2. Run `scripts/release-check.ps1 -BlankPath <blank> -DemoPath <demo>` plus the
-   feature-specific, data-transfer, rollback and unsupported-source checks that
-   apply.
+2. Run `scripts/release-check.ps1 -BlankPath <blank> -DemoPath <demo>` plus any
+   feature-specific checks that apply. It already runs the full import matrix,
+   with its rollback and unsupported-source checks, and ExtendedTest; do not run
+   them again on the same files.
 3. Make the release files with `scripts/package-release.ps1 -BlankPath <blank>
    -DemoPath <demo> -OutputFolder <folder>`: the
    application `Swift_NAVFIT_<version>.accdb`, and the Demo as a pair,

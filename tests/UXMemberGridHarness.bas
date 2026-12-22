@@ -6,11 +6,16 @@ Private Sub Check(ByVal ok As Boolean, ByVal message As String)
     n = n + 1
 End Sub
 Public Function TestUXMemberGrid() As String
-    Dim id As Long, g As Long, emptyGroup As Long, rev As Long, rows As Access.Form, changes As Object, quiet As Long, notes As Access.Form, text As String
+    Dim id As Long, g As Long, emptyGroup As Long, rev As Long, rows As Access.Form, changes As Object, quiet As Long, notes As Access.Form, text As String, m As Long, marks As Object, b As Long, prior As Long
     On Error GoTo Failed
     ConfigureWorkspace "SYNTHETIC MEMBER GRID", "Tester"
     id = CommitDraft(0, "EVAL", "Member grid", "Synthetic member", #1/1/2026#, #9/30/2026#, "", "Test", "")
     quiet = CommitDraft(0, "EVAL", "Member grid quiet", "Synthetic quiet member", #1/1/2026#, #9/30/2026#, "", "Test", "")
+    m = CLng(DLookup("MemberID", "MemberReport", "ReportID=" & id))
+    LinkReportDirectoryMember id, m, CurrentRevision(id), CLng(DLookup("VersionCounter", "CommandMember", "MemberID=" & m)), "Synthetic confirmed identity"
+    Set marks = CreateObject("Scripting.Dictionary")
+    For b = 33 To 39: marks.Add "Trait" & b, "4.0": Next
+    prior = SavePriorEvaluation(0, 0, m, "EVAL", "IT2", #1/1/2025#, #9/30/2025#, "Promotable", "Observed", marks, "Synthetic check-in evaluation")
     g = CreateSummaryGroup("Member grid", "EVAL", "E5"): AddGroupMember g, id, "E5": AddGroupMember g, quiet, "E5"
     AddReportMessage id, "First grid note": AddReportMessage id, "Second grid note"
     DoCmd.OpenForm "frmUXGroups": Forms!frmUXGroups!lstGroups = g
@@ -26,6 +31,12 @@ Public Function TestUXMemberGrid() As String
     Check IsNull(rows!NoteCount), "A member with no notes shows a count"
     rows.Recordset.FindFirst "ReportID=" & id
     Check rows!NoteCount = 2, "Note count wrong: " & Nz(rows!NoteCount, "blank")
+    ' The prior evaluation shows read-only beside the current values.
+    Check rows!PriorITA = "4.00" And rows!PriorPromotion = "Promotable", "Prior values missing from member grid"
+    Check rows!PriorITA.Locked And rows!PriorPromotion.Locked, "Historical values editable"
+    Check Not rows!PriorITA.Enabled And Not rows!PriorPromotion.Enabled And Not rows!PriorITA.TabStop And Not rows!PriorPromotion.TabStop, "Prior cells can receive focus"
+    Check rows!PriorITA.BackColor = UXColor("Neutral") And rows!PriorPromotion.BackColor = UXColor("Neutral"), "Prior cells lack read-only shading"
+    Check rows!Trait33.Enabled And rows!PromotionRecommendation.Enabled, "Current-value cells were disabled"
     Check Forms!frmUXComparison!uxGroupNotes.Visible And Forms!frmUXComparison!uxGroupNotes.Enabled, "Notes button not available"
     Check UXOpenGroupNotes() And CurrentProject.AllForms("frmUXGroupNotes").IsLoaded, "Group notes did not open"
     Set notes = Forms!frmUXGroupNotes

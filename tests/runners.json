@@ -71,7 +71,7 @@
     "-Tier",
     "extended"
    ],
-   "note": "Core: merge. Extended adds directory cases; data comparison needs -SourcePath -CandidatePath. Release: -Tier release -BlankPath -DemoPath [-CurrentFixturesOnly]."
+   "note": "Core: merge. Extended adds directory cases. Release: -Tier release -BlankPath -DemoPath [-CurrentFixturesOnly]."
   },
   {
    "name": "test-summary-groups",
@@ -98,7 +98,7 @@
     "-Tier",
     "extended"
    ],
-   "note": "Core: workflows. Extended adds major/UI, work queues and wizard state."
+   "note": "Core: workflows. Extended adds major workflows, work queues and wizard state."
   },
   {
    "name": "test-narratives",

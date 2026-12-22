@@ -23,12 +23,12 @@ try {
 $logFolder=Join-Path $root ('build/workflow/release-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[guid]::NewGuid())
 [void](New-Item -ItemType Directory -Path $logFolder)
 $script:workflowResults=[Collections.Generic.List[object]]::new()
-InvokeSwiftWorkflowStep 'test-source-contracts' @() $logFolder
 InvokeSwiftWorkflowStep 'verify-build-artifact' @('-BuildPath',$blank.Path,'-RequireBlank') $logFolder
 InvokeSwiftWorkflowStep 'verify-build-artifact' @('-BuildPath',$demo.Path) $logFolder
-InvokeSwiftWorkflowStep 'test-workspace-startup' @('-BuildPath',$blank.Path,'-Tier','extended','-DemoPath',$demo.Path) $logFolder
-InvokeSwiftWorkflowStep 'test-report-navigation' @('-BuildPath',$blank.Path) $logFolder
-#Navigation cases expect a blank workspace; the Demo gets its own startup and launch checks.
+#ExtendedTest starts with the static source contracts, then runs every suite of the
+#extended tier on the Blank. Later steps are only what that tier lacks: the Demo, imports.
+InvokeSwiftWorkflowStep 'develop' @('-Action','ExtendedTest','-BuildPath',$blank.Path) $logFolder
+InvokeSwiftWorkflowStep 'cases/test-ux-demo' @('-BuildPath',$demo.Path) $logFolder
 InvokeSwiftWorkflowStep 'cases/test-ux-startup' @('-BuildPath',$demo.Path) $logFolder
 InvokeSwiftWorkflowStep 'cases/test-preview-launch' @('-BuildPath',$demo.Path) $logFolder
 $directoryArguments=@('-Tier','release','-BlankPath',$blank.Path,'-DemoPath',$demo.Path)
@@ -41,11 +41,7 @@ if($migration.Status -ne 'PASS' -or (Compare-Object $expectedSchemas @($migratio
 foreach($guard in @('Rollback','ChangedSourceRejected','PopulatedTargetRejected','UnknownTableRejected','FutureSchemaRejected','OldSchemaRejected','UIEntryPointTested')){
     if($migration.$guard -ne $true){throw ('Missing release migration guard: '+$guard)}
 }
-foreach($suite in @('test-workspace-startup','test-report-pages','test-work-review','test-summary-groups')){
-    InvokeSwiftWorkflowStep $suite @('-BuildPath',$blank.Path) $logFolder
-}
 InvokeSwiftWorkflowStep 'test-import-engine' @('-BuildPath',$blank.Path,'-Tier','release','-SourcePath',$demo.Path) $logFolder
-InvokeSwiftWorkflowStep 'develop' @('-Action','ExtendedTest','-BuildPath',$blank.Path) $logFolder
 InvokeSwiftWorkflowStep 'test-workspace-migration' @('-BuildPath',$blank.Path,'-Cases','test-report-message-import','-DemoPath',$demo.Path) $logFolder
 foreach($artifact in @($blank,$demo)){
     if((GetSwiftWorkflowArtifact $artifact.Path).SHA256 -ne $artifact.SHA256){throw ('Release checks changed '+$artifact.Path)}

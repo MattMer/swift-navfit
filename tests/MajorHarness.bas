@@ -288,7 +288,7 @@ End Function
 ' Exercise the current comparison and the retained hidden workbench adapter;
 ' opening the retired visible workbench route is not a supported test setup.
 Public Function TestMajorAliasViews() As String
-    Dim groupID As Long, reportID As Long, snapshot As Long, meeting As Long, proposal As Long, batch As Long, revision As Long, header As Long, f As Access.Form, changes As Object
+    Dim groupID As Long, reportID As Long, snapshot As Long, meeting As Long, proposal As Long, batch As Long, revision As Long, header As Long, f As Access.Form, changes As Object, text As String
     On Error GoTo Failed
     groupID = DMin("GroupID", "SummaryGroup"): reportID = DMin("ReportID", "GroupMember", "GroupID=" & groupID)
     Set changes = CreateObject("Scripting.Dictionary"): changes.Add "Trait33", "4.0"
@@ -311,11 +311,12 @@ Public Function TestMajorAliasViews() As String
     DoCmd.OpenForm "frmMajorWorkbench", , , , , acHidden, "ContextOnly"
     Check LoadMajorWorkbench(), "Hidden compatibility adapter failed"
     Set f = Forms!frmMajorWorkbench
-    batch = PreviewFieldBatch(CStr(reportID), "Title", "Synthetic alias batch", "Synthetic view check")
+    text = "Synthetic long value " & String$(5000, "x") & " END OF VALUE"
+    batch = PreviewFieldBatch(CStr(reportID), "OfficialComments", text, "Synthetic view check")
     f!cboBatch = batch
     Check MajorAction("ShowBatch") And f!lstDetails.ListCount - Abs(f!lstDetails.ColumnHeads) = 1, "Batch alias list failed"
     header = Abs(f!lstDetails.ColumnHeads): f!lstDetails.Selected(header) = True
-    Check ShowMajorDetails() And InStr(f!txtDetail, "Synthetic alias batch") > 0, "Batch alias detail failed"
+    Check ShowMajorDetails() And InStr(Nz(f!txtDetail, ""), text) > 0, "Batch detail missing or cut short"
     f!cboMeeting = meeting
     Check MajorAction("ShowProposals") And f!lstDetails.ListCount - Abs(f!lstDetails.ColumnHeads) = 1, "Workbench proposal alias list failed"
     Check CLng(f!lstDetails.Column(5, Abs(f!lstDetails.ColumnHeads))) = revision, "Workbench proposal lost base RevisionID"

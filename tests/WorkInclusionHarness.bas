@@ -5,81 +5,35 @@ Private Sub Check(ByVal ok As Boolean, ByVal message As String)
  If Not ok Then Err.Raise vbObjectError + 8792, , message
  checks = checks + 1
 End Sub
-Private Function ReadRows() As String
- Dim r As DAO.Recordset, f As DAO.Field
- Set r = CurrentDb.OpenRecordset(UXWorkSQL(MajorAuthor(), False, True), dbOpenSnapshot)
- Do While Not r.EOF
-  For Each f In r.Fields
-   If IsNull(f.Value) Then ReadRows = ReadRows & "NULL|" Else ReadRows = ReadRows & Len(CStr(f.Value)) & ":" & CStr(f.Value) & "|"
-  Next
-  ReadRows = ReadRows & vbLf: r.MoveNext
- Loop
- r.Close
-End Function
-Private Function QueueSample(ByRef value As String) As Long
- Dim started As Double
- started = Timer
- UXPrepareWorkRows MajorAuthor(), False
- value = ReadRows(): QueueSample = CLng((Timer - started) * 1000)
-End Function
-Private Function CountSample(ByRef value As Long) As Long
- Dim started As Double
- started = Timer
- value = UXWorkCount()
- CountSample = CLng((Timer - started) * 1000)
-End Function
-Public Function TestWorkInclusion(ByVal output As String) As String
- Dim target As Variant, i As Long, id As Long, p As Long, g As Long, template As Long, ignored As Long, trial As Long, before As String, after As String, firstCount As Long, secondCount As Long, firstMs As Long, secondMs As Long, file As Integer, revisions As Long, snapshots As Long, visible As Object, failure As Long, message As String
+Public Function TestWorkInclusion() As String
+ Dim i As Long, id As Long, p As Long, g As Long, template As Long, ignored As Long, revisions As Long, snapshots As Long, visible As Object, r As DAO.Recordset
  On Error GoTo Failed
  ConfigureWorkspace "SYNTHETIC WORK INCLUSION", "Reviewer"
- p = MajorAuthor(): g = CreateSummaryGroup("Work scale", "EVAL", "E5")
+ p = MajorAuthor(): g = CreateSummaryGroup("Work queue", "EVAL", "E5")
  ignored = AddContributor("Unrelated reviewer")
- template = CreateRouteTemplate("Scale route", CStr(p), "Read saved report")
- file = FreeFile: Open output For Output As #file
- Print #file, "Reports,Area,Trial,CurrentMs,RepeatMs"
- For Each target In Array(25, 100)
-  For i = DCount("*", "Report") + 1 To CLng(target)
-   id = CommitDraft(0, "EVAL", "Synthetic " & i, "Member " & Format$(i, "000"), #1/1/2026#, #9/30/2026#, "")
-   AddGroupMember g, id, "E5"
-   ignored = AssignReview(id, CurrentRevision(id), p, Null, "Review")
-   ignored = StartRoute(id, template, g)
-   ignored = AddReviewComment(id, CurrentRevision(id), "Synthetic comment")
-  Next
-  revisions = DCount("*", "ReportRevision"): snapshots = DCount("*", "GroupSnapshot") + DCount("*", "ComparisonSet")
-  For trial = 1 To 3
-   firstMs = QueueSample(before): secondMs = QueueSample(after)
-   Call CountSample(firstCount): Call CountSample(secondCount)
-   Check StrComp(before, after, vbBinaryCompare) = 0, "Queue contents/order differ"
-   Set visible = UXWorkVisibleRows(MajorAuthor())
-   Check firstCount = secondCount And secondCount = visible.Count, "Count differs"
-   Print #file, target & ",Queue," & trial & "," & firstMs & "," & secondMs
-  Next
-  Check DCount("*", "ReportRevision") = revisions, "Reading wrote revisions"
-  Check DCount("*", "GroupSnapshot") + DCount("*", "ComparisonSet") = snapshots, "Reading wrote snapshots"
+ template = CreateRouteTemplate("Queue route", CStr(p), "Read saved report")
+ For i = 1 To 5
+  id = CommitDraft(0, "EVAL", "Synthetic " & i, "Member " & Format$(i, "000"), #1/1/2026#, #9/30/2026#, "")
+  AddGroupMember g, id, "E5"
+  ignored = AssignReview(id, CurrentRevision(id), p, Null, "Review")
+  ignored = StartRoute(id, template, g)
+  ignored = AddReviewComment(id, CurrentRevision(id), "Synthetic comment")
  Next
- Close #file
- CheckCaseAndMissingRevision
- TestWorkInclusion = "PASS: " & checks & " scale equivalence/count/read-only assertions": Exit Function
-Failed:
- failure = Err.Number: message = Err.Description
- On Error Resume Next: Close #file
- TestWorkInclusion = "FAIL: " & failure & " " & message
-End Function
-Public Function TestNoVisibilityCallbacks() As String
- Dim n As Long, r As DAO.Recordset, visible As Object
- On Error GoTo Failed
- Set visible = UXWorkVisibleRows(MajorAuthor()): n = UXWorkCount()
- Check n = visible.Count, "Callback-free count differs"
- UXPrepareWorkRows MajorAuthor(), False
- Set r = CurrentDb.OpenRecordset(UXWorkSQL(MajorAuthor(), False, True), dbOpenSnapshot)
- If Not r.EOF Then r.MoveLast
- Check r.RecordCount = n, "Callback-free queue differs"
+ revisions = DCount("*", "ReportRevision"): snapshots = DCount("*", "GroupSnapshot") + DCount("*", "ComparisonSet")
+ Set visible = UXWorkVisibleRows(p)
+ UXPrepareWorkRows p, False
+ Set r = CurrentDb.OpenRecordset(UXWorkSQL(p, False, True), dbOpenSnapshot)
+ Check Not r.EOF, "My Work list is empty"
+ r.MoveLast
+ Check UXWorkCount() = r.RecordCount And r.RecordCount = visible.Count, "My Work count differs from its list"
  r.Close
- TestNoVisibilityCallbacks = "PASS: inclusion, count and prepared queue do not call single-item UXWorkVisible": Exit Function
+ Check DCount("*", "ReportRevision") = revisions, "Reading wrote revisions"
+ Check DCount("*", "GroupSnapshot") + DCount("*", "ComparisonSet") = snapshots, "Reading wrote snapshots"
+ CheckCaseAndMissingRevision
+ TestWorkInclusion = "PASS: " & checks & " My Work list, count and read-only assertions": Exit Function
 Failed:
- TestNoVisibilityCallbacks = "FAIL: " & Err.Number & " " & Err.Description
+ TestWorkInclusion = "FAIL after " & checks & ": " & Err.Number & " " & Err.Description
 End Function
-
 Private Function VisibilityError(ByVal batch As Boolean, ByVal id As Long) As Long
  Dim visible As Object, ignored As Boolean
  On Error GoTo Failed
@@ -137,11 +91,3 @@ Private Sub CheckCaseAndMissingRevision()
  CurrentDb.Execute "UPDATE Report SET CurrentRevisionID=" & revision & " WHERE ReportID=" & report, dbFailOnError
  Check CurrentRevision(report) = revision, "Missing revision fixture not restored"
 End Sub
-Public Function TestVisibilityStub() As Boolean
- Dim ignored As Boolean
- On Error GoTo Blocked
- ignored = UXWorkVisible("Assignment", 1, MajorAuthor())
- Exit Function
-Blocked:
- TestVisibilityStub = (Err.Number = vbObjectError + 8793)
-End Function

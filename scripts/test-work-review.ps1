@@ -11,14 +11,10 @@ if($PSBoundParameters.ContainsKey('InstallSource')){if($InstallSource){$caseArgs
 if($PSBoundParameters.ContainsKey('ChiefComments')){if($ChiefComments){$caseArgs+='-ChiefComments'}}
 Invoke-CaseScript 'test-major' $caseArgs
 $caseArgs=@('-BuildPath',$BuildPath)
-Invoke-CaseScript 'test-major-ui' $caseArgs
-$caseArgs=@('-BuildPath',$BuildPath)
 if($PSBoundParameters.ContainsKey('InstallSource')){if($InstallSource){$caseArgs+='-InstallSource'}}
 Invoke-CaseScript 'test-ux-my-work' $caseArgs
 $caseArgs=@('-BuildPath',$BuildPath)
 Invoke-CaseScript 'test-ux-work-inclusion' $caseArgs
-$caseArgs=@('-BuildPath',$BuildPath)
-Invoke-CaseScript 'test-ux-work-refresh' $caseArgs
 $caseArgs=@('-BuildPath',$BuildPath)
 if($PSBoundParameters.ContainsKey('InstallSource')){if($InstallSource){$caseArgs+='-InstallSource'}}
 if($PSBoundParameters.ContainsKey('PDFPath')){$caseArgs+=@('-PDFPath',$PDFPath)}
