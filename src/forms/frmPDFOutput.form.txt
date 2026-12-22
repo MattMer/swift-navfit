@@ -175,10 +175,10 @@ Begin Form
                     OverlapFlags =87
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2100
-                    Top =850
-                    Width =3400
-                    Height =400
+                    Left =2500
+                    Top =870
+                    Width =3000
+                    Height =360
                     FontSize =10
                     Name ="cboSource"
                     RowSourceType ="Value List"
@@ -186,10 +186,10 @@ Begin Form
                     AfterUpdate ="=PDFOutputRefreshPreview()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2100
-                    LayoutCachedTop =850
+                    LayoutCachedLeft =2500
+                    LayoutCachedTop =870
                     LayoutCachedWidth =5500
-                    LayoutCachedHeight =1250
+                    LayoutCachedHeight =1230
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -197,15 +197,15 @@ Begin Form
                             TextFontFamily =34
                             Left =300
                             Top =900
-                            Width =1800
+                            Width =2050
                             Height =300
                             FontSize =10
                             Name ="lblSource"
-                            Caption ="Capture values"
+                            Caption ="Values from"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =300
                             LayoutCachedTop =900
-                            LayoutCachedWidth =2100
+                            LayoutCachedWidth =2350
                             LayoutCachedHeight =1200
                             ThemeFontIndex =-1
                         End
@@ -216,10 +216,10 @@ Begin Form
                     OverlapFlags =87
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2100
-                    Top =1950
-                    Width =5400
-                    Height =400
+                    Left =2500
+                    Top =1970
+                    Width =5000
+                    Height =360
                     FontSize =10
                     Name ="cboISIC"
                     ColumnWidths ="0;5400"
@@ -229,10 +229,10 @@ Begin Form
                     RowSource =""
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2100
-                    LayoutCachedTop =1950
+                    LayoutCachedLeft =2500
+                    LayoutCachedTop =1970
                     LayoutCachedWidth =7500
-                    LayoutCachedHeight =2350
+                    LayoutCachedHeight =2330
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -240,7 +240,7 @@ Begin Form
                             TextFontFamily =34
                             Left =300
                             Top =1975
-                            Width =1750
+                            Width =2150
                             Height =350
                             FontSize =10
                             Name ="lblISIC"
@@ -248,7 +248,7 @@ Begin Form
                             FontName ="Segoe UI"
                             LayoutCachedLeft =300
                             LayoutCachedTop =1975
-                            LayoutCachedWidth =2050
+                            LayoutCachedWidth =2450
                             LayoutCachedHeight =2325
                             ThemeFontIndex =-1
                         End
@@ -261,9 +261,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =11000
-                    Top =1950
+                    Top =1970
                     Width =1600
-                    Height =400
+                    Height =360
                     FontSize =10
                     Name ="cboOnTime"
                     ColumnCount =1
@@ -273,9 +273,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =11000
-                    LayoutCachedTop =1950
+                    LayoutCachedTop =1970
                     LayoutCachedWidth =12600
-                    LayoutCachedHeight =2350
+                    LayoutCachedHeight =2330
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -304,9 +304,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =7200
-                    Top =850
+                    Top =870
                     Width =3400
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =1
                     Name ="cboFormat"
@@ -315,9 +315,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =7200
-                    LayoutCachedTop =850
+                    LayoutCachedTop =870
                     LayoutCachedWidth =10600
-                    LayoutCachedHeight =1250
+                    LayoutCachedHeight =1230
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -340,6 +340,7 @@ Begin Form
                     End
                 End
                 Begin CheckBox
+                    DefaultValue ="False"
                     OverlapFlags =85
                     Left =11000
                     Top =880
@@ -377,19 +378,19 @@ Begin Form
                     OverlapFlags =87
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =2100
-                    Top =1400
-                    Width =9000
-                    Height =450
+                    Left =2500
+                    Top =1445
+                    Width =8600
+                    Height =360
                     FontSize =10
                     TabIndex =5
                     Name ="txtFolder"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2100
-                    LayoutCachedTop =1400
+                    LayoutCachedLeft =2500
+                    LayoutCachedTop =1445
                     LayoutCachedWidth =11100
-                    LayoutCachedHeight =1850
+                    LayoutCachedHeight =1805
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -397,7 +398,7 @@ Begin Form
                             TextFontFamily =34
                             Left =300
                             Top =1450
-                            Width =1800
+                            Width =2050
                             Height =300
                             FontSize =10
                             Name ="lblFolder"
@@ -405,7 +406,7 @@ Begin Form
                             FontName ="Segoe UI"
                             LayoutCachedLeft =300
                             LayoutCachedTop =1450
-                            LayoutCachedWidth =2100
+                            LayoutCachedWidth =2350
                             LayoutCachedHeight =1750
                             ThemeFontIndex =-1
                         End
@@ -449,7 +450,7 @@ Begin Form
                     TabIndex =7
                     Name ="lstReports"
                     RowSourceType ="Value List"
-                    ColumnWidths ="0;2800;1100;2900;6500"
+                    ColumnWidths ="0;3200;1300;2400;6400"
                     AfterUpdate ="=PDFOutputSelectRow()"
                     FontName ="Segoe UI"
 
@@ -485,35 +486,35 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =300
-                    Top =5450
+                    Top =5650
                     Width =13500
-                    Height =2200
+                    Height =2050
                     FontSize =10
                     TabIndex =8
                     Name ="txtFindings"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =300
-                    LayoutCachedTop =5450
+                    LayoutCachedTop =5650
                     LayoutCachedWidth =13800
-                    LayoutCachedHeight =7650
+                    LayoutCachedHeight =7700
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =300
-                            Top =5270
+                            Top =5330
                             Width =13500
-                            Height =160
+                            Height =300
                             FontSize =8
                             Name ="lblFindings"
                             Caption ="Findings and output information"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =300
-                            LayoutCachedTop =5270
+                            LayoutCachedTop =5330
                             LayoutCachedWidth =13800
-                            LayoutCachedHeight =5430
+                            LayoutCachedHeight =5630
                             ThemeFontIndex =-1
                         End
                     End
@@ -538,7 +539,7 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =3400
+                    Left =3600
                     Top =8775
                     Width =3200
                     Height =550
@@ -549,9 +550,9 @@ Begin Form
                     OnClick ="=PDFOutputPagePreview()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =3400
+                    LayoutCachedLeft =3600
                     LayoutCachedTop =8775
-                    LayoutCachedWidth =6600
+                    LayoutCachedWidth =6800
                     LayoutCachedHeight =9325
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
@@ -564,7 +565,7 @@ Begin Form
                     TextFontFamily =34
                     Left =300
                     Top =8775
-                    Width =3000
+                    Width =3200
                     Height =550
                     FontSize =10
                     TabIndex =9
@@ -575,7 +576,7 @@ Begin Form
 
                     LayoutCachedLeft =300
                     LayoutCachedTop =8775
-                    LayoutCachedWidth =3300
+                    LayoutCachedWidth =3500
                     LayoutCachedHeight =9325
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
@@ -586,9 +587,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =10400
+                    Left =10600
                     Top =8775
-                    Width =3400
+                    Width =3200
                     Height =550
                     FontSize =10
                     TabIndex =11
@@ -597,7 +598,7 @@ Begin Form
                     OnClick ="=PDFOutputCreate()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10400
+                    LayoutCachedLeft =10600
                     LayoutCachedTop =8775
                     LayoutCachedWidth =13800
                     LayoutCachedHeight =9325
@@ -612,7 +613,7 @@ Begin Form
                     TextFontFamily =34
                     Left =300
                     Top =9475
-                    Width =3000
+                    Width =3200
                     Height =500
                     FontSize =10
                     TabIndex =12
@@ -623,7 +624,7 @@ Begin Form
 
                     LayoutCachedLeft =300
                     LayoutCachedTop =9475
-                    LayoutCachedWidth =3300
+                    LayoutCachedWidth =3500
                     LayoutCachedHeight =9975
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
@@ -634,7 +635,7 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =3400
+                    Left =3600
                     Top =9475
                     Width =3200
                     Height =500
@@ -645,9 +646,9 @@ Begin Form
                     OnClick ="=PDFOutputOpenResult(True)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =3400
+                    LayoutCachedLeft =3600
                     LayoutCachedTop =9475
-                    LayoutCachedWidth =6600
+                    LayoutCachedWidth =6800
                     LayoutCachedHeight =9975
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
@@ -658,9 +659,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11600
+                    Left =10600
                     Top =9475
-                    Width =2200
+                    Width =3200
                     Height =500
                     FontSize =10
                     TabIndex =14
@@ -669,7 +670,7 @@ Begin Form
                     OnClick ="=PDFOutputClose()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11600
+                    LayoutCachedLeft =10600
                     LayoutCachedTop =9475
                     LayoutCachedWidth =13800
                     LayoutCachedHeight =9975

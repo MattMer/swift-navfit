@@ -58,6 +58,7 @@ Public Function PDFOutputLoad() As Boolean
         !txtFolder = PDFOutputFolderPreference(): UXEnable !cmdOpenFolder, False: UXEnable !cmdOpenPDF, False
     End With
     PDFOutputLoad = PDFOutputRefreshPreview()
+    UXSortHeaders Forms!frmPDFOutput: UXApplyVisual Forms!frmPDFOutput
 End Function
 Public Function PDFOutputRefreshPreview() As Boolean
     Dim current As Object, row As Object, text As String, i As Long

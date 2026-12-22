@@ -2,6 +2,11 @@ Version =21
 VersionRequired =20
 PublishOption =1
 Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    CloseButton = NotDefault
+    DividingLines = NotDefault
     DefaultView =0
     ScrollBars =2
     Width =13000
@@ -142,18 +147,18 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =350
-                            Top =1200
-                            Width =15
-                            Height =15
-                            FontSize =1
+                            Top =880
+                            Width =6000
+                            Height =300
+                            FontSize =10
                             Name ="antxtPreview"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
-                            Caption ="Import preview"
+                            Caption ="What will be imported"
                             LayoutCachedLeft =350
-                            LayoutCachedTop =1200
-                            LayoutCachedWidth =365
-                            LayoutCachedHeight =1215
+                            LayoutCachedTop =880
+                            LayoutCachedWidth =6350
+                            LayoutCachedHeight =1180
                         End
                     End
                 End

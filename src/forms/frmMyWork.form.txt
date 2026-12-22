@@ -13,7 +13,7 @@ Begin Form
     ItemSuffix =84
     Right =19725
     Bottom =13245
-    Caption ="My Work (local review assignments)"
+    Caption ="My Work"
     OnActivate ="=UXSortActivate(\"frmMyWork\")"
     OnResize ="=UXHelpResize(\"frmMyWork\",\"UXResizeWorkspace(\"\"frmMyWork\"\")\")"
     OnLoad ="=UXLoadMyWork()"
@@ -179,19 +179,19 @@ Begin Form
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =2880
-                    Top =1080
-                    Width =2612
+                    Left =2850
+                    Top =800
+                    Width =2900
                     Height =600
                     FontSize =22
                     ForeColor =4205854
                     Name ="lblHeading"
                     Caption ="My Work"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =1080
-                    LayoutCachedWidth =5492
-                    LayoutCachedHeight =1680
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =5750
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -443,6 +443,7 @@ Begin Form
                     ForeThemeColorIndex =-1
                     Begin
                         Begin Label
+                            Tag ="MWX:body"
                             OverlapFlags =95
                             Left =2850
                             Top =5800
@@ -487,9 +488,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2850
-                    Top =4750
+                    Top =4795
                     Width =4800
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =20
                     BorderColor =13285543
@@ -501,9 +502,9 @@ Begin Form
                     Tag ="MWX:body"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =4750
+                    LayoutCachedTop =4795
                     LayoutCachedWidth =7650
-                    LayoutCachedHeight =5200
+                    LayoutCachedHeight =5155
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -536,9 +537,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8100
-                    Top =4750
-                    Width =5200
-                    Height =450
+                    Top =4795
+                    Width =2400
+                    Height =360
                     FontSize =10
                     TabIndex =21
                     BorderColor =13285543
@@ -550,9 +551,9 @@ Begin Form
                     ControlTipText ="Choose a date from the calendar or enter YYYY-MM-DD."
 
                     LayoutCachedLeft =8100
-                    LayoutCachedTop =4750
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =5200
+                    LayoutCachedTop =4795
+                    LayoutCachedWidth =10500
+                    LayoutCachedHeight =5155
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -563,7 +564,7 @@ Begin Form
                             TextFontFamily =34
                             Left =8100
                             Top =4300
-                            Width =5200
+                            Width =2400
                             Height =350
                             FontSize =10
                             ForeColor =4205854
@@ -573,7 +574,7 @@ Begin Form
                             Tag ="MWX:body"
                             LayoutCachedLeft =8100
                             LayoutCachedTop =4300
-                            LayoutCachedWidth =13300
+                            LayoutCachedWidth =10500
                             LayoutCachedHeight =4650
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
@@ -634,7 +635,7 @@ Begin Form
                     TextFontFamily =34
                     Left =2850
                     Top =7200
-                    Width =10450
+                    Width =3300
                     Height =500
                     FontSize =10
                     TabIndex =22
@@ -647,7 +648,7 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =7200
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =6150
                     LayoutCachedHeight =7700
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -673,9 +674,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =8200
+                    Left =7050
                     Top =7650
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =9
@@ -686,9 +687,9 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="MWX:body"
 
-                    LayoutCachedLeft =8200
+                    LayoutCachedLeft =7050
                     LayoutCachedTop =7650
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =11050
                     LayoutCachedHeight =8100
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -1100,9 +1101,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2850
-                    Top =2900
+                    Top =2945
                     Width =10450
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =23
                     BorderColor =13285543
@@ -1115,9 +1116,9 @@ Begin Form
                     Tag ="MWX:body"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2900
+                    LayoutCachedTop =2945
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =3350
+                    LayoutCachedHeight =3305
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1214,7 +1215,7 @@ Begin Form
                     BorderColor =13285543
                     Name ="lstWork"
                     RowSourceType ="Table/Query"
-                    ColumnWidths ="0;0;0;0;0;2828;1515;1616;1010;1414;1717"
+                    ColumnWidths ="0;0;0;0;0;3500;1200;1400;1000;1300;2000"
                     AfterUpdate ="=UXWorkSelection()"
                     OnDblClick ="=UXWorkOpen()"
                     FontName ="Segoe UI"
@@ -1272,7 +1273,7 @@ Begin Form
                     TextFontFamily =34
                     Left =2850
                     Top =7650
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =8
@@ -1285,7 +1286,7 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =7650
-                    LayoutCachedWidth =7950
+                    LayoutCachedWidth =6850
                     LayoutCachedHeight =8100
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -1314,9 +1315,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =9072
-                    Top =1320
+                    Top =1060
                     Width =4000
-                    Height =420
+                    Height =360
                     FontSize =10
                     TabIndex =2
                     BorderColor =13285543
@@ -1329,9 +1330,9 @@ Begin Form
                     ControlTipText ="Active contributor"
 
                     LayoutCachedLeft =9072
-                    LayoutCachedTop =1320
+                    LayoutCachedTop =1060
                     LayoutCachedWidth =13072
-                    LayoutCachedHeight =1740
+                    LayoutCachedHeight =1420
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1341,7 +1342,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =9072
-                            Top =960
+                            Top =750
                             Width =4000
                             Height =300
                             FontSize =10
@@ -1350,9 +1351,9 @@ Begin Form
                             Caption ="Active contributor"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =9072
-                            LayoutCachedTop =960
+                            LayoutCachedTop =750
                             LayoutCachedWidth =13072
-                            LayoutCachedHeight =1260
+                            LayoutCachedHeight =1050
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1479,7 +1480,7 @@ Begin Form
                     TextFontFamily =34
                     Left =2850
                     Top =7500
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =27
@@ -1492,7 +1493,7 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =7500
-                    LayoutCachedWidth =7950
+                    LayoutCachedWidth =6850
                     LayoutCachedHeight =7950
                     ForeThemeColorIndex =-1
                     UseTheme =0
@@ -1509,9 +1510,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =255
                     TextFontFamily =34
-                    Left =8200
+                    Left =7050
                     Top =7500
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =28
@@ -1522,9 +1523,9 @@ Begin Form
                     FontName ="Segoe UI"
                     Tag ="MWX:body"
 
-                    LayoutCachedLeft =8200
+                    LayoutCachedLeft =7050
                     LayoutCachedTop =7500
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =11050
                     LayoutCachedHeight =7950
                     ForeThemeColorIndex =-1
                     UseTheme =0
@@ -1971,7 +1972,7 @@ Begin Form
                     OverlapFlags =247
                     Left =2850
                     Top =7300
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =33
@@ -1984,7 +1985,7 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =7300
-                    LayoutCachedWidth =7950
+                    LayoutCachedWidth =6850
                     LayoutCachedHeight =7750
                     Gradient =0
                     WebImagePaddingLeft =2
@@ -1996,9 +1997,9 @@ Begin Form
                 Begin CommandButton
                     Visible = NotDefault
                     OverlapFlags =247
-                    Left =8200
+                    Left =7050
                     Top =7300
-                    Width =5100
+                    Width =4000
                     Height =450
                     FontSize =10
                     TabIndex =34
@@ -2009,9 +2010,9 @@ Begin Form
                     OnClick ="=UXMyWorkCounselingMember()"
                     Tag ="MWX:body"
 
-                    LayoutCachedLeft =8200
+                    LayoutCachedLeft =7050
                     LayoutCachedTop =7300
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =11050
                     LayoutCachedHeight =7750
                     Gradient =0
                     WebImagePaddingLeft =2
@@ -2302,9 +2303,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2850
-                    Top =6750
+                    Top =6795
                     Width =2400
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =38
                     BorderColor =13285543
@@ -2314,9 +2315,9 @@ Begin Form
                     Tag ="MWX:body"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =6750
+                    LayoutCachedTop =6795
                     LayoutCachedWidth =5250
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =7155
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -2345,9 +2346,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =5450
-                    Top =6750
+                    Top =6795
                     Width =7850
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =39
                     BorderColor =13285543
@@ -2357,9 +2358,9 @@ Begin Form
                     Tag ="MWX:body"
 
                     LayoutCachedLeft =5450
-                    LayoutCachedTop =6750
+                    LayoutCachedTop =6795
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =7155
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1

@@ -147,7 +147,7 @@ Begin Form
                     Width =7800
                     Height =390
                     Name ="lblInfo"
-                    Caption ="Who is working? This labels your work; it is not a sign-in."
+                    Caption ="The name labels your work; it is not a sign-in."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =400
                     LayoutCachedTop =1050
@@ -162,18 +162,18 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =400
-                    Top =1990
+                    Top =2035
                     Width =7800
-                    Height =450
+                    Height =360
                     Name ="cboContributor"
                     RowSourceType ="Table/Query"
                     ColumnWidths ="0;7400"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =1990
+                    LayoutCachedTop =2035
                     LayoutCachedWidth =8200
-                    LayoutCachedHeight =2440
+                    LayoutCachedHeight =2395
                     ThemeFontIndex =-1
                     Begin
                         Begin Label
@@ -238,17 +238,17 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =400
-                    Top =3840
+                    Top =3885
                     Width =5100
-                    Height =450
+                    Height =360
                     TabIndex =2
                     Name ="txtNewContributor"
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =3840
+                    LayoutCachedTop =3885
                     LayoutCachedWidth =5500
-                    LayoutCachedHeight =4290
+                    LayoutCachedHeight =4245
                     ThemeFontIndex =-1
                     Begin
                         Begin Label

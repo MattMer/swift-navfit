@@ -58,6 +58,7 @@ Public Function UXLoadRouteTemplates() As Boolean
   !lstTemplates.RowSource = "SELECT TemplateID,Title FROM RouteTemplate WHERE IsArchived=False ORDER BY Title"
   !cboReviewer.RowSource = "SELECT UserProfileID,DisplayName FROM UserProfile WHERE IsRetired=False ORDER BY DisplayName,UserProfileID"
  End With
+ Call UXShowTemplate
  UXLoadRouteTemplates = True
 End Function
 Public Function UXShowTemplate() As Boolean

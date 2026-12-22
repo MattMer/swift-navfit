@@ -81,7 +81,7 @@ Public Function UXHistoryLoad() As Boolean
     Dim f As Access.Form, r As DAO.Recordset, id As Long, priorITAs As Object, swiftITAs As Object, historyText As String
     Dim keys() As String, texts() As String, n As Long, gaps As Collection, item As Variant, i As Long
     Set f = Forms!frmUXMemberHistory
-    f!lblMember.Caption = Nz(MajorScalar("SELECT FullName FROM CommandMember WHERE MemberID=" & historyMember), "")
+    f!lblMember.Caption = Nz(MajorScalar("SELECT UXIdentity(ReportName,FullName) FROM CommandMember WHERE MemberID=" & historyMember), "")
     f!lstHistory.RowSourceType = "Value List": f!lstHistory.RowSource = ""
     Set priorITAs = PriorEvaluationITARows(historyMember): Set swiftITAs = UXHistoryITARows(historyMember)
     'Prior and Swift reports are listed together, newest ending first, with continuity
@@ -198,7 +198,7 @@ End Function
 Public Function UXDirectoryRankFilter() As Boolean
     ClearDirectoryReportPreview
     With Forms!frmUXDirectoryBatch
-        !lstMembers.RowSource = "SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False" & UXMemberRankWhere(Nz(!cboRankFilter, "All ranks/rates")) & " ORDER BY FullName"
+        !lstMembers.RowSource = "SELECT MemberID,UXIdentity(ReportName,FullName) AS ListName,RankRate FROM CommandMember WHERE IsArchived=False" & UXMemberRankWhere(Nz(!cboRankFilter, "All ranks/rates")) & " ORDER BY UXIdentity(ReportName,FullName)"
         !lstMembers.Requery: UXEnable !cmdApply, False: !txtStamp = Null: !txtPreview = Null
     End With
     UXDirectoryRankFilter = True
@@ -250,7 +250,7 @@ Public Function UXHistoryConfirmIdentity() As Boolean
     If id >= 0 Then Forms!frmUXMemberHistory!lblStatus.Caption = "Choose a saved Swift report to confirm its member link.": Exit Function
     DoCmd.OpenForm "frmUXConfirmIdentity": Set f = Forms!frmUXConfirmIdentity
     f!txtReport = -id: f!txtRevision = CurrentRevision(-id): f!txtMember = historyMember
-    f!cboMember.RowSource = "SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY FullName"
+    f!cboMember.RowSource = "SELECT MemberID,UXIdentity(ReportName,FullName) AS ListName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY UXIdentity(ReportName,FullName)"
     f!cboMember = historyMember: UXHistoryIdentityPreview
     UXHistoryConfirmIdentity = True
 End Function
@@ -310,7 +310,7 @@ Public Function UXCounselingOpen(Optional ByVal createNew As Boolean = True, Opt
         counselingID = CLng(Forms!frmUXMemberHistory!lstCounseling)
     End If
     DoCmd.OpenForm "frmUXCounselingEditor": Set f = Forms!frmUXCounselingEditor
-    f!lblMember.Caption = Nz(MajorScalar("SELECT FullName FROM CommandMember WHERE MemberID=" & counselingMember), "")
+    f!lblMember.Caption = Nz(MajorScalar("SELECT UXIdentity(ReportName,FullName) FROM CommandMember WHERE MemberID=" & counselingMember), "")
     f!cboOutcome.RowSourceType = "Value List": f!cboOutcome.RowSource = """" & COUNSELING_COMPLETED & """;""" & COUNSELING_NOT_PERFORMED & """"
     f!cboDisposition.RowSourceType = "Value List": f!cboDisposition.RowSource = """Given to member"";""Destroyed"""
     f!cboReason.RowSourceType = "Value List": f!cboReason.RowSource = CounselingReasonChoices()

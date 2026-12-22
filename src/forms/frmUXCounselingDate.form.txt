@@ -124,13 +124,14 @@ Begin Form
 
 
                 Begin TextBox
+                    TextAlign =1
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =1450
-                    Width =4500
-                    Height =450
+                    Top =1495
+                    Width =2400
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
@@ -142,9 +143,9 @@ Begin Form
                     ControlTipText ="Summary group name, maximum 120 characters"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =1450
-                    LayoutCachedWidth =4700
-                    LayoutCachedHeight =1900
+                    LayoutCachedTop =1495
+                    LayoutCachedWidth =2600
+                    LayoutCachedHeight =1855
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1

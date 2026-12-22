@@ -142,7 +142,7 @@
    "name": "test-report-validation",
    "area": "Workflow and validation",
    "tier": "extended",
-   "note": "Policy verification needs explicit -InstructionPath; optional -InstructionTextPath is passed through, otherwise its existing default applies."
+   "note": "Policy excerpts are checked against src/evalman.json; optional -InstructionPath also checks the official PDF fingerprint."
   },
   {
    "name": "test-recovery",

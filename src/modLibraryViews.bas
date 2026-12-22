@@ -24,12 +24,13 @@ Public Function LibraryViewSelect() As String
                 LibraryViewSelect = "ReportID,FormKind AS [Report type],Title,UXIdentity(OfficialName,MemberName) AS Member,RankRate AS [Rate],UXReportRowCell(ReportID,1) AS [Local status],IIf(IsArchived,'Archived','Active') AS [Archive state]"
         End Select
     End With
-    LibraryViewSelect = LibraryViewSelect & ",UXReportRowCell(ReportID,2) AS ITA,PromotionRecommendation AS [Promotion recommendation],UXReportRowCell(ReportID,3) AS [Summary groups]"
+    LibraryViewSelect = LibraryViewSelect & ",UXReportRowCell(ReportID,2) AS ITA,PromotionRecommendation AS [Promotion],UXReportRowCell(ReportID,3) AS [Summary groups]"
     'Fit every column inside the list as it is now. Window resizing then scales them
     'in proportion, so the first load and a later refresh show the same layout.
     With Forms!frmLibrary!lstReports
         .ColumnCount = 10
-        .ColumnWidths = LibraryFitWidths("0;1300;2500;2400;800;2300;1400;900;2700;2500", .Width - 300)
+        'Drafting leaves out the local title, so the member, status and ITA read in full.
+        .ColumnWidths = LibraryFitWidths(IIf(preset = "Dates" Or preset = "History", "0;1250;2200;2600;800;1500;1500;1000;2400;2300", "0;1200;0;2750;750;2050;1200;1250;1850;3000"), .Width - 300)
     End With
     Forms!frmLibrary!cboView = preset
 End Function

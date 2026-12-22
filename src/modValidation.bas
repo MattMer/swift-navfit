@@ -1,7 +1,9 @@
 Attribute VB_Name = "modValidation"
 Option Compare Binary
 Option Explicit
-Public Const NAVY_RULE_SOURCE_HASH As String = "5E71CA59D66C509640B48845960D236670ABFB5D57AE76435A7C7983F0DC9058"
+Public Const NAVY_RULE_SOURCE_HASH As String = "F1E412543D56A424F50EFFF6B83EB91B7C1383AA3B754DDF664DEB31983B1C79"
+'The CH-2 compilation the first draft-check pack was written from.
+Private Const LEGACY_RULE_SOURCE_HASH As String = "5E71CA59D66C509640B48845960D236670ABFB5D57AE76435A7C7983F0DC9058"
 Public Function PromotionCapacity(ByVal paygrade As String, ByVal observedGroupSize As Long, ByVal isLDO As Boolean, Optional ByVal earlyPromotesUsed As Long = -1) As Object
     Dim result As Object, percent As Long, ep As Long, combined As Long
     If observedGroupSize < 1 Or observedGroupSize > 1000000 Then Err.Raise vbObjectError + 4510, "modValidation.PromotionCapacity", "Enter a positive, verified observed group size."
@@ -22,7 +24,7 @@ Public Function PromotionCapacity(ByVal paygrade As String, ByVal observedGroupS
     If earlyPromotesUsed < 0 Or earlyPromotesUsed > ep Then Err.Raise vbObjectError + 4512, "modValidation.PromotionCapacity", "Early Promote count exceeds its capacity."
     Set result = CreateObject("Scripting.Dictionary")
     result.Add "EarlyPromoteMaximum", ep: result.Add "CombinedMaximum", combined: result.Add "MustPromoteMaximum", combined - earlyPromotesUsed
-    result.Add "Source", "BUPERSINST 1610.10H CH-2, enclosure 2, 1-17 and table 1-2; observed, complete eligible groups only"
+    result.Add "Source", "BUPERSINST 1610.10H CH-4, enclosure (2), page 1-17 and table 1-2; observed, complete eligible groups only"
     result.Add "SourceHash", NAVY_RULE_SOURCE_HASH
     Set PromotionCapacity = result
 End Function
@@ -75,7 +77,7 @@ Public Function InstallLegacyNavyDraftChecks() As Long
     On Error GoTo Failed
     Set p = CurrentDb.OpenRecordset("RulePack", dbOpenDynaset)
     p.AddNew: p!VersionName = "1610.10H CH-2 / draft-checks-v1": p!SourceTitle = "BUPERSINST 1610.10H CH-2, 26 May 2026"
-    p!SourceURL = "https://www.mynavyhr.navy.mil/References/BUPERS-Instructions/": p!SourceSHA256 = NAVY_RULE_SOURCE_HASH
+    p!SourceURL = "https://www.mynavyhr.navy.mil/References/BUPERS-Instructions/": p!SourceSHA256 = LEGACY_RULE_SOURCE_HASH
     p!EffectiveFrom = #5/26/2026#: p!EffectiveTo = #10/3/2026#: p.Update: p.Bookmark = p.LastModified: id = p!PackID: p.Close
     Set d = CurrentDb.OpenRecordset("RuleDefinition", dbOpenDynaset)
     For Each rule In Array(Array("NAME-PRESENT", "OfficialName", "Required", "Enclosure 2, 1-1, block 1", "Official name requires review when absent."), _

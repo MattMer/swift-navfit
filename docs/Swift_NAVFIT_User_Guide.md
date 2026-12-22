@@ -1,8 +1,8 @@
 # Swift NAVFIT User Guide
 
-Version 3.4 | 8 December 2026
+Version 3.5 | 21 December 2026
 
-For Swift NAVFIT 0.61.0 | schema 52
+For Swift NAVFIT 0.62.0-dev | schema 52
 
 ## Draft, review and keep Navy performance evaluations
 
@@ -300,17 +300,19 @@ The buttons on the left take you to:
 | **Resources** | Keep the member directory, reporting seniors, ISICs, contributors, writing aids and review route templates. |
 | **Settings & Help** | Help, backups, imports, recovery, operation history and version information. |
 
+The menu at the left stays on the pages opened from these sections, such as the member directory, imports and backups, with the section you are in marked.
+
 The **?** at the top right of each window opens help for that window.
 
 ## 3.3 The report editor
 
 | Area | What is there |
 | --- | --- |
-| Header | Member, report form, period, ITA, group average and review status. The button for the report's next step, such as **Mark signed...** or **Forward** (with **Send back**), and **Tools**. |
+| Header | Member, report form, period, summary group, ITA, group average and review status. **Previous report** and **Next report** step through the summary group. The button for the report's next step, such as **Mark signed...** or **Forward** (with **Send back**), and **Tools**. |
 | Tools | **Preview**, **Create PDF**, **Report tools**, **History**, **Block guide** (Shift+F1) and **EVALMAN** (F1), plus **Mark signed...** and **Review steps...** when they are not the header button. Alt+T opens it. |
-| Page buttons | **Front Page** and **Back Page**. The Back Page is in sections that follow the printed blocks. |
+| Page buttons | **Front Page** and **Back Page**. The Back Page is in sections that follow the printed blocks. On the Front Page, **Reporting senior record** and **Fill from senior record** are beside them. |
 | Report tools | **Notes and replies**, **Review steps**, **Validation checks** and **Trait calculations**. |
-| Action area | One status line (save, recovery checkpoint, pending changes and issues), then **Discard unsaved changes...** (at the left, asks first), **Validation issues**, **Back to reports** and **Save draft**. |
+| Action area | One status line (save, recovery checkpoint, pending changes and issues), then **Discard unsaved changes...** (at the left, asks first; available when something is unsaved), **Validation issues**, **Back to reports** and **Save draft**. |
 
 ## 3.4 Find reports and save filter sets
 
@@ -324,7 +326,7 @@ To keep a set of filters:
 2. Choose **Save filter** and type a name.
 3. Later, pick it in **Saved filter**.
 
-**Clear filters** resets the list without deleting saved sets. **Delete filter** deletes the selected saved set. Saved sets belong to your contributor.
+**Clear filters** resets the list without deleting saved sets. **Delete filter** deletes the saved set chosen in **Saved filter**. Saved sets belong to your contributor.
 
 If a report seems to be missing, choose **Clear filters** and check the archive filter.
 
@@ -672,7 +674,7 @@ Defaults fill blocks that are the same for everyone in the group: blocks 5 to 21
 
 To reset reports that no longer match a default, enter the default again.
 
-**Update reports from member / senior records** pulls current values from member profiles and the reporting-senior record into the group's drafts. Check the field list before you confirm. Locally approved reports return to In-Work.
+**Update from records...** pulls current values from member profiles and the reporting-senior record into the group's drafts. Check the field list before you confirm. Locally approved reports return to In-Work.
 
 ## 7.5 Read the summary group list
 
@@ -705,7 +707,7 @@ Archiving a group hides it but keeps its reports. To find it again, change the a
 
 You can save an incomplete draft. Saving does not validate the report (chapter 9).
 
-![An EVAL Front Page: blocks 1 to 31 in the printed form's rows, with the ITA, group average, review actions and save status above.](images/report-editor.png)
+![An EVAL Front Page: blocks 1 to 31 in the printed form's rows, with the ITA, group average and next action above and the save status below.](images/report-editor.png)
 
 ## 8.2 Fill in the Front Page
 
@@ -761,7 +763,7 @@ In Swift NAVFIT's PDF, text that does not fit continues on an added **additional
 
 **EVALMAN.** **Resources > EVALMAN (BUPERSINST 1610.10H)** holds the whole instruction as text, through CH-4 (22 Oct 2026), offline: the change transmittals, the basic instruction, both enclosures, all 19 chapters with every block, and the exhibits and tables. Choose a section under **Contents**, or type words or a "phrase in quotes" and choose **Find**. Results list each section with its number of matches; **Next match** and **Previous match** step through them, highlighted. The official PDF remains the authoritative copy.
 
-In a report, press **F1** in a field, or choose **EVALMAN** beside the page heading, to open the instructions for that block. In **Validation issues**, select a finding and choose **EVALMAN** to open the paragraph it cites.
+In a report, press **F1** in a field, or choose **Tools > EVALMAN**, to open the instructions for that block. In **Validation issues**, select a finding and choose **EVALMAN** to open the paragraph it cites.
 
 **Block guide.** Choose **Tools > Block guide**, or press **Shift+F1** in a field, to open a small window you can leave open beside the report. As you click or tab into a field, it shows:
 
@@ -868,7 +870,7 @@ Choose **Tools > Report tools > Trait calculations**. It shows unsaved values, s
 
 A red bold name means a cell did not save; choose **Retry pending cells** or **Discard pending cells**.
 
-Click a member's name to open their report. Click a column heading to sort. The **Notes** column shows how many report notes each member has; **Notes** above the table shows them (11).
+Click a member's name to open their report. Click a column heading to sort. The **Notes** column shows how many report notes each member has; **Notes** below the table shows them (11).
 
 ![A summary group's trait table: each member on one row, with ITA, recommendation and prior values for comparison.](images/summary-group-members.png)
 
@@ -1429,7 +1431,7 @@ Note the version, what you did, the report or group, and the full message. Use *
 
 ## 21.1 Scope
 
-This guide describes Swift NAVFIT 0.61.0, schema 52. Screenshots show the Demo's made-up data.
+This guide describes Swift NAVFIT 0.62.0-dev, schema 52. Screenshots show the Demo's made-up data.
 
 This guide is not a Navy instruction. Use BUPERSINST 1610.10H and your command's procedures for who gets a report, what it must say, signatures and submission.
 
@@ -1443,7 +1445,7 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | NAVADMIN 132/26 | E-9, CWO5 and LDO captain periodic reports. |
 | eNavFit User Guide, Version 1.0, 10 December 2021 | A model for a training manual's parts. Its online roles and submission are not Swift NAVFIT features. |
 | U.S. Consumer Product Safety Commission, *Manufacturer's Guide to Developing Consumer Product Instructions*, October 2003 | Plain language, numbered steps, notices, layout and structure. |
-| Swift NAVFIT 0.61.0 source | Button captions, messages and behavior. |
+| Swift NAVFIT 0.62.0-dev source | Button captions, messages and behavior. |
 | [Architecture description](architecture/Swift_NAVFIT_Architecture_Description.md) | Interfaces, data and limits. |
 
 ## 21.3 Document history
@@ -1461,5 +1463,6 @@ Swift NAVFIT is an independent development application. Its automated tests cove
 | 3.2 | 3 December 2026 | 0.60.0 | Block guide, several people on one data file, new button names, group notes, departures and cross-assigned members, profile drop-down lists, Reporting senior and a first group at a paygrade, Choose group members from the directory, drafts and a group from Reports due. |
 | 3.3 | 5 December 2026 | 0.60.0 | Cut repeated caveats, steps that state the obvious, and descriptions of what is already on screen. |
 | 3.4 | 8 December 2026 | 0.61.0 | CHIEFEVAL block 42 summary ranking, Group defaults with Save, the two-column Add report window, PERS-32 codes on findings. |
+| 3.5 | 21 December 2026 | 0.62.0-dev | Roster import rows and choices, report editor header and Tools menu, layout changes across the windows, new pictures. |
 
 The PDF is built from this file by `scripts/build_user_guide.py`. When controls or behavior change, update the procedure, rebuild the PDF and look at it.

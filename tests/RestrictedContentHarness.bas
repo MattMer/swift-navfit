@@ -135,7 +135,7 @@ Public Function TestRestrictedContent() As String
         If item("Code") = "RC-FAMILY" Then
             found = True
             Check item("Severity") = "Needs review" And item("Match") = "wife's" And item("Key") = "OfficialComments", "Finding details wrong: " & item("Message")
-            Check InStr(item("Reference"), "13-5.f") > 0 And InStr(item("Reference"), "PDF page 129") > 0, "Citation missing: " & item("Reference")
+            Check InStr(item("Reference"), "13-5.f") > 0 And InStr(item("Reference"), "PDF page 133") > 0, "Citation missing: " & item("Reference")
             Check Mid$(SavedFields(id)("OfficialComments"), item("Start"), item("Length")) = "wife's", "Match position wrong"
         End If
     Next

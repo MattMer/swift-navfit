@@ -248,9 +248,9 @@ End Function
 Public Function UXLoadDecision() As Boolean
     With Forms!frmUXDecision
         If Nz(.OpenArgs, "") = "Review" Then
-            !lblHeading.Caption = "Use which report values?"
+            !lblHeading.Caption = "Use which report values?": .Caption = "Use which report values?"
             !lblBody.Caption = "Reviews use the saved version. Save first, or review the saved version and keep your edits."
-            !cmdDiscard.Caption = "Use saved version"
+            !cmdDiscard.Caption = "Use saved version": UXPaintButtons Forms!frmUXDecision
         ElseIf Nz(.OpenArgs, "") = "Senior" Then
             !lblHeading.Caption = "Keep reporting senior changes?"
             !lblBody.Caption = "Save, discard, or keep editing."
@@ -435,6 +435,7 @@ Public Function UXRefreshEditor(Optional ByVal changedKey As String = "") As Boo
     Set f = Forms!frmEditor
     If Not UXHasControl(f, "uxDirty") Then Exit Function
     f!uxDirty.Caption = IIf(EditorHasPending(), "Unsaved changes", "No pending changes")
+    UXDiscardState f
     priorAlias = f!uxAlias.Caption
     memberLabel = UXIdentity(f!txtOfficialName, f!txtMember)
     f!uxAlias.Caption = ""
@@ -469,9 +470,9 @@ Public Function UXRefreshEditor(Optional ByVal changedKey As String = "") As Boo
             r.MoveNext
         Loop
         r.Close
-        If count > 0 Then f!uxSGA.Caption = "Summary Group Average (saved values): " & Format$(total / count, "0.00") & " (" & count & " graded traits; arithmetic only)" Else f!uxSGA.Caption = "Summary Group Average: unavailable (no graded traits)"
+        If count > 0 Then f!uxSGA.Caption = "Summary Group Average (saved values): " & Format$(total / count, "0.00") & " (" & count & " graded traits; arithmetic only)" Else f!uxSGA.Caption = "Group average: no graded traits yet"
     Else
-        f!uxSGA.Caption = "Summary Group Average: " & IIf(groups > 1, "choose the explicit group context", "not assigned to a group")
+        f!uxSGA.Caption = "Group average: " & IIf(groups > 1, "choose a summary group", "not in a group")
     End If
     UXEditorSiblingState
     editorContextReport = id: editorContextGroup = Nz(f!uxGroup, 0): editorContextDirty = False
@@ -493,6 +494,15 @@ Public Function UXRefreshEditor(Optional ByVal changedKey As String = "") As Boo
     If Not editorStarting Then UXLivePaint
     UXRefreshEditor = True
 End Function
+'Discard is offered only while there is something to discard.
+Public Sub UXDiscardState(ByVal f As Access.Form)
+    Dim pending As Boolean
+    If Not UXHasControl(f, "uxUndoPending") Then Exit Sub
+    pending = EditorHasPending()
+    On Error Resume Next
+    If Not pending And f.ActiveControl.Name = "uxUndoPending" Then f!cmdClose.SetFocus
+    If f!uxUndoPending.Enabled <> pending Then UXEnable f!uxUndoPending, pending
+End Sub
 ' Keep pending values visible and explain how to undo them after a failed save.
 Public Function UXShowSaveError(ByVal message As String, Optional ByVal committed As Boolean = False) As Boolean
     Dim f As Access.Form, primary As String, detail As String, separator As Long
@@ -640,7 +650,7 @@ Public Function UXMembersLoad(Optional ByVal firstTime As Boolean = False) As Bo
     grade = Nz(MajorScalar("SELECT Paygrade FROM SummaryGroup WHERE GroupID=" & groupContext), "")
     showAll = Nz(f!chkShowAll, False): Set inGroup = UXMembersInGroup()
     If firstTime Then Set chosen = inGroup Else Set chosen = UXMembersSelected()
-    Set r = CurrentDb.OpenRecordset("SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False AND Not " & DepartedMemberSQL() & " ORDER BY FullName,MemberID", dbOpenSnapshot)
+    Set r = CurrentDb.OpenRecordset("SELECT MemberID,UXIdentity(ReportName,FullName) AS ListName,RankRate FROM CommandMember WHERE IsArchived=False AND Not " & DepartedMemberSQL() & " ORDER BY UXIdentity(ReportName,FullName),MemberID", dbOpenSnapshot)
     Do Until r.EOF
         key = CStr(r!MemberID)
         'Members already in the group always show, whatever their rank/rate.
@@ -653,7 +663,7 @@ Public Function UXMembersLoad(Optional ByVal firstTime As Boolean = False) As Bo
                 status = ""
             End If
             If rows <> "" Then rows = rows & ";"
-            rows = rows & key & ";" & UXListCell(r!FullName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(status)
+            rows = rows & key & ";" & UXListCell(r!ListName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(status)
         Else
             hidden = hidden + 1
         End If

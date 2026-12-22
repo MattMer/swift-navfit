@@ -165,6 +165,8 @@ Public Sub UXHeaderActionsShown(ByVal f As Access.Form)
     For Each c In UXHeaderActions(f)
         'Forward, Send back and local approval are never in Tools, so they show whenever usable.
         shown = c.Enabled And (c.Name = headerPrimary Or c.Name = "uxReviewAccept" Or c.Name = "uxReviewReturn" Or c.Name = "uxReviewApproval")
+        'The Review steps panel has its own Forward, Send back and approval buttons.
+        If c.Name <> "uxMarkSigned" And UXFixedSheet() = 8 And UXToolsView() = "Review" Then shown = False
         If Not shown And active = c.Name Then f!cmdClose.SetFocus
         If c.Visible <> shown Then c.Visible = shown
         If c.TabStop <> shown Then c.TabStop = shown

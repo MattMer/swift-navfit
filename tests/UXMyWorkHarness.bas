@@ -120,6 +120,10 @@ Public Function TestUXMyWork() As String
     Call ApproveSavedRoute(run, "Synthetic approval")
     Check Not UXWorkVisible("Route", run, other), "Approved route remains actionable"
     Check Not UXWorkVisible("Comment", thread, other), "Approved report notes became approval tasks"
+    'A list whose query cannot run shows no error, only an empty box.
+    Check UXMyWorkMode("Notes"), "Report notes view failed"
+    Check f!lstReportNotes.ListCount > 1 And f!cmdOpenReportNote.Enabled, "Report notes are not listed: " & f!lblReportNotes.Caption
+    Check UXMyWorkMode("Assignments"), "Assignments view failed"
     Check RetiredResolutionRejected(thread), "Retired resolution API accepted a write"
     Call CheckCount
     Call LoadMyWork

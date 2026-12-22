@@ -28,9 +28,9 @@ Public Function TestUXHeaderReview() As String
     Check DLookup("WorkflowState", "Report", "ReportID=" & id) = "Approved", "Approval not recorded"
     Check Forms!frmEditor!uxReviewApproval.Enabled And Forms!frmEditor!uxReviewApproval.Caption = "Reopen approval", "Reopen action missing"
     Reachable "approved"
-    Check Forms!frmEditor!uxReviewApproval.Visible, "Reopen approval is not in the header"
     'Locked fields read as text on the page color, unlike empty white boxes.
     Check UXSelectSection(0), "Front Page did not open when approved"
+    Check Forms!frmEditor!uxReviewApproval.Visible, "Reopen approval is not in the header"
     With Forms!frmEditor!uxFieldSurface.Form!txtOfficialName
         Check .Locked And .Enabled And .BackColor = UXColor("Canvas") And .ForeColor = UXColor("Ink"), "Locked field does not look read-only"
     End With
@@ -48,6 +48,7 @@ Public Function TestUXHeaderReview() As String
     Check UXHeaderReview("Accept", "Resubmitted"), "Header forward failed"
     Check DLookup("RunState", "RouteRun", "RunID=" & run) = "Pending" And DLookup("CurrentStep", "RouteRun", "RunID=" & run) = 1, "Forward did not reach step 1"
     Reachable "forwarded"
+    Check UXSelectSection(0), "Front Page did not open after Forward"
     Check UXResizeEditor(9000, 7000), "Compact layout failed"
     For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval")
         Set c = Forms!frmEditor.Controls(name)
@@ -94,7 +95,8 @@ Private Sub Reachable(ByVal stage As String)
     For Each item In UXEditorToolItems(): listed = listed & "|" & Split(item, "|")(0): Next
     For Each name In Array("uxReviewSetup", "uxReviewAccept", "uxReviewReturn", "uxReviewApproval", "uxMarkSigned", "uxPrintPreview", "uxCreatePDF", "uxPageReview", "uxPageHistory", "cmdBlockGuide", "cmdEvalman")
         Set c = f.Controls(name)
-        If c.Enabled Then Check c.Visible Or InStr(listed & "|", "|" & name & "|") > 0, stage & ": " & name & " is neither shown nor in Tools"
+        'The Review steps panel shows its own copies of the review buttons.
+        If c.Enabled And Not (UXFixedSheet() = 8 And UXToolsView() = "Review" And name <> "uxMarkSigned") Then Check c.Visible Or InStr(listed & "|", "|" & name & "|") > 0, stage & ": " & name & " is neither shown nor in Tools"
         If c.Visible Then Check InStr(listed & "|", "|" & name & "|") = 0, stage & ": " & name & " is shown and in Tools"
     Next
     For Each c In f.Controls

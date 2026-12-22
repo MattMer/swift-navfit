@@ -140,6 +140,7 @@ Public Sub UXPositionGroupFooter(ByVal f As Access.Form)
     'Marking every report signed finishes the group, so it ends the finishing row.
     If UXHasControl(f, "uxMarkGroupSigned") Then f!uxMarkGroupSigned.Top = bottom + 760
     f!uxRefreshDirectory.Top = bottom + 1260
+    If f.Name = "frmUXComparison" Then f!uxMembers.Top = bottom + 1260: f!uxPolicyReview.Top = bottom + 1260: f!uxValidation.Top = bottom + 1260
     If f.Section(acDetail).Height < bottom + 1910 Then f.Section(acDetail).Height = bottom + 1910
 End Sub
 ' Open report creation from a saved group/default baseline, refusing pending cells,
@@ -171,7 +172,7 @@ Public Function UXGroupMemberFilter() As Boolean
     Dim f As Access.Form
     Set f = Forms!frmUXGroupReport
     f!cboMember = Null
-    f!cboMember.RowSource = "SELECT MemberID,FullName,RankRate,ReportName,MemberSSN,VersionCounter FROM CommandMember WHERE IsArchived=False" & UXMemberRankWhere(Nz(f!cboRankFilter, "All ranks/rates")) & " ORDER BY FullName"
+    f!cboMember.RowSource = "SELECT MemberID,UXIdentity(ReportName,FullName) AS ListName,RankRate,ReportName,MemberSSN,VersionCounter,FullName FROM CommandMember WHERE IsArchived=False" & UXMemberRankWhere(Nz(f!cboRankFilter, "All ranks/rates")) & " ORDER BY UXIdentity(ReportName,FullName)"
     f!cboMember.Requery
     'A changed filter must not retain a hidden member identity or its copied data.
     f!txtName = Null: f!txtOfficial = Null: f!txtRank = Null: f!txtSSN = Null: f!txtMemberVersion = Null
@@ -182,7 +183,7 @@ Public Function UXGroupReportMember() As Boolean
     Dim f As Access.Form
     Set f = Forms!frmUXGroupReport
     If IsNull(f!cboMember) Then Exit Function
-    f!txtName = f!cboMember.Column(1): f!txtRank = f!cboMember.Column(2): f!txtOfficial = f!cboMember.Column(3): f!txtSSN = f!cboMember.Column(4): f!txtMemberVersion = f!cboMember.Column(5)
+    f!txtName = f!cboMember.Column(6): f!txtRank = f!cboMember.Column(2): f!txtOfficial = f!cboMember.Column(3): f!txtSSN = f!cboMember.Column(4): f!txtMemberVersion = f!cboMember.Column(5)
     UXGroupReportMember = True
 End Function
 ' Validate member identity, dates, group/default baselines and duplicate periods, then

@@ -51,7 +51,7 @@ Public Function UXChoosePDFFile(ByVal path As String) As Boolean
     pdfSignature = "": pdfCreated = 0
     UXEnable Forms!frmPDFImport!cmdOpenResult, False
     Set result = PreviewStructuredPDF(path)
-    Forms!frmPDFImport!txtPreview = "Source: " & path & vbCrLf & "Report type: " & result("FormKind") & vbCrLf & "Choose the identifier interpretation, then Preview mapping. Two-digit years use 20xx."
+    Forms!frmPDFImport!txtPreview = "Source: " & path & vbCrLf & "Report type: " & result("FormKind") & vbCrLf & "Check what the member ID is, then choose Preview import. Two-digit years use 20xx."
     Call ImportState("frmPDFImport", "2. Preview", "Review mapping before applying. No draft created.", False)
     UXChoosePDFFile = True: Exit Function
 Failed:

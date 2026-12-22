@@ -161,7 +161,7 @@ Public Function UXFocusedGroupMode(ByVal mode As String) As Boolean
         f!uxBulk.Visible = True
         f!lblStatus.Caption = "Edit shared report blocks, then preview and apply them to members."
     ElseIf mode = "History" Then
-        GroupPosition "cboBatch", 2850, 3000, 10450, 450
+        GroupPosition "cboBatch", 2850, 3045, 10450, 360
         GroupPosition "cmdShowBatch", 2850, 3600, 3200, 450
         GroupPosition "cmdPreviewUndo", 6400, 3600, 3200, 450
         GroupPosition "cmdApplyBatch", 9900, 3600, 3400, 450
@@ -183,7 +183,7 @@ Public Function UXComparisonPage(ByVal page As String) As Boolean
     Next
     f!lstProposals.Visible = preview: f!cmdApply.Visible = preview
     For Each c In f.Controls
-        If c.Tag = "GroupMemberAction" Then c.Visible = (Not preview And Nz(f!txtMeeting, 0) = 0)
+        If c.Tag = "GroupMemberAction" Or c.Name = "uxMembers" Or c.Name = "uxPolicyReview" Or c.Name = "uxValidation" Then c.Visible = (Not preview And Nz(f!txtMeeting, 0) = 0)
     Next
     f!uxMarksPage.FontBold = Not preview: f!uxPreviewPage.FontBold = preview
     UXGridViewport
@@ -204,13 +204,19 @@ Public Function UXMyWorkMode(ByVal mode As String) As Boolean
         Case "Departures": names = Array("lblDeparturesScope", "chkDeparturesAll", "lblDeparturesAll", "lstDepartures", "lblDepartureEntry", "txtDepartureDate", "txtDepartureReason", "cmdDepartureConfirm", "cmdDepartureDismiss", "cmdDepartureMember")
         Case "Assign": names = Array("uxAssignReport", "uxAssignCaption", "lblAssignment", "lblReviewer", "cboReviewer", "lblDue", "txtDue", "lblNotes", "txtNotes", "cmdAssign")
         'Accept and return decisions (and their notes) are made inside the report.
-        Case Else: names = Array("chkAll", "lblAll", "cmdRefresh", "lstWork", "uxWorkStatus", "cmdOpenWork", "txtHistory", "cmdDraft")
+        Case Else: names = Array("chkAll", "lblAll", "cmdRefresh", "lstWork", "uxWorkStatus", "cmdOpenWork", "lblHistory", "txtHistory", "cmdDraft")
     End Select
     For Each name In names: f.Controls(CStr(name)).Visible = True: Next
     f!lblNotes.Caption = IIf(mode = "Assign", "Assignment instructions", "Decision note (required when returning a report)")
     If mode = "Assign" Then
         f!uxAssignReport.RowSource = "SELECT ReportID,UXIdentity(OfficialName,MemberName) & ' | ' & FormKind & ' | ' & Nz(Format(PeriodEnd,'yyyy-mm-dd'),'No period') AS Description FROM Report WHERE IsArchived=False AND WorkflowState='Draft' ORDER BY UXIdentity(OfficialName,MemberName)"
         f!uxAssignReport.Requery
+        UXEnable f!cmdAssign, f!uxAssignReport.ListCount > 0
+        If f!uxAssignReport.ListCount = 0 Then
+            f!lblAssignment.Caption = "No draft reports to assign. Save a report first."
+        ElseIf IsNull(f!uxAssignReport) Then
+            f!lblAssignment.Caption = "Choose a report to assign."
+        End If
     End If
     f!uxWorkNotesTab.FontBold = (mode = "Notes")
     If UXHasControl(f, "uxWorkCounselingTab") Then f!uxWorkCounselingTab.FontBold = (mode = "Counseling")
@@ -342,9 +348,9 @@ Private Function UXDueGroupShow() As Boolean
     f!txtTitle = DueGroupTitle(slot): f!cboKind = parts(0): f!cboPaygrade = parts(1): f!cboSenior = Null
     For Each key In duePlan(slot)
         keyParts = Split(CStr(key), "|"): memberID = CLng(keyParts(0))
-        Set r = CurrentDb.OpenRecordset("SELECT FullName,RankRate FROM CommandMember WHERE MemberID=" & memberID, dbOpenSnapshot)
+        Set r = CurrentDb.OpenRecordset("SELECT UXIdentity(ReportName,FullName) AS ListName,RankRate FROM CommandMember WHERE MemberID=" & memberID, dbOpenSnapshot)
         If rows <> "" Then rows = rows & ";"
-        rows = rows & UXListCell(key) & ";" & UXListCell(r!FullName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(parts(0) & " " & LCase$(keyParts(1)) & ", ending " & keyParts(2))
+        rows = rows & UXListCell(key) & ";" & UXListCell(r!ListName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(parts(0) & " " & LCase$(keyParts(1)) & ", ending " & keyParts(2))
         r.Close
     Next
     f!lstPlan.RowSource = rows
@@ -454,6 +460,7 @@ Public Function UXClearReportFilters() As Boolean
         !cboRankFilter = "All ranks/rates"
         !txtPeriodFrom = Null: !txtPeriodThrough = Null: !cboSavedFilter = Null
     End With
+    UXReportFilterButtons
     UXClearReportFilters = RefreshLibrary()
 End Function
 ' "1 report", "12 reports".

@@ -166,9 +166,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =400
-                    Top =1560
+                    Top =1605
                     Width =4700
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =12
                     BorderColor =13285543
@@ -177,9 +177,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =1560
+                    LayoutCachedTop =1605
                     LayoutCachedWidth =5100
-                    LayoutCachedHeight =2010
+                    LayoutCachedHeight =1965
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -406,9 +406,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =400
-                    Top =5310
+                    Top =5355
                     Width =4700
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =1
                     BorderColor =13285543
@@ -418,9 +418,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =5310
+                    LayoutCachedTop =5355
                     LayoutCachedWidth =5100
-                    LayoutCachedHeight =5760
+                    LayoutCachedHeight =5715
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -513,9 +513,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =3
                     Left =400
-                    Top =7960
+                    Top =8030
                     Width =7000
-                    Height =500
+                    Height =360
                     FontSize =10
                     TabIndex =9
                     BorderColor =13285543
@@ -529,9 +529,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =7960
+                    LayoutCachedTop =8030
                     LayoutCachedWidth =7400
-                    LayoutCachedHeight =8460
+                    LayoutCachedHeight =8390
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1

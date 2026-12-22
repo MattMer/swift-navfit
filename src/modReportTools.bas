@@ -277,10 +277,14 @@ Failed:
  UXReviewForm()!txtAssignmentHistory = Err.Description
 End Function
 Public Function UXMyWorkNotes() As Boolean
- Dim f As Access.Form
+ Dim f As Access.Form, listed As Boolean
  Set f = Forms!frmMyWork
- f!lstReportNotes.RowSource = "SELECT m.MessageID,m.ReportID,UXWorkReport(m.ReportID) AS Report,m.ContributorName AS Contributor,Left(m.MessageBody,120) AS Note,m.CreatedAt AS Posted FROM ReportMessage AS m INNER JOIN Report AS r ON m.ReportID=r.ReportID WHERE m.ParentMessageID Is Null AND r.IsArchived=False ORDER BY m.CreatedAt DESC,m.MessageID DESC"
- f!lstReportNotes.Requery: UXMyWorkNotes = True
+ f!lstReportNotes.RowSource = "SELECT m.MessageID,m.ReportID,UXWorkReport(m.ReportID) AS [Member and report],m.ContributorName AS Contributor,Left(m.MessageBody,120) AS [Message],m.CreatedAt AS Posted FROM ReportMessage AS m INNER JOIN Report AS r ON m.ReportID=r.ReportID WHERE m.ParentMessageID Is Null AND r.IsArchived=False ORDER BY m.CreatedAt DESC,m.MessageID DESC"
+ f!lstReportNotes.Requery
+ listed = f!lstReportNotes.ListCount > IIf(f!lstReportNotes.ColumnHeads, 1, 0)
+ f!lblReportNotes.Caption = IIf(listed, "Conversations on all reports", "No messages on any active report yet. Post one from a report: Tools > Report tools > Notes and replies.")
+ UXEnable f!cmdOpenReportNote, listed
+ UXMyWorkNotes = True
 End Function
 Public Function UXMyWorkOpenNote() As Boolean
  With Forms!frmMyWork!lstReportNotes

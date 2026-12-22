@@ -964,7 +964,7 @@ Begin Form
                     TextFontFamily =34
                     Left =200
                     Top =6810
-                    Width =11800
+                    Width =3800
                     Height =450
                     FontSize =10
                     TabIndex =24
@@ -977,7 +977,7 @@ Begin Form
 
                     LayoutCachedLeft =200
                     LayoutCachedTop =6810
-                    LayoutCachedWidth =12000
+                    LayoutCachedWidth =4000
                     LayoutCachedHeight =7260
                     ForeThemeColorIndex =-1
                     UseTheme =0
@@ -1179,7 +1179,7 @@ Begin Form
                     TextFontFamily =34
                     Left =200
                     Top =7410
-                    Width =11800
+                    Width =5200
                     Height =450
                     FontSize =10
                     TabIndex =27
@@ -1194,7 +1194,7 @@ Begin Form
 
                     LayoutCachedLeft =200
                     LayoutCachedTop =7410
-                    LayoutCachedWidth =12000
+                    LayoutCachedWidth =5400
                     LayoutCachedHeight =7860
                     ForeThemeColorIndex =-1
                     UseTheme =0

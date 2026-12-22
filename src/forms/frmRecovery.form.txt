@@ -169,7 +169,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =850
+                    Top =800
                     Width =10752
                     Height =600
                     FontSize =22
@@ -178,9 +178,9 @@ Begin Form
                     Caption ="Recover pending edits"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =850
+                    LayoutCachedTop =800
                     LayoutCachedWidth =13602
-                    LayoutCachedHeight =1450
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -188,7 +188,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =1600
+                    Top =1550
                     Width =10584
                     Height =360
                     FontSize =10
@@ -197,9 +197,9 @@ Begin Form
                     Caption ="Unsaved edits. Recover one, check it, then Save draft."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =1600
+                    LayoutCachedTop =1550
                     LayoutCachedWidth =13434
-                    LayoutCachedHeight =1960
+                    LayoutCachedHeight =1910
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -209,7 +209,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =4
                     Left =2850
-                    Top =2610
+                    Top =2560
                     Width =10584
                     Height =3050
                     FontSize =10
@@ -221,9 +221,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2610
+                    LayoutCachedTop =2560
                     LayoutCachedWidth =13434
-                    LayoutCachedHeight =5660
+                    LayoutCachedHeight =5610
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -232,7 +232,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2850
-                            Top =2610
+                            Top =2560
                             Width =15
                             Height =15
                             FontSize =1
@@ -241,9 +241,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Recovery checkpoints"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =2610
+                            LayoutCachedTop =2560
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =2625
+                            LayoutCachedHeight =2575
                         End
                     End
                 End
@@ -251,7 +251,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =6085
+                    Top =6035
                     Width =3300
                     Height =550
                     FontSize =10
@@ -263,9 +263,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =6085
+                    LayoutCachedTop =6035
                     LayoutCachedWidth =6150
-                    LayoutCachedHeight =6635
+                    LayoutCachedHeight =6585
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -290,7 +290,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =6250
-                    Top =6085
+                    Top =6035
                     Width =3300
                     Height =550
                     FontSize =10
@@ -302,9 +302,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =6250
-                    LayoutCachedTop =6085
+                    LayoutCachedTop =6035
                     LayoutCachedWidth =9550
-                    LayoutCachedHeight =6635
+                    LayoutCachedHeight =6585
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -329,7 +329,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =10600
-                    Top =6085
+                    Top =6035
                     Width =2834
                     Height =550
                     FontSize =10
@@ -341,9 +341,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =10600
-                    LayoutCachedTop =6085
+                    LayoutCachedTop =6035
                     LayoutCachedWidth =13434
-                    LayoutCachedHeight =6635
+                    LayoutCachedHeight =6585
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -765,7 +765,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2850
-                    Top =2260
+                    Top =2210
                     Width =800
                     Height =300
                     FontSize =9
@@ -776,9 +776,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmRecovery\",\"lstRecoveries\",0)"
                     Tag ="SORT:lstRecoveries:0"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2260
+                    LayoutCachedTop =2210
                     LayoutCachedWidth =3650
-                    LayoutCachedHeight =2560
+                    LayoutCachedHeight =2510
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -787,7 +787,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2850
-                    Top =2260
+                    Top =2210
                     Width =800
                     Height =300
                     FontSize =9
@@ -798,9 +798,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmRecovery\",\"lstRecoveries\",1)"
                     Tag ="SORT:lstRecoveries:1"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2260
+                    LayoutCachedTop =2210
                     LayoutCachedWidth =3650
-                    LayoutCachedHeight =2560
+                    LayoutCachedHeight =2510
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -809,7 +809,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2850
-                    Top =2260
+                    Top =2210
                     Width =800
                     Height =300
                     FontSize =9
@@ -820,9 +820,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmRecovery\",\"lstRecoveries\",2)"
                     Tag ="SORT:lstRecoveries:2"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2260
+                    LayoutCachedTop =2210
                     LayoutCachedWidth =3650
-                    LayoutCachedHeight =2560
+                    LayoutCachedHeight =2510
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -831,7 +831,7 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =2850
-                    Top =2260
+                    Top =2210
                     Width =800
                     Height =300
                     FontSize =9
@@ -842,9 +842,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmRecovery\",\"lstRecoveries\",3)"
                     Tag ="SORT:lstRecoveries:3"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2260
+                    LayoutCachedTop =2210
                     LayoutCachedWidth =3650
-                    LayoutCachedHeight =2560
+                    LayoutCachedHeight =2510
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End

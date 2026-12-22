@@ -13,7 +13,7 @@ Begin Form
     ItemSuffix =54
     Right =19725
     Bottom =13245
-    Caption ="Report workspace"
+    Caption ="Reports"
     OnTimer ="=UXFinishReportReturn()"
     OnActivate ="=UXVisualEvent(\"frmLibrary\",\"UXLoadContext()\")"
     OnResize ="=UXHelpResize(\"frmLibrary\",\"UXResizeWorkspace(\"\"frmLibrary\"\")\")"
@@ -170,19 +170,19 @@ Begin Form
                     OverlapFlags =85
                     TextAlign =1
                     TextFontFamily =34
-                    Left =2880
-                    Top =720
-                    Width =2590
-                    Height =570
+                    Left =2850
+                    Top =800
+                    Width =4000
+                    Height =600
                     FontSize =22
                     ForeColor =4205854
                     Name ="lblHeading"
                     Caption ="Reports"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =720
-                    LayoutCachedWidth =5470
-                    LayoutCachedHeight =1290
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =6850
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -192,10 +192,10 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     ColumnCount =2
-                    Left =2866
-                    Top =1500
-                    Width =2370
-                    Height =4200
+                    Left =0
+                    Top =0
+                    Width =100
+                    Height =100
                     FontSize =10
                     TabIndex =7
                     ForeColor =4205854
@@ -206,10 +206,10 @@ Begin Form
                     AfterUpdate ="=RefreshLibrary()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =1500
-                    LayoutCachedWidth =5236
-                    LayoutCachedHeight =5700
+                    LayoutCachedLeft =0
+                    LayoutCachedTop =0
+                    LayoutCachedWidth =100
+                    LayoutCachedHeight =100
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -218,8 +218,8 @@ Begin Form
                         Begin Label
                             Visible = NotDefault
                             OverlapFlags =93
-                            Left =2866
-                            Top =1500
+                            Left =0
+                            Top =0
                             Width =15
                             Height =15
                             FontSize =1
@@ -227,10 +227,10 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Folders"
-                            LayoutCachedLeft =2866
-                            LayoutCachedTop =1500
-                            LayoutCachedWidth =2881
-                            LayoutCachedHeight =1515
+                            LayoutCachedLeft =0
+                            LayoutCachedTop =0
+                            LayoutCachedWidth =15
+                            LayoutCachedHeight =15
                         End
                     End
                 End
@@ -238,10 +238,10 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =5910
-                    Top =1800
-                    Width =2629
-                    Height =450
+                    Left =5533
+                    Top =1760
+                    Width =2400
+                    Height =360
                     FontSize =10
                     TabIndex =9
                     BorderColor =13285543
@@ -250,10 +250,10 @@ Begin Form
                     AfterUpdate ="=RefreshLibrary()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =5910
-                    LayoutCachedTop =1800
-                    LayoutCachedWidth =8539
-                    LayoutCachedHeight =2250
+                    LayoutCachedLeft =5533
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =7933
+                    LayoutCachedHeight =2120
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -262,19 +262,19 @@ Begin Form
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
-                            Left =5910
-                            Top =1440
-                            Width =2545
-                            Height =350
+                            Left =5533
+                            Top =1450
+                            Width =2400
+                            Height =300
                             FontSize =10
                             ForeColor =4205854
                             Name ="lblSearch"
                             Caption ="Search reports"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =5910
-                            LayoutCachedTop =1440
-                            LayoutCachedWidth =8455
-                            LayoutCachedHeight =1790
+                            LayoutCachedLeft =5533
+                            LayoutCachedTop =1450
+                            LayoutCachedWidth =7933
+                            LayoutCachedHeight =1750
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -286,12 +286,12 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =8925
-                    Top =2529
-                    Width =2590
-                    Height =450
+                    Left =8216
+                    Top =2610
+                    Width =2400
+                    Height =360
                     FontSize =10
-                    TabIndex =10
+                    TabIndex =14
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboArchive"
@@ -301,10 +301,10 @@ Begin Form
                     DefaultValue ="\"Active\""
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =8925
-                    LayoutCachedTop =2529
-                    LayoutCachedWidth =11515
-                    LayoutCachedHeight =2979
+                    LayoutCachedLeft =8216
+                    LayoutCachedTop =2610
+                    LayoutCachedWidth =10616
+                    LayoutCachedHeight =2970
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -313,19 +313,19 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             TextFontFamily =34
-                            Left =8928
-                            Top =2280
-                            Width =2545
-                            Height =350
+                            Left =8216
+                            Top =2300
+                            Width =2400
+                            Height =300
                             FontSize =10
                             ForeColor =4205854
                             Name ="Label47"
                             Caption ="Archive status"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =8928
-                            LayoutCachedTop =2280
-                            LayoutCachedWidth =11473
-                            LayoutCachedHeight =2630
+                            LayoutCachedLeft =8216
+                            LayoutCachedTop =2300
+                            LayoutCachedWidth =10616
+                            LayoutCachedHeight =2600
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -339,11 +339,11 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =6
                     Left =2850
-                    Top =4200
+                    Top =4000
                     Width =10450
-                    Height =2700
+                    Height =2950
                     FontSize =10
-                    TabIndex =11
+                    TabIndex =21
                     ForeColor =4205854
                     BorderColor =13285543
                     Name ="lstReports"
@@ -354,9 +354,9 @@ Begin Form
                     OnMouseDown ="[Event Procedure]"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =4200
+                    LayoutCachedTop =4000
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6900
+                    LayoutCachedHeight =6950
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -365,7 +365,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2850
-                            Top =3250
+                            Top =4000
                             Width =15
                             Height =15
                             FontSize =1
@@ -374,50 +374,50 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Reports"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =3250
+                            LayoutCachedTop =4000
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =3265
+                            LayoutCachedHeight =4015
                         End
                     End
                 End
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =2880
-                    Top =6950
+                    Left =2850
+                    Top =7000
                     Width =4424
-                    Height =350
+                    Height =300
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblCount"
                     Caption ="0 reports shown"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2880
-                    LayoutCachedTop =6950
-                    LayoutCachedWidth =7304
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =7000
+                    LayoutCachedWidth =7274
                     LayoutCachedHeight =7300
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
-                    Width =1750
+                    Width =1600
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =4700
+                    Left =4610
                     Top =7350
-                    Height =520
+                    Height =450
                     FontSize =10
-                    TabIndex =14
+                    TabIndex =23
                     ForeColor =16777215
                     Name ="cmdNew"
                     Caption ="New report"
                     OnClick ="=UXNewReport()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =4700
+                    LayoutCachedLeft =4610
                     LayoutCachedTop =7350
-                    LayoutCachedWidth =6450
-                    LayoutCachedHeight =7870
+                    LayoutCachedWidth =6210
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -439,14 +439,14 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
-                    Width =1750
+                    Width =1650
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
                     Top =7350
-                    Height =520
+                    Height =450
                     FontSize =10
-                    TabIndex =13
+                    TabIndex =22
                     ForeColor =16777215
                     Name ="cmdOpen"
                     Caption ="Open report"
@@ -455,8 +455,8 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =7350
-                    LayoutCachedWidth =4600
-                    LayoutCachedHeight =7870
+                    LayoutCachedWidth =4500
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -478,24 +478,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
-                    Width =1500
+                    Width =1300
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =6550
+                    Left =6320
                     Top =7350
-                    Height =520
+                    Height =450
                     FontSize =10
-                    TabIndex =15
+                    TabIndex =24
                     ForeColor =4205854
                     Name ="cmdDuplicate"
                     Caption ="Duplicate"
                     OnClick ="=LibraryAction(\"Duplicate\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =6550
+                    LayoutCachedLeft =6320
                     LayoutCachedTop =7350
-                    LayoutCachedWidth =8050
-                    LayoutCachedHeight =7870
+                    LayoutCachedWidth =7620
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -517,24 +517,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
-                    Width =2000
+                    Width =1400
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11300
-                    Top =7950
+                    Left =11900
+                    Top =7350
                     Height =450
                     FontSize =10
-                    TabIndex =18
+                    TabIndex =27
                     ForeColor =2500257
                     Name ="cmdArchive"
                     Caption ="Archive"
                     OnClick ="=LibraryAction(\"Archive\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11300
-                    LayoutCachedTop =7950
+                    LayoutCachedLeft =11900
+                    LayoutCachedTop =7350
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =8400
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -557,24 +557,24 @@ Begin Form
                 End
                 Begin CommandButton
                     Visible = NotDefault
-                    Width =2000
+                    Width =1400
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11300
-                    Top =7950
+                    Left =11900
+                    Top =7350
                     Height =450
                     FontSize =10
-                    TabIndex =19
+                    TabIndex =28
                     ForeColor =4205854
                     Name ="cmdRecover"
                     Caption ="Unarchive"
                     OnClick ="=LibraryAction(\"Recover\")"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11300
-                    LayoutCachedTop =7950
+                    LayoutCachedLeft =11900
+                    LayoutCachedTop =7350
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =8400
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -596,24 +596,24 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
-                    Width =2300
+                    Width =2000
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =8150
+                    Left =7730
                     Top =7350
-                    Height =520
+                    Height =450
                     FontSize =10
-                    TabIndex =16
+                    TabIndex =25
                     ForeColor =4205854
                     Name ="cmdMoveReport"
                     Caption ="Move to group..."
                     OnClick ="=UXChooseReportGroup()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =8150
+                    LayoutCachedLeft =7730
                     LayoutCachedTop =7350
-                    LayoutCachedWidth =10450
-                    LayoutCachedHeight =7870
+                    LayoutCachedWidth =9730
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -636,24 +636,24 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
-                    Width =2750
+                    Width =1950
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =10550
+                    Left =9840
                     Top =7350
-                    Height =520
+                    Height =450
                     FontSize =10
-                    TabIndex =17
+                    TabIndex =26
                     ForeColor =4205854
                     Name ="cmdChecklist"
                     Caption ="Validation issues"
                     OnClick ="=ChecklistFromLibrary()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10550
+                    LayoutCachedLeft =9840
                     LayoutCachedTop =7350
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =7870
+                    LayoutCachedWidth =11790
+                    LayoutCachedHeight =7800
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -680,12 +680,12 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =8925
-                    Top =1749
-                    Width =2629
-                    Height =450
+                    Left =8216
+                    Top =1760
+                    Width =2400
+                    Height =360
                     FontSize =10
-                    TabIndex =12
+                    TabIndex =10
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="cboView"
@@ -694,10 +694,10 @@ Begin Form
                     AfterUpdate ="=ChangeLibraryViewUI()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =8925
-                    LayoutCachedTop =1749
-                    LayoutCachedWidth =11554
-                    LayoutCachedHeight =2199
+                    LayoutCachedLeft =8216
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =10616
+                    LayoutCachedHeight =2120
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -706,19 +706,19 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             TextFontFamily =34
-                            Left =8928
-                            Top =1440
-                            Width =2545
-                            Height =350
+                            Left =8216
+                            Top =1450
+                            Width =2400
+                            Height =300
                             FontSize =10
                             ForeColor =4205854
                             Name ="Label46"
                             Caption ="Column list"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =8928
-                            LayoutCachedTop =1440
-                            LayoutCachedWidth =11473
-                            LayoutCachedHeight =1790
+                            LayoutCachedLeft =8216
+                            LayoutCachedTop =1450
+                            LayoutCachedWidth =10616
+                            LayoutCachedHeight =1750
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1035,9 +1035,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2850
-                    Top =1750
-                    Width =2625
-                    Height =450
+                    Top =1760
+                    Width =2400
+                    Height =360
                     FontSize =10
                     TabIndex =8
                     BorderColor =13285543
@@ -1054,9 +1054,9 @@ Begin Form
                     ControlTipText ="Filter reports by summary group; Ungrouped shows reports with no group."
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =1750
-                    LayoutCachedWidth =5475
-                    LayoutCachedHeight =2200
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =5250
+                    LayoutCachedHeight =2120
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1066,8 +1066,8 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2850
-                            Top =1400
-                            Width =2630
+                            Top =1450
+                            Width =2400
                             Height =300
                             FontSize =10
                             ForeColor =4205854
@@ -1075,9 +1075,9 @@ Begin Form
                             Caption ="Summary Group"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =1400
-                            LayoutCachedWidth =5480
-                            LayoutCachedHeight =1700
+                            LayoutCachedTop =1450
+                            LayoutCachedWidth =5250
+                            LayoutCachedHeight =1750
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1086,22 +1086,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =10700
-                    Top =815
-                    Width =2600
-                    Height =500
+                    Left =10900
+                    Top =800
+                    Width =2400
+                    Height =450
                     FontSize =10
-                    TabIndex =21
+                    TabIndex =29
                     ForeColor =16777215
                     Name ="uxImport"
                     Caption ="Import reports..."
                     OnClick ="=UXOpenImportChooser()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10700
-                    LayoutCachedTop =815
+                    LayoutCachedLeft =10900
+                    LayoutCachedTop =800
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =1315
+                    LayoutCachedHeight =1250
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -1129,11 +1129,11 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2850
-                    Top =2530
-                    Width =2630
-                    Height =400
+                    Top =2610
+                    Width =2400
+                    Height =360
                     FontSize =10
-                    TabIndex =20
+                    TabIndex =12
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxTypeFilter"
@@ -1144,9 +1144,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2530
-                    LayoutCachedWidth =5480
-                    LayoutCachedHeight =2930
+                    LayoutCachedTop =2610
+                    LayoutCachedWidth =5250
+                    LayoutCachedHeight =2970
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1156,8 +1156,8 @@ Begin Form
                             OverlapFlags =95
                             TextFontFamily =34
                             Left =2850
-                            Top =2200
-                            Width =2630
+                            Top =2300
+                            Width =2400
                             Height =300
                             FontSize =10
                             ForeColor =4205854
@@ -1165,9 +1165,9 @@ Begin Form
                             Caption ="Report type"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =2200
-                            LayoutCachedWidth =5480
-                            LayoutCachedHeight =2500
+                            LayoutCachedTop =2300
+                            LayoutCachedWidth =5250
+                            LayoutCachedHeight =2600
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1179,12 +1179,12 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =5910
-                    Top =2520
-                    Width =2629
-                    Height =400
+                    Left =5533
+                    Top =2610
+                    Width =2400
+                    Height =360
                     FontSize =10
-                    TabIndex =22
+                    TabIndex =13
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="uxStatusFilter"
@@ -1194,10 +1194,10 @@ Begin Form
                     DefaultValue ="\"All\""
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =5910
-                    LayoutCachedTop =2520
-                    LayoutCachedWidth =8539
-                    LayoutCachedHeight =2920
+                    LayoutCachedLeft =5533
+                    LayoutCachedTop =2610
+                    LayoutCachedWidth =7933
+                    LayoutCachedHeight =2970
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1206,19 +1206,19 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             TextFontFamily =34
-                            Left =5910
-                            Top =2280
-                            Width =2540
+                            Left =5533
+                            Top =2300
+                            Width =2400
                             Height =300
                             FontSize =10
                             ForeColor =4205854
                             Name ="lbluxStatusFilter"
                             Caption ="Local review status"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =5910
-                            LayoutCachedTop =2280
-                            LayoutCachedWidth =8450
-                            LayoutCachedHeight =2580
+                            LayoutCachedLeft =5533
+                            LayoutCachedTop =2300
+                            LayoutCachedWidth =7933
+                            LayoutCachedHeight =2600
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1227,22 +1227,22 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =11664
-                    Top =2495
-                    Width =1575
-                    Height =450
+                    Left =10900
+                    Top =2590
+                    Width =2400
+                    Height =400
                     FontSize =10
-                    TabIndex =23
+                    TabIndex =15
                     ForeColor =4205854
                     Name ="uxClearFilters"
                     Caption ="Clear filters"
                     OnClick ="=UXClearReportFilters()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11664
-                    LayoutCachedTop =2495
-                    LayoutCachedWidth =13239
-                    LayoutCachedHeight =2945
+                    LayoutCachedLeft =10900
+                    LayoutCachedTop =2590
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =2990
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1264,6 +1264,7 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin ComboBox
+                    TabIndex =0
                     LimitToList = NotDefault
                     Visible = NotDefault
                     RowSourceTypeInt =1
@@ -1338,7 +1339,7 @@ Begin Form
                     Width =500
                     Height =400
                     FontWeight =700
-                    TabIndex =24
+                    TabIndex =30
                     ForeColor =8928611
                     Name ="cmdWindowHelp"
                     FontName ="Segoe UI"
@@ -1374,13 +1375,13 @@ Begin Form
                     RowSourceTypeInt =1
                     OverlapFlags =247
                     IMESentenceMode =3
-                    Left =11664
-                    Top =1750
-                    Width =1800
-                    Height =450
+                    Left =10900
+                    Top =1760
+                    Width =2400
+                    Height =360
                     ColumnOrder =0
                     FontSize =10
-                    TabIndex =25
+                    TabIndex =11
                     Name ="cboRankFilter"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -1389,34 +1390,35 @@ Begin Form
                     AfterUpdate ="=RefreshLibrary()"
                     ControlTipText ="Show reports for one paygrade or rank/rate."
 
-                    LayoutCachedLeft =11664
-                    LayoutCachedTop =1750
-                    LayoutCachedWidth =13464
-                    LayoutCachedHeight =2200
+                    LayoutCachedLeft =10900
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =13300
+                    LayoutCachedHeight =2120
                     Begin
                         Begin Label
                             OverlapFlags =223
-                            Left =11664
+                            Left =10900
                             Top =1450
-                            Width =1800
+                            Width =2400
                             Height =300
                             FontSize =10
                             Name ="lblcboRankFilter"
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Rank / rate"
-                            LayoutCachedLeft =11664
+                            LayoutCachedLeft =10900
                             LayoutCachedTop =1450
-                            LayoutCachedWidth =13464
+                            LayoutCachedWidth =13300
                             LayoutCachedHeight =1750
                         End
                     End
                 End
                 Begin TextBox
+                    TabIndex =16
                     Left =2850
-                    Top =3420
-                    Width =1800
-                    Height =450
+                    Top =3460
+                    Width =2400
+                    Height =360
                     Name ="txtPeriodFrom"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -1428,8 +1430,8 @@ Begin Form
                     Begin
                         Begin Label
                             Left =2850
-                            Top =3120
-                            Width =1800
+                            Top =3150
+                            Width =2400
                             Height =300
                             FontSize =9
                             ForeColor =4205854
@@ -1441,10 +1443,11 @@ Begin Form
                     End
                 End
                 Begin TextBox
-                    Left =5100
-                    Top =3420
-                    Width =1800
-                    Height =450
+                    TabIndex =17
+                    Left =5533
+                    Top =3460
+                    Width =2400
+                    Height =360
                     Name ="txtPeriodThrough"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -1455,9 +1458,9 @@ Begin Form
                     Format ="Short Date"
                     Begin
                         Begin Label
-                            Left =5100
-                            Top =3120
-                            Width =1800
+                            Left =5533
+                            Top =3150
+                            Width =2400
                             Height =300
                             FontSize =9
                             ForeColor =4205854
@@ -1469,10 +1472,11 @@ Begin Form
                     End
                 End
                 Begin ComboBox
-                    Left =7350
-                    Top =3420
-                    Width =2500
-                    Height =450
+                    TabIndex =18
+                    Left =8216
+                    Top =3460
+                    Width =2000
+                    Height =360
                     Name ="cboSavedFilter"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -1486,9 +1490,9 @@ Begin Form
                     AutoExpand = NotDefault
                     Begin
                         Begin Label
-                            Left =7350
-                            Top =3120
-                            Width =2500
+                            Left =8216
+                            Top =3150
+                            Width =2400
                             Height =300
                             FontSize =9
                             ForeColor =4205854
@@ -1500,10 +1504,11 @@ Begin Form
                     End
                 End
                 Begin CommandButton
-                    Left =10100
-                    Top =3420
-                    Width =1500
-                    Height =450
+                    TabIndex =19
+                    Left =10350
+                    Top =3440
+                    Width =1400
+                    Height =400
                     Name ="cmdSaveFilter"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1
@@ -1514,10 +1519,11 @@ Begin Form
                     Caption ="Save filter"
                 End
                 Begin CommandButton
-                    Left =11750
-                    Top =3420
-                    Width =1550
-                    Height =450
+                    TabIndex =20
+                    Left =11850
+                    Top =3440
+                    Width =1450
+                    Height =400
                     Name ="cmdDeleteFilter"
                     FontName ="Segoe UI"
                     ThemeFontIndex =-1

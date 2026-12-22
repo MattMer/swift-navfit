@@ -10,9 +10,9 @@ Public Function UXDirectoryMergeLoad() As Boolean
     Dim f As Access.Form, sql As String
     Call UXAssertView("frmUXDirectoryMerge")
     Set f = Forms!frmUXDirectoryMerge
-    sql = "SELECT MemberID,FullName & ' [ID ' & MemberID & ']' FROM CommandMember WHERE IsArchived=False ORDER BY FullName,MemberID"
+    sql = "SELECT MemberID,UXIdentity(ReportName,FullName) & ' [ID ' & MemberID & ']' FROM CommandMember WHERE IsArchived=False ORDER BY UXIdentity(ReportName,FullName),MemberID"
     f!cboSource.RowSource = sql: f!cboTarget.RowSource = sql
-    f!lstHistory.RowSource = "SELECT MergeID,FromMemberID AS [Original ID],ToMemberID AS [Survivor ID],MergeState AS [State],CreatedAt AS [Merged at] FROM DirectoryMerge ORDER BY MergeID DESC"
+    f!lstHistory.RowSource = "SELECT m.MergeID,UXIdentity(a.ReportName,a.FullName) & ' [ID ' & m.FromMemberID & ']' AS [Archived profile],UXIdentity(b.ReportName,b.FullName) & ' [ID ' & m.ToMemberID & ']' AS [Kept profile],m.MergeState AS [State],m.CreatedAt AS [Merged at] FROM (DirectoryMerge AS m LEFT JOIN CommandMember AS a ON m.FromMemberID=a.MemberID) LEFT JOIN CommandMember AS b ON m.ToMemberID=b.MemberID ORDER BY m.MergeID DESC"
     UXDirectoryMergePairs
     UXDirectoryMergeChanged
     UXDirectoryMergeLoad = True

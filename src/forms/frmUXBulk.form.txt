@@ -188,8 +188,8 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2866
-                    Top =850
+                    Left =2850
+                    Top =800
                     Width =7600
                     Height =600
                     FontSize =22
@@ -197,10 +197,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="Group defaults"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =850
-                    LayoutCachedWidth =10466
-                    LayoutCachedHeight =1450
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =10450
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -1396,9 +1396,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =4900
+                    Left =4850
                     Top =2050
-                    Width =4050
+                    Width =1900
                     Height =450
                     FontSize =10
                     FontWeight =700
@@ -1409,9 +1409,9 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmUXBulk\",1)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =4900
+                    LayoutCachedLeft =4850
                     LayoutCachedTop =2050
-                    LayoutCachedWidth =8950
+                    LayoutCachedWidth =6750
                     LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -1437,9 +1437,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =9100
+                    Left =6850
                     Top =2050
-                    Width =1950
+                    Width =1900
                     Height =450
                     FontSize =10
                     TabIndex =38
@@ -1449,9 +1449,9 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmUXBulk\",2)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9100
+                    LayoutCachedLeft =6850
                     LayoutCachedTop =2050
-                    LayoutCachedWidth =11050
+                    LayoutCachedWidth =8750
                     LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -1477,9 +1477,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =11200
+                    Left =8850
                     Top =2050
-                    Width =2100
+                    Width =1900
                     Height =450
                     FontSize =10
                     TabIndex =39
@@ -1489,9 +1489,9 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmUXBulk\",4)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11200
+                    LayoutCachedLeft =8850
                     LayoutCachedTop =2050
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =10750
                     LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -1739,6 +1739,7 @@ Begin Form
                     WebImagePaddingBottom =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Update the group's draft reports from the member profiles and the reporting senior record."
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
@@ -1748,7 +1749,7 @@ Begin Form
                     FontSize =10
                     TabIndex =45
                     Name ="uxRefreshDirectory"
-                    Caption ="Update reports from member / senior records"
+                    Caption ="Update from records..."
                     OnClick ="=UXGroupDirectoryRefresh(\"frmUXBulk\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"

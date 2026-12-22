@@ -63,7 +63,7 @@ Public Function UXGroupList() As Boolean
     f!lstGroups = id
     On Error GoTo 0
     Call UXGroupSelection
-    f!lstGroups.ColumnCount = 8: f!lstGroups.ColumnWidths = "0;3200;1400;1200;1100;1600;2200;2000"
+    f!lstGroups.ColumnCount = 8: f!lstGroups.ColumnWidths = "0;4400;1250;1000;900;1200;1900;1500"
     UXResizeWorkspace f.Name: UXGroupList = True
 End Function
 Public Function GroupDefaultEndYear(ByVal groupID As Long) As Long

@@ -181,13 +181,13 @@ End Function
 'members needing attention are listed unless everything is requested.
 Public Function CounselingWorkRows(Optional ByVal includeAll As Boolean = False, Optional ByVal asOf As Date = 0) As String
     Dim r As DAO.Recordset, s As Object, rows As String, status As String
-    Set r = CurrentDb.OpenRecordset("SELECT MemberID,FullName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY FullName", dbOpenSnapshot)
+    Set r = CurrentDb.OpenRecordset("SELECT MemberID,UXIdentity(ReportName,FullName) AS ListName,RankRate FROM CommandMember WHERE IsArchived=False ORDER BY UXIdentity(ReportName,FullName)", dbOpenSnapshot)
     Do While Not r.EOF
         Set s = CounselingMemberStatus(r!MemberID, asOf): status = s("Status")
         If CounselingDispositionDue(r!MemberID) Then status = "Worksheet disposition due"
         If includeAll Or status = "Overdue" Or status = "Due this month" Or status = "Due soon" Or status = "Worksheet disposition due" Then
             If rows <> "" Then rows = rows & ";"
-            rows = rows & r!MemberID & ";" & ListText(r!FullName) & ";" & ListText(Nz(r!RankRate, "")) & ";" & status & ";" & IIf(IsNull(s("DueMonth")), "", Format$(Nz(s("DueMonth"), Date), "yyyy-mm")) & ";" & IIf(IsNull(s("LastCounseled")), "", Format$(Nz(s("LastCounseled"), Date), "yyyy-mm-dd")) & ";" & ListText(s("Note"))
+            rows = rows & r!MemberID & ";" & ListText(r!ListName) & ";" & ListText(Nz(r!RankRate, "")) & ";" & status & ";" & IIf(IsNull(s("DueMonth")), "", Format$(Nz(s("DueMonth"), Date), "yyyy-mm")) & ";" & IIf(IsNull(s("LastCounseled")), "", Format$(Nz(s("LastCounseled"), Date), "yyyy-mm-dd")) & ";" & ListText(s("Note"))
         End If
         r.MoveNext
     Loop

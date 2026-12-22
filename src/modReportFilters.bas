@@ -128,8 +128,17 @@ Public Function UXReportFilterChoices() As Boolean
     f!cboSavedFilter.RowSource = "SELECT FilterID,FilterName,VersionCounter FROM SavedReportFilter WHERE OwnerProfileGuid=" & QuoteSQL(ReportFilterOwner()) & " ORDER BY FilterName"
     f!cboSavedFilter.Requery: f!cboSavedFilter = Null
     selectedFilter = 0: selectedVersion = 0: selectedOwner = "": selectedName = ""
+    UXReportFilterButtons
     UXReportFilterChoices = True
 End Function
+'Delete works on the chosen saved filter only.
+Public Sub UXReportFilterButtons()
+    Dim f As Access.Form, chosen As Boolean
+    Set f = Forms!frmLibrary: chosen = Not IsNull(f!cboSavedFilter)
+    On Error Resume Next
+    If Not chosen And f.ActiveControl.Name = "cmdDeleteFilter" Then f!cboSavedFilter.SetFocus
+    UXEnable f!cmdDeleteFilter, chosen
+End Sub
 Public Function UXLoadReportFilter() As Boolean
     Dim r As DAO.Recordset, f As Access.Form, values As Object, key As Variant, groupID As Long, explanation As String
     On Error GoTo Failed
@@ -137,6 +146,7 @@ Public Function UXLoadReportFilter() As Boolean
     If IsNull(f!cboSavedFilter) Then Exit Function
     Set r = CurrentDb.OpenRecordset("SELECT * FROM SavedReportFilter WHERE FilterID=" & CLng(f!cboSavedFilter) & " AND OwnerProfileGuid=" & QuoteSQL(ReportFilterOwner()), dbOpenSnapshot)
     If r.EOF Then Err.Raise vbObjectError + 9824, "modReportFilters", "This saved filter is unavailable for the current contributor."
+    UXReportFilterButtons
     selectedFilter = r!FilterID: selectedVersion = r!VersionCounter: selectedOwner = r!OwnerProfileGuid: selectedName = r!FilterName
     Set values = CreateObject("Scripting.Dictionary")
     For Each key In Array("SearchText", "PeriodFrom", "PeriodThrough", "FormKind", "ReportState", "RankFilter", "ArchiveMode", "GroupScope", "GroupGuid"): values.Add CStr(key), r.Fields(CStr(key)).Value: Next
@@ -174,7 +184,7 @@ Public Function UXSaveReportFilter(Optional ByVal name As String = "", Optional 
         End If
     End If
     id = SaveReportFilter(id, version, name, ReportFilterCriteria())
-    Call UXReportFilterChoices: f!cboSavedFilter = id: f!lblCount.Caption = "Filter saved for the current contributor."
+    Call UXReportFilterChoices: f!cboSavedFilter = id: UXReportFilterButtons: f!lblCount.Caption = "Filter saved for the current contributor."
     selectedFilter = id: selectedVersion = version + 1: selectedOwner = ReportFilterOwner(): selectedName = Trim$(name)
     UXSaveReportFilter = True: Exit Function
 Failed:

@@ -159,8 +159,8 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2866
-                    Top =1200
+                    Left =2850
+                    Top =800
                     Width =10112
                     Height =600
                     FontSize =22
@@ -168,10 +168,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="Reporting senior and RSCA"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =1200
-                    LayoutCachedWidth =12978
-                    LayoutCachedHeight =1800
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =12962
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -473,9 +473,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2866
-                    Top =2200
+                    Top =1845
                     Width =9954
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =8
                     BorderColor =13285543
@@ -487,9 +487,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =2200
+                    LayoutCachedTop =1845
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =2650
+                    LayoutCachedHeight =2205
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -499,7 +499,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =2866
-                            Top =1800
+                            Top =1400
                             Width =9954
                             Height =300
                             FontSize =10
@@ -508,9 +508,9 @@ Begin Form
                             Caption ="Reporting senior record"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =1800
+                            LayoutCachedTop =1400
                             LayoutCachedWidth =12820
-                            LayoutCachedHeight =2100
+                            LayoutCachedHeight =1700
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -523,9 +523,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2866
-                    Top =3350
+                    Top =2995
                     Width =5900
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =9
                     BorderColor =13285543
@@ -537,9 +537,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =3350
+                    LayoutCachedTop =2995
                     LayoutCachedWidth =8766
-                    LayoutCachedHeight =3800
+                    LayoutCachedHeight =3355
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -549,7 +549,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =2866
-                            Top =2950
+                            Top =2550
                             Width =9954
                             Height =300
                             FontSize =10
@@ -558,9 +558,9 @@ Begin Form
                             Caption ="Historical RSCA baseline for this group paygrade"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =2950
+                            LayoutCachedTop =2550
                             LayoutCachedWidth =12820
-                            LayoutCachedHeight =3250
+                            LayoutCachedHeight =2850
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -570,7 +570,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =8920
-                    Top =3350
+                    Top =2950
                     Width =3900
                     Height =450
                     FontSize =10
@@ -584,9 +584,9 @@ Begin Form
                         "m this group's marks."
 
                     LayoutCachedLeft =8920
-                    LayoutCachedTop =3350
+                    LayoutCachedTop =2950
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =3800
+                    LayoutCachedHeight =3400
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -610,7 +610,7 @@ Begin Form
                 Begin CheckBox
                     OverlapFlags =85
                     Left =2866
-                    Top =4250
+                    Top =3850
                     Width =276
                     Height =350
                     TabIndex =11
@@ -620,15 +620,15 @@ Begin Form
                         "summary group. Swift adds this group once."
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =4250
+                    LayoutCachedTop =3850
                     LayoutCachedWidth =3142
-                    LayoutCachedHeight =4600
+                    LayoutCachedHeight =4200
                     Begin
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =3222
-                            Top =4250
+                            Top =3850
                             Width =9480
                             Height =650
                             FontSize =10
@@ -637,9 +637,9 @@ Begin Form
                             Caption ="The selected BOL totals do not include these reports"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =3222
-                            LayoutCachedTop =4250
+                            LayoutCachedTop =3850
                             LayoutCachedWidth =12702
-                            LayoutCachedHeight =4900
+                            LayoutCachedHeight =4500
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -649,8 +649,8 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =5200
-                    Width =9954
+                    Top =4800
+                    Width =4740
                     Height =550
                     FontSize =10
                     TabIndex =12
@@ -661,9 +661,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5200
-                    LayoutCachedWidth =12820
-                    LayoutCachedHeight =5750
+                    LayoutCachedTop =4800
+                    LayoutCachedWidth =7606
+                    LayoutCachedHeight =5350
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -688,7 +688,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =6150
+                    Top =5750
                     Width =9954
                     Height =500
                     FontSize =14
@@ -697,9 +697,9 @@ Begin Form
                     Caption ="PSG RSCA: unavailable"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =6150
+                    LayoutCachedTop =5750
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =6650
+                    LayoutCachedHeight =6250
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -707,17 +707,17 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2866
-                    Top =8400
+                    Top =8000
                     Width =9954
-                    Height =1000
+                    Height =450
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =8400
+                    LayoutCachedTop =8000
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =9400
+                    LayoutCachedHeight =8450
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -725,7 +725,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =9575
+                    Top =9175
                     Width =4740
                     Height =550
                     FontSize =10
@@ -737,9 +737,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =9575
+                    LayoutCachedTop =9175
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =10125
+                    LayoutCachedHeight =9725
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -764,7 +764,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =8080
-                    Top =9575
+                    Top =9175
                     Width =4740
                     Height =550
                     FontSize =10
@@ -776,9 +776,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8080
-                    LayoutCachedTop =9575
+                    LayoutCachedTop =9175
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =10125
+                    LayoutCachedHeight =9725
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -896,7 +896,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =6750
+                    Top =6350
                     Width =9954
                     Height =1500
                     FontSize =10
@@ -908,9 +908,9 @@ Begin Form
                     ControlTipText ="Saved calculation counts, exclusions and manual baseline source"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =6750
+                    LayoutCachedTop =6350
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =8250
+                    LayoutCachedHeight =7850
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -919,7 +919,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2866
-                            Top =6750
+                            Top =6350
                             Width =15
                             Height =15
                             FontSize =1
@@ -928,9 +928,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Calculation details"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =6750
+                            LayoutCachedTop =6350
                             LayoutCachedWidth =2881
-                            LayoutCachedHeight =6765
+                            LayoutCachedHeight =6365
                         End
                     End
                 End
@@ -938,8 +938,8 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =2850
-                    Top =8800
-                    Width =10450
+                    Top =8400
+                    Width =4740
                     Height =450
                     FontSize =10
                     TabIndex =16
@@ -950,9 +950,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =8800
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =9250
+                    LayoutCachedTop =8400
+                    LayoutCachedWidth =7590
+                    LayoutCachedHeight =8850
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893

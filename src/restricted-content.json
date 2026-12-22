@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "BUPERSINST 1610.10H CH-2 (26 May 2026 compilation), enclosure (2)",
+  "source": "BUPERSINST 1610.10H CH-4 (22 Oct 2026)",
   "notes": "Reviewed patterns for possible prohibited or sensitive comments in narrative blocks. Matching is on whole lower-case words; '*' ends a word prefix; hyphens and punctuation separate words and a trailing 's is dropped. 'near' requires one of its terms within 'within' words of the match; 'unless' suppresses a match when one of its terms touches the match or its near term. Findings are review prompts (Needs review), never edits or blocks. Severity: 'Needs review' for BUPERSINST prohibitions, 'Information' for application checks (protected characteristics, political activity, personal identifiers). An unless term starting with < counts only before the match, up to twice as far away (duty verbs: 'screened 400 Sailors for hypertension'). Each match group has a stable id (rule.suffix) used to turn it off in a workspace; 'why' is the plain-language reason shown in the Content checks window.",
   "personal": [
     "his",
@@ -23,7 +23,7 @@
       "title": "previous failure of selection",
       "cite": "13-5.a",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "Do not comment on the following, except as noted: a. Previous failure of selection (FOS);",
       "matches": [
         {
@@ -79,7 +79,7 @@
       "title": "resignation submitted or withdrawn",
       "cite": "13-5.b",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "b. Submission or withdrawal of resignation under honorable circumstances;",
       "matches": [
         {
@@ -104,7 +104,7 @@
       "title": "judicial or nonjudicial proceedings not concluded",
       "cite": "13-5.c; 13-6",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "c. Judicial or nonjudicial proceedings not concluded;",
       "matches": [
         {
@@ -198,9 +198,9 @@
     {
       "id": "RC-EXONERATED",
       "title": "proceedings that exonerated the member",
-      "cite": "Introduction, paragraph 16 (misconduct reporting)",
-      "page": "Introduction",
-      "pdfPage": 15,
+      "cite": "enclosure (1), paragraph 16 (misconduct reporting)",
+      "page": "10",
+      "pdfPage": 18,
       "excerpt": "Reports may not mention non-punitive censure or investigatory, judicial, or other proceedings which are not concluded or which have exonerated the Service member.",
       "matches": [
         {
@@ -247,7 +247,7 @@
       "title": "non-punitive letter of caution or censure",
       "cite": "13-5.d",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "d. Non-punitive letters of caution are leadership tools and should not be mentioned in an official record;",
       "matches": [
         {
@@ -287,7 +287,7 @@
       "title": "investigation or investigative report",
       "cite": "13-5.e",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "e. Investigations and investigative reports; (1) Do not refer to investigations until they are concluded and do not quote directly from investigative reports;",
       "matches": [
         {
@@ -346,7 +346,7 @@
       "title": "marital status, spouse or family members",
       "cite": "13-5.f",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "f. Marital status, spouse, or family members: Do not comment on the member's marital status or the activities of the member's spouse or family members;",
       "matches": [
         {
@@ -459,7 +459,7 @@
       "title": "medical issues or medical reports",
       "cite": "13-5.g",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "g. (1) Do not quote from medical reports or summaries and do not include comments pertaining to medical issues (physical and or psychological) such as pregnancy, hypertension, etc.",
       "matches": [
         {
@@ -656,7 +656,7 @@
       "title": "service on a court-martial or board",
       "cite": "13-5.h",
       "page": "13-7",
-      "pdfPage": 129,
+      "pdfPage": 133,
       "excerpt": "h. (1) Do not comment on performance as a courts-martial member, a summary courts-martial officer, or a member of a board of inquiry or an administrative discharge board, except to note having served without identifying the particular case.",
       "matches": [
         {
@@ -693,7 +693,7 @@
       "title": "award recommended but not received",
       "cite": "13-5.i",
       "page": "13-8",
-      "pdfPage": 130,
+      "pdfPage": 134,
       "excerpt": "i. Recommended Awards or Decorations. Do not refer to award recommendations. Awards and decorations should be mentioned only when received;",
       "matches": [
         {
@@ -797,7 +797,7 @@
       "title": "civilian employment",
       "cite": "13-5.j",
       "page": "13-8",
-      "pdfPage": 130,
+      "pdfPage": 134,
       "excerpt": "j. Civilian Employment. Do not make comments regarding a member's potential for civilian employment or the civilian employment of reservists.",
       "matches": [
         {
@@ -843,7 +843,7 @@
       "title": "detachment for cause request",
       "cite": "chapter 3, Detachment of Individual (detachment for cause)",
       "page": "3-4",
-      "pdfPage": 74,
+      "pdfPage": 78,
       "excerpt": "Do not mention the detachment for cause request in a FITREP, CHIEFEVAL, or EVAL unless PERS-83 has approved it.",
       "matches": [
         {
@@ -868,7 +868,7 @@
       "title": "classified markings or content",
       "cite": "chapter 13, Classification",
       "page": "13-2",
-      "pdfPage": 124,
+      "pdfPage": 128,
       "excerpt": "If classified comments are unavoidable, prepare a 1-page letter-supplement classified no higher than SECRET. Do not include special access material.",
       "kind": "marking",
       "matches": [
@@ -901,7 +901,7 @@
       "title": "complaints, protected communications or reprisal",
       "cite": "chapter 2, reports requiring review (sexual misconduct accusations)",
       "page": "2-4",
-      "pdfPage": 66,
+      "pdfPage": 70,
       "excerpt": "Reporting seniors, raters, and senior raters are prohibited from evaluating personnel who have filed an accusation of sexual misconduct against the reporting senior, rater, or senior rater during the pendency of the investigation",
       "matches": [
         {
@@ -1149,7 +1149,7 @@
       "title": "anticipated rather than completed achievement",
       "cite": "EVAL block 44",
       "page": "1-16",
-      "pdfPage": 45,
+      "pdfPage": 49,
       "excerpt": "This block is reserved for completed not anticipated achievements. Do not repeat information from earlier reports.",
       "blocks": [
         "Qualifications"

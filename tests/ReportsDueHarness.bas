@@ -198,7 +198,7 @@ Public Function TestReportsDue() As String
     Check UXDueCreateGroupFor(keys), "Create drafts and a group window did not open"
     Set f = Forms!frmUXDueGroup
     Check f!cboKind = "EVAL" And f!cboPaygrade = "E5" And f!txtTitle = "E5 EVAL periodic, ending 2026-03-15 (2)", "Window defaults wrong: " & f!txtTitle & " / " & f!cboKind & " / " & f!cboPaygrade
-    Check f!lstPlan.ListCount = 2 And InStr(f!lstPlan.Column(1, 0) & f!lstPlan.Column(1, 1), "DIXON FIVE") > 0, "Drafts to be created not listed"
+    Check f!lstPlan.ListCount = 2 And InStr(f!lstPlan.Column(1, 0) & f!lstPlan.Column(1, 1), "DIXON, FIVE") > 0, "Drafts to be created not listed"
     If Len(foxKey) > 0 Then Check InStr(f!lblStatus.Caption, "Group 1 of 2") > 0, "Several groups not explained: " & f!lblStatus.Caption
     f!cboPaygrade = "E4"
     Check Not UXDueGroupCreate(), "A paygrade that does not suit the Sailors was accepted"

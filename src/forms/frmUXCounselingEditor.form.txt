@@ -149,9 +149,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4600
-                    Top =2100
+                    Top =2145
                     Width =8000
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =1
                     BorderColor =13285543
@@ -163,9 +163,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =2100
+                    LayoutCachedTop =2145
                     LayoutCachedWidth =12600
-                    LayoutCachedHeight =2550
+                    LayoutCachedHeight =2505
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -193,13 +193,14 @@ Begin Form
                     End
                 End
                 Begin TextBox
+                    TextAlign =1
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4600
-                    Top =1500
-                    Width =8000
-                    Height =450
+                    Top =1545
+                    Width =2400
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
@@ -209,9 +210,9 @@ Begin Form
                     ControlTipText ="Choose a date from the calendar or enter YYYY-MM-DD."
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =1500
-                    LayoutCachedWidth =12600
-                    LayoutCachedHeight =1950
+                    LayoutCachedTop =1545
+                    LayoutCachedWidth =7000
+                    LayoutCachedHeight =1905
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -245,9 +246,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4600
-                    Top =3900
+                    Top =3945
                     Width =8000
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =4
                     BorderColor =13285543
@@ -258,9 +259,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =3900
+                    LayoutCachedTop =3945
                     LayoutCachedWidth =12600
-                    LayoutCachedHeight =4350
+                    LayoutCachedHeight =4305
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -292,9 +293,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4600
-                    Top =2700
+                    Top =2745
                     Width =8000
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =2
                     BorderColor =13285543
@@ -304,9 +305,9 @@ Begin Form
                     ControlTipText ="As typed in block 31 of the report, 20 characters or fewer."
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =2700
+                    LayoutCachedTop =2745
                     LayoutCachedWidth =12600
-                    LayoutCachedHeight =3150
+                    LayoutCachedHeight =3105
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -493,9 +494,9 @@ Begin Form
                     BackStyle =0
                     DecimalPlaces =0
                     Left =4600
-                    Top =3300
+                    Top =3345
                     Width =8000
-                    Height =450
+                    Height =360
                     ColumnOrder =0
                     TabIndex =3
                     BorderColor =16777215
@@ -519,9 +520,9 @@ Begin Form
                     InheritValueList =0
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =3300
+                    LayoutCachedTop =3345
                     LayoutCachedWidth =12600
-                    LayoutCachedHeight =3750
+                    LayoutCachedHeight =3705
                     ThemeFontIndex =0
                     BackThemeColorIndex =0
                     BackTint =0.0

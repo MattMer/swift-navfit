@@ -59,12 +59,22 @@ Private Function DisplayValue(ByVal revisionID As Long, ByVal key As String) As 
     If Not recorded Then
         DisplayValue = "[Not recorded in this revision]"
     ElseIf IsNull(value) Then
-        DisplayValue = "[NULL]"
+        DisplayValue = "(blank)"
     ElseIf Len(value) = 0 Then
         DisplayValue = "[Empty text]"
     Else
         DisplayValue = CStr(value)
     End If
+End Function
+
+Private Function ListedValue(ByVal revisionID As Long, ByVal key As String, ByVal changedOnly As Boolean) As String
+    Dim text As String, most As Long
+    'A value list holds 32,750 characters, so the all-fields view shortens values more.
+    most = IIf(changedOnly, 60, 25)
+    text = DisplayValue(revisionID, key)
+    If text = "[Not recorded in this revision]" Then text = "(not recorded)"
+    If Len(text) > most Then text = Left$(text, most) & "..."
+    ListedValue = UXListCell(text)
 End Function
 
 Public Function OpenRevisionComparison(ByVal reportID As Long, ByVal older As Long, Optional ByVal newer As Long = 0) As Boolean
@@ -105,7 +115,8 @@ Public Function RefreshComparisonFields() As Boolean
         status = RevisionFieldStatus(CLng(f!txtOlder), CLng(f!txtNewer), CStr(key))
         If status = "Changed" Then changed = changed + 1
         If Not f!chkChangedOnly Or status = "Changed" Then
-            f!lstCompareFields.AddItem CStr(key) & ";" & ComparisonFieldLabel(CStr(key)) & ";" & status
+            'Both values show in the list; the boxes below hold the full text.
+            f!lstCompareFields.AddItem CStr(key) & ";" & UXListCell(ComparisonFieldLabel(CStr(key))) & ";" & status & ";" & ListedValue(CLng(f!txtOlder), CStr(key), Nz(f!chkChangedOnly, False)) & ";" & ListedValue(CLng(f!txtNewer), CStr(key), Nz(f!chkChangedOnly, False))
             shown = shown + 1
         End If
     Next

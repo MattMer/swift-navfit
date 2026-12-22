@@ -6,7 +6,7 @@ $app=New-Object -ComObject Access.Application;$checks=0
 try{$app.AutomationSecurity=1;$app.OpenCurrentDatabase($scratch,$true);$app.DoCmd.RunCommand(126)
 $app.DoCmd.OpenForm('frmUXHelp');if($app.Eval('Forms!frmUXHelp!lstTopics.ListCount') -ne $topics.Count){throw 'Guide topic list incomplete'};$checks++
 for($i=0;$i -lt $topics.Count;$i++){
-$body=$topics[$i].Body.Replace('{APP_VERSION}',[string]$app.Eval('DLookup("AppVersion","AppMetadata")')).Replace('{SCHEMA_VERSION}',[string]$app.Eval('DLookup("SchemaVersion","AppMetadata")'))
+$body=$topics[$i].Body.Replace('{APP_VERSION}',[string]$app.Eval('DLookup("AppVersion","AppMetadata")')).Replace('{SCHEMA_VERSION}',[string]$app.Eval('DLookup("SchemaVersion","AppMetadata")')).Replace("`n`n","`r`n`r`n")
 if($app.Eval('UXHelpText('+$i+')') -cne $body){throw ('Native guide differs from canonical topic '+$i)};$checks++
 $app.Forms.Item('frmUXHelp').Controls.Item('lstTopics').Value=$i
 [void]$app.Eval('UXHelpSelected()')

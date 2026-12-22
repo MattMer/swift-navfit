@@ -123,7 +123,7 @@ Public Function UXApplyVisual(ByVal f As Access.Form) As Boolean
   End If
   If Left$(f!uxSGA.Caption, Len("Summary Group Average (saved values):")) = "Summary Group Average (saved values):" Then
    f!uxSGA.ControlTipText = Left$(f!uxSGA.Caption, 255)
-   f!uxSGA.Caption = Replace(Split(f!uxSGA.Caption, " (")(0), "Summary Group Average (saved values):", "Group average (saved):")
+   f!uxSGA.Caption = "Group average (saved): " & Split(Trim$(Mid$(f!uxSGA.Caption, Len("Summary Group Average (saved values):") + 1)), " (")(0)
   End If
  End If
  If f.Name = "frmUXEditorFields" Then UXDirectorySourceStyle
@@ -133,19 +133,21 @@ Finished:
 End Function
 
 ' The main-navigation button that is current on each form (0 = none).
-Private Function UXActiveNav(ByVal formName As String) As Long
+Public Function UXActiveNav(ByVal formName As String) As Long
  Select Case formName
-  Case "frmLibrary", "frmEditor": UXActiveNav = 1
-  Case "frmUXGroups", "frmMajorWorkbench", "frmUXComparison", "frmUXBulk", "frmUXGroupRSCA", "frmUXNewGroup", "frmUXDueGroup", "frmUXGroupReport": UXActiveNav = 2
-  Case "frmMyWork", "frmUXReview", "frmReviewComments": UXActiveNav = 3
-  Case "frmUXResources", "frmUXSeniors", "frmUXSeniorEditor", "frmUXDirectory", "frmUXNavyWriter", "frmSnippets": UXActiveNav = 4
-  Case "frmUXSettings", "frmBackup", "frmRecovery", "frmOperations": UXActiveNav = 5
+  Case "frmLibrary", "frmEditor", "frmUXImportChoose", "frmPDFImport", "frmUXNativeGroups", "frmRevisionCompare", "frmPDFOutput": UXActiveNav = 1
+  Case "frmUXGroups", "frmMajorWorkbench", "frmUXComparison", "frmUXBulk", "frmUXGroupRSCA", "frmUXNewGroup", "frmUXDueGroup", "frmUXGroupReport", "frmUXMembers", "frmUXGroupPolicy", "frmNAVFITExchange": UXActiveNav = 2
+  Case "frmMyWork", "frmUXReview", "frmReviewComments", "frmUXNoteRecovery": UXActiveNav = 3
+  Case "frmUXResources", "frmUXSeniors", "frmUXSeniorEditor", "frmUXDirectory", "frmUXDirectoryBatch", "frmUXMemberHistory", "frmUXNavyWriter", "frmSnippets", "frmUXRouteTemplates", "frmUXEvalman": UXActiveNav = 4
+  Case "frmUXSettings", "frmBackup", "frmRecovery", "frmOperations", "frmSupport": UXActiveNav = 5
  End Select
 End Function
 ' A button's color role and text tone. An unavailable button is always Neutral with
 ' muted text, so the colors follow Enabled whenever the button is repainted.
 ' Buttons that lose work or end something for good: red, at the end of their row.
-Private Function UXDangerButton(ByVal f As Access.Form, ByVal key As String) As Boolean
+Private Function UXDangerButton(ByVal f As Access.Form, ByVal key As String, ByVal caption As String) As Boolean
+ '"Use saved version" keeps the edits, so it is not a loss (frmUXDecision, Review).
+ If caption = "Use saved version" Then Exit Function
  If key Like "*archive*" Or key Like "*discard*" Or key Like "*delete*" Then UXDangerButton = True: Exit Function
  Select Case key
   Case "uxundopending", "cmddisposedrafts", "cmdunlink", "cmdundo", "cmdundobatch": UXDangerButton = True
@@ -163,7 +165,7 @@ Private Sub UXButtonRole(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
   role = "Help": tone = "HelpInk"
  ElseIf c.FontBold And (InStr(key, "tab") > 0 Or InStr(key, "page") > 0 Or key Like "uxsection#" Or InStr("|cmdcomments|cmdroute|cmdchecklist|cmdcalculations|", "|" & key & "|") > 0) Then
   role = "Active": tone = "White"
- ElseIf UXDangerButton(f, key) And c.Caption <> "Unarchive" Then
+ ElseIf UXDangerButton(f, key, c.Caption) And c.Caption <> "Unarchive" Then
   'Red marks loss or a large effect, named explicitly, never by a word in the name.
   role = "Error": tone = "ErrorInk"
  ElseIf (c.FontBold Or InStr(1, UX_MAIN_BUTTONS, "|" & key & "|", vbBinaryCompare) > 0) And Not (key = "cmdsave" And (f.Name = "frmSnippets" Or (f.Name = "frmEditor" And Not c.FontBold))) Then

@@ -169,9 +169,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =400
-                    Top =1450
+                    Top =1495
                     Width =9000
-                    Height =450
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
@@ -180,9 +180,9 @@ Begin Form
                     ControlTipText ="Summary group name, maximum 120 characters"
 
                     LayoutCachedLeft =400
-                    LayoutCachedTop =1450
+                    LayoutCachedTop =1495
                     LayoutCachedWidth =9400
-                    LayoutCachedHeight =1900
+                    LayoutCachedHeight =1855
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1

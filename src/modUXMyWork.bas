@@ -229,6 +229,7 @@ Public Function UXMyWorkCounseling() As Boolean
     rows = CounselingWorkRows(Nz(f!chkCounselingAll, False))
     f!lstCounseling.RowSourceType = "Value List": f!lstCounseling.RowSource = rows
     f!lblCounselingScope.Caption = IIf(rows = "", "No counseling needs attention. ", "") & "Midterm counseling follows the BUPERSINST 1610.10H chapter 18 schedule by paygrade. Select a member to record a session or open their history."
+    UXEnable f!cmdCounselingRecord, Len(rows) > 0: UXEnable f!cmdCounselingMember, Len(rows) > 0
     UXMyWorkCounseling = True
 End Function
 ' Departures (F02): members a roster flagged as leaving, for the coordinator to
@@ -240,6 +241,10 @@ Public Function UXMyWorkDepartures() As Boolean
     rows = DepartureRows(Nz(f!chkDeparturesAll, False))
     f!lstDepartures.RowSourceType = "Value List": f!lstDepartures.RowSource = rows
     f!lblDeparturesScope.Caption = IIf(rows = "", "No departures to review. ", "") & "Departures come from roster imports: a PRD within " & DEPARTURE_LEAD_DAYS & " days, or a member missing from a newer complete roster. Confirm with the detachment date, or Dismiss with a reason."
+    On Error Resume Next
+    If Len(rows) = 0 And f.ActiveControl.Name Like "cmdDeparture*" Then f!uxWorkTab0.SetFocus
+    On Error GoTo 0
+    UXEnable f!cmdDepartureConfirm, Len(rows) > 0: UXEnable f!cmdDepartureDismiss, Len(rows) > 0: UXEnable f!cmdDepartureMember, Len(rows) > 0
     UXMyWorkDepartures = True
 End Function
 Public Function UXMyWorkDepartureResolve(ByVal outcome As String) As Boolean

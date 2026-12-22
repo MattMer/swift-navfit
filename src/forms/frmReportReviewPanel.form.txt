@@ -8,7 +8,7 @@ Begin Form
     CloseButton = NotDefault
     DividingLines = NotDefault
     DefaultView =0
-    ScrollBars =2
+    ScrollBars =0
     BorderStyle =0
     Width =13200
     ItemSuffix =40
@@ -270,9 +270,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =200
-                    Top =6500
+                    Top =6530
                     Width =5300
-                    Height =420
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
@@ -283,9 +283,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =6500
+                    LayoutCachedTop =6530
                     LayoutCachedWidth =5500
-                    LayoutCachedHeight =6920
+                    LayoutCachedHeight =6890
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -361,9 +361,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =200
-                    Top =7400
+                    Top =7430
                     Width =11800
-                    Height =420
+                    Height =360
                     FontSize =10
                     TabIndex =14
                     BorderColor =13285543
@@ -376,9 +376,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =7400
+                    LayoutCachedTop =7430
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =7820
+                    LayoutCachedHeight =7790
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -412,7 +412,7 @@ Begin Form
                     Left =200
                     Top =1050
                     Width =11800
-                    Height =600
+                    Height =850
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
@@ -421,7 +421,7 @@ Begin Form
                     LayoutCachedLeft =200
                     LayoutCachedTop =1050
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =1650
+                    LayoutCachedHeight =1900
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -525,9 +525,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =3050
+                    Top =3180
                     Width =11800
-                    Height =850
+                    Height =720
                     FontSize =10
                     TabIndex =9
                     BorderColor =13285543
@@ -537,7 +537,7 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =3050
+                    LayoutCachedTop =3180
                     LayoutCachedWidth =12000
                     LayoutCachedHeight =3900
                     BackThemeColorIndex =-1
@@ -549,7 +549,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =200
-                            Top =2750
+                            Top =2870
                             Width =11800
                             Height =300
                             FontSize =10
@@ -559,9 +559,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="ROUTE"
                             LayoutCachedLeft =200
-                            LayoutCachedTop =2750
+                            LayoutCachedTop =2870
                             LayoutCachedWidth =12000
-                            LayoutCachedHeight =3050
+                            LayoutCachedHeight =3170
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -571,7 +571,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =200
-                    Top =1700
+                    Top =1950
                     Width =2300
                     Height =420
                     FontSize =10
@@ -584,9 +584,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =2500
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =2370
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -612,7 +612,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2600
-                    Top =1700
+                    Top =1950
                     Width =2300
                     Height =420
                     FontSize =10
@@ -625,9 +625,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =2600
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =4900
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =2370
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15263996
@@ -653,7 +653,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =5000
-                    Top =1700
+                    Top =1950
                     Width =2100
                     Height =420
                     FontSize =10
@@ -666,9 +666,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =5000
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =7100
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =2370
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -694,7 +694,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =200
-                    Top =2200
+                    Top =2420
                     Width =2800
                     Height =420
                     FontSize =10
@@ -707,9 +707,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =2200
+                    LayoutCachedTop =2420
                     LayoutCachedWidth =3000
-                    LayoutCachedHeight =2620
+                    LayoutCachedHeight =2840
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -735,7 +735,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =10000
-                    Top =1700
+                    Top =1950
                     Width =2000
                     Height =420
                     FontSize =10
@@ -748,9 +748,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =10000
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =12000
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =2370
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -775,7 +775,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =7200
-                    Top =1700
+                    Top =1950
                     Width =2400
                     Height =420
                     FontSize =10
@@ -788,9 +788,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =7200
-                    LayoutCachedTop =1700
+                    LayoutCachedTop =1950
                     LayoutCachedWidth =9600
-                    LayoutCachedHeight =2120
+                    LayoutCachedHeight =2370
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -815,7 +815,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =3100
-                    Top =2200
+                    Top =2420
                     Width =3200
                     Height =420
                     FontSize =10
@@ -828,9 +828,9 @@ Begin Form
                     Tag ="ROUTE"
 
                     LayoutCachedLeft =3100
-                    LayoutCachedTop =2200
+                    LayoutCachedTop =2420
                     LayoutCachedWidth =6300
-                    LayoutCachedHeight =2620
+                    LayoutCachedHeight =2840
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -957,9 +957,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =200
-                    Top =100
+                    Top =130
                     Width =5000
-                    Height =420
+                    Height =360
                     FontSize =10
                     TabIndex =0
                     Name ="cboReviewMode"
@@ -970,9 +970,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =200
-                    LayoutCachedTop =100
+                    LayoutCachedTop =130
                     LayoutCachedWidth =5200
-                    LayoutCachedHeight =520
+                    LayoutCachedHeight =490
                     ThemeFontIndex =-1
                     Begin
                         Begin Label

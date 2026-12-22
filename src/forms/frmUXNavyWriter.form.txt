@@ -9,13 +9,13 @@ Begin Form
     DividingLines = NotDefault
     DefaultView =0
     ScrollBars =2
-    Width =13800
+    Width =15850
     ItemSuffix =23
     Right =19725
     Bottom =13245
     Caption ="NavyWriter examples catalog"
     OnActivate ="=UXSortActivate(\"frmUXNavyWriter\")"
-    OnResize ="=UXHelpResize(\"frmUXNavyWriter\",\"\")"
+    OnResize ="=UXHelpResize(\"frmUXNavyWriter\",\"UXResizeWorkspace(\"\"frmUXNavyWriter\"\")\")"
     OnLoad ="=UXLoadNavyWriter()"
     FilterOnLoad =0
     AllowLayoutView =0
@@ -136,15 +136,385 @@ Begin Form
             GridlineShade =65.0
         End
         Begin Section
-            Height =10500
+            Height =11100
             BackColor =16513012
             Name ="Detail"
             Begin
+                Begin Rectangle
+                    BackStyle =1
+                    OverlapFlags =93
+                    Width =2450
+                    Height =7600
+                    BackColor =5123348
+                    BorderColor =5123348
+                    Name ="uxRail"
+                    LayoutCachedWidth =2450
+                    LayoutCachedHeight =7600
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =223
+                    TextFontFamily =34
+                    Left =220
+                    Top =250
+                    Width =2100
+                    Height =500
+                    FontSize =17
+                    ForeColor =16777215
+                    Name ="uxBrand"
+                    Caption ="Swift NAVFIT"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =220
+                    LayoutCachedTop =250
+                    LayoutCachedWidth =2320
+                    LayoutCachedHeight =750
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =220
+                    Top =1000
+                    Width =2100
+                    Height =300
+                    FontSize =9
+                    ForeColor =16777215
+                    Name ="uxNavCaption"
+                    Caption ="WORKSPACE"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =220
+                    LayoutCachedTop =1000
+                    LayoutCachedWidth =2320
+                    LayoutCachedHeight =1300
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin CommandButton
+                    TabIndex =11
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =1450
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="uxNav0"
+                    Caption ="Overview"
+                    OnClick ="=UXNavigate(\"frmHome\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =1450
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =2000
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =7041038
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =7041038
+                    HoverThemeColorIndex =-1
+                    PressedColor =7041038
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    TabIndex =12
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =2100
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    ForeColor =16777215
+                    Name ="uxNav1"
+                    Caption ="Reports"
+                    OnClick ="=UXNavigate(\"frmLibrary\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =2100
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =2650
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =5123348
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =5123348
+                    HoverThemeColorIndex =-1
+                    PressedColor =5123348
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    TabIndex =13
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =2750
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    ForeColor =16777215
+                    Name ="uxNav2"
+                    Caption ="Summary groups"
+                    OnClick ="=UXNavigate(\"frmUXGroups\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =2750
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =3300
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =5123348
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =5123348
+                    HoverThemeColorIndex =-1
+                    PressedColor =5123348
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    TabIndex =14
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =3400
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    ForeColor =16777215
+                    Name ="uxNav3"
+                    Caption ="My Work"
+                    OnClick ="=UXNavigate(\"frmMyWork\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =3400
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =3950
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =5123348
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =5123348
+                    HoverThemeColorIndex =-1
+                    PressedColor =5123348
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    TabIndex =15
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =4050
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    ForeColor =16777215
+                    Name ="uxNav4"
+                    Caption ="Resources"
+                    OnClick ="=UXNavigate(\"frmUXResources\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =4050
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =4600
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =5123348
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =5123348
+                    HoverThemeColorIndex =-1
+                    PressedColor =5123348
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    TabIndex =16
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    Left =180
+                    Top =4700
+                    Width =2100
+                    Height =550
+                    FontSize =10
+                    ForeColor =16777215
+                    Name ="uxNav5"
+                    Caption ="Settings && Help"
+                    OnClick ="=UXNavigate(\"frmUXSettings\")"
+                    FontName ="Segoe UI"
+
+                    LayoutCachedLeft =180
+                    LayoutCachedTop =4700
+                    LayoutCachedWidth =2280
+                    LayoutCachedHeight =5250
+                    ForeThemeColorIndex =-1
+                    Gradient =0
+                    BackColor =5123348
+                    BackThemeColorIndex =-1
+                    OldBorderStyle =0
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =5123348
+                    HoverThemeColorIndex =-1
+                    PressedColor =5123348
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =16777215
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =16777215
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =2
+                    WebImagePaddingBottom =2
+                    Overlaps =1
+                End
+                Begin ComboBox
+                    TabIndex =17
+                    LimitToList = NotDefault
+                    Visible = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =250
+                    Top =150
+                    Width =2500
+                    Height =400
+                    FontSize =10
+                    BorderColor =13285543
+                    ForeColor =4205854
+                    Name ="uxCompactNav"
+                    RowSourceType ="Value List"
+                    RowSource ="frmHome;Overview;frmLibrary;Reports;frmUXGroups;Summary groups;frmMyWork;My Work"
+                        ";frmUXResources;Resources;frmUXSettings;Settings & Help"
+                    ColumnWidths ="0;2500"
+                    AfterUpdate ="=UXCompactNavigate(\"frmUXNavyWriter\")"
+                    FontName ="Segoe UI"
+                    ControlTipText ="Workspace navigation"
+
+                    LayoutCachedLeft =250
+                    LayoutCachedTop =150
+                    LayoutCachedWidth =2750
+                    LayoutCachedHeight =550
+                    ThemeFontIndex =-1
+                    BackThemeColorIndex =-1
+                    BorderThemeColorIndex =-1
+                    ForeThemeColorIndex =-1
+                    Begin
+                        Begin Label
+                            Visible = NotDefault
+                            OverlapFlags =95
+                            Left =250
+                            Top =150
+                            Width =15
+                            Height =15
+                            FontSize =1
+                            Name ="anuxCompactNav"
+                            FontName ="Segoe UI"
+                            ThemeFontIndex =-1
+                            Caption ="Workspace navigation"
+                            LayoutCachedLeft =250
+                            LayoutCachedTop =150
+                            LayoutCachedWidth =265
+                            LayoutCachedHeight =165
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =2850
+                    Top =300
+                    Width =10300
+                    Height =400
+                    FontSize =10
+                    ForeColor =4205854
+                    Name ="uxContext"
+                    Caption ="Swift NAVFIT | Local workspace"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =300
+                    LayoutCachedWidth =13150
+                    LayoutCachedHeight =700
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =400
-                    Top =250
+                    Left =2850
+                    Top =800
                     Width =12800
                     Height =600
                     FontSize =22
@@ -152,10 +522,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="NavyWriter examples catalog"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =250
-                    LayoutCachedWidth =13200
-                    LayoutCachedHeight =850
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =15650
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -163,20 +533,20 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =400
-                    Top =1300
+                    Left =2850
+                    Top =1895
                     Width =6300
-                    Height =450
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
                     Name ="txtSearch"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1300
-                    LayoutCachedWidth =6700
-                    LayoutCachedHeight =1750
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =1895
+                    LayoutCachedWidth =9150
+                    LayoutCachedHeight =2255
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -185,8 +555,8 @@ Begin Form
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
-                            Left =400
-                            Top =950
+                            Left =2850
+                            Top =1500
                             Width =6300
                             Height =300
                             FontSize =10
@@ -194,10 +564,10 @@ Begin Form
                             Name ="lblSearch"
                             Caption ="Search narrative sources"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =400
-                            LayoutCachedTop =950
-                            LayoutCachedWidth =6700
-                            LayoutCachedHeight =1250
+                            LayoutCachedLeft =2850
+                            LayoutCachedTop =1500
+                            LayoutCachedWidth =9150
+                            LayoutCachedHeight =1800
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -209,10 +579,10 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     ColumnCount =2
-                    Left =7200
-                    Top =1300
+                    Left =9650
+                    Top =1895
                     Width =2700
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =1
                     BorderColor =13285543
@@ -223,10 +593,10 @@ Begin Form
                     AfterUpdate ="=UXLoadNavyWriter()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =7200
-                    LayoutCachedTop =1300
-                    LayoutCachedWidth =9900
-                    LayoutCachedHeight =1750
+                    LayoutCachedLeft =9650
+                    LayoutCachedTop =1895
+                    LayoutCachedWidth =12350
+                    LayoutCachedHeight =2255
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -235,8 +605,8 @@ Begin Form
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
-                            Left =7200
-                            Top =950
+                            Left =9650
+                            Top =1500
                             Width =2700
                             Height =300
                             FontSize =10
@@ -244,10 +614,10 @@ Begin Form
                             Name ="lblRate"
                             Caption ="Rate / rating"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =7200
-                            LayoutCachedTop =950
-                            LayoutCachedWidth =9900
-                            LayoutCachedHeight =1250
+                            LayoutCachedLeft =9650
+                            LayoutCachedTop =1500
+                            LayoutCachedWidth =12350
+                            LayoutCachedHeight =1800
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -256,8 +626,8 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =10300
-                    Top =1300
+                    Left =12750
+                    Top =1850
                     Width =2700
                     Height =450
                     FontSize =10
@@ -268,10 +638,10 @@ Begin Form
                     OnClick ="=UXLoadNavyWriter()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =10300
-                    LayoutCachedTop =1300
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =1750
+                    LayoutCachedLeft =12750
+                    LayoutCachedTop =1850
+                    LayoutCachedWidth =15450
+                    LayoutCachedHeight =2300
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -297,8 +667,8 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     ColumnCount =4
-                    Left =400
-                    Top =2150
+                    Left =2850
+                    Top =2700
                     Width =12600
                     Height =1850
                     FontSize =10
@@ -311,10 +681,10 @@ Begin Form
                     FontName ="Segoe UI"
                     OnClick ="=UXSelectNavyWriter()"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =2150
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =4000
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =2700
+                    LayoutCachedWidth =15450
+                    LayoutCachedHeight =4550
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -322,8 +692,8 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =400
-                            Top =2150
+                            Left =2850
+                            Top =2700
                             Width =15
                             Height =15
                             FontSize =1
@@ -331,10 +701,10 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Catalog"
-                            LayoutCachedLeft =400
-                            LayoutCachedTop =2150
-                            LayoutCachedWidth =415
-                            LayoutCachedHeight =2165
+                            LayoutCachedLeft =2850
+                            LayoutCachedTop =2700
+                            LayoutCachedWidth =2865
+                            LayoutCachedHeight =2715
                         End
                     End
                 End
@@ -343,8 +713,8 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =400
-                    Top =4650
+                    Left =2850
+                    Top =5200
                     Width =12600
                     Height =2200
                     FontSize =10
@@ -354,10 +724,10 @@ Begin Form
                     Name ="txtBody"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =4650
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =6850
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =5200
+                    LayoutCachedWidth =15450
+                    LayoutCachedHeight =7400
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -366,8 +736,8 @@ Begin Form
                         Begin Label
                             OverlapFlags =85
                             TextFontFamily =34
-                            Left =400
-                            Top =4200
+                            Left =2850
+                            Top =4750
                             Width =12600
                             Height =350
                             FontSize =10
@@ -375,10 +745,10 @@ Begin Form
                             Name ="lblBody"
                             Caption ="Preview and adapt the example"
                             FontName ="Segoe UI"
-                            LayoutCachedLeft =400
-                            LayoutCachedTop =4200
-                            LayoutCachedWidth =13000
-                            LayoutCachedHeight =4550
+                            LayoutCachedLeft =2850
+                            LayoutCachedTop =4750
+                            LayoutCachedWidth =15450
+                            LayoutCachedHeight =5100
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -389,10 +759,10 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     IMESentenceMode =3
-                    Left =400
-                    Top =7100
+                    Left =2850
+                    Top =7695
                     Width =12600
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =5
                     BorderColor =13285543
@@ -400,10 +770,10 @@ Begin Form
                     Name ="txtSource"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =7100
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =7550
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =7695
+                    LayoutCachedWidth =15450
+                    LayoutCachedHeight =8055
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -411,8 +781,8 @@ Begin Form
                     Begin
                         Begin Label
                             OverlapFlags =93
-                            Left =400
-                            Top =7100
+                            Left =2850
+                            Top =7650
                             Width =15
                             Height =15
                             FontSize =1
@@ -420,19 +790,19 @@ Begin Form
                             FontName ="Segoe UI"
                             ThemeFontIndex =-1
                             Caption ="Source"
-                            LayoutCachedLeft =400
-                            LayoutCachedTop =7100
-                            LayoutCachedWidth =415
-                            LayoutCachedHeight =7115
+                            LayoutCachedLeft =2850
+                            LayoutCachedTop =7650
+                            LayoutCachedWidth =2865
+                            LayoutCachedHeight =7665
                         End
                     End
                 End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
-                    Top =7825
-                    Width =3900
+                    Left =2850
+                    Top =8375
+                    Width =4000
                     Height =550
                     FontSize =10
                     TabIndex =6
@@ -442,10 +812,10 @@ Begin Form
                     OnClick ="=UXOpenNavyWriterSource()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =7825
-                    LayoutCachedWidth =4300
-                    LayoutCachedHeight =8375
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =8375
+                    LayoutCachedWidth =6850
+                    LayoutCachedHeight =8925
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -469,9 +839,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =4750
-                    Top =7825
-                    Width =8250
+                    Left =7150
+                    Top =8375
+                    Width =4900
                     Height =550
                     FontSize =10
                     TabIndex =7
@@ -482,10 +852,10 @@ Begin Form
                     OnClick ="=UXImportNavyWriter()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =4750
-                    LayoutCachedTop =7825
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =8375
+                    LayoutCachedLeft =7150
+                    LayoutCachedTop =8375
+                    LayoutCachedWidth =12050
+                    LayoutCachedHeight =8925
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -509,27 +879,27 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
-                    Top =8600
+                    Left =2850
+                    Top =9150
                     Width =12600
                     Height =650
                     FontSize =10
                     ForeColor =4205854
                     Name ="lblStatus"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =8600
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =9250
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =9150
+                    LayoutCachedWidth =15450
+                    LayoutCachedHeight =9800
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =400
-                    Top =9475
-                    Width =12600
+                    Left =2850
+                    Top =10025
+                    Width =4000
                     Height =550
                     FontSize =10
                     TabIndex =8
@@ -539,10 +909,10 @@ Begin Form
                     OnClick ="=UXReturnNarrativeSources()"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =9475
-                    LayoutCachedWidth =13000
-                    LayoutCachedHeight =10025
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =10025
+                    LayoutCachedWidth =6850
+                    LayoutCachedHeight =10575
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -565,7 +935,7 @@ Begin Form
                 End
                 Begin CommandButton
                     OverlapFlags =215
-                    Left =13000
+                    Left =15050
                     Top =150
                     Width =500
                     Height =400
@@ -579,9 +949,9 @@ Begin Form
                     OnClick ="=UXWindowHelp(\"frmUXNavyWriter\")"
                     ControlTipText ="Help for this window"
 
-                    LayoutCachedLeft =13000
+                    LayoutCachedLeft =15050
                     LayoutCachedTop =150
-                    LayoutCachedWidth =13500
+                    LayoutCachedWidth =15550
                     LayoutCachedHeight =550
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -607,8 +977,8 @@ Begin Form
                     FontUnderline = NotDefault
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =400
-                    Top =1800
+                    Left =2850
+                    Top =2350
                     Width =800
                     Height =300
                     FontSize =9
@@ -618,10 +988,10 @@ Begin Form
                     FontName ="Segoe UI"
                     OnClick ="=UXSortList(\"frmUXNavyWriter\",\"lstCatalog\",0)"
                     Tag ="SORT:lstCatalog:0"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1800
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =2100
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =2350
+                    LayoutCachedWidth =3650
+                    LayoutCachedHeight =2650
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -629,8 +999,8 @@ Begin Form
                     FontUnderline = NotDefault
                     OverlapFlags =223
                     TextFontFamily =34
-                    Left =400
-                    Top =1800
+                    Left =2850
+                    Top =2350
                     Width =800
                     Height =300
                     FontSize =9
@@ -640,10 +1010,10 @@ Begin Form
                     FontName ="Segoe UI"
                     OnClick ="=UXSortList(\"frmUXNavyWriter\",\"lstCatalog\",1)"
                     Tag ="SORT:lstCatalog:1"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1800
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =2100
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =2350
+                    LayoutCachedWidth =3650
+                    LayoutCachedHeight =2650
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -651,8 +1021,8 @@ Begin Form
                     FontUnderline = NotDefault
                     OverlapFlags =223
                     TextFontFamily =34
-                    Left =400
-                    Top =1800
+                    Left =2850
+                    Top =2350
                     Width =800
                     Height =300
                     FontSize =9
@@ -662,10 +1032,10 @@ Begin Form
                     FontName ="Segoe UI"
                     OnClick ="=UXSortList(\"frmUXNavyWriter\",\"lstCatalog\",2)"
                     Tag ="SORT:lstCatalog:2"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1800
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =2100
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =2350
+                    LayoutCachedWidth =3650
+                    LayoutCachedHeight =2650
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -673,8 +1043,8 @@ Begin Form
                     FontUnderline = NotDefault
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =400
-                    Top =1800
+                    Left =2850
+                    Top =2350
                     Width =800
                     Height =300
                     FontSize =9
@@ -684,10 +1054,10 @@ Begin Form
                     FontName ="Segoe UI"
                     OnClick ="=UXSortList(\"frmUXNavyWriter\",\"lstCatalog\",3)"
                     Tag ="SORT:lstCatalog:3"
-                    LayoutCachedLeft =400
-                    LayoutCachedTop =1800
-                    LayoutCachedWidth =1200
-                    LayoutCachedHeight =2100
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =2350
+                    LayoutCachedWidth =3650
+                    LayoutCachedHeight =2650
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End

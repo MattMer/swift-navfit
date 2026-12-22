@@ -5,7 +5,8 @@ Option Explicit
 ' user would see as broken, without a screenshot: controls outside the window, controls
 ' covering each other, captions that do not fit their box (measured with Windows' own
 ' text layout at the screen's DPI), a window taller than the space it was laid out for,
-' and buttons whose colors do not match whether they are available.
+' buttons whose colors do not match whether they are available, and lists whose query
+' cannot run.
 ' Any finding fails, and so does missing one of the five defects planted at run time
 ' (proof that the checks still see what they are meant to).
 
@@ -166,6 +167,26 @@ End Function
 Private Sub Scene(ByVal name As String, ByVal formName As String, Optional ByVal layoutHeight As Long = 0)
     stage = name
     AuditForm Forms(formName), layoutHeight
+    AuditQueries Forms(formName)
+End Sub
+' A list whose query cannot run shows an empty box and no error, so run each one.
+Private Sub AuditQueries(ByVal f As Access.Form)
+    Dim c As Access.Control, r As DAO.Recordset, problem As String
+    For Each c In f.Controls
+        If c.ControlType = acListBox Or c.ControlType = acComboBox Then
+            If c.RowSourceType = "Table/Query" And Len(c.RowSource) > 0 Then
+                checks = checks + 1: problem = ""
+                On Error Resume Next
+                Set r = CurrentDb.OpenRecordset(c.RowSource, dbOpenSnapshot)
+                '3061 is a query that reads another control, which only its form can run.
+                If Err.Number <> 0 And Err.Number <> 3061 Then problem = Err.Number & " " & Err.Description
+                If Not r Is Nothing Then r.Close
+                On Error GoTo 0
+                Set r = Nothing
+                If Len(problem) > 0 Then findings.Add stage & ": " & f.Name & "." & c.Name & " query cannot run: " & problem
+            End If
+        End If
+    Next
 End Sub
 
 ' Size the editor's window; its own resize lays it out for the space it really has.
@@ -300,7 +321,28 @@ Public Function TestLayoutAudit(ByVal reportPath As String) As String
     stage = "member history"
     UXDirectoryHistoryFor member
     Scene "member history", "frmUXMemberHistory"
+    For Each size In sizes
+        UXResizeWorkspace "frmUXMemberHistory", CLng(size(0)), CLng(size(1))
+        Scene "member history " & size(0) & "x" & size(1), "frmUXMemberHistory"
+    Next
     UXDirectoryClose "frmUXMemberHistory"
+    'Pages outside the main menu that carry the navigation rail.
+    For Each item In Array("frmUXDirectory", "frmUXNavyWriter", "frmBackup", "frmOperations", "frmSupport", "frmPDFImport", "frmUXNativeGroups", "frmUXNoteRecovery", "frmUXDirectoryBatch")
+        stage = CStr(item)
+        DoCmd.OpenForm CStr(item)
+        For Each size In sizes
+            UXResizeWorkspace CStr(item), CLng(size(0)), CLng(size(1))
+            Scene item & " " & size(0) & "x" & size(1), CStr(item)
+        Next
+        DoCmd.Close acForm, CStr(item), acSaveNo
+    Next
+    'Each My Work view, with nothing to list.
+    stage = "My Work views"
+    UXNavigate "frmMyWork"
+    For Each item In Array("Assignments", "Notes", "Counseling", "Departures", "Assign")
+        UXMyWorkMode CStr(item)
+        Scene "My Work " & item, "frmMyWork"
+    Next
     stage = "group members"
     UXNavigate "frmUXGroups"
     Forms!frmUXGroups!lstGroups = group
@@ -308,6 +350,10 @@ Public Function TestLayoutAudit(ByVal reportPath As String) As String
     For Each size In sizes
         UXResizeWorkspace "frmUXComparison", CLng(size(0)), CLng(size(1))
         Scene "group members " & size(0) & "x" & size(1), "frmUXComparison"
+    Next
+    For Each item In Array("Marks", "Preview")
+        UXComparisonPage CStr(item)
+        Scene "group members " & item, "frmUXComparison"
     Next
     'Group notes beside the members, showing a member's notes.
     stage = "group notes"

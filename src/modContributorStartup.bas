@@ -78,7 +78,7 @@ Public Function LoadContributorStartup() As Boolean
   !cboContributor.RowSource = "SELECT UserProfileID,DisplayName FROM UserProfile WHERE IsRetired=False ORDER BY DisplayName,UserProfileID"
   !cboContributor = Null
   !txtNewContributor = Null
-  !lblStatus.Caption = "Choose your name for this launch, or add a contributor."
+  !lblStatus.Caption = ""
  End With
  UXWorkspaceSafetyPaint "frmContributorStart"
  LoadContributorStartup = True

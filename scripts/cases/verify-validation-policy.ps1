@@ -1,25 +1,28 @@
-param([string]$InstructionPath=(Join-Path (Split-Path $PSScriptRoot -Parent) '../FORMS_REFERENCES_TEMPLATES/BUPERSINST 1610.10.pdf'),[string]$InstructionTextPath=(Join-Path (Split-Path $PSScriptRoot -Parent) '../planning/evidence/BUPERSINST 1610.10.txt'))
+# Every quoted policy passage must be on its cited printed page of the in-app EVALMAN text.
+param([string]$InstructionPath)
 $ErrorActionPreference='Stop';$root=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$sources=@((Get-Content (Join-Path $root 'src/modLiveValidation.bas') -Raw),(Get-Content (Join-Path $root 'src/modValidationReferences.bas') -Raw))
+$evalman=[IO.File]::ReadAllText((Join-Path $root 'src/evalman.json'),[Text.Encoding]::UTF8)|ConvertFrom-Json
 $definitions=Get-Content (Join-Path $root 'src/modValidation.bas') -Raw
 $expected=[regex]::Match($definitions,'NAVY_RULE_SOURCE_HASH As String = "([A-F0-9]+)"').Groups[1].Value
-if((Get-FileHash -LiteralPath $InstructionPath).Hash -ne $expected){throw 'Instruction differs from the rule source fingerprint; reverify citations before updating the profile.'}
-if((Get-FileHash -LiteralPath $InstructionTextPath).Hash -ne '318926467046A731A0D77A5F57B6FE2849A3C886C2CF9287579B55824FF11F1F'){throw 'Recorded PDF extraction differs; reverify source text and locators before changing this fingerprint.'}
-function NormalizeQuote([string]$value){return (($value.Replace([string][char]0x201c,'"').Replace([string][char]0x201d,'"') -replace '\s+',' ').Trim())}
-$pageText=Get-Content -LiteralPath $InstructionTextPath -Raw -Encoding utf8
-$policy=NormalizeQuote (Get-Content -LiteralPath $InstructionTextPath -Raw -Encoding utf8)
+if($evalman.sourceSha256 -ne $expected){throw 'The rule source fingerprint differs from the EVALMAN text; reverify the citations.'}
+if($InstructionPath -and (Get-FileHash -LiteralPath $InstructionPath).Hash -ne $expected){throw 'Instruction differs from the rule source fingerprint; reverify the citations.'}
+function NormalizeQuote([string]$value){return (($value.Replace([string][char]0x201c,'"').Replace([string][char]0x201d,'"').Replace([string][char]0x2019,"'") -replace '\s+',' ').Trim())}
+$pages=@{}
+foreach($section in $evalman.sections){
+ foreach($part in [regex]::Matches([string]$section.text,'(?s)\[(?:Page|PDF page) ([^\]]+)\](.*?)(?=\[(?:Page|PDF page) |$)')){$pages[$part.Groups[1].Value]=[string]$pages[$part.Groups[1].Value]+' '+$part.Groups[2].Value}
+}
 $count=0
-foreach($source in $sources){
-foreach($match in [regex]::Matches($source,'excerpt = "((?:[^"\r\n]|"")*)"')){
-$excerpt=NormalizeQuote ($match.Groups[1].Value.Replace('""','"'))
-if(-not $policy.Contains($excerpt)){throw ('Excerpt differs from supplied instruction: '+$excerpt)}
-$prefix=$source.Substring(0,$match.Index)
-$pageMatches=[regex]::Matches($prefix,'pdfPage = ([0-9]+)')
-$page=[int]$pageMatches[$pageMatches.Count-1].Groups[1].Value
-$pageBody=[regex]::Match($pageText,'(?s)--- PDF PAGE '+$page+' ---\s*(.*?)(?=--- PDF PAGE|$)').Groups[1].Value
-if(-not (NormalizeQuote $pageBody).Contains($excerpt)){throw ('Excerpt is not on claimed PDF page '+$page+': '+$excerpt)}
-$count++
+foreach($name in 'modLiveValidation','modValidationReferences'){
+ $source=[IO.File]::ReadAllText((Join-Path $root "src/$name.bas"),[Text.Encoding]::UTF8)
+ foreach($line in $source -split "`r?`n"){
+  $match=[regex]::Match($line,'excerpt = "((?:[^"]|"")*)"')
+  if(-not $match.Success){continue}
+  $label=[regex]::Match($line,'[ :]page = "([^"]+)"').Groups[1].Value
+  $excerpt=NormalizeQuote ($match.Groups[1].Value.Replace('""','"'))
+  $body=($label -split ' to '|ForEach-Object{[string]$pages[$_]}) -join ' '
+  if(-not (NormalizeQuote $body).Contains($excerpt)){throw ('Excerpt is not on cited page '+$label+': '+$excerpt)}
+  $count++
+ }
 }
-}
-if($count -lt 20){throw 'Expected citation catalogue is incomplete'}
-Write-Output ('PASS: '+$count+' policy excerpts and page locators match fingerprinted PDF extraction (whitespace/quotation typography normalized)')
+if($count -lt 40){throw "Expected citation catalogue is incomplete: $count"}
+Write-Output ('PASS: '+$count+' policy excerpts are on their cited pages of '+$evalman.change)

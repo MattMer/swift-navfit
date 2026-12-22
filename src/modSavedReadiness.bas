@@ -1,6 +1,6 @@
 Attribute VB_Name = "modSavedReadiness"
 Option Explicit
-Public Const SHARED_READINESS_VERSION As String = "1610.10H CH-2 + NAVADMIN 132/26 / applicability-v1"
+Public Const SHARED_READINESS_VERSION As String = "1610.10H CH-4 + NAVADMIN 132/26 / applicability-v2"
 ' Install a new immutable pack; existing definitions and historical results remain intact.
 Public Function InstallSharedReadinessPack() As Long
  Dim db As DAO.Database, r As DAO.Recordset, w As DAO.Workspace, id As Long, failure As Long, message As String
@@ -9,13 +9,13 @@ Public Function InstallSharedReadinessPack() As Long
  Set db = CurrentDb: Set w = DBEngine.Workspaces(0): w.BeginTrans
  On Error GoTo Failed
  Set r = db.OpenRecordset("RulePack", dbOpenDynaset): r.AddNew
- r!VersionName = SHARED_READINESS_VERSION: r!SourceTitle = "CH-2 / CH-1 calendars; NAVADMIN 132/26 effective 3 June 2026"
+ r!VersionName = SHARED_READINESS_VERSION: r!SourceTitle = "BUPERSINST 1610.10H CH-4 (22 Oct 2026); NAVADMIN 132/26 effective 3 June 2026"
  r!SourceURL = "https://www.mynavyhr.navy.mil/References/BUPERS-Instructions/": r!SourceSHA256 = NAVY_RULE_SOURCE_HASH
  r!EffectiveFrom = #12/16/2025#: r!EffectiveTo = Null: r.Update: r.Bookmark = r.LastModified: id = r!PackID: r.Close
  Set r = db.OpenRecordset("RuleDefinition", dbOpenDynaset): r.AddNew
  r!PackID = id: r!RuleCode = "SHARED-READINESS": r!FieldKey = "OfficialName": r!CheckKind = "SharedReadiness"
  r!SourceLocator = "Each finding retains its own policy or native compatibility reference"
- r!Description = "Versioned applicability: CH-1 calendars from 16 December 2025; general CH-2 policy from 26 May 2026; NAVADMIN 132/26 exemptions from 3 June 2026. Unsupported dates require review. Saved revisions only.": r!Severity = "Review"
+ r!Description = "Versioned applicability: CH-1 calendars from 16 December 2025; general policy from 26 May 2026; NAVADMIN 132/26 exemptions from 3 June 2026. Unsupported dates require review. Saved revisions only.": r!Severity = "Review"
  r.Update: r.Close: w.CommitTrans: InstallSharedReadinessPack = id: Exit Function
 Failed:
     Dim swiftPrimary As Object

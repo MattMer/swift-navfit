@@ -147,8 +147,8 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2866
-                    Top =1200
+                    Left =2850
+                    Top =800
                     Width =10112
                     Height =600
                     FontSize =22
@@ -156,10 +156,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="Reporting seniors"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =1200
-                    LayoutCachedWidth =12978
-                    LayoutCachedHeight =1800
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =12962
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -434,7 +434,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -445,9 +445,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",0)"
                     Tag ="SORT:lstSeniors:0"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -456,7 +456,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -467,9 +467,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",1)"
                     Tag ="SORT:lstSeniors:1"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -478,7 +478,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -489,9 +489,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",2)"
                     Tag ="SORT:lstSeniors:2"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -500,7 +500,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -511,9 +511,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",3)"
                     Tag ="SORT:lstSeniors:3"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -522,7 +522,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -533,9 +533,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",4)"
                     Tag ="SORT:lstSeniors:4"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -544,7 +544,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -555,9 +555,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",5)"
                     Tag ="SORT:lstSeniors:5"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -566,7 +566,7 @@ Begin Form
                     OverlapFlags =223
                     TextFontFamily =34
                     Left =2866
-                    Top =1860
+                    Top =1460
                     Width =800
                     Height =300
                     FontSize =9
@@ -577,9 +577,9 @@ Begin Form
                     OnClick ="=UXSortList(\"frmUXSeniors\",\"lstSeniors\",6)"
                     Tag ="SORT:lstSeniors:6"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =1860
+                    LayoutCachedTop =1460
                     LayoutCachedWidth =3666
-                    LayoutCachedHeight =2160
+                    LayoutCachedHeight =1760
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -589,7 +589,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =7
                     Left =2866
-                    Top =2160
+                    Top =1760
                     Width =9954
                     Height =3200
                     FontSize =10
@@ -603,9 +603,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =2160
+                    LayoutCachedTop =1760
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =5360
+                    LayoutCachedHeight =4960
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -614,7 +614,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2866
-                            Top =2160
+                            Top =1760
                             Width =15
                             Height =15
                             FontSize =1
@@ -623,9 +623,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Reporting seniors"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =2160
+                            LayoutCachedTop =1760
                             LayoutCachedWidth =2881
-                            LayoutCachedHeight =2175
+                            LayoutCachedHeight =1775
                         End
                     End
                 End
@@ -633,7 +633,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =5760
+                    Top =5360
                     Width =4740
                     Height =550
                     FontSize =10
@@ -645,9 +645,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5760
+                    LayoutCachedTop =5360
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =6310
+                    LayoutCachedHeight =5910
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -672,7 +672,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =8080
-                    Top =5760
+                    Top =5360
                     Width =4740
                     Height =550
                     FontSize =10
@@ -684,9 +684,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8080
-                    LayoutCachedTop =5760
+                    LayoutCachedTop =5360
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =6310
+                    LayoutCachedHeight =5910
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -711,7 +711,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =6610
+                    Top =6210
                     Width =9954
                     Height =500
                     FontSize =10
@@ -719,9 +719,9 @@ Begin Form
                     Name ="lblStatus"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =6610
+                    LayoutCachedTop =6210
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =7110
+                    LayoutCachedHeight =6710
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End

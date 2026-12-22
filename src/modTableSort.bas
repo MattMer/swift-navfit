@@ -182,7 +182,7 @@ Private Function Heading(ByVal f As Access.Form, ByVal c As Access.Control, ByVa
  Select Case c.Name
   Case "lstImportReports": labels = Array("ID", "Report type", "Import state", "Member")
   Case "lstImportFields": labels = Array("ID", "Field", "Type", "Value state")
-  Case "lstCompareFields": labels = Array("Key", "Report block", "Change")
+  Case "lstCompareFields": labels = Array("Key", "Report block", "Change", "Before", "After")
   Case "lstFindings": labels = Array("Key", "Report block", "Status", "Finding")
   Case "lstHistory": labels = Array("ID", "Source", "Report type", "Period", "ITA", "Promotion")
   Case "lstCounseling"
@@ -299,5 +299,7 @@ Public Function UXSortActivate(ByVal formName As String) As Boolean
   original = Nz(f!uxSortActivateOriginal, "")
   If Left$(original, 1) = "=" Then Application.Eval Mid$(original, 2)
  End If
+ If UXHasControl(f, "uxContext") Then UXLoadContext
  UXSortActivate = UXSortHeaders(f)
+ UXApplyVisual f
 End Function

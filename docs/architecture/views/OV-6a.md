@@ -8,14 +8,14 @@ Rules come from two sources. Each finding a user sees names its rule and citatio
 
 Installed into every workspace; a report is checked against the pack in effect for its period.
 
-### 1610.10H CH-2 + NAVADMIN 132/26 / applicability-v1
+### 1610.10H CH-4 + NAVADMIN 132/26 / applicability-v2
 
-- **Source:** CH-2 / CH-1 calendars; NAVADMIN 132/26 effective 3 June 2026
+- **Source:** BUPERSINST 1610.10H CH-4 (22 Oct 2026); NAVADMIN 132/26 effective 3 June 2026
 - **Effective:** 2025-12-16 to open
 
 | Rule | Field | Check | Applies to | Citation | Rule text |
 | --- | --- | --- | --- | --- | --- |
-| SHARED-READINESS | OfficialName | SharedReadiness | all | Each finding retains its own policy or native compatibility reference | Versioned applicability: CH-1 calendars from 16 December 2025; general CH-2 policy from 26 May 2026; NAVADMIN 132/26 exemptions from 3 June 2026. Unsupported dates require review. Saved revisions only. |
+| SHARED-READINESS | OfficialName | SharedReadiness | all | Each finding retains its own policy or native compatibility reference | Versioned applicability: CH-1 calendars from 16 December 2025; general policy from 26 May 2026; NAVADMIN 132/26 exemptions from 3 June 2026. Unsupported dates require review. Saved revisions only. |
 
 ### 1610.10H CH-2 / draft-checks-v1
 
@@ -32,7 +32,7 @@ Installed into every workspace; a report is checked against the pack in effect f
 
 ## Expanded rules with verified citations
 
-From `src/modValidationReferences.bas`: BUPERSINST 1610.10H CH-2 (26 May 2026 compilation), each matched against the fingerprinted source PDF.
+From `src/modValidationReferences.bas`: BUPERSINST 1610.10H CH-4 (22 Oct 2026), each matched against the in-app EVALMAN text.
 
 | Rule | Printed page | Locator |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ From `src/modValidationReferences.bas`: BUPERSINST 1610.10H CH-2 (26 May 2026 co
 | VR-CONTINUITY | 3-1 | paragraph 3-2, Regular report continuity |
 | VR-DUTIES | 1-11 | paragraph 1-2, blocks 28-29; also page 1-12 |
 | VR-OPS-COUNSEL | 5-2 | paragraph 5-6, FITREP/CHIEFEVAL counseling blocks 30-32 |
-| VR-PERIODIC | 12 | enclosure (1), table 1 through 2026; table 1A page 12a/PDF18 from 2027; exceptions enclosure (2) 3-4/3-5 |
+| VR-PERIODIC | 12 | enclosure (1), table 1 through 2026; table 1A page 12a (PDF page 21) from 2027; exceptions enclosure (2) 3-4/3-5 |
 | VR-PFA | 1-5 | paragraph 1-2, block 20; continues pages 1-6 to 1-7; Concurrent exception 4-12, page 4-5 |
 | VR-RATER | 1-15 | paragraph 1-2, EVAL block 42; senior rater page 1-23 |
 | VR-RETENTION | 1-22 | paragraph 1-2, EVAL block 47 |

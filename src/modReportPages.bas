@@ -34,10 +34,14 @@ Private Sub Slot(ByVal f As Access.Form, ByVal name As String, ByVal x As Long, 
   If .Height <> height Then .Height = height
  End With
 End Sub
+'The page showing: 0 Front Page, 1 Back Page, 8 Report tools, 9 History.
+Public Function UXFixedSheet() As Long
+ UXFixedSheet = sheet
+End Function
 'Fixed sheet geometry never depends on the window. Only the scroll viewport and
 'action bar change height; resizing does not rebuild fields or refresh data.
 Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal viewportWidth As Long = 0) As Boolean
- Dim f As Access.Form, body As Long, i As Long, names As Variant, c As Access.Control, width As Long, viewingWidth As Long
+ Dim f As Access.Form, body As Long, i As Long, names As Variant, c As Access.Control, width As Long, viewingWidth As Long, row As Long
  If arranging Then Exit Function
  arranging = True
  On Error GoTo Failed
@@ -58,10 +62,10 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  If f!uxContext.FontSize <> 9 Then f!uxContext.FontSize = 9
  'Previous and next report step through the summary group, so they sit under its
  'drop-down.
- Place f, "uxPreviousReport", 8600, 1985, 1700, 350
- Place f, "uxNextReport", 10350, 1985, 1700, 350
+ Place f, "uxPreviousReport", 8600, 1255, 1700, 350
+ Place f, "uxNextReport", 10350, 1255, 1700, 350
  UXEditorSiblingState
- Place f, "uxReport", 250, 550, 8700, 650
+ Place f, "uxReport", 250, 550, 5650, 650
  'The top row holds the one main action for the report's next step and the Tools
  'menu; every other report command is in Tools. UXHeaderActionsShown decides which
  'action shows, so these are moved without being shown.
@@ -69,39 +73,50 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
   Slot f, c.Name, IIf(c.Name = "uxReviewReturn", 6100, 8300), 100, 2100, 400
  Next
  If UXHasControl(f, "cmdTools") Then Place f, "cmdTools", 10500, 100, 1550, 400
- Place f, "uxTypeCaption", 9200, 550, 2850, 300
- Place f, "cboKind", 9200, 850, 2850, 350
- Place f, "uxITA", 250, 1250, 5500, 350
- Place f, "uxSGA", 5800, 1250, 6200, 350
- Place f, "uxLocked", 250, 1630, 8200, 350
- Place f, "uxAlias", 250, 1980, 8200, 300
- Place f, "uxGroup", 9200, 1620, 2850, 350
+ 'Report type and summary group sit beside the member's name.
+ Place f, "uxTypeCaption", 6000, 550, 1950, 300
+ Place f, "cboKind", 6000, 850, 1950, 350
+ Place f, "lblSummaryGroup", 8100, 550, 3950, 300
+ Place f, "uxGroup", 8100, 850, 3950, 350
+ Place f, "uxITA", 250, 1250, 4350, 350
+ Place f, "uxSGA", 4700, 1250, 3800, 350
+ Place f, "uxLocked", 250, 1620, 11800, 350
+ 'The local name takes a row only when it differs from the printed name.
+ Place f, "uxAlias", 250, 1970, 11800, 300
+ row = IIf(Len(f!uxAlias.Caption) > 0, 2290, 1990)
  UXHeaderActionsShown f
  'Front Page and Back Page are the page tabs; Report tools and History open from Tools.
- Place f, "uxFrontPage", 250, 2400, 2850, 400
- Place f, "uxBackPage", 3250, 2400, 2850, 400
- 'The Front Page heading shares its row with the reporting senior picker, so the
- 'picker is in view without scrolling; other pages give the heading the full row.
+ Place f, "uxFrontPage", 250, row, 1900, 400
+ Place f, "uxBackPage", 2250, row, 1900, 400
+ 'The page tabs name the page, and the reporting senior picker shares their row;
+ 'Report tools and History have no tab, so they show a heading.
  'Block guide and EVALMAN are in Tools (Shift+F1 and F1 do the same from a field).
- Place f, "uxSection", 250, 2830, IIf(sheet = 0, 3000, 11800), 410
+ Slot f, "uxSection", 250, row + 450, 11800, 410
+ If f!uxSection.Visible <> (sheet >= 2) Then f!uxSection.Visible = (sheet >= 2)
  If sheet = 0 Then
-  Place f, "uxSeniorRecord", 3400, 2830, 2650, 400
-  Place f, "uxUseSenior", 6200, 2830, 2850, 400
+  Place f, "lblSeniorRecord", 4400, row + 60, 2300, 300
+  Place f, "uxSeniorRecord", 6750, row + 20, 2700, 360
+  Place f, "uxUseSenior", 9550, row, 2500, 400
  End If
- If f!uxSeniorRecord.Visible <> (sheet = 0) Then f!uxSeniorRecord.Visible = (sheet = 0): f!uxUseSenior.Visible = (sheet = 0)
- Place f, "uxError", 250, 3240, 11800, 350
+ For Each names In Array("lblSeniorRecord", "uxSeniorRecord", "uxUseSenior")
+  If f.Controls(names).Visible <> (sheet = 0) Then f.Controls(names).Visible = (sheet = 0)
+ Next
+ row = row + IIf(sheet >= 2, 860, 430)
+ Place f, "uxError", 250, row, 11800, 330
+ row = row + 350
  'The error list keeps its own visibility; Place would show it.
  With f!uxErrorList
   If .Left <> 250 + ReportLeft Then .Left = 250 + ReportLeft
-  If .Top <> 3610 Then .Top = 3610
+  If .Top <> row Then .Top = row
   If .Width <> 11800 Then .Width = 11800
   If .Height <> 500 Then .Height = 500
  End With
  'The report page takes the height left after the rows above it and the action rows
  'below it (1210 to the end of the detail section), so the editor itself never scrolls.
- body = height - IIf(f!uxErrorList.Visible, 4170, 3610) - 1210
+ If f!uxErrorList.Visible Then row = row + 560
+ body = height - row - 1210
  If body < 1500 Then body = 1500
- Place f, "uxFieldSurface", 250, IIf(f!uxErrorList.Visible, 4170, 3610), viewingWidth, body
+ Place f, "uxFieldSurface", 250, row, viewingWidth, body
  If f!uxFieldSurface.Visible <> (sheet < 8) Then f!uxFieldSurface.Visible = (sheet < 8)
  Dim footer As Long
  footer = f!uxFieldSurface.Top + body + 120
@@ -119,7 +134,7 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  If UXHasControl(f, "uxToolsSurface") Then
   With f!uxToolsSurface
    If .Left <> 250 + ReportLeft Then .Left = 250 + ReportLeft
-   If .Top <> 4350 Then .Top = 4350
+   If .Top <> row + 740 Then .Top = row + 740
    If .Width <> viewingWidth Then .Width = viewingWidth
    If .Height <> IIf(body - 740 < 2400, 2400, body - 740) Then .Height = IIf(body - 740 < 2400, 2400, body - 740)
    If .Visible <> (sheet = 8) Then .Visible = (sheet = 8)
@@ -127,12 +142,12 @@ Public Function UXFixedResize(Optional ByVal height As Long = 0, Optional ByVal 
  End If
  If sheet = 8 Then
   names = Array("cmdComments", "cmdRoute", "cmdChecklist", "cmdCalculations")
-  For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, 3700, 2850, 450: Next
+  For i = 0 To 3: Place f, CStr(names(i)), 250 + i * 3000, row + 90, 2850, 450: Next
   If f!uxReviewCommentGuide.Visible Then f!uxReviewCommentGuide.Visible = False
  ElseIf sheet = 9 Then
-  Place f, "cmdCompare", 250, 3700, 2800, 450: Place f, "cmdRestore", 3250, 3700, 2800, 450
-  If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 8750, 3700, 3300, 450
-  Place f, "lstRevisions", 250, 4300, 11800, body - 700
+  Place f, "cmdCompare", 250, row + 90, 2800, 450: Place f, "cmdRestore", 3250, row + 90, 2800, 450
+  If UXHasControl(f, "cmdDisposeDrafts") Then Place f, "cmdDisposeDrafts", 8750, row + 90, 3300, 450
+  Place f, "lstRevisions", 250, row + 690, 11800, body - 700
  End If
  If f.Section(acDetail).Height <> footer + 1090 Then f.Section(acDetail).Height = footer + 1090
  If f!uxRail.Height <> f.Section(acDetail).Height Then f!uxRail.Height = f.Section(acDetail).Height
@@ -361,7 +376,8 @@ Private Sub UXRenderFixedSheet(ByVal page As Long, ByVal locked As Boolean)
   End If
  Next
  If f.Width <> 12200 Then f.Width = 12200
- f.ScrollBars = 3
+ 'The page is always narrower than its viewport, so it only scrolls down.
+ f.ScrollBars = 2
  'Pages shown again keep their geometry: the date fields start from the caption width.
  If f!txtCounselingDate.Visible Then
   Set c = f!txtCounselingDate: w = f!labelCounselingDate.Width

@@ -123,7 +123,7 @@ foreach($p in $packs){
  $ov6a+='### '+$p.Name;$ov6a+='';$ov6a+=('- **Source:** '+$p.Source);$ov6a+=('- **Effective:** '+$from+' to '+$to);$ov6a+=''
  $ov6a+=(Table @('Rule','Field','Check','Applies to','Citation','Rule text') @($rules|Where-Object {$_.Pack -eq $p.ID}|ForEach-Object {,@($_.Code,$_.Field,$_.Kind,$(if($_.Form){$_.Form}else{'all'}),$_.Locator,$_.Text)}));$ov6a+=''
 }
-$ov6a+='## Expanded rules with verified citations';$ov6a+='';$ov6a+='From `src/modValidationReferences.bas`: BUPERSINST 1610.10H CH-2 (26 May 2026 compilation), each matched against the fingerprinted source PDF.';$ov6a+=''
+$ov6a+='## Expanded rules with verified citations';$ov6a+='';$ov6a+='From `src/modValidationReferences.bas`: BUPERSINST 1610.10H CH-4 (22 Oct 2026), each matched against the in-app EVALMAN text.';$ov6a+=''
 $ov6a+=(Table @('Rule','Printed page','Locator') @($references|Sort-Object Code|ForEach-Object {,@($_.Code,$_.Page,$_.Locator)}))
 $rejects=@([regex]::Matches((ReadText 'src/modValidationRejects.bas'),'Case "(RJ-[A-Z-]+)": t = "([^"]+)": c = "([^"]+)"')|ForEach-Object {[pscustomobject]@{Code=$_.Groups[1].Value;Section=$_.Groups[2].Value;Reject=$_.Groups[3].Value}})
 $ov6a+='';$ov6a+='## Rules from PERS-32 reject reasons';$ov6a+='';$ov6a+='From `src/modValidationRejects.bas`: each rule names the PERS-32 reject code it prevents and the section of the built-in EVALMAN (BUPERSINST 1610.10H CH-4) it cites. See `docs/PERS32_Reject_Coverage.md`.';$ov6a+=''

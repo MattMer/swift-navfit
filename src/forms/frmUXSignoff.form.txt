@@ -154,13 +154,14 @@ Begin Form
                     ForeThemeColorIndex =-1
                 End
                 Begin TextBox
+                    TextAlign =1
                     OverlapFlags =85
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4600
-                    Top =1500
-                    Width =8000
-                    Height =450
+                    Top =1545
+                    Width =2400
+                    Height =360
                     FontSize =10
                     BorderColor =13285543
                     ForeColor =4205854
@@ -170,9 +171,9 @@ Begin Form
                     ControlTipText ="Choose a date from the calendar or enter YYYY-MM-DD."
 
                     LayoutCachedLeft =4600
-                    LayoutCachedTop =1500
-                    LayoutCachedWidth =12600
-                    LayoutCachedHeight =1950
+                    LayoutCachedTop =1545
+                    LayoutCachedWidth =7000
+                    LayoutCachedHeight =1905
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -353,6 +354,7 @@ Begin Form
                     LayoutCachedHeight =1250
                 End
                 Begin CheckBox
+                    DefaultValue ="False"
                     TabStop = NotDefault
                     OverlapFlags =85
                     OldBorderStyle =0

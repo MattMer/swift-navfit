@@ -22,7 +22,8 @@ Public Function TestPageWidth() As String
    UXResizeEditor 28000, 10000
    If f!uxFieldSurface.Width < 24000 Then Err.Raise 5, , "Wide window space not used"
    UXResizeEditor 9000, 7000
-   If f!uxFieldSurface.Width < 12600 Or f.ScrollBars <> 3 Or s.ScrollBars <> 3 Then Err.Raise 5, , "Narrow scroll fallback absent"
+   'The editor scrolls both ways; its page never needs to scroll across.
+   If f!uxFieldSurface.Width < 12600 Or f.ScrollBars <> 3 Or s.ScrollBars <> 2 Then Err.Raise 5, , "Narrow scroll fallback absent"
    If s!txtOfficialName.Left <> x Or s!txtOfficialName.Top <> y Or s!txtOfficialName.Width <> w Then Err.Raise 5, , "Fields reflowed"
    n = n + 3
   Next

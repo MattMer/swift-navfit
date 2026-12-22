@@ -118,7 +118,7 @@ Public Function UXEvalmanSearch() As Boolean
         f!lblNav.Caption = "No matches"
         f!lblMatch.Caption = "Nothing found. Try fewer words."
     Else
-        f!lblNav.Caption = hits.Count & " matches in " & counts.Count & " sections" & IIf(counts.Count > MAX_ROWS, " (first " & MAX_ROWS & " listed)", "")
+        f!lblNav.Caption = hits.Count & IIf(hits.Count = 1, " match in ", " matches in ") & counts.Count & IIf(counts.Count = 1, " section", " sections") & IIf(counts.Count > MAX_ROWS, " (first " & MAX_ROWS & " listed)", "")
         GoToHit 1
     End If
     UXEnable f!cmdPrev, hits.Count > 1: UXEnable f!cmdNext, hits.Count > 1

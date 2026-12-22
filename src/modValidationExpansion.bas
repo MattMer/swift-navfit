@@ -87,8 +87,7 @@ Private Sub VRReadiness(ByVal findings As Collection, ByVal f As Object, ByVal i
   If (text = "N" Or text = "OTHER") And VRText(f, "DutyDescription") = "" Then VAdd findings, f, id, "DutyDescription", "Incomplete draft", "VR-PFA", "Explain the CHIEFEVAL no-test/Other result in block 29."
  End If
 End Sub
-' Versioned calendars from CH-1 enclosure (1), tables 1/1A in the retained
-' CH-2 compilation (PDF17/18). Earlier calendars have not been verified.
+' Versioned calendars from enclosure (1), tables 1 and 1A (CH-4 pages 12 and 12a). Earlier calendars have not been verified.
 Public Function PeriodicScheduleVersion(ByVal ending As Date) As String
  Dim row As Variant
  For Each row In Array(Array(#12/16/2025#, #12/31/2026#, "CH1-T1"), Array(#1/1/2027#, #12/31/9999#, "CH1-T1A"))
@@ -103,17 +102,17 @@ Public Function ValidationApplicabilityReason(ByVal f As Object) As String
  End If
  ending = DateValue(f("PeriodEnd"))
  ' General-rule coverage is distinct from the calendar and exemption windows.
- For Each row In Array(Array(#5/26/2026#, #12/31/9999#, "CH2-GENERAL"))
+ For Each row In Array(Array(#5/26/2026#, #12/31/9999#, "GENERAL"))
   If ending >= row(0) And ending <= row(1) Then Exit Function
  Next
- ValidationApplicabilityReason = "General policy checks use the verified CH-2 compilation from 26 May 2026; earlier policy coverage is not verified. Periodic calendars are evaluated separately from 16 December 2025."
+ ValidationApplicabilityReason = "General policy checks are verified for reports ending on or after 26 May 2026; earlier policy is not verified. Periodic calendars are evaluated separately from 16 December 2025."
 End Function
 Public Function PeriodicPolicyReference(ByVal f As Object) As String
  Dim ending As String
  ending = VRText(f, "PeriodEnd")
- PeriodicPolicyReference = "BUPERSINST 1610.10H CH-1, 16 December 2025, enclosure (1), table 1 (through 2026), table 1A (from 2027); retained CH-2 compilation PDF pages 17-18. Source SHA-256: " & NAVY_RULE_SOURCE_HASH
+ PeriodicPolicyReference = "BUPERSINST 1610.10H CH-4 (22 Oct 2026), enclosure (1), table 1 (through 2026, printed page 12, PDF page 20) and table 1A (from 2027, printed page 12a, PDF page 21)."
  If IsDate(ending) Then PeriodicPolicyReference = PeriodicPolicyReference & vbCrLf & "Selected calendar: " & PeriodicScheduleVersion(CDate(ending))
- PeriodicPolicyReference = PeriodicPolicyReference & vbCrLf & "Command-senior-enlisted exceptions: CH-2 enclosure (2), paragraph 3-4a-d, 26 May 2026. Highest-paygrade Regular periodic exemptions: NAVADMIN 132/26, paragraphs 1 and 3, effective 3 June 2026 (authoritative effective date). Permanent LDO grade/NEC/assignment require human confirmation."
+ PeriodicPolicyReference = PeriodicPolicyReference & vbCrLf & "Command senior enlisted exceptions: enclosure (2), paragraph 3-4a-d, from 26 May 2026. Highest-paygrade Regular periodic exemptions: enclosure (2), paragraph 3-5b, and NAVADMIN 132/26, paragraphs 1 and 3, effective 3 June 2026. Permanent LDO grade/NEC/assignment require human confirmation."
  PeriodicPolicyReference = PeriodicPolicyReference & vbCrLf & "https://www.mynavyhr.navy.mil/Portals/55/Messages/NAVADMIN/NAV2026/NAV26132.pdf"
 End Function
 Public Function PeriodicExpectedDate(ByVal worn As String, ByVal ending As Date, Optional ByVal rankRate As String = "") As Variant
@@ -169,7 +168,7 @@ Private Sub VRPeriodic(ByVal findings As Collection, ByVal f As Object, ByVal id
   Exit Sub
  End If
  If CDate(ending) >= #5/26/2026# And UCase$(VRText(f, "RankRate")) = "CMDCM" Then
-  VRWarn findings, f, id, "OccasionPeriodic", "VR-PERIODIC", "Verify the CH-2 paragraph 3-4 command-master-chief exception from 26 May 2026; 8CMC NEC and flag/general-officer reporting relationship are not established by the rate label alone."
+  VRWarn findings, f, id, "OccasionPeriodic", "VR-PERIODIC", "Verify the paragraph 3-4 command-master-chief exception from 26 May 2026; 8CMC NEC and flag/general-officer reporting relationship are not established by the rate label alone."
   Exit Sub
  End If
  expected = PeriodicExpectedDate(worn, CDate(ending), VRText(f, "RankRate"))

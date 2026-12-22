@@ -34,7 +34,7 @@ Public Function TestComparison() As String
     Set f = Forms!frmRevisionCompare
     Check f!lstCompareFields.ListCount = 2, "Changed filter wrong"
     f!lstCompareFields = "OfficialComments": Call LoadComparisonValues()
-    Check f!txtOldValue = "[NULL]", "Null marker wrong"
+    Check f!txtOldValue = "(blank)", "Null marker wrong"
     Check StrComp(f!txtNewValue, text, vbBinaryCompare) = 0, "Long narrative display changed"
     Check f!txtOldValue.Locked And f!txtNewValue.Locked, "Comparison values editable"
     f!chkChangedOnly = False: Call RefreshComparisonFields()

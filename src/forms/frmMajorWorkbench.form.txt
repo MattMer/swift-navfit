@@ -255,9 +255,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4288
-                    Top =4110
+                    Top =4155
                     Width =4898
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =10
                     BorderColor =13285543
@@ -267,9 +267,9 @@ Begin Form
                     Tag ="WBX:Members:Defaults:Review:Comparison:History"
 
                     LayoutCachedLeft =4288
-                    LayoutCachedTop =4110
+                    LayoutCachedTop =4155
                     LayoutCachedWidth =9186
-                    LayoutCachedHeight =4560
+                    LayoutCachedHeight =4515
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -305,9 +305,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =9344
-                    Top =4110
+                    Top =4155
                     Width =1501
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =11
                     BorderColor =13285543
@@ -319,9 +319,9 @@ Begin Form
                     Tag ="WBX:Members:Defaults:Review:Comparison:History"
 
                     LayoutCachedLeft =9344
-                    LayoutCachedTop =4110
+                    LayoutCachedTop =4155
                     LayoutCachedWidth =10845
-                    LayoutCachedHeight =4560
+                    LayoutCachedHeight =4515
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -352,9 +352,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =11003
-                    Top =4110
+                    Top =4155
                     Width =1817
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =12
                     BorderColor =13285543
@@ -366,9 +366,9 @@ Begin Form
                     Tag ="WBX:Members:Defaults:Review:Comparison:History"
 
                     LayoutCachedLeft =11003
-                    LayoutCachedTop =4110
+                    LayoutCachedTop =4155
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =4560
+                    LayoutCachedHeight =4515
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -399,9 +399,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =4288
-                    Top =4710
+                    Top =4755
                     Width =8374
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =13
                     BorderColor =13285543
@@ -413,9 +413,9 @@ Begin Form
                     Tag ="WBX:Members:Defaults:Review:Comparison:History"
 
                     LayoutCachedLeft =4288
-                    LayoutCachedTop =4710
+                    LayoutCachedTop =4755
                     LayoutCachedWidth =12662
-                    LayoutCachedHeight =5160
+                    LayoutCachedHeight =5115
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -717,9 +717,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =4320
-                    Top =13280
+                    Top =13325
                     Width =8374
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =36
                     BorderColor =13285543
@@ -731,9 +731,9 @@ Begin Form
                     Tag ="WBX:Hidden"
 
                     LayoutCachedLeft =4320
-                    LayoutCachedTop =13280
+                    LayoutCachedTop =13325
                     LayoutCachedWidth =12694
-                    LayoutCachedHeight =13730
+                    LayoutCachedHeight =13685
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1206,9 +1206,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =10450
-                    Top =19490
+                    Top =19535
                     Width =2212
-                    Height =450
+                    Height =360
                     FontSize =10
                     TabIndex =38
                     BorderColor =13285543
@@ -1218,9 +1218,9 @@ Begin Form
                     Tag ="WBX:Hidden"
 
                     LayoutCachedLeft =10450
-                    LayoutCachedTop =19490
+                    LayoutCachedTop =19535
                     LayoutCachedWidth =12662
-                    LayoutCachedHeight =19940
+                    LayoutCachedHeight =19895
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1907,7 +1907,7 @@ Begin Form
                     TextFontFamily =34
                     Left =2850
                     Top =2935
-                    Width =10450
+                    Width =3300
                     Height =550
                     FontSize =10
                     TabIndex =19
@@ -1920,7 +1920,7 @@ Begin Form
 
                     LayoutCachedLeft =2850
                     LayoutCachedTop =2935
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =6150
                     LayoutCachedHeight =3485
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -2026,18 +2026,18 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =2850
-                    Top =900
+                    Top =800
                     Width =7600
                     Height =600
-                    FontSize =20
+                    FontSize =22
                     ForeColor =4205854
                     Name ="uxGroupTitle"
                     Caption ="Summary group"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =900
+                    LayoutCachedTop =800
                     LayoutCachedWidth =10450
-                    LayoutCachedHeight =1500
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -2199,20 +2199,20 @@ Begin Form
                     TextFontFamily =34
                     Left =2880
                     Top =6175
-                    Width =10360
+                    Width =3300
                     Height =550
                     FontSize =10
                     TabIndex =41
                     ForeColor =4205854
                     Name ="uxFocusedReview"
-                    Caption ="Review selected member (saved revision)"
+                    Caption ="Review selected member"
                     OnClick ="=UXGroupReview()"
                     FontName ="Segoe UI"
                     Tag ="WBX:Review"
 
                     LayoutCachedLeft =2880
                     LayoutCachedTop =6175
-                    LayoutCachedWidth =13240
+                    LayoutCachedWidth =6180
                     LayoutCachedHeight =6725
                     ForeThemeColorIndex =-1
                     Gradient =0
@@ -2385,7 +2385,7 @@ Begin Form
                     OverlapFlags =215
                     TextFontFamily =34
                     Left =2850
-                    Top =2010
+                    Top =2050
                     Width =1900
                     Height =450
                     FontSize =10
@@ -2397,9 +2397,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =2010
+                    LayoutCachedTop =2050
                     LayoutCachedWidth =4750
-                    LayoutCachedHeight =2460
+                    LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2424,9 +2424,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =4900
-                    Top =2010
-                    Width =4050
+                    Left =4850
+                    Top =2050
+                    Width =1900
                     Height =450
                     FontSize =10
                     TabIndex =47
@@ -2436,10 +2436,10 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmMajorWorkbench\",1)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =4900
-                    LayoutCachedTop =2010
-                    LayoutCachedWidth =8950
-                    LayoutCachedHeight =2460
+                    LayoutCachedLeft =4850
+                    LayoutCachedTop =2050
+                    LayoutCachedWidth =6750
+                    LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2464,9 +2464,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =9100
-                    Top =2010
-                    Width =1950
+                    Left =6850
+                    Top =2050
+                    Width =1900
                     Height =450
                     FontSize =10
                     TabIndex =48
@@ -2476,10 +2476,10 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmMajorWorkbench\",2)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =9100
-                    LayoutCachedTop =2010
-                    LayoutCachedWidth =11050
-                    LayoutCachedHeight =2460
+                    LayoutCachedLeft =6850
+                    LayoutCachedTop =2050
+                    LayoutCachedWidth =8750
+                    LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2504,9 +2504,9 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =215
                     TextFontFamily =34
-                    Left =11200
-                    Top =2010
-                    Width =2100
+                    Left =8850
+                    Top =2050
+                    Width =1900
                     Height =450
                     FontSize =10
                     TabIndex =49
@@ -2516,10 +2516,10 @@ Begin Form
                     OnClick ="=UXGroupNavigate(\"frmMajorWorkbench\",4)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =11200
-                    LayoutCachedTop =2010
-                    LayoutCachedWidth =13300
-                    LayoutCachedHeight =2460
+                    LayoutCachedLeft =8850
+                    LayoutCachedTop =2050
+                    LayoutCachedWidth =10750
+                    LayoutCachedHeight =2500
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2897,6 +2897,7 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
+                    ControlTipText ="Update the group's draft reports from the member profiles and the reporting senior record."
                     OverlapFlags =247
                     TextFontFamily =34
                     Left =2850
@@ -2906,7 +2907,7 @@ Begin Form
                     FontSize =10
                     TabIndex =56
                     Name ="uxRefreshDirectory"
-                    Caption ="Update reports from member / senior records"
+                    Caption ="Update from records..."
                     OnClick ="=UXGroupDirectoryRefresh(\"frmMajorWorkbench\")"
                     FontName ="Segoe UI"
                     Tag ="GroupFooter"

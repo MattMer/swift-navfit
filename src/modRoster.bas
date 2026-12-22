@@ -229,12 +229,12 @@ End Sub
 'returned ones.
 Public Function DepartureRows(Optional ByVal includeAll As Boolean = False) As String
     Dim r As DAO.Recordset, rows As String, sql As String
-    sql = "SELECT d.DepartureID,c.FullName,c.RankRate,d.Basis,d.ExpectedDate,d.DepartureState,d.CreatedAt FROM MemberDeparture AS d INNER JOIN CommandMember AS c ON d.MemberID=c.MemberID WHERE c.IsArchived=False"
+    sql = "SELECT d.DepartureID,UXIdentity(c.ReportName,c.FullName) AS ListName,c.RankRate,d.Basis,d.ExpectedDate,d.DepartureState,d.CreatedAt FROM MemberDeparture AS d INNER JOIN CommandMember AS c ON d.MemberID=c.MemberID WHERE c.IsArchived=False"
     If Not includeAll Then sql = sql & " AND d.DepartureState='Pending'"
-    Set r = CurrentDb.OpenRecordset(sql & " ORDER BY d.ExpectedDate,c.FullName", dbOpenSnapshot)
+    Set r = CurrentDb.OpenRecordset(sql & " ORDER BY d.ExpectedDate,UXIdentity(c.ReportName,c.FullName)", dbOpenSnapshot)
     Do While Not r.EOF
         If rows <> "" Then rows = rows & ";"
-        rows = rows & r!DepartureID & ";" & UXListCell(r!FullName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(r!Basis) & ";" & UXListCell(IIf(IsNull(r!ExpectedDate), "Date unknown", Format$(Nz(r!ExpectedDate, Date), "yyyy-mm-dd"))) & ";" & UXListCell(r!DepartureState) & ";" & UXListCell(Format$(r!CreatedAt, "yyyy-mm-dd"))
+        rows = rows & r!DepartureID & ";" & UXListCell(r!ListName) & ";" & UXListCell(Nz(r!RankRate, "")) & ";" & UXListCell(r!Basis) & ";" & UXListCell(IIf(IsNull(r!ExpectedDate), "Date unknown", Format$(Nz(r!ExpectedDate, Date), "yyyy-mm-dd"))) & ";" & UXListCell(r!DepartureState) & ";" & UXListCell(Format$(r!CreatedAt, "yyyy-mm-dd"))
         r.MoveNext
     Loop
     r.Close

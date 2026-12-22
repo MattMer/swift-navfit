@@ -44,7 +44,8 @@ Public Function UXLivePaint() As Boolean
             Case "Information": information = information + 1
         End Select
     Next
-    Forms!frmEditor!uxDirty.Caption = IIf(EditorHasPending(), "Unsaved changes", "No pending changes") & " | " & (result.count - information) & " issues"
+    Forms!frmEditor!uxDirty.Caption = IIf(EditorHasPending(), "Unsaved changes", "No pending changes") & " | " & UXCountText(result.count - information, "issue", "issues")
+    UXDiscardState Forms!frmEditor
     'The Validation issues button carries the count, so the issues are one click away.
     If UXHasControl(Forms!frmEditor, "uxPageValidation") Then Forms!frmEditor!uxPageValidation.Caption = "Validation issues (" & (result.count - information) & ")"
     Forms!frmEditor!uxDirty.ControlTipText = "Open validation: " & invalid & " invalid entries, " & policy & " policy issues, " & incomplete & " incomplete, " & review & " need review, " & information & " information."
@@ -418,18 +419,28 @@ Public Function UXValidationLayout() As Boolean
     f!cmdPrevious.Left = width - 2200: f!cmdNext.Left = width - 850
     f!lstIssues.Width = width: f!txtEvidence.Width = width
     f!lblIssues.Width = width: f!lblEvidence.Width = width
-    f!lstIssues.ColumnWidths = "0;" & CLng(width * 0.2) & ";" & CLng(width * 0.25) & ";" & CLng(width * 0.15) & ";" & CLng(width * 0.38)
+    f!lstIssues.ColumnWidths = "0;" & CLng(width * 0.18) & ";" & CLng(width * 0.2) & ";" & CLng(width * 0.12) & ";" & CLng(width * 0.48)
     If height < 9000 Then height = 9000
     'Content-finding actions sit in a row above Open and Close.
-    f!txtEvidence.Height = height - 7100
+    'The findings list takes most of the spare height; the evidence box scrolls.
+    f!lstIssues.Height = (height - 4400) * 0.62
+    f!lblEvidence.Top = f!lstIssues.Top + f!lstIssues.Height + 100: f!txtEvidence.Top = f!lblEvidence.Top + 250
+    f!txtEvidence.Height = height - 1650 - f!txtEvidence.Top
     f!lblFindingReason.Top = height - 1550: f!txtFindingReason.Top = height - 1300
     f!txtFindingReason.Width = width * 0.36
     f!cmdDismissFinding.Top = height - 1300: f!cmdDismissFinding.Left = 550 + width * 0.36: f!cmdDismissFinding.Width = width * 0.2
     f!cmdAllowPhrase.Top = height - 1300: f!cmdAllowPhrase.Left = 650 + width * 0.56: f!cmdAllowPhrase.Width = width * 0.19
     f!cmdAllowedList.Top = height - 1300: f!cmdAllowedList.Left = 750 + width * 0.75: f!cmdAllowedList.Width = width * 0.25 - 350
-    'Open, EVALMAN and Close share the bottom row.
+    If width >= 9500 Then
+        'Wide enough for standard buttons at the right; the reason box takes the rest.
+        f!cmdAllowedList.Width = 2300: f!cmdAllowedList.Left = 400 + width - 2300
+        f!cmdAllowPhrase.Width = 2200: f!cmdAllowPhrase.Left = f!cmdAllowedList.Left - 2300
+        f!cmdDismissFinding.Width = 2600: f!cmdDismissFinding.Left = f!cmdAllowPhrase.Left - 2700
+        f!txtFindingReason.Width = f!cmdDismissFinding.Left - 500
+    End If
+    'Open and EVALMAN start the bottom row; Close ends it.
     f!cmdOpen.Top = height - 650: f!cmdBack.Top = height - 650
-    f!cmdOpen.Width = width \ 2 - 1900: f!cmdBack.Left = 500 + width \ 2: f!cmdBack.Width = width \ 2 - 100
+    f!cmdOpen.Width = IIf(width < 7500, width \ 2 - 1900, 3300): f!cmdBack.Width = IIf(width < 7500, width \ 2 - 100, 2300): f!cmdBack.Left = 400 + width - f!cmdBack.Width
     If UXHasControl(f, "cmdEvalman") Then
         f!cmdEvalman.Top = height - 650: f!cmdEvalman.Height = f!cmdOpen.Height
         f!cmdEvalman.Left = f!cmdOpen.Left + f!cmdOpen.Width + 100: f!cmdEvalman.Width = 1700

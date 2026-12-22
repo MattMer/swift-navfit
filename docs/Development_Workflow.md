@@ -440,13 +440,13 @@ runner supports named parameters through built-in CLIXML for the array-valued
 | `test-reporting-senior-accounting` | extended: test-reporting-senior, test-rs-directory, test-rs-completion | none |
 | `test-report-field-persistence` | extended: test-administration, test-assessment, test-decision-details, test-service-details | `-PersistenceOnly` (decision details only; registry supplies it) |
 | `test-field-defaults` | extended: test-recursive-defaults | none |
-| `test-report-validation` | extended: test-rules, test-readiness, test-ux-validation, verify-validation-policy | `-InstallSource -InstructionPath -InstructionTextPath` |
+| `test-report-validation` | extended: test-rules, test-readiness, test-ux-validation, verify-validation-policy | `-InstallSource -InstructionPath` |
 | `test-work-review` | core: test-ux-workflows. extended: core plus test-major, test-major-ui, test-ux-my-work, test-ux-work-inclusion, test-ux-work-refresh, test-wizard-state | `-ChiefComments -InstallSource -PDFPath -CrossWorkflowOnly -ApplyFaultsOnly -SkipUnhandledFailure` |
 
 Without the required optional inputs, suites print
-`SKIP: test-ux-group-directory-data needs -SourcePath -CandidatePath`,
-`SKIP: verify-validation-policy needs -InstructionPath`. Policy text uses the
-case's existing default unless `-InstructionTextPath` is supplied. Benchmark
+`SKIP: test-ux-group-directory-data needs -SourcePath -CandidatePath`. Policy
+excerpts are checked against `src/evalman.json`; `-InstructionPath` also checks
+the fingerprint of the official PDF. Benchmark
 branches keep their original input handling.
 
 Directory release mode retains the original sequence: merge; history, batch,

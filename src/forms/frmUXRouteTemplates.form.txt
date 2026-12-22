@@ -15,8 +15,7 @@ Begin Form
     Bottom =13245
     Caption ="Review route templates"
     OnActivate ="=UXVisualEvent(\"frmUXRouteTemplates\",\"UXLoadContext()\")"
-    OnResize ="=UXHelpResize(\"frmUXRouteTemplates\",\"UXResizeWorkspace(\"\"frmUXResources\"\""
-        ")\")"
+    OnResize ="=UXHelpResize(\"frmUXRouteTemplates\",\"UXResizeWorkspace(\"\"frmUXRouteTemplates\"\")\")"
     OnLoad ="=UXLoadRouteTemplates()"
     FilterOnLoad =0
     AllowLayoutView =0
@@ -169,8 +168,8 @@ Begin Form
                 Begin Label
                     OverlapFlags =93
                     TextFontFamily =34
-                    Left =2866
-                    Top =1150
+                    Left =2850
+                    Top =800
                     Width =10112
                     Height =600
                     FontSize =22
@@ -178,10 +177,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="Review route templates"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =1150
-                    LayoutCachedWidth =12978
-                    LayoutCachedHeight =1750
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =12962
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -509,7 +508,7 @@ Begin Form
                     RowSource ="frmHome;Overview;frmLibrary;Reports;frmUXGroups;Summary groups;frmMyWork;My Work"
                         ";frmUXResources;Resources;frmUXSettings;Settings & Help"
                     ColumnWidths ="0;2500"
-                    AfterUpdate ="=UXCompactNavigate(\"frmUXResources\")"
+                    AfterUpdate ="=UXCompactNavigate(\"frmUXRouteTemplates\")"
                     FontName ="Segoe UI"
                     ControlTipText ="Workspace navigation"
 
@@ -547,7 +546,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2850
-                    Top =1800
+                    Top =1450
                     Width =3600
                     Height =1700
                     FontSize =10
@@ -561,9 +560,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =1800
+                    LayoutCachedTop =1450
                     LayoutCachedWidth =6450
-                    LayoutCachedHeight =3500
+                    LayoutCachedHeight =3150
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -572,7 +571,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =95
                             Left =2850
-                            Top =1800
+                            Top =1450
                             Width =15
                             Height =15
                             FontSize =1
@@ -581,9 +580,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Route templates"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =1800
+                            LayoutCachedTop =1450
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =1815
+                            LayoutCachedHeight =1465
                         End
                     End
                 End
@@ -591,7 +590,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =3575
+                    Top =3225
                     Width =3600
                     Height =450
                     FontSize =10
@@ -603,9 +602,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =3575
+                    LayoutCachedTop =3225
                     LayoutCachedWidth =6450
-                    LayoutCachedHeight =4025
+                    LayoutCachedHeight =3675
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -633,7 +632,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =3
                     Left =6650
-                    Top =1800
+                    Top =1450
                     Width =6650
                     Height =2200
                     FontSize =10
@@ -647,9 +646,9 @@ Begin Form
                     OnMouseDown ="[Event Procedure]"
 
                     LayoutCachedLeft =6650
-                    LayoutCachedTop =1800
+                    LayoutCachedTop =1450
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =4000
+                    LayoutCachedHeight =3650
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -658,7 +657,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =95
                             Left =6650
-                            Top =1800
+                            Top =1450
                             Width =15
                             Height =15
                             FontSize =1
@@ -667,9 +666,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Route steps"
                             LayoutCachedLeft =6650
-                            LayoutCachedTop =1800
+                            LayoutCachedTop =1450
                             LayoutCachedWidth =6665
-                            LayoutCachedHeight =1815
+                            LayoutCachedHeight =1465
                         End
                     End
                 End
@@ -677,7 +676,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2850
-                    Top =4150
+                    Top =3800
                     Width =10450
                     Height =350
                     FontSize =10
@@ -686,9 +685,9 @@ Begin Form
                     Caption ="New route (reviewers run in the order added)"
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =4150
+                    LayoutCachedTop =3800
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =4500
+                    LayoutCachedHeight =4150
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -697,9 +696,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4750
-                    Top =4500
+                    Top =4170
                     Width =8550
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =10
                     BorderColor =13285543
@@ -708,9 +707,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =4750
-                    LayoutCachedTop =4500
+                    LayoutCachedTop =4170
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =4900
+                    LayoutCachedHeight =4530
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -720,7 +719,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =2850
-                            Top =4550
+                            Top =4200
                             Width =1800
                             Height =300
                             FontSize =10
@@ -729,9 +728,9 @@ Begin Form
                             Caption ="Template name"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =4550
+                            LayoutCachedTop =4200
                             LayoutCachedWidth =4650
-                            LayoutCachedHeight =4850
+                            LayoutCachedHeight =4500
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -744,9 +743,9 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =2
                     Left =2850
-                    Top =5050
+                    Top =4720
                     Width =4600
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =11
                     BorderColor =13285543
@@ -757,9 +756,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =5050
+                    LayoutCachedTop =4720
                     LayoutCachedWidth =7450
-                    LayoutCachedHeight =5450
+                    LayoutCachedHeight =5080
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -768,7 +767,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2850
-                            Top =5050
+                            Top =4700
                             Width =15
                             Height =15
                             FontSize =1
@@ -777,9 +776,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Reviewer"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =5050
+                            LayoutCachedTop =4700
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =5065
+                            LayoutCachedHeight =4715
                         End
                     End
                 End
@@ -787,7 +786,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =7700
-                    Top =5025
+                    Top =4675
                     Width =2600
                     Height =450
                     FontSize =10
@@ -799,9 +798,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =7700
-                    LayoutCachedTop =5025
+                    LayoutCachedTop =4675
                     LayoutCachedWidth =10300
-                    LayoutCachedHeight =5475
+                    LayoutCachedHeight =5125
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -826,7 +825,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =10600
-                    Top =5025
+                    Top =4675
                     Width =2700
                     Height =450
                     FontSize =10
@@ -838,9 +837,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =10600
-                    LayoutCachedTop =5025
+                    LayoutCachedTop =4675
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =5475
+                    LayoutCachedHeight =5125
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -892,7 +891,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2850
-                    Top =5600
+                    Top =5250
                     Width =10450
                     Height =550
                     FontSize =10
@@ -903,9 +902,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =5600
+                    LayoutCachedTop =5250
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6150
+                    LayoutCachedHeight =5800
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -914,7 +913,7 @@ Begin Form
                         Begin Label
                             OverlapFlags =93
                             Left =2850
-                            Top =5600
+                            Top =5250
                             Width =15
                             Height =15
                             FontSize =1
@@ -923,9 +922,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Reviewers"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =5600
+                            LayoutCachedTop =5250
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =5615
+                            LayoutCachedHeight =5265
                         End
                     End
                 End
@@ -934,7 +933,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2850
-                    Top =6600
+                    Top =6250
                     Width =10450
                     Height =750
                     FontSize =10
@@ -945,9 +944,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =6600
+                    LayoutCachedTop =6250
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =7350
+                    LayoutCachedHeight =7000
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -957,7 +956,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =2850
-                            Top =6250
+                            Top =5900
                             Width =10450
                             Height =300
                             FontSize =10
@@ -966,9 +965,9 @@ Begin Form
                             Caption ="Reviewer instructions"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =6250
+                            LayoutCachedTop =5900
                             LayoutCachedWidth =13300
-                            LayoutCachedHeight =6550
+                            LayoutCachedHeight =6200
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -978,7 +977,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =8200
-                    Top =7500
+                    Top =7150
                     Width =5100
                     Height =450
                     FontSize =10
@@ -990,9 +989,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8200
-                    LayoutCachedTop =7500
+                    LayoutCachedTop =7150
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =7950
+                    LayoutCachedHeight =7600
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -1017,7 +1016,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =7500
+                    Top =7150
                     Width =5000
                     Height =450
                     FontSize =10
@@ -1029,9 +1028,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =7500
+                    LayoutCachedTop =7150
                     LayoutCachedWidth =7850
-                    LayoutCachedHeight =7950
+                    LayoutCachedHeight =7600
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1056,7 +1055,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =8100
+                    Top =7750
                     Width =10450
                     Height =600
                     FontSize =10
@@ -1065,9 +1064,9 @@ Begin Form
                     Caption ="Select a template, or create one."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =8100
+                    LayoutCachedTop =7750
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =8700
+                    LayoutCachedHeight =8350
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End

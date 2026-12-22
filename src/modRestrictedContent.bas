@@ -71,8 +71,7 @@ Public Function RestrictedReference(ByVal ruleID As String) As String
         RestrictedReference = row(2) & "."
     End If
     RestrictedReference = RestrictedReference & vbCrLf & "Excerpt: " & Chr$(34) & row(5) & Chr$(34) & vbCrLf & _
-        "Swift checks wording only and cannot tell whether, for example, a proceeding has concluded. Dismiss the finding for this report, or allow the phrase for every report, when the comment is acceptable." & vbCrLf & _
-        "Rule catalogue SHA-256: " & RestrictedCatalogueHash()
+        "Swift checks wording only and cannot tell whether, for example, a proceeding has concluded. Dismiss the finding for this report, or allow the phrase for every report, when the comment is acceptable."
 End Function
 
 '--- Words -------------------------------------------------------------------------------

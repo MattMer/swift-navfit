@@ -176,6 +176,44 @@ Begin Form
             BackColor =16513012
             Name ="Detail"
             Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =4400
+                    Top =2050
+                    Width =2300
+                    Height =300
+                    FontSize =10
+                    ForeColor =4205854
+                    Name ="lblSeniorRecord"
+                    Caption ="Reporting senior record"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =4400
+                    LayoutCachedTop =2050
+                    LayoutCachedWidth =6700
+                    LayoutCachedHeight =2350
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =8100
+                    Top =550
+                    Width =2000
+                    Height =300
+                    FontSize =10
+                    ForeColor =4205854
+                    Name ="lblSummaryGroup"
+                    Caption ="Summary group"
+                    FontName ="Segoe UI"
+                    LayoutCachedLeft =8100
+                    LayoutCachedTop =550
+                    LayoutCachedWidth =10100
+                    LayoutCachedHeight =850
+                    ThemeFontIndex =-1
+                    ForeThemeColorIndex =-1
+                End
                 Begin Rectangle
                     BackStyle =1
                     OverlapFlags =93
@@ -581,9 +619,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     ColumnCount =4
-                    Left =5250
+                    Left =3100
                     Top =4800
-                    Width =8050
+                    Width =11800
                     Height =2400
                     FontSize =10
                     TabIndex =45
@@ -591,14 +629,14 @@ Begin Form
                     BorderColor =13285543
                     Name ="lstRevisions"
                     RowSourceType ="Table/Query"
-                    ColumnWidths ="0;1200;3000;8000"
+                    ColumnWidths ="0;1200;3000;6500"
                     FontName ="Segoe UI"
                     OnMouseDown ="[Event Procedure]"
                     Tag ="LOCAL:9"
 
-                    LayoutCachedLeft =5250
+                    LayoutCachedLeft =3100
                     LayoutCachedTop =4800
-                    LayoutCachedWidth =13300
+                    LayoutCachedWidth =14900
                     LayoutCachedHeight =7200
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
@@ -7547,70 +7585,46 @@ Begin Form
                     Overlaps =1
                 End
                 Begin CommandButton
-                    TabStop = NotDefault
+                    Visible = NotDefault
                     OverlapFlags =255
-                    Left =6250
-                    Top =4150
-                    Width =3300
-                    Height =450
+                    TextFontFamily =34
+                    Left =9300
+                    Top =4300
+                    Width =3900
+                    Height =500
+                    FontSize =10
                     TabIndex =161
-                    ForeColor =16777215
+                    ForeColor =4205854
                     Name ="cmdDisposeDrafts"
                     Caption ="Dispose of drafts..."
                     OnClick ="=UXDisposeDrafts()"
                     FontName ="Segoe UI"
                     Tag ="LOCAL:9"
                     ControlTipText ="After signing: remove superseded drafts. Signed versions and conversations stay."
-                    LeftPadding =0
-                    TopPadding =0
-                    RightPadding =0
-                    BottomPadding =0
-                    GridlineColor =16777215
-                    GridlineWidthLeft =0
-                    GridlineWidthTop =0
-                    GridlineWidthRight =0
-                    GridlineWidthBottom =0
-                    BackStyle =0
 
-                    LayoutCachedLeft =6250
-                    LayoutCachedTop =4150
-                    LayoutCachedWidth =9550
-                    LayoutCachedHeight =4600
-                    Alignment =0
-                    ForeTint =0.0
-                    ForeShade =0.0
-                    GridlineThemeColorIndex =0
-                    GridlineTint =0.0
-                    GridlineShade =0.0
-                    UseTheme =0
-                    Shape =0
+                    LayoutCachedLeft =9300
+                    LayoutCachedTop =4300
+                    LayoutCachedWidth =13200
+                    LayoutCachedHeight =4800
+                    ForeThemeColorIndex =-1
                     Gradient =0
-                    BackColor =16777215
-                    BackThemeColorIndex =0
-                    BackTint =0.0
-                    BackShade =0.0
-                    OldBorderStyle =0
-                    BorderColor =16777215
-                    BorderThemeColorIndex =0
-                    BorderTint =0.0
-                    BorderShade =0.0
-                    ThemeFontIndex =0
-                    HoverColor =16777215
-                    HoverThemeColorIndex =0
-                    HoverTint =0.0
-                    HoverShade =0.0
-                    PressedColor =16777215
-                    PressedThemeColorIndex =0
-                    PressedTint =0.0
-                    PressedShade =0.0
-                    HoverForeColor =16777215
-                    HoverForeTint =0.0
-                    HoverForeShade =0.0
-                    PressedForeColor =16777215
-                    PressedForeTint =0.0
-                    PressedForeShade =0.0
-                    WebImagePaddingRight =-1
-                    WebImagePaddingBottom =-1
+                    BackColor =15985893
+                    BackThemeColorIndex =-1
+                    BorderColor =13285543
+                    BorderThemeColorIndex =-1
+                    ThemeFontIndex =-1
+                    HoverColor =15985893
+                    HoverThemeColorIndex =-1
+                    PressedColor =15985893
+                    PressedThemeColorIndex =-1
+                    HoverForeColor =4205854
+                    HoverForeThemeColorIndex =-1
+                    PressedForeColor =4205854
+                    PressedForeThemeColorIndex =-1
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
                     Overlaps =1
                 End
                 Begin CommandButton
@@ -7627,10 +7641,10 @@ Begin Form
                     OnClick ="=UXEditorSiblingMove(-1)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =13400
-                    LayoutCachedTop =450
-                    LayoutCachedWidth =14600
-                    LayoutCachedHeight =850
+                    LayoutCachedLeft =7700
+                    LayoutCachedTop =100
+                    LayoutCachedWidth =9100
+                    LayoutCachedHeight =500
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -7652,10 +7666,10 @@ Begin Form
                     OnClick ="=UXEditorSiblingMove(1)"
                     FontName ="Segoe UI"
 
-                    LayoutCachedLeft =13400
-                    LayoutCachedTop =450
-                    LayoutCachedWidth =14600
-                    LayoutCachedHeight =850
+                    LayoutCachedLeft =9300
+                    LayoutCachedTop =100
+                    LayoutCachedWidth =10700
+                    LayoutCachedHeight =500
                     ThemeFontIndex =-1
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2

@@ -22,11 +22,13 @@ Private Const MAX_CONTENT_WIDTH As Long = 16500
 Private Const CAPTION_REACH As Long = 150
 ' The group members grid shows twelve rows by design and grows by whole rows
 ' (frmUXTraitRows detail height) into spare window height, up to fifteen more.
-' The group footer (senior caption and buttons) sits 930 twips under content.
+' The group footer (senior caption and two button rows) takes 1710 twips under content.
+' A list box grows by whole rows of text instead.
 Private Const TALL_ROW_HEIGHT As Long = 430
+Private Const LIST_ROW_HEIGHT As Long = 270
 'A tall control grows to at most this height, whatever height it starts at.
 Private Const TALL_MAX_HEIGHT As Long = 12600
-Private Const GROUP_FOOTER_HEIGHT As Long = 930
+Private Const GROUP_FOOTER_HEIGHT As Long = 1710
 ' Access rejects form and control positions past 22 inches; a maximized window on
 ' a 2560-pixel or scaled 4K screen is wider than that.
 Public Const UX_MAX_FORM_WIDTH As Long = 31680
@@ -80,14 +82,7 @@ Public Sub UXNavigationLayout(ByVal f As Access.Form, ByVal compact As Boolean, 
     UXVisualSet f!uxRail, "Visible", Not compact: UXVisualSet f!uxBrand, "Visible", Not compact: UXVisualSet f!uxNavCaption, "Visible", Not compact
     For i = 0 To 5: UXVisualSet f.Controls("uxNav" & i), "Visible", Not compact: Next
     If compact Then
-        Select Case f.Name
-            Case "frmEditor", "frmLibrary": f!uxCompactNav = "frmLibrary"
-            Case "frmMajorWorkbench", "frmUXBulk", "frmUXComparison", "frmUXGroupRSCA", "frmUXGroups": f!uxCompactNav = "frmUXGroups"
-            Case "frmUXSeniors", "frmUXSeniorEditor", "frmUXResources", "frmUXRouteTemplates": f!uxCompactNav = "frmUXResources"
-            Case "frmMyWork": f!uxCompactNav = "frmMyWork"
-            Case "frmUXSettings": f!uxCompactNav = "frmUXSettings"
-            Case Else: f!uxCompactNav = "frmHome"
-        End Select
+        f!uxCompactNav = Array("frmHome", "frmLibrary", "frmUXGroups", "frmMyWork", "frmUXResources", "frmUXSettings")(UXActiveNav(f.Name))
         f!uxCompactNav.Left = 250: f!uxCompactNav.Top = 150
         f!uxCompactNav.Width = 2500: f!uxCompactNav.Height = 400
     End If
@@ -169,7 +164,7 @@ End Function
 ' Height the tall control gains: the window height left under the visible
 ' content and the group footer, in whole grid rows, up to TALL_MAX_HEIGHT in all.
 Private Function UXTallGrowth(ByVal f As Access.Form, ByVal geometry As Object, ByVal height As Long) As Long
-    Dim key As Variant, p As Variant, c As Access.Control, content As Long, spare As Long, most As Long
+    Dim key As Variant, p As Variant, c As Access.Control, content As Long, spare As Long, most As Long, row As Long
     For Each key In geometry.Keys
         Set c = f.Controls(key): p = geometry(key)
         If c.Visible And c.Tag <> "GroupFooter" And p(1) + p(3) > content Then content = p(1) + p(3)
@@ -179,8 +174,9 @@ Private Function UXTallGrowth(ByVal f As Access.Form, ByVal geometry As Object, 
         If f!uxCurrentExport.Visible Then spare = spare - GROUP_FOOTER_HEIGHT
     End If
     If spare <= 0 Then Exit Function
-    spare = (spare \ TALL_ROW_HEIGHT) * TALL_ROW_HEIGHT
-    p = geometry(UXTallControl(f)): most = ((TALL_MAX_HEIGHT - p(3)) \ TALL_ROW_HEIGHT) * TALL_ROW_HEIGHT
+    row = IIf(f.Controls(UXTallControl(f)).ControlType = acListBox, LIST_ROW_HEIGHT, TALL_ROW_HEIGHT)
+    spare = (spare \ row) * row
+    p = geometry(UXTallControl(f)): most = ((TALL_MAX_HEIGHT - p(3)) \ row) * row
     If most < 0 Then most = 0
     UXTallGrowth = IIf(spare > most, most, spare)
 End Function

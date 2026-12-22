@@ -49,7 +49,7 @@ Public Function TestUXNAVFIT(ByVal source As String, ByVal template As String) A
     Check Forms!frmNAVFITExchange!cboISIC.TabStop And Forms!frmNAVFITExchange!cboISIC.AfterUpdate = "=UXPreviewNAVFITGroup()", "ISIC choice cannot be made by keyboard with a refreshed preview"
     Check Forms!frmNAVFITExchange!cmdtxtExportPath.TabIndex < Forms!frmNAVFITExchange!cboISIC.TabIndex And Forms!frmNAVFITExchange!cboISIC.TabIndex < Forms!frmNAVFITExchange!cmdExportGroup.TabIndex, "ISIC is out of keyboard order between the export folder and Export"
     For Each c In Forms!frmNAVFITExchange.Controls
-        If c.Visible Then Check InStr("|lblHeading|lblScope|lblGroup|lbltxtExportPath|txtExportPath|cmdtxtExportPath|lblISIC|cboISIC|cmdExportGroup|txtStatus|antxtStatus|cmdBack|cmdWindowHelp|", "|" & c.Name & "|") > 0, "Export exposes an unrelated control: " & c.Name
+        If c.Visible And Not c.Name Like "uxNav*" And InStr("|uxRail|uxBrand|uxContext|uxCompactNav|", "|" & c.Name & "|") = 0 Then Check InStr("|lblHeading|lblScope|lblGroup|lbltxtExportPath|txtExportPath|cmdtxtExportPath|lblISIC|cboISIC|cmdExportGroup|txtStatus|antxtStatus|cmdBack|cmdWindowHelp|", "|" & c.Name & "|") > 0, "Export exposes an unrelated control: " & c.Name
     Next
     file = source & ".ui-export.accdb"
     Call NAVFITExportReport(id, file, template)

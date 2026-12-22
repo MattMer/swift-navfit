@@ -57,7 +57,7 @@ Public Function TestUXValidation() As String
     Check HasCode(result, "NAME-PRESENT"), "Missing official name not listed"
     For Each key In Array("NAME-PRESENT", "RATE-PRESENT", "UIC-PRESENT", "SSN-PRESENT", "COMPONENT", "REPORT-TYPE", "WHOLE-NOB", "TRAIT-RECOMMENDATION", "TRAIT-TWO", "JUNIOR-OFFICER", "GROUP-OFFICER", "GROUP-ENLISTED", "GROUP-CATEGORY", "CAPACITY")
         source = ValidationPolicyReference(CStr(key))
-        Check InStr(source, "BUPERSINST 1610.10H CH-2") > 0 And InStr(source, "printed page") > 0 And InStr(source, "paragraph 1-2") > 0 And InStr(source, "Excerpt:") > 0 And InStr(source, NAVY_RULE_SOURCE_HASH) > 0, "Source detail incomplete: " & key
+        Check InStr(source, "BUPERSINST 1610.10H CH-4 (22 Oct 2026)") > 0 And InStr(source, "printed page") > 0 And InStr(source, "paragraph 1-2") > 0 And InStr(source, "Excerpt:") > 0 And InStr(source, "SHA-256") = 0, "Source detail incomplete: " & key
     Next
     Check InStr(ValidationPolicyReference("APP-DIGITS"), "Application rule") > 0, "Storage rule mislabeled as policy"
     Check InStr(ValidationPolicyReference("UNKNOWN-POLICY"), "not been verified") > 0, "Unverified policy received an invented citation"

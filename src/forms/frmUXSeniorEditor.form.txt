@@ -179,8 +179,8 @@ Begin Form
                 Begin Label
                     OverlapFlags =85
                     TextFontFamily =34
-                    Left =2866
-                    Top =1040
+                    Left =2850
+                    Top =800
                     Width =10112
                     Height =600
                     FontSize =22
@@ -188,10 +188,10 @@ Begin Form
                     Name ="lblHeading"
                     Caption ="Reporting senior record"
                     FontName ="Segoe UI"
-                    LayoutCachedLeft =2866
-                    LayoutCachedTop =1040
-                    LayoutCachedWidth =12978
-                    LayoutCachedHeight =1640
+                    LayoutCachedLeft =2850
+                    LayoutCachedTop =800
+                    LayoutCachedWidth =12962
+                    LayoutCachedHeight =1400
                     ThemeFontIndex =-1
                     ForeThemeColorIndex =-1
                 End
@@ -466,7 +466,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =6380
+                    Top =6140
                     Width =9954
                     Height =400
                     FontSize =10
@@ -477,9 +477,9 @@ Begin Form
                     Caption ="Not linked to a command member."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =6380
+                    LayoutCachedTop =6140
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =6780
+                    LayoutCachedHeight =6540
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     ForeThemeColorIndex =-1
@@ -488,7 +488,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =6800
+                    Top =6560
                     Width =3200
                     Height =400
                     FontSize =10
@@ -501,9 +501,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =6800
+                    LayoutCachedTop =6560
                     LayoutCachedWidth =6066
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =6960
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -528,7 +528,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =6236
-                    Top =6800
+                    Top =6560
                     Width =3200
                     Height =400
                     FontSize =10
@@ -541,9 +541,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =6236
-                    LayoutCachedTop =6800
+                    LayoutCachedTop =6560
                     LayoutCachedWidth =9436
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =6960
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -568,7 +568,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =9606
-                    Top =6800
+                    Top =6560
                     Width =3214
                     Height =400
                     FontSize =10
@@ -581,9 +581,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =9606
-                    LayoutCachedTop =6800
+                    LayoutCachedTop =6560
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =7200
+                    LayoutCachedHeight =6960
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -635,7 +635,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =5700
-                    Top =3100
+                    Top =2860
                     Width =7600
                     Height =550
                     FontSize =10
@@ -645,9 +645,9 @@ Begin Form
                     Caption =""
                     FontName ="Segoe UI"
                     LayoutCachedLeft =5700
-                    LayoutCachedTop =3100
+                    LayoutCachedTop =2860
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =3650
+                    LayoutCachedHeight =3410
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     ForeThemeColorIndex =-1
@@ -657,7 +657,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =6600
+                    Top =6360
                     Width =3300
                     Height =450
                     FontSize =10
@@ -669,9 +669,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =6600
+                    LayoutCachedTop =6360
                     LayoutCachedWidth =6150
-                    LayoutCachedHeight =7050
+                    LayoutCachedHeight =6810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -700,7 +700,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =4000
-                    Top =3150
+                    Top =2910
                     Width =1500
                     Height =350
                     FontSize =10
@@ -714,9 +714,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =4000
-                    LayoutCachedTop =3150
+                    LayoutCachedTop =2910
                     LayoutCachedWidth =5500
-                    LayoutCachedHeight =3500
+                    LayoutCachedHeight =3260
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -726,7 +726,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2850
-                            Top =3180
+                            Top =2940
                             Width =1100
                             Height =300
                             FontSize =10
@@ -735,9 +735,9 @@ Begin Form
                             Caption ="Paygrade"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =3180
+                            LayoutCachedTop =2940
                             LayoutCachedWidth =3950
-                            LayoutCachedHeight =3480
+                            LayoutCachedHeight =3240
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -798,9 +798,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =2000
+                    Top =1780
                     Width =9954
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =13
                     BorderColor =13285543
@@ -810,9 +810,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =2000
+                    LayoutCachedTop =1780
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =2400
+                    LayoutCachedHeight =2140
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -822,7 +822,7 @@ Begin Form
                             OverlapFlags =85
                             TextFontFamily =34
                             Left =2866
-                            Top =1650
+                            Top =1410
                             Width =9954
                             Height =300
                             FontSize =10
@@ -831,9 +831,9 @@ Begin Form
                             Caption ="Record name"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =1650
+                            LayoutCachedTop =1410
                             LayoutCachedWidth =12820
-                            LayoutCachedHeight =1950
+                            LayoutCachedHeight =1710
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -843,7 +843,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =2866
-                    Top =2600
+                    Top =2360
                     Width =2370
                     Height =450
                     FontSize =10
@@ -855,9 +855,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =2600
+                    LayoutCachedTop =2360
                     LayoutCachedWidth =5236
-                    LayoutCachedHeight =3050
+                    LayoutCachedHeight =2810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -884,7 +884,7 @@ Begin Form
                     AccessKey =32
                     TextFontFamily =34
                     Left =5394
-                    Top =2600
+                    Top =2360
                     Width =2370
                     Height =450
                     FontSize =10
@@ -897,9 +897,9 @@ Begin Form
                     UnicodeAccessKey =32
 
                     LayoutCachedLeft =5394
-                    LayoutCachedTop =2600
+                    LayoutCachedTop =2360
                     LayoutCachedWidth =7764
-                    LayoutCachedHeight =3050
+                    LayoutCachedHeight =2810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -925,7 +925,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =7922
-                    Top =2600
+                    Top =2360
                     Width =2370
                     Height =450
                     FontSize =10
@@ -937,9 +937,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =7922
-                    LayoutCachedTop =2600
+                    LayoutCachedTop =2360
                     LayoutCachedWidth =10292
-                    LayoutCachedHeight =3050
+                    LayoutCachedHeight =2810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -965,7 +965,7 @@ Begin Form
                     OverlapFlags =93
                     TextFontFamily =34
                     Left =10450
-                    Top =2600
+                    Top =2360
                     Width =2370
                     Height =450
                     FontSize =10
@@ -977,9 +977,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =10450
-                    LayoutCachedTop =2600
+                    LayoutCachedTop =2360
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =3050
+                    LayoutCachedHeight =2810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -1006,9 +1006,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =23
                     BorderColor =13285543
@@ -1019,9 +1019,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1031,7 +1031,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =2866
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1041,9 +1041,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1054,9 +1054,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =24
                     BorderColor =13285543
@@ -1067,9 +1067,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1079,7 +1079,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =8001
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1089,9 +1089,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1102,9 +1102,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =4850
+                    Top =4630
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =28
                     BorderColor =13285543
@@ -1115,9 +1115,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =4850
+                    LayoutCachedTop =4630
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =5250
+                    LayoutCachedHeight =4990
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1127,7 +1127,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =2866
-                            Top =4350
+                            Top =4110
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1137,9 +1137,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =4350
+                            LayoutCachedTop =4110
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =4800
+                            LayoutCachedHeight =4560
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1150,9 +1150,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =4850
+                    Top =4630
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =31
                     BorderColor =13285543
@@ -1163,9 +1163,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =4850
+                    LayoutCachedTop =4630
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =5250
+                    LayoutCachedHeight =4990
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1175,7 +1175,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =8001
-                            Top =4350
+                            Top =4110
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1185,9 +1185,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =4350
+                            LayoutCachedTop =4110
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =4800
+                            LayoutCachedHeight =4560
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1198,9 +1198,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =5900
+                    Top =5680
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =35
                     BorderColor =13285543
@@ -1211,9 +1211,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5900
+                    LayoutCachedTop =5680
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =6300
+                    LayoutCachedHeight =6040
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1223,7 +1223,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =2866
-                            Top =5400
+                            Top =5160
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1233,9 +1233,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =5400
+                            LayoutCachedTop =5160
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =5850
+                            LayoutCachedHeight =5610
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1246,9 +1246,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =5900
+                    Top =5680
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =37
                     BorderColor =13285543
@@ -1259,9 +1259,9 @@ Begin Form
                     Tag ="SR:0"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =5900
+                    LayoutCachedTop =5680
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =6300
+                    LayoutCachedHeight =6040
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1271,7 +1271,7 @@ Begin Form
                             OverlapFlags =93
                             TextFontFamily =34
                             Left =8001
-                            Top =5400
+                            Top =5160
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1281,9 +1281,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:0"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =5400
+                            LayoutCachedTop =5160
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =5850
+                            LayoutCachedHeight =5610
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1294,9 +1294,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =22
                     BorderColor =13285543
@@ -1307,9 +1307,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1319,7 +1319,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2866
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1329,9 +1329,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1342,9 +1342,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =25
                     BorderColor =13285543
@@ -1355,9 +1355,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1367,7 +1367,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =8001
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1377,9 +1377,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1390,9 +1390,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =4850
+                    Top =4630
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =29
                     BorderColor =13285543
@@ -1403,9 +1403,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =4850
+                    LayoutCachedTop =4630
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =5250
+                    LayoutCachedHeight =4990
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1415,7 +1415,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2866
-                            Top =4350
+                            Top =4110
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1425,9 +1425,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =4350
+                            LayoutCachedTop =4110
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =4800
+                            LayoutCachedHeight =4560
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1438,9 +1438,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =4850
+                    Top =4630
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =30
                     BorderColor =13285543
@@ -1451,9 +1451,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =4850
+                    LayoutCachedTop =4630
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =5250
+                    LayoutCachedHeight =4990
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1463,7 +1463,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =8001
-                            Top =4350
+                            Top =4110
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1473,9 +1473,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =4350
+                            LayoutCachedTop =4110
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =4800
+                            LayoutCachedHeight =4560
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1486,9 +1486,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =5900
+                    Top =5680
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =36
                     BorderColor =13285543
@@ -1499,9 +1499,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5900
+                    LayoutCachedTop =5680
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =6300
+                    LayoutCachedHeight =6040
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1511,7 +1511,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2866
-                            Top =5400
+                            Top =5160
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1521,9 +1521,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =5400
+                            LayoutCachedTop =5160
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =5850
+                            LayoutCachedHeight =5610
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1534,9 +1534,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =5900
+                    Top =5680
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =38
                     BorderColor =13285543
@@ -1547,9 +1547,9 @@ Begin Form
                     Tag ="SR:1"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =5900
+                    LayoutCachedTop =5680
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =6300
+                    LayoutCachedHeight =6040
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1559,7 +1559,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =8001
-                            Top =5400
+                            Top =5160
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1569,9 +1569,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:1"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =5400
+                            LayoutCachedTop =5160
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =5850
+                            LayoutCachedHeight =5610
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1582,9 +1582,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =20
                     BorderColor =13285543
@@ -1595,9 +1595,9 @@ Begin Form
                     Tag ="SR:2"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1607,7 +1607,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2866
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1617,9 +1617,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:2"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1630,9 +1630,9 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =3800
+                    Top =3580
                     Width =4740
-                    Height =400
+                    Height =360
                     FontSize =10
                     TabIndex =21
                     BorderColor =13285543
@@ -1643,9 +1643,9 @@ Begin Form
                     Tag ="SR:2"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =3800
+                    LayoutCachedTop =3580
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =4200
+                    LayoutCachedHeight =3940
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1655,7 +1655,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =8001
-                            Top =3300
+                            Top =3060
                             Width =4740
                             Height =450
                             FontSize =10
@@ -1665,9 +1665,9 @@ Begin Form
                             FontName ="Segoe UI"
                             Tag ="SR:2"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =3300
+                            LayoutCachedTop =3060
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =3750
+                            LayoutCachedHeight =3510
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1781,7 +1781,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =3600
+                    Top =3360
                     Width =4740
                     Height =350
                     FontSize =10
@@ -1794,9 +1794,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =3600
+                    LayoutCachedTop =3360
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =3950
+                    LayoutCachedHeight =3710
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -1807,7 +1807,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =2866
-                            Top =3250
+                            Top =3010
                             Width =4740
                             Height =300
                             FontSize =10
@@ -1816,9 +1816,9 @@ Begin Form
                             Caption ="Evaluated paygrade"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =3250
+                            LayoutCachedTop =3010
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =3550
+                            LayoutCachedHeight =3310
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1830,7 +1830,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =3600
+                    Top =3360
                     Width =4740
                     Height =350
                     FontSize =10
@@ -1843,9 +1843,9 @@ Begin Form
                     ControlTipText ="Choose a date from the calendar or enter YYYY-MM-DD."
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =3600
+                    LayoutCachedTop =3360
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =3950
+                    LayoutCachedHeight =3710
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1856,7 +1856,7 @@ Begin Form
                             OverlapFlags =223
                             TextFontFamily =34
                             Left =8001
-                            Top =3250
+                            Top =3010
                             Width =4740
                             Height =300
                             FontSize =10
@@ -1865,9 +1865,9 @@ Begin Form
                             Caption ="As-of date (YYYY-MM-DD)"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =3250
+                            LayoutCachedTop =3010
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =3550
+                            LayoutCachedHeight =3310
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1879,7 +1879,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =4400
+                    Top =4160
                     Width =4740
                     Height =350
                     FontSize =10
@@ -1890,9 +1890,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =4400
+                    LayoutCachedTop =4160
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =4750
+                    LayoutCachedHeight =4510
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1903,7 +1903,7 @@ Begin Form
                             OverlapFlags =255
                             TextFontFamily =34
                             Left =2866
-                            Top =4050
+                            Top =3810
                             Width =4740
                             Height =300
                             FontSize =10
@@ -1912,9 +1912,9 @@ Begin Form
                             Caption ="Historical RSCA"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =4050
+                            LayoutCachedTop =3810
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =4350
+                            LayoutCachedHeight =4110
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1926,7 +1926,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =4400
+                    Top =4160
                     Width =4740
                     Height =350
                     FontSize =10
@@ -1937,9 +1937,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =4400
+                    LayoutCachedTop =4160
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =4750
+                    LayoutCachedHeight =4510
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1950,7 +1950,7 @@ Begin Form
                             OverlapFlags =255
                             TextFontFamily =34
                             Left =8001
-                            Top =4050
+                            Top =3810
                             Width =4740
                             Height =300
                             FontSize =10
@@ -1959,9 +1959,9 @@ Begin Form
                             Caption ="Previous graded trait count (not reports)"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =4050
+                            LayoutCachedTop =3810
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =4350
+                            LayoutCachedHeight =4110
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -1973,7 +1973,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =2866
-                    Top =5200
+                    Top =4960
                     Width =4740
                     Height =350
                     FontSize =10
@@ -1984,9 +1984,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5200
+                    LayoutCachedTop =4960
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =5550
+                    LayoutCachedHeight =5310
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -1997,7 +1997,7 @@ Begin Form
                             OverlapFlags =255
                             TextFontFamily =34
                             Left =2866
-                            Top =4850
+                            Top =4610
                             Width =4740
                             Height =300
                             FontSize =10
@@ -2006,9 +2006,9 @@ Begin Form
                             Caption ="Exact trait sum (optional)"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =2866
-                            LayoutCachedTop =4850
+                            LayoutCachedTop =4610
                             LayoutCachedWidth =7606
-                            LayoutCachedHeight =5150
+                            LayoutCachedHeight =4910
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -2020,7 +2020,7 @@ Begin Form
                     TextFontFamily =34
                     IMESentenceMode =3
                     Left =8001
-                    Top =5200
+                    Top =4960
                     Width =4740
                     Height =350
                     FontSize =10
@@ -2031,9 +2031,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8001
-                    LayoutCachedTop =5200
+                    LayoutCachedTop =4960
                     LayoutCachedWidth =12741
-                    LayoutCachedHeight =5550
+                    LayoutCachedHeight =5310
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
                     ThemeFontIndex =-1
@@ -2044,7 +2044,7 @@ Begin Form
                             OverlapFlags =255
                             TextFontFamily =34
                             Left =8001
-                            Top =4850
+                            Top =4610
                             Width =4740
                             Height =300
                             FontSize =10
@@ -2053,9 +2053,9 @@ Begin Form
                             Caption ="Source / note"
                             FontName ="Segoe UI"
                             LayoutCachedLeft =8001
-                            LayoutCachedTop =4850
+                            LayoutCachedTop =4610
                             LayoutCachedWidth =12741
-                            LayoutCachedHeight =5150
+                            LayoutCachedHeight =4910
                             ThemeFontIndex =-1
                             ForeThemeColorIndex =-1
                         End
@@ -2066,7 +2066,7 @@ Begin Form
                     OverlapFlags =255
                     TextFontFamily =34
                     Left =2866
-                    Top =5800
+                    Top =5560
                     Width =9954
                     Height =450
                     FontSize =10
@@ -2078,9 +2078,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =5800
+                    LayoutCachedTop =5560
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =6250
+                    LayoutCachedHeight =6010
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2110,7 +2110,7 @@ Begin Form
                     IMESentenceMode =3
                     ColumnCount =7
                     Left =2850
-                    Top =3700
+                    Top =3460
                     Width =10450
                     Height =2800
                     FontSize =10
@@ -2125,9 +2125,9 @@ Begin Form
                     OnMouseDown ="[Event Procedure]"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =3700
+                    LayoutCachedTop =3460
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6500
+                    LayoutCachedHeight =6260
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     BorderThemeColorIndex =-1
@@ -2137,7 +2137,7 @@ Begin Form
                             Visible = NotDefault
                             OverlapFlags =95
                             Left =2850
-                            Top =3700
+                            Top =3460
                             Width =15
                             Height =15
                             FontSize =1
@@ -2146,9 +2146,9 @@ Begin Form
                             ThemeFontIndex =-1
                             Caption ="Baselines"
                             LayoutCachedLeft =2850
-                            LayoutCachedTop =3700
+                            LayoutCachedTop =3460
                             LayoutCachedWidth =2865
-                            LayoutCachedHeight =3715
+                            LayoutCachedHeight =3475
                         End
                     End
                 End
@@ -2156,7 +2156,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =7275
+                    Top =7035
                     Width =4740
                     Height =550
                     FontSize =10
@@ -2168,9 +2168,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =7275
+                    LayoutCachedTop =7035
                     LayoutCachedWidth =7606
-                    LayoutCachedHeight =7825
+                    LayoutCachedHeight =7585
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2195,7 +2195,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =8080
-                    Top =7275
+                    Top =7035
                     Width =4740
                     Height =550
                     FontSize =10
@@ -2207,9 +2207,9 @@ Begin Form
                     FontName ="Segoe UI"
 
                     LayoutCachedLeft =8080
-                    LayoutCachedTop =7275
+                    LayoutCachedTop =7035
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =7825
+                    LayoutCachedHeight =7585
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =9394980
@@ -2235,7 +2235,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2866
-                    Top =7900
+                    Top =7660
                     Width =9954
                     Height =450
                     FontSize =10
@@ -2245,9 +2245,9 @@ Begin Form
                     Caption ="Changes here do not change saved reports."
                     FontName ="Segoe UI"
                     LayoutCachedLeft =2866
-                    LayoutCachedTop =7900
+                    LayoutCachedTop =7660
                     LayoutCachedWidth =12820
-                    LayoutCachedHeight =8350
+                    LayoutCachedHeight =8110
                     ThemeFontIndex =-1
                     BackThemeColorIndex =-1
                     ForeThemeColorIndex =-1
@@ -2345,7 +2345,7 @@ Begin Form
                 Begin Subform
                     OverlapFlags =247
                     Left =2850
-                    Top =3000
+                    Top =2760
                     Width =10450
                     Height =3500
                     TabIndex =42
@@ -2354,15 +2354,15 @@ Begin Form
                     Tag ="SR:3"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =3000
+                    LayoutCachedTop =2760
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =6500
+                    LayoutCachedHeight =6260
                 End
                 Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =2850
-                    Top =6600
+                    Top =6360
                     Width =3300
                     Height =450
                     FontSize =10
@@ -2375,9 +2375,9 @@ Begin Form
                     Tag ="SR:3"
 
                     LayoutCachedLeft =2850
-                    LayoutCachedTop =6600
+                    LayoutCachedTop =6360
                     LayoutCachedWidth =6150
-                    LayoutCachedHeight =7050
+                    LayoutCachedHeight =6810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2402,7 +2402,7 @@ Begin Form
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =6350
-                    Top =6600
+                    Top =6360
                     Width =3300
                     Height =450
                     FontSize =10
@@ -2415,9 +2415,9 @@ Begin Form
                     Tag ="SR:3"
 
                     LayoutCachedLeft =6350
-                    LayoutCachedTop =6600
+                    LayoutCachedTop =6360
                     LayoutCachedWidth =9650
-                    LayoutCachedHeight =7050
+                    LayoutCachedHeight =6810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
@@ -2442,7 +2442,7 @@ Begin CommandButton
                     OverlapFlags =85
                     TextFontFamily =34
                     Left =9850
-                    Top =6600
+                    Top =6360
                     Width =3450
                     Height =450
                     FontSize =10
@@ -2456,9 +2456,9 @@ Begin CommandButton
                     ControlTipText ="Save a workbook of this senior's baselines, counted reports and RSCA calculation"
 
                     LayoutCachedLeft =9850
-                    LayoutCachedTop =6600
+                    LayoutCachedTop =6360
                     LayoutCachedWidth =13300
-                    LayoutCachedHeight =7050
+                    LayoutCachedHeight =6810
                     ForeThemeColorIndex =-1
                     Gradient =0
                     BackColor =15985893
